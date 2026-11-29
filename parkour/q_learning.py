@@ -1,9 +1,10 @@
 """Tabular Q-learning for a jump toward a given platform."""
 
+from collections.abc import Hashable, Sequence
 from enum import StrEnum, auto
 from math import floor
 from random import Random
-from typing import NamedTuple
+from typing import NamedTuple, TypeVar
 
 from .rewards import Frame, Outcome, Platform, outcome, reward
 
@@ -45,6 +46,7 @@ class State(NamedTuple):
 
 
 QTable = dict[tuple[State, Action], float]
+Move = TypeVar("Move", bound=Hashable)
 
 
 def encode(frame: Frame, target: Platform) -> State:
@@ -65,26 +67,32 @@ def encode(frame: Frame, target: Platform) -> State:
 
 
 def choose_action(
-    table: QTable, state: State, *, epsilon: float, rng: Random
-) -> Action:
+    table: dict[tuple[State, Move], float],
+    state: State,
+    choices: Sequence[Move],
+    *,
+    epsilon: float,
+    rng: Random,
+) -> Move:
     """Choose randomly when exploring or when several actions share the highest value."""
     if not 0 <= epsilon <= 1:
         raise ValueError("epsilon must be between 0 and 1")
     if rng.random() < epsilon:
-        return rng.choice(ACTIONS)
-    best = max(table.get((state, action), 0.0) for action in ACTIONS)
+        return rng.choice(choices)
+    best = max(table.get((state, action), 0.0) for action in choices)
     return rng.choice(
-        [action for action in ACTIONS if table.get((state, action), 0.0) == best]
+        [action for action in choices if table.get((state, action), 0.0) == best]
     )
 
 
 def update(
-    table: QTable,
+    table: dict[tuple[State, Move], float],
     prev: Frame,
-    action: Action,
+    action: Move,
     next_frame: Frame,
     target: Platform,
     steps: int,
+    choices: Sequence[Move],
     *,
     alpha: float,
     gamma: float,
@@ -105,7 +113,7 @@ def update(
     if result is Outcome.RUNNING:
         next_state = encode(next_frame, target)
         best_next_value = max(
-            table.get((next_state, choice), 0.0) for choice in ACTIONS
+            table.get((next_state, choice), 0.0) for choice in choices
         )
         target_value += gamma * best_next_value
     old = table.get(key, 0.0)

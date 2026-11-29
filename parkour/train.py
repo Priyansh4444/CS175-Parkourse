@@ -11,8 +11,8 @@ from typing import IO
 from scripts.smoke import array_items, decode_frame, reply_value
 
 from .courses import COURSES, Course
-from .q_learning import QTable, choose_action, encode, update
-from .rewards import MAX_STEPS, Outcome, outcome
+from .q_learning import ACTIONS, QTable, choose_action, encode, update
+from .rewards import MAX_STEPS, Frame, Outcome, Platform, outcome
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -38,6 +38,23 @@ def request(stdin: IO[str], stdout: IO[str], message: dict[str, object]) -> obje
     return reply_value(line)
 
 
+def step_frame(
+    stdin: IO[str],
+    stdout: IO[str],
+    message: dict[str, object],
+    target: Platform,
+    steps: int,
+) -> Frame:
+    """Use the first terminal frame, or the final frame in the two-tick step."""
+    ticks = array_items(request(stdin, stdout, message))
+    if len(ticks) != 2:
+        raise RuntimeError(f"Expected two physics frames, got {len(ticks)}")
+
+    first, second = map(decode_frame, ticks)
+    # Timeout counts actions, so the second tick can still record a landing.
+    return second if outcome(first, target, steps - 1) is Outcome.RUNNING else first
+
+
 def train_episode(
     stdin: IO[str],
     stdout: IO[str],
@@ -58,18 +75,10 @@ def train_episode(
     )
     for steps in range(1, MAX_STEPS + 1):
         action = choose_action(
-            table, encode(previous, course.target), epsilon=epsilon, rng=rng
+            table, encode(previous, course.target), ACTIONS, epsilon=epsilon, rng=rng
         )
-        ticks = array_items(request(stdin, stdout, {"op": "step", "action": action}))
-        if len(ticks) != 2:
-            raise RuntimeError(f"Expected two physics frames, got {len(ticks)}")
-
-        first, second = map(decode_frame, ticks)
-        # Timeout counts actions, so give the second tick a chance to record a landing.
-        current = (
-            second
-            if outcome(first, course.target, steps - 1) is Outcome.RUNNING
-            else first
+        current = step_frame(
+            stdin, stdout, {"op": "step", "action": action}, course.target, steps
         )
         result = update(
             table,
@@ -78,6 +87,7 @@ def train_episode(
             current,
             course.target,
             steps,
+            ACTIONS,
             alpha=0.5,
             gamma=0.95,
         )

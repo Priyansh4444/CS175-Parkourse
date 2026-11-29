@@ -50,6 +50,18 @@ uv run --locked python -m parkour.train --map 1 --episodes 40
 
 Use `--map 2` with `map 2` or `--map 3` with `MAP 3`. Each attempt resets to the course start and trains toward its first landing platform. The command prints each attempt's result. The Q-table stays in memory for the run. Saving it and evaluating on held-out jumps are tracked in [#9](https://github.com/Priyansh4444/CS175-Parkourse/issues/9).
 
+## Experiment with learning heading
+
+The learner chooses a movement and a heading before each action, including the first.
+Headings are measured from the line between the starting and landing platform centers.
+
+```sh
+MINECRAFT_EULA=true uv run --locked python -m parkour.train_heading --map 1 --jump 9 /path/to/server.jar "$HOME/parkourse-maps/Map 1"
+```
+
+`--jump 9` starts each attempt at platform 8 and aims for platform 9 using the map's landing order.
+The run trains on one jump at a time, prints the first heading and outcome of each attempt, and keeps its Q-table in memory.
+
 ## Run a full course headless
 
 Use the original course folders from `maps.zip`. This command starts and stops its own server on a temporary copy of the map. It disables fall damage on that copy to match the demonstration.

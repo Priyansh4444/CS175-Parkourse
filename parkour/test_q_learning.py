@@ -1,7 +1,7 @@
 from random import Random
 from unittest import TestCase
 
-from .q_learning import Action, QTable, choose_action, encode, update
+from .q_learning import ACTIONS, Action, QTable, choose_action, encode, update
 from .rewards import MAX_STEPS, Frame, Outcome, Platform
 
 TARGET = Platform(min_x=1, max_x=2, min_z=3, max_z=4, top_y=8)
@@ -30,13 +30,22 @@ class QLearningTest(TestCase):
         state = encode(START, TARGET)
         table: QTable = {(encode(AIRBORNE, TARGET), Action.WALK): 10.0}
         result = update(
-            table, START, Action.RUN_JUMP, AIRBORNE, TARGET, 1, alpha=0.5, gamma=0.5
+            table,
+            START,
+            Action.RUN_JUMP,
+            AIRBORNE,
+            TARGET,
+            1,
+            ACTIONS,
+            alpha=0.5,
+            gamma=0.5,
         )
         self.assertIs(result, Outcome.RUNNING)
         self.assertEqual(table[(state, Action.RUN_JUMP)], 2.0)
         before = table.copy()
         self.assertEqual(
-            choose_action(table, state, epsilon=0, rng=Random(0)), Action.RUN_JUMP
+            choose_action(table, state, ACTIONS, epsilon=0, rng=Random(0)),
+            Action.RUN_JUMP,
         )
         self.assertEqual(table, before)
 
@@ -47,12 +56,20 @@ class QLearningTest(TestCase):
             (encode(AIRBORNE, TARGET), Action.WALK): 1000.0,
         }
         result = update(
-            table, START, Action.RUN_JUMP, LANDED, TARGET, 1, alpha=1, gamma=1
+            table, START, Action.RUN_JUMP, LANDED, TARGET, 1, ACTIONS, alpha=1, gamma=1
         )
         self.assertIs(result, Outcome.LANDED)
         self.assertEqual(table[(state, Action.RUN_JUMP)], 99.0)
         result = update(
-            table, START, Action.IDLE, AIRBORNE, TARGET, MAX_STEPS, alpha=1, gamma=1
+            table,
+            START,
+            Action.IDLE,
+            AIRBORNE,
+            TARGET,
+            MAX_STEPS,
+            ACTIONS,
+            alpha=1,
+            gamma=1,
         )
         self.assertIs(result, Outcome.TIMEOUT)
         self.assertEqual(table[(state, Action.IDLE)], -1.0)
