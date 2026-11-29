@@ -7,7 +7,11 @@ from typing import TypedDict
 
 
 class Frame(TypedDict):
-    """One physics frame from `node src/minecraft.ts` (see src/controls.ts)."""
+    """Player state sampled once after a Minecraft physics tick.
+
+    Position uses blocks, velocity uses blocks per tick, and on_ground reports
+    whether the player's feet are supported by a surface.
+    """
 
     position: tuple[float, float, float]  # blocks
     velocity: tuple[float, float, float]  # blocks per tick
@@ -26,6 +30,12 @@ class Platform:
 
 
 class Outcome(Enum):
+    """Status of one attempt to reach the current target platform.
+
+    RUNNING means the attempt can continue. It describes the episode, not the
+    player's movement action.
+    """
+
     RUNNING = "running"
     LANDED = "landed"
     FELL = "fell"
@@ -38,6 +48,7 @@ FALL_REWARD = -100.0
 STEP_PENALTY = -1.0
 PROGRESS_WEIGHT = 0.0  # set > 0 to reward getting closer to the target
 FALL_MARGIN = 1.0  # blocks below the platform top that count as a fall
+# Training counts action batches. A normal batch lasts two physics ticks.
 MAX_STEPS = 50
 LAND_TOLERANCE = 0.1  # blocks between feet and platform top that still count
 

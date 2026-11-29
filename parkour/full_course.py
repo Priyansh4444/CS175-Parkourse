@@ -31,7 +31,7 @@ COURSE_ACTIONS: tuple[CourseAction, ...] = (*ACTIONS, "left", "right", "run_left
 class Decision:
     frame: Frame
     action: CourseAction
-    yaw: float
+    heading_degrees: float
 
 
 class Options(argparse.Namespace):
@@ -135,7 +135,7 @@ def run_policy(
                 {
                     "op": "step",
                     "action": decision.action,
-                    "yaw": decision.yaw,
+                    "yaw": decision.heading_degrees,
                     "ticks": ticks_per_step,
                 },
             )
@@ -253,6 +253,7 @@ def main() -> None:
         name = f"map{options.map}"
         platforms = load_platforms(DATA / f"{name}-platforms.csv")
         total_jumps = len(platforms) - 1
+        # Map 3 changes movement direction every physics tick in its recording.
         ticks_per_step = 1 if options.map == 3 else 2
         policy = fit_policy(DATA / f"{name}-demonstration.csv", total_jumps)
         with (

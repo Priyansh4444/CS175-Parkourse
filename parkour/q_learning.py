@@ -89,7 +89,13 @@ def update(
     alpha: float,
     gamma: float,
 ) -> Outcome:
-    """Update one state-action value using the existing reward and episode rules."""
+    """Move one Q-table entry toward the observed training target.
+
+    A running episode bootstraps from the best value already stored for the
+    observed next state. A landing, fall, or timeout has no next action, so
+    its target contains only the reward from this transition. Alpha controls
+    the size of this update. Gamma discounts the estimated future value.
+    """
     if not 0 < alpha <= 1 or not 0 <= gamma <= 1:
         raise ValueError("alpha must be in (0, 1] and gamma in [0, 1]")
     key = encode(prev, target), action
