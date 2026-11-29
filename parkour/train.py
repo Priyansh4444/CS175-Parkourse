@@ -24,6 +24,10 @@ class Options(argparse.Namespace):
 
 
 def request(stdin: IO[str], stdout: IO[str], message: dict[str, object]) -> object:
+    """Send one JSON request to the bot and read its matching JSON reply.
+
+    The bot reserves stdout for replies. Diagnostic messages go to stderr.
+    """
     stdin.write(json.dumps(message) + "\n")
     stdin.flush()
     line = stdout.readline()
@@ -42,6 +46,11 @@ def train_episode(
     epsilon: float,
     rng: Random,
 ) -> tuple[Outcome, int]:
+    """Run one episode, updating the table once per chosen action batch.
+
+    Each normal step holds its buttons for two physics ticks and returns both
+    sampled frames. If the first frame ends the attempt, the second is ignored.
+    """
     previous = decode_frame(
         request(
             stdin, stdout, {"op": "reset", "start": course.start, "yaw": course.yaw}
