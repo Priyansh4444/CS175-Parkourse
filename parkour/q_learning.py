@@ -21,34 +21,37 @@ class Action(StrEnum):
 
 
 ACTIONS = tuple(Action)
-POSITION_BINS_PER_BLOCK = 2
-VELOCITY_BINS_PER_BLOCK_PER_TICK = 10
+# Quarter-block bins separate the back-up and run-up states on Map 3.
+POSITION_BINS_PER_BLOCK = 4
+VELOCITY_BINS_PER_BLOCK_PER_TICK = 20
 
 
 class State(NamedTuple):
     """Discretized target offset, player velocity, and ground contact."""
 
     target_dx_bin: int
-    """X offset from player to target in half-block bins."""
+    """X offset from player to target in quarter-block bins."""
     target_dy_bin: int
-    """Vertical offset from the player's feet to the target surface in half-block bins."""
+    """Vertical offset from the player's feet to the target surface in quarter-block bins."""
     target_dz_bin: int
-    """Z offset from player to target in half-block bins."""
+    """Z offset from player to target in quarter-block bins."""
     vx_bin: int
-    """Player X velocity in bins of 0.1 blocks per tick."""
+    """Player X velocity in bins of 0.05 blocks per tick."""
     vy_bin: int
-    """Player Y velocity in bins of 0.1 blocks per tick."""
+    """Player Y velocity in bins of 0.05 blocks per tick."""
     vz_bin: int
-    """Player Z velocity in bins of 0.1 blocks per tick."""
+    """Player Z velocity in bins of 0.05 blocks per tick."""
     on_ground: bool
     """Whether the player is touching the ground."""
 
 
 QTable = dict[tuple[State, Action], float]
+Transition = tuple[Frame, Action, Frame, int]
+"""Previous frame, action, next frame, and the step count after the action."""
 
 
 def encode(frame: Frame, target: Platform) -> State:
-    """Bin target-relative position by half a block and velocity by 0.1 blocks per tick."""
+    """Bin target-relative position by a quarter block and velocity by 0.05 blocks per tick."""
     x, y, z = frame["position"]
     vx, vy, vz = frame["velocity"]
     center_x = (target.min_x + target.max_x) / 2
@@ -111,3 +114,20 @@ def update(
     old = table.get(key, 0.0)
     table[key] = old + alpha * (target_value - old)
     return result
+
+
+def replay(
+    table: QTable,
+    trace: list[Transition],
+    target: Platform,
+    *,
+    alpha: float,
+    gamma: float,
+) -> None:
+    """Repeat an episode's own updates from the last step back to the first.
+
+    Going backward lets a landing reward reach the run-up in one pass instead
+    of one step per episode.
+    """
+    for prev, action, next_frame, steps in reversed(trace):
+        update(table, prev, action, next_frame, target, steps, alpha=alpha, gamma=gamma)

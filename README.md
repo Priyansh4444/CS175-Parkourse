@@ -42,13 +42,28 @@ The headless server runs without a game window and plays on a copy of the map. S
 
 ## Train on a course map
 
-Start the server with the world folder above. Wait for `Done`, then run this in a second terminal with any manual bot session closed.
+Training uses tabular Q-learning from an empty table, with no demonstrations. It learns each map's first jump from the course start. By default it trains offline. `src/offline.ts` runs the same physics engine Mineflayer uses on the live bot, with blocks taken from `parkour/maps/mapN-platforms.csv`, so no server is needed.
 
 ```sh
-uv run --locked python -m parkour.train --map 1 --episodes 40
+uv run --locked python -m parkour.train --map 1
+uv run --locked python -m parkour.evaluate checkpoints/map-1.json
 ```
 
-Use `--map 2` with `map 2` or `--map 3` with `MAP 3`. Each attempt resets to the course start and trains toward its first landing platform. The command prints each attempt's result. The Q-table stays in memory for the run. Saving it and evaluating on held-out jumps are tracked in [#9](https://github.com/Priyansh4444/CS175-Parkourse/issues/9).
+Use `--map 2` or `--map 3` for the other courses. Training stops when three greedy attempts in a row land, then saves the table to `checkpoints/map-N.json`. With the default seed it stops after 15 episodes on Map 1, 574 on Map 2, and 3,358 on Map 3. The default cap is 10,000 episodes. Change the seed with `--seed`.
+
+To check a saved table in Minecraft, start the server with that map's world as shown above, wait for `Done`, then add `--live`.
+
+```sh
+uv run --locked python -m parkour.evaluate checkpoints/map-1.json --live
+```
+
+`parkour.train --live` trains on the running server instead. Each live episode takes a few seconds, so Map 1 finishes in about a minute and Map 2 in under an hour. Map 3 needs thousands of episodes, so train it offline.
+
+What makes these jumps learnable:
+
+- Exploratory actions repeat for 1 to 4 steps, so random runs build sprint speed.
+- When an episode lands, its updates are replayed backward twice, so the landing reward reaches the run-up quickly.
+- Positions are binned to a quarter block and velocities to 0.05 blocks per tick. Half-block bins put Map 3's back-up and run-up in the same state.
 
 ## Run a full course headless
 
@@ -62,7 +77,7 @@ MINECRAFT_EULA=true uv run --locked python -m parkour.full_course --map 3 /path/
 
 Map 1 covers 28 jumps, Map 2 covers 24, and Map 3 covers 28. Jump 21 on Map 3 is a five-block gap, past the estimated reach of a normal jump. The Map 3 command lowers that landing and its sign by one block on the temporary copy, then runs the full recording. The folder from `maps.zip` is left as it is.
 
-The runner fits a course-specific policy from a recorded demonstration. Each course or variant has two CSVs in `parkour/maps/`. One lists the landings in order. The other records the demonstrated states, actions, and headings. The bot turns automatically, resets once, and reports each landing as it runs. This run measures completion on the demonstrated course. Use the first-jump command above to train with exploratory tabular Q-learning.
+The runner fits a course-specific policy from a recorded demonstration. Each course or variant has two CSVs in `parkour/maps/`. One lists the landings in order. The other records the demonstrated states, actions, and headings. The bot turns automatically, resets once, and reports each landing as it runs. This run measures completion on the demonstrated course. Use the training command above to learn a first jump without a recording.
 
 ## Watch in Minecraft
 

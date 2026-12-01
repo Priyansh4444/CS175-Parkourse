@@ -1,26 +1,56 @@
-"""Train a tabular jump policy on a course hosted by the local Minecraft server."""
+"""Train a tabular Q-learning policy for a course map's first jump.
+
+Training starts from an empty table with no demonstrations. By default it runs
+on the offline simulator, which uses the same physics as the live bot. Pass
+--live to train against a Minecraft server you started yourself.
+"""
 
 import argparse
 import json
 import subprocess
-from contextlib import suppress
+from collections.abc import Generator
+from contextlib import contextmanager, suppress
 from pathlib import Path
 from random import Random
 from typing import IO
 
 from scripts.smoke import array_items, decode_frame, reply_value
 
+from . import q_learning
 from .courses import COURSES, Course
-from .q_learning import QTable, choose_action, encode, update
+from .q_learning import (
+    ACTIONS,
+    Action,
+    QTable,
+    State,
+    Transition,
+    choose_action,
+    encode,
+    replay,
+    update,
+)
 from .rewards import MAX_STEPS, Outcome, outcome
 
 ROOT = Path(__file__).resolve().parent.parent
+
+ALPHA = 0.5
+GAMMA = 0.95
+EPSILON_START = 0.65
+EPSILON_END = 0.10
+MAX_HOLD = 4
+"""An exploratory action repeats for 1 to MAX_HOLD steps, so runs build speed."""
+REPLAYS = 2
+"""Backward replays of each landing episode."""
+CHECKS = 3
+"""Greedy attempts that must all land before the table is saved."""
 
 
 class Options(argparse.Namespace):
     map: str
     episodes: int
     seed: int
+    live: bool
+    out: Path | None
 
 
 def request(stdin: IO[str], stdout: IO[str], message: dict[str, object]) -> object:
@@ -45,21 +75,31 @@ def train_episode(
     table: QTable,
     epsilon: float,
     rng: Random,
-) -> tuple[Outcome, int]:
-    """Run one episode, updating the table once per chosen action batch.
+    *,
+    learn: bool = True,
+) -> tuple[Outcome, list[Transition]]:
+    """Run one episode and return its outcome and transitions.
 
     Each normal step holds its buttons for two physics ticks and returns both
     sampled frames. If the first frame ends the attempt, the second is ignored.
+    With learn=False the table is only read, which is how checks evaluate it.
     """
     previous = decode_frame(
         request(
             stdin, stdout, {"op": "reset", "start": course.start, "yaw": course.yaw}
         )
     )
+    trace: list[Transition] = []
+    held, remaining = Action.IDLE, 0
     for steps in range(1, MAX_STEPS + 1):
-        action = choose_action(
-            table, encode(previous, course.target), epsilon=epsilon, rng=rng
-        )
+        if remaining:
+            action, remaining = held, remaining - 1
+        elif rng.random() < epsilon:
+            held = action = rng.choice(ACTIONS)
+            remaining = rng.randint(1, MAX_HOLD) - 1
+        else:
+            state = encode(previous, course.target)
+            action = choose_action(table, state, epsilon=0, rng=rng)
         ticks = array_items(request(stdin, stdout, {"op": "step", "action": action}))
         if len(ticks) != 2:
             raise RuntimeError(f"Expected two physics frames, got {len(ticks)}")
@@ -71,49 +111,41 @@ def train_episode(
             if outcome(first, course.target, steps - 1) is Outcome.RUNNING
             else first
         )
-        result = update(
-            table,
-            previous,
-            action,
-            current,
-            course.target,
-            steps,
-            alpha=0.5,
-            gamma=0.95,
-        )
+        trace.append((previous, action, current, steps))
+        if learn:
+            result = update(
+                table,
+                previous,
+                action,
+                current,
+                course.target,
+                steps,
+                alpha=ALPHA,
+                gamma=GAMMA,
+            )
+        else:
+            result = outcome(current, course.target, steps)
         if result is not Outcome.RUNNING:
-            return result, steps
+            return result, trace
         previous = current
 
     raise RuntimeError("The reward rules did not terminate the episode")
 
 
-def train(course: Course, episodes: int, seed: int) -> None:
-    table: QTable = {}
-    rng = Random(seed)
+@contextmanager
+def open_bot(map_number: str, live: bool) -> Generator[tuple[IO[str], IO[str]]]:
+    """Start the live or offline bot and yield its request and reply pipes."""
+    command = (
+        ["node", "src/minecraft.ts"] if live else ["node", "src/offline.ts", map_number]
+    )
     with subprocess.Popen(
-        ["node", "src/minecraft.ts"],
-        cwd=ROOT,
-        text=True,
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
+        command, cwd=ROOT, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE
     ) as bot:
         stdin, stdout = bot.stdin, bot.stdout
         if stdin is None or stdout is None:
             raise RuntimeError("Could not open the bot pipes")
-
         try:
-            for episode in range(1, episodes + 1):
-                epsilon = 0.65 - 0.55 * (episode - 1) / max(1, episodes - 1)
-                result, steps = train_episode(
-                    stdin, stdout, course, table, epsilon, rng
-                )
-                print(
-                    json.dumps(
-                        {"episode": episode, "outcome": result.value, "steps": steps}
-                    ),
-                    flush=True,
-                )
+            yield stdin, stdout
         finally:
             with suppress(BrokenPipeError):
                 stdin.close()
@@ -122,25 +154,131 @@ def train(course: Course, episodes: int, seed: int) -> None:
             except subprocess.TimeoutExpired:
                 bot.kill()
                 bot.wait()
-
     if bot.returncode != 0:
-        raise RuntimeError(f"The Minecraft bot exited with status {bot.returncode}")
-    print(json.dumps({"map": course.folder, "q_entries": len(table)}), flush=True)
+        raise RuntimeError(f"The bot exited with status {bot.returncode}")
+
+
+def greedy_landings(
+    stdin: IO[str], stdout: IO[str], course: Course, table: QTable, attempts: int
+) -> int:
+    """Count landings with exploration and learning off.
+
+    The seed only breaks ties between equally valued actions.
+    """
+    return sum(
+        train_episode(stdin, stdout, course, table, 0, Random(500 + i), learn=False)[0]
+        is Outcome.LANDED
+        for i in range(attempts)
+    )
+
+
+def save(table: QTable, path: Path, map_number: str, episodes: int, seed: int) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "format_version": 2,
+        "map": map_number,
+        "jump": 1,
+        "seed": seed,
+        "episodes": episodes,
+        "position_bins_per_block": q_learning.POSITION_BINS_PER_BLOCK,
+        "velocity_bins_per_block_per_tick": q_learning.VELOCITY_BINS_PER_BLOCK_PER_TICK,
+        "entries": [
+            [state._asdict(), str(action), value]
+            for (state, action), value in table.items()
+        ],
+    }
+    path.write_text(json.dumps(payload) + "\n", encoding="utf8")
+
+
+def load(path: Path) -> tuple[str, QTable]:
+    """Read a saved table and return its map number and entries."""
+    saved = json.loads(path.read_text(encoding="utf8"))
+    bins = (
+        saved.get("position_bins_per_block"),
+        saved.get("velocity_bins_per_block_per_tick"),
+    )
+    expected = (
+        q_learning.POSITION_BINS_PER_BLOCK,
+        q_learning.VELOCITY_BINS_PER_BLOCK_PER_TICK,
+    )
+    if saved.get("format_version") != 2 or bins != expected:
+        raise ValueError(f"{path} was saved with a different state encoding")
+    table: QTable = {
+        (State(**state), Action(action)): value
+        for state, action, value in saved["entries"]
+    }
+    return saved["map"], table
+
+
+def train(map_number: str, episodes: int, seed: int, live: bool, out: Path) -> bool:
+    """Train until greedy checks land, then save. Return whether it saved."""
+    course = COURSES[map_number]
+    table: QTable = {}
+    rng = Random(seed)
+    landings = 0
+    with open_bot(map_number, live) as (stdin, stdout):
+        for episode in range(1, episodes + 1):
+            progress = (episode - 1) / max(1, episodes - 1)
+            epsilon = EPSILON_START - (EPSILON_START - EPSILON_END) * progress
+            result, trace = train_episode(stdin, stdout, course, table, epsilon, rng)
+            landings += result is Outcome.LANDED
+            if episode % 250 == 0 or result is Outcome.LANDED:
+                print(
+                    json.dumps(
+                        {
+                            "episode": episode,
+                            "outcome": result.value,
+                            "landings": landings,
+                            "epsilon": round(epsilon, 3),
+                            "q_entries": len(table),
+                        }
+                    ),
+                    flush=True,
+                )
+            if result is not Outcome.LANDED:
+                continue
+
+            for _ in range(REPLAYS):
+                replay(table, trace, course.target, alpha=ALPHA, gamma=GAMMA)
+            checked = greedy_landings(stdin, stdout, course, table, CHECKS)
+            print(json.dumps({"greedy_check": f"{checked}/{CHECKS}"}), flush=True)
+            if checked == CHECKS:
+                save(table, out, map_number, episode, seed)
+                print(
+                    json.dumps(
+                        {"map": course.folder, "episodes": episode, "saved": str(out)}
+                    ),
+                    flush=True,
+                )
+                return True
+    print(json.dumps({"map": course.folder, "episodes": episodes, "saved": None}))
+    return False
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--map", choices=tuple(COURSES), required=True)
-    parser.add_argument("--episodes", type=int, default=40)
+    parser.add_argument(
+        "--episodes", type=int, default=10000, help="maximum training episodes"
+    )
     parser.add_argument("--seed", type=int, default=17)
+    parser.add_argument(
+        "--live", action="store_true", help="train on the running Minecraft server"
+    )
+    parser.add_argument(
+        "--out", type=Path, help="checkpoint path (default checkpoints/map-N.json)"
+    )
     options = parser.parse_args(namespace=Options())
     if options.episodes < 1:
         parser.error("--episodes must be positive")
+    out = options.out or ROOT / "checkpoints" / f"map-{options.map}.json"
 
     try:
-        train(COURSES[options.map], options.episodes, options.seed)
+        saved = train(options.map, options.episodes, options.seed, options.live, out)
     except (OSError, RuntimeError, ValueError) as error:
         raise SystemExit(f"Training stopped: {error}") from error
+    if not saved:
+        raise SystemExit("No policy passed the greedy check. Try more episodes.")
 
 
 if __name__ == "__main__":
