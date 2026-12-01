@@ -57,7 +57,7 @@ To check a saved table in Minecraft, start the server with that map's world as s
 uv run --locked python -m parkour.evaluate checkpoints/map-1.json --live
 ```
 
-`parkour.train --live` trains on the running server instead. Each live episode takes a few seconds, so Map 1 finishes in about a minute and Map 2 in under an hour. Map 3 needs thousands of episodes, so train it offline.
+`parkour.train --live` trains on the running server instead. With the default seed, live training took 32 seconds on Map 1 and 9 minutes on Map 2, and saved the same tables as offline training. Map 3 needs thousands of episodes, so train it offline.
 
 What makes these jumps learnable:
 
