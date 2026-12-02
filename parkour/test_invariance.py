@@ -7,9 +7,10 @@ the other unit tests: a few seconds.
 from collections.abc import Callable
 from unittest import TestCase
 
-from .grounded import ROUTINES, encode, simulator
+from .grounded import encode
 from .layouts import Layout, Vec, blocks_of, two_block_layout
 from .rewards import Platform
+from .routines import ROUTINES, simulator
 
 Map2D = Callable[[float, float], tuple[float, float]]
 TRANSFORMS: dict[str, tuple[Map2D, int]] = {

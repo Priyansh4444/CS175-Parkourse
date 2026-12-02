@@ -5,9 +5,12 @@
 // {"op":"play","start":[x,y,z],"yaw":deg,"target":[minX,maxX,minZ,maxZ,topY],
 //  "floor":y,"steps":[["back",4],["run",8],["run_jump",1],["run",16],["idle",60]]}
 //   -> {"result":{"ending":"landed"|"fell"|"timeout","ticks":n}}
+// {"op":"reachable", same fields without "steps"}
+//   -> {"result":true} if any of the 825 routines lands: the ceiling for any policy
 import { createInterface } from "node:readline";
 import { actions } from "./controls.ts";
 import { createOfflinePlayer } from "./offline-player.ts";
+import { ROUTINES, steps } from "./trajectory.ts";
 
 type Vec = [number, number, number];
 type Move = keyof typeof actions;
@@ -54,6 +57,11 @@ for await (const line of createInterface({ input: process.stdin })) {
       process.stdout.write(`${JSON.stringify({ result: true })}\n`);
     } else if (message.op === "play") {
       process.stdout.write(`${JSON.stringify({ result: play(message) })}\n`);
+    } else if (message.op === "reachable") {
+      const result = ROUTINES.some(
+        (r) => play({ ...message, steps: steps(r) }).ending === "landed",
+      );
+      process.stdout.write(`${JSON.stringify({ result })}\n`);
     } else {
       throw new Error("Expected op world or play");
     }

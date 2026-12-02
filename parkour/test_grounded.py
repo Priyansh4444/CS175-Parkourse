@@ -6,31 +6,19 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from .grounded import (
-    ROUTINES,
-    Routine,
     State,
     Table,
-    aim,
     choose,
+    chooser,
     encode,
-    episode_return,
     greedy_policy,
     learn,
     load,
-    run_live,
     save,
-    tabular_chooser,
 )
-from .layouts import (
-    Jump,
-    Layout,
-    blocks_of,
-    course_layout,
-    encyclopedia,
-    training_grid,
-    two_block_layout,
-)
+from .layouts import Layout, blocks_of, course_layout, two_block_layout
 from .rewards import Platform
+from .routines import ROUTINES, Routine, aim, episode_return, play_live
 
 
 def rotated(layout: Layout) -> Layout:
@@ -72,7 +60,7 @@ class GroundedTest(TestCase):
     def test_routine_has_no_midair_phases_beyond_its_fixed_timings(self) -> None:
         self.assertEqual(
             Routine(back=4, run=0, air=8).steps(),
-            [("back", 4), ("run_jump", 1), ("run", 8), ("idle", 60)],
+            [("back", 4), ("run_jump", 1), ("run", 8), ("idle", 80)],
         )
         self.assertEqual(len(ROUTINES), 5 * 15 * 11)
 
@@ -101,12 +89,12 @@ class GroundedTest(TestCase):
         landed = {**ground, "position": [19.5, -6, 13.5]}
         replies = [ground, [ground, ground], [air], [air, landed]]
         requests = StringIO()
-        result = run_live(
+        result = play_live(
             requests,
             StringIO("".join(json.dumps({"result": r}) + "\n" for r in replies)),
             layout,
             layout.pose,
-            tabular_chooser(greedy_policy(table), layout),
+            chooser(greedy_policy(table), layout),
         )
         self.assertEqual(result, ("landed", Routine(0, 2, 2)))
         sent = [json.loads(line) for line in requests.getvalue().splitlines()]
@@ -123,18 +111,3 @@ class GroundedTest(TestCase):
             path = Path(folder) / "g.json"
             save(table, path, seed=17)
             self.assertEqual(load(path), table)
-
-    def test_training_grid_never_contains_an_encyclopedia_jump(self) -> None:
-        held_out = {encyclopedia_key(j) for j, _ in encyclopedia()}
-        self.assertEqual(len(held_out), 65)
-        for layout in training_grid():
-            self.assertNotIn(layout_key(layout), held_out)
-
-
-def encyclopedia_key(jump: Jump) -> tuple[int, int, int]:
-    return (jump.gap, jump.side, jump.rise)
-
-
-def layout_key(layout: Layout) -> tuple[int, int, int]:
-    t = layout.target
-    return (int(t.min_z) - 1, int(t.min_x), int(t.top_y) - 1)

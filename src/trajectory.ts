@@ -8,9 +8,8 @@
 // routine whose path comes down through the target's top with the widest margin.
 // Every input is fixed before takeoff, so there are no midair decisions.
 //
-//   node src/trajectory.ts build DIR          fill the table (about 6 minutes)
-//   node src/trajectory.ts serve DIR          answer decisions as JSON lines
-//   node src/trajectory.ts bench DIR [STARTS] every encyclopedia jump
+//   node src/trajectory.ts build DIR   fill the table (about 6 minutes)
+//   node src/trajectory.ts serve DIR   answer decisions as JSON lines
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
@@ -22,8 +21,7 @@ type Vec = [number, number, number];
 type Box = [number, number, number, number, number];
 type Move = keyof typeof actions;
 type Routine = { back: number; run: number; air: number };
-type Model = { D: Float32Array; Y: Float32Array };
-type Player = ReturnType<typeof createOfflinePlayer>;
+export type Model = { D: Float32Array; Y: Float32Array };
 
 /** Same order as ROUTINES in parkour/grounded.py. */
 export const ROUTINES: Routine[] = [0, 2, 4, 6, 8].flatMap((back) =>
@@ -37,7 +35,7 @@ const THETA_BINS = 45 / THETA_STEP + 1;
 const EDGE_MIN = 0.2;
 const EDGE_STEP = 0.025;
 const EDGE_BINS = 29;
-const SIZE = THETA_BINS * EDGE_BINS * ROUTINES.length * TICKS;
+export const SIZE = THETA_BINS * EDGE_BINS * ROUTINES.length * TICKS;
 
 export function steps(r: Routine): [Move, number][] {
   const phases: [Move, number][] = [
@@ -50,12 +48,18 @@ export function steps(r: Routine): [Move, number][] {
   return phases.filter(([, n]) => n > 0);
 }
 
-const index = (ti: number, ei: number, ri: number) =>
+export const index = (ti: number, ei: number, ri: number) =>
   ((ti * EDGE_BINS + ei) * ROUTINES.length + ri) * TICKS;
 
-/** Play every routine from every cell, off a lone block in open air. */
+/**
+ * The only world the table ever learns in: one block, no target. Every test
+ * layout has a target, so training and testing never share a world.
+ */
+export const TRAINING_WORLD: ReadonlySet<string> = new Set(["0,0,0"]);
+
+/** Play every routine from every cell, off the lone block in open air. */
 function build(): Model {
-  const player = createOfflinePlayer(new Set(["0,0,0"]));
+  const player = createOfflinePlayer(TRAINING_WORLD);
   const D = new Float32Array(SIZE);
   const Y = new Float32Array(SIZE);
   for (let ti = 0; ti < THETA_BINS; ti++) {
@@ -213,103 +217,14 @@ export function decideLanding(
   return best;
 }
 
-const aim = (pose: Vec, b: Box) =>
-  (Math.atan2(-((b[0] + b[1]) / 2 - pose[0]), (b[2] + b[3]) / 2 - pose[2]) *
-    180) /
-  Math.PI;
-
-function lands(player: Player, pose: Vec, target: Box, r: Routine) {
-  const yaw = aim(pose, target);
-  const floor = Math.min(1, target[4]) - 1;
-  player.reset(pose, yaw);
-  for (const [move, n] of steps(r)) {
-    for (let i = 0; i < n; i++) {
-      const [f] = player.step(actions[move], yaw, 1);
-      if (f === undefined) return false;
-      const [x, y, z] = f.position;
-      const over = target[0] <= x && x <= target[1];
-      if (f.on_ground && over && target[2] <= z && z <= target[3]) {
-        if (Math.abs(y - target[4]) <= 0.1) return true;
-      }
-      if (y < floor) return false;
-    }
-  }
-  return false;
-}
-
-function rng(seed: number) {
-  let x = seed >>> 0 || 1;
-  return () => {
-    x ^= x << 13;
-    x >>>= 0;
-    x ^= x >>> 17;
-    x ^= x << 5;
-    x >>>= 0;
-    return x / 4294967296;
-  };
-}
-
-function csv(name: string) {
-  const [header, ...rows] = readFileSync(
-    new URL(`../parkour/maps/${name}`, import.meta.url),
-    "utf8",
-  )
-    .trim()
-    .split("\n");
-  const keys = (header ?? "").split(",");
-  return rows.map((line) => {
-    const values = line.split(",");
-    return Object.fromEntries(keys.map((k, i) => [k, values[i] ?? ""]));
-  });
-}
-
-/** Each encyclopedia jump from random starts: policy success and the ceiling. */
-function bench(dir: string, starts: number) {
-  const model = load(dir);
-  const start: Box = [0, 1, 0, 1, 1];
-  for (const jump of csv("encyclopedia-jumps.csv")) {
-    const g = Number(jump.gap);
-    const side = Number(jump.side);
-    const rise = Number(jump.rise);
-    const goal: Box = [side, side + 1, g + 1, g + 2, rise + 1];
-    const player = createOfflinePlayer(
-      new Set(["0,0,0", `${side},${rise},${g + 1}`]),
-    );
-    const random = rng(99);
-    let landed = 0;
-    let reachable = 0;
-    let decided = 0;
-    const times: number[] = [];
-    for (let i = 0; i < starts; i++) {
-      const pose: Vec = [0.2 + 0.6 * random(), 1, 0.2 + 0.6 * random()];
-      const t = performance.now();
-      const pick = decideLanding(model, pose, start, goal);
-      times.push(performance.now() - t);
-      const play = (r: Routine) => lands(player, pose, goal, r);
-      const routine = pick === null ? undefined : ROUTINES[pick];
-      const ok = routine !== undefined && play(routine);
-      if (routine !== undefined) decided++;
-      if (ok) landed++;
-      if (ok || ROUTINES.some(play)) reachable++;
-    }
-    times.sort((x, y) => x - y);
-    const medianMs = times[starts >> 1];
-    const row = { ...jump, starts, decided, landed, reachable, medianMs };
-    console.log(JSON.stringify(row));
-  }
-}
-
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  const [command, dir = "checkpoints/trajectory", count] =
-    process.argv.slice(2);
+  const [command, dir = "checkpoints/trajectory"] = process.argv.slice(2);
   if (command === "build") {
     if (!existsSync(`${dir}/d.f32`)) save(dir, build());
     console.error("Built the trajectory table");
-  } else if (command === "bench") {
-    bench(dir, Number(count ?? 30));
   } else if (command === "serve") {
     const model = load(dir);
     for await (const line of createInterface({ input: process.stdin })) {
@@ -323,8 +238,6 @@ if (
       }
     }
   } else {
-    throw new Error(
-      "Usage: node src/trajectory.ts build|serve|bench DIR [STARTS]",
-    );
+    throw new Error("Usage: node src/trajectory.ts build|serve DIR");
   }
 }

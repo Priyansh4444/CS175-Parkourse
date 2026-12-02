@@ -103,13 +103,30 @@ def encyclopedia() -> list[tuple[Jump, Layout]]:
     return [(j, two_block_layout(j.name, j.gap, j.side, j.rise)) for j in jumps]
 
 
+def shape(layout: Layout) -> tuple[float, ...]:
+    """A jump's geometry relative to its start block, wherever it is in the world."""
+    s, t = layout.start, layout.target
+    ox, oz = s.min_x, s.min_z
+    return (
+        s.max_x - ox,
+        s.max_z - oz,
+        t.min_x - ox,
+        t.max_x - ox,
+        t.min_z - oz,
+        t.max_z - oz,
+        t.top_y - s.top_y,
+    )
+
+
 def training_grid() -> list[Layout]:
-    """Generated jumps that never appear in the encyclopedia, for held-out tests."""
-    held_out = {(j.gap, j.side, j.rise) for j, _ in encyclopedia()}
-    return [
+    """Generated jumps for training, minus every jump any test uses."""
+    tested = {shape(layout) for _, layout in encyclopedia()}
+    tested |= {shape(course_layout(n)) for n in ("1", "2", "3")}
+    candidates = [
         two_block_layout(f"{gap}>{side}{rise:+d}", gap, side, rise)
         for gap in range(1, 7)
         for side in range(6)
         for rise in range(-6, 2)
-        if (gap, side, rise) not in held_out and not (rise > 0 and gap + side > 5)
+        if not (rise > 0 and gap + side > 5)
     ]
+    return [layout for layout in candidates if shape(layout) not in tested]
