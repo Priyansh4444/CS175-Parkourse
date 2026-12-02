@@ -173,9 +173,10 @@ def greedy_landings(
 
 
 def save(table: QTable, path: Path, map_number: str, episodes: int, seed: int) -> None:
+    """Save a first-jump table and the total training episodes across its maps."""
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "format_version": 2,
+        "format_version": 3 if map_number == "all" else 2,
         "map": map_number,
         "jump": 1,
         "seed": seed,
@@ -201,13 +202,18 @@ def load(path: Path) -> tuple[str, QTable]:
         q_learning.POSITION_BINS_PER_BLOCK,
         q_learning.VELOCITY_BINS_PER_BLOCK_PER_TICK,
     )
-    if saved.get("format_version") != 2 or bins != expected:
+    map_number = saved.get("map")
+    version = saved.get("format_version")
+    supported_scope = (version == 3 and map_number == "all") or (
+        version == 2 and isinstance(map_number, str) and map_number in COURSES
+    )
+    if bins != expected or not supported_scope:
         raise ValueError(f"{path} was saved with a different state encoding")
     table: QTable = {
         (State(**state), Action(action)): value
         for state, action, value in saved["entries"]
     }
-    return saved["map"], table
+    return map_number, table
 
 
 def train_map(
@@ -259,6 +265,7 @@ def train(map_number: str, episodes: int, seed: int, live: bool, out: Path) -> b
     for number in maps:
         used = train_map(number, episodes, seed, live, table)
         if used is None:
+            print(json.dumps({"map": number, "episodes": episodes, "saved": None}))
             return False
         total += used
 
@@ -306,7 +313,7 @@ def main() -> None:
     except (OSError, RuntimeError, ValueError) as error:
         raise SystemExit(f"Training stopped: {error}") from error
     if not saved:
-        raise SystemExit("No policy passed the greedy check. Try more episodes.")
+        raise SystemExit("The policy failed a greedy check. See the map results above.")
 
 
 if __name__ == "__main__":

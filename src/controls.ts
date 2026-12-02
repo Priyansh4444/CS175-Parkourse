@@ -1,6 +1,6 @@
 import { createInterface } from "node:readline";
 
-export const actions = {
+const actions = {
   idle: [],
   walk: ["forward"],
   run: ["forward", "sprint"],

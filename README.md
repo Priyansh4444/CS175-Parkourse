@@ -40,15 +40,6 @@ Each action returns two client physics frames by default with position in blocks
 
 The headless server runs without a game window and plays on a copy of the map. Set `JAVA` to your Java 25 binary if needed. Set `PARKOURSE_RUN_DIR` to an unused folder for a fresh copy. Set `PARKOURSE_PORT` in each terminal to change the default port. Type `stop` in the server console before switching maps.
 
-## Train a shared jump policy
-
-```sh
-node src/jumps.ts train shared-q.json
-node src/jumps.ts evaluate shared-q.json
-```
-
-One table scores backup, run-up, and airborne sprint durations from relative jump geometry. The evaluator loads it once, then tries six unseen jump shapes without updating it. This covers single-block jumps from rest, including flat and one-block rises.
-
 ## Train and evaluate Maps 1–3
 
 ```sh
@@ -64,7 +55,9 @@ To check the same checkpoint on a running Minecraft server, load that map's worl
 uv run --locked python -m parkour.evaluate --map 1 --live
 ```
 
-Pass `--map N` to train a separate single-map checkpoint when debugging. Existing single-map checkpoints still work when supplied as the evaluator's positional argument.
+The default seed (17) took 3,947 training episodes. Exploration holds actions for several steps to build speed, and training replays successful jumps backward to propagate the landing reward.
+
+Pass `--map N` to train a separate single-map checkpoint when debugging. Add `--live` to train that map on a running server. Existing single-map checkpoints still work when supplied as the evaluator's positional argument.
 
 ## Run a full course headless
 
