@@ -109,7 +109,9 @@ try {
         return stillTicks === 2 ? frame() : undefined;
       });
 
-      bot.chat(`/tp @s ${x} ${y} ${z} ${yaw} 0`);
+      // Whole numbers would snap to block centers, so always send a decimal.
+      const [tx, ty, tz] = [x, y, z].map((n) => n.toFixed(6));
+      bot.chat(`/tp @s ${tx} ${ty} ${tz} ${yaw} 0`);
       const resetFrame = await settled;
       lastReset = corrections;
       return resetFrame;
