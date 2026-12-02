@@ -1,75 +1,105 @@
 # Results
 
-Every number here comes from a file in this folder or from a command in the root README. Nothing is averaged across runs unless it says so.
+Every number below comes from a file in this folder or a command in the root README.
 
-## What is measured
+## Two tabular learners
 
-| Claim | Evidence | Result |
+Both learners make one decision per jump, while the bot is on the ground. The action is a routine timed in ticks: back up, sprint, sprint-jump, sprint in the air, then release. Neither one makes a decision in midair.
+
+| | Grounded Q-table (`parkour.grounded`) | Trajectory table (`parkour.trajectory`) |
 | --- | --- | --- |
-| Tabular grounded learner lands first jumps from shifted starts (simulator) | `simulator/grounded-maps.jsonl`, `python -m parkour.grounded evaluate` | 100/100, 100/100, 100/100 |
-| Same learner lands on the live server | `live/grounded-map-{1,2,3}.jsonl` | 50/50 on each map |
-| Per-step baseline on the same starts (simulator) | `simulator/per-step-maps.jsonl`, `per_step_shifted.py` | 27/100, 7/100, 1/100 |
-| Rotating, mirroring, or moving a jump changes no simulated outcome | `simulator/inv-*.json` (JS sweep) and `parkour/test_invariance.py` (unit test) | see below |
-| Decision time per controller | `bench_decisions.py` | see below |
-| Generalization to 65 encyclopedia jumps (trained on generated jumps only) | `simulator/encyclopedia-py.jsonl` | 278 landed out of 1,052 reachable starts (26%) |
-| mineflayer-pathfinder on the same first jumps (live) | `pathfinder/` | Map 1 20/20; Maps 2 and 3 found no path |
+| Kind | Model-free. A contextual bandit: Q[state][routine] holds the sample-average return. | Model-based. A learned table of where each routine carries the bot, plus a one-step lookup to plan the jump. |
+| Learns from | ε-greedy attempts at the target layouts, from shifted starts | Its own jumps off a lone block, with no target in the world |
+| State / table key | The line from bot to target, binned: edge, room behind, gap, depth, rise | Heading angle (0–45° in 5° steps) × distance to the takeoff edge (0.025 bins). Each cell holds a per-tick path. |
+| Decision | Look up the state, take the best routine | Take the routine whose path comes down through the target's top with the widest margin |
 
-## Shifting and rotating
+## First jump of each map
 
-Shifting a start by 0.2 blocks changes the problem for the per-step table: 27/100, 7/100 and 1/100, against 40/40 from the exact start. The grounded learner trains on shifted starts, so it does not depend on the exact start.
+Starts are the nominal start plus starts shifted up to 0.2 blocks, the same set for every row.
 
-Rotating, mirroring, or moving a jump leaves the outcome of every routine unchanged. The state is built from the line between the bot and the target center, so a jump at any heading has the same state. Two checks back this up:
+| | Map 1 | Map 2 | Map 3 | Files |
+| --- | ---: | ---: | ---: | --- |
+| Grounded Q-table, simulator (100 starts) | 100 | 100 | 100 | `simulator/grounded-maps.jsonl` |
+| Grounded Q-table, live (50 starts) | 50 | 50 | 50 | `live/grounded-map-*.jsonl` |
+| Trajectory table, simulator (100 starts) | 100 | 98 | 98 | `simulator/trajectory-maps.jsonl` |
+| Trajectory table, live (50 starts) | 50 | 48 | 50 | `live/trajectory-map-*.jsonl` |
+| Per-step Q-table trained from the nominal start only (simulator, 100 starts) | 27 | 7 | 1 | `simulator/per-step-maps.jsonl` |
 
-- `parkour/test_invariance.py` (unit test, runs in the simulator): 2 jumps × 2 starts × 103 routines, under rotate 90/180/270, mirror, and move. Every ending matches, including the tick.
-- `simulator/inv-*.json` (JS sweep): 7 jumps × 3 starts × 825 routines under the same six transforms. All 17,325 comparisons per transform match. This sweep covers 7 jumps, not the 15 I intended: a shell redirect swallowed two of the job lists.
+The per-step row is not a like-for-like comparison: that table only ever saw the nominal start. In an earlier experiment, a per-step learner trained on shifted starts reached 198–274 of 300 (two seeds, simulator only). That run's code lives outside this folder.
 
-This is simulator evidence. The mirror and rotated layouts have not been run live.
+The grounded Q-table was trained on these three maps. The trajectory table never saw them.
+
+## Every encyclopedia block jump
+
+The benchmark is the 65 block-to-block jumps from Maxaraxa's Minecraft Parkour Encyclopedia (`parkour/maps/encyclopedia-jumps.csv`), each from 30 random starts on a one-block platform, 1,950 starts in all. A start counts as reachable if any of the 825 routines lands from it. That is the ceiling for any policy using this routine set.
+
+| | Landed | Out of reachable | Out of all starts |
+| --- | ---: | ---: | ---: |
+| Trajectory table (`simulator/trajectory-blocks.jsonl`) | 960 | 1,049 (91.5%) | 1,950 (49%) |
+| Grounded Q-table, trained on 220 generated jumps that are not in the encyclopedia (`simulator/encyclopedia-py.jsonl`) | 278 | 1,052 (26%) | 1,950 (14%) |
+
+- **Where the Q-table fails:** 886 of its 1,950 starts reached a state it had never visited. It can only answer for states it has seen, and an earlier prototype run with 741 generated jumps did not improve on this.
+- **Trajectory table precision:** when it predicts a landing, it lands 66% of the time (960 of 1,462 decisions). Some of those decisions were made on starts no routine can land from.
+- **Bunny-hop jumps:** of the 23 jumps the sheet marks as needing a bunny-hop, only 8-12 has reachable starts. A single jump makes it from 30 of 30 starts, and the trajectory table lands 29. The other 22 have no reachable start, which matches the sheet. Its labels date from 2015 (version 1.8) and are partly subjective.
+
+| Difficulty (sheet) | Trajectory table: landed / reachable |
+| --- | --- |
+| Easy | 409 / 424 |
+| Easy-Medium | 194 / 210 |
+| Medium | 172 / 193 |
+| Medium-Hard | 50 / 64 |
+| Hard | 113 / 130 |
+| Very Hard | 12 / 15 |
+| Insane | 10 / 13 |
+
+Ladder catches are out of scope and not included.
+
+## Rotation, mirroring, and moving
+
+Shifting the start by up to 0.2 blocks changes the problem for a table that memorized one trajectory: see the per-step row above. Rotating, mirroring, or moving a jump changes nothing:
+
+- `parkour/test_invariance.py` (unit test) covers 2 jumps × 2 starts × 103 routines under rotate 90/180/270, mirror, and move. Every ending matches, including the landing tick.
+- `simulator/inv-*.json` (sweep) covers 7 jumps × 3 starts × 825 routines under six transforms: 17,325 of 17,325 comparisons per transform match. The sweep was meant to cover 15 jumps, but a shell redirect cut two job lists short.
+
+That is why the trajectory table can fold every heading into 0–45°. Both checks run in the simulator. Rotated layouts have not been run live.
 
 ## Decision time
 
-Run `uv run --locked --with numpy python results/bench_decisions.py` on the machine below. Times are the median and 95th percentile of 30,000 calls.
+`bench_decisions.py`, on an Intel Core Ultra 7 255H, median and p95 of 30,000 calls:
 
-| Controller | Work per decision | Median | p95 |
+| Controller | Work | Median | p95 |
 | --- | --- | ---: | ---: |
-| Grounded table | one lookup per jump | 2.8 µs | 3.3 µs |
-| Per-step table | one lookup per 2-tick step | 3.4 µs | 3.7 µs |
-| Small neural net (5-64-64-825, numpy) | one forward pass | 16.6 µs | 17.5 µs |
-| Simulator search until a routine lands | up to 825 routine simulations | 84 ms | 418 ms |
+| Grounded Q-table | one lookup per jump | 2.8 µs | 3.3 µs |
+| Per-step Q-table | one lookup per 2-tick step (about 7–15 per jump) | 3.4 µs | 3.7 µs |
+| Trajectory table | scan 825 stored paths per jump | 54 µs | about 110 µs |
+| Neural net 5-64-64-825 (numpy, random weights) | one forward pass, timing reference only | 16.6 µs | 17.5 µs |
+| Simulator search, stopping at the first routine that lands | up to 825 simulations | 84 ms | 418 ms |
 
-The table lookups are far cheaper than the neural net, and about 30,000× cheaper than the simulator search. The search only runs as a fallback, so the learned policy never pays for it. Machine: Intel Core Ultra 7 255H, 16 threads, Python 3.13.
+The trajectory median is the median of the per-jump medians in `simulator/trajectory-blocks.jsonl`. Its p95 comes from the prototype run, which measured 0.107 ms.
 
-Caveat: the grounded learner makes one decision per jump, while the per-step table makes one decision per 2 ticks. Compare them per jump, not per call: a jump costs roughly 11 per-step lookups, or one grounded lookup.
-
-## Generalization
-
-Training uses 741 generated jumps that never appear in the encyclopedia.
-
-| Training layouts | Encyclopedia landed / reachable starts |
-| --- | --- |
-| 220 (earlier run, `tab.ts`) | 292 / 701 (42%) |
-| 741 (wide run, `tab.ts`) | 294 / 701 (42%) |
-| Packaged Python `train --set grid` | 278 / 1,052 (26%) |
-
-The denominators differ because the earlier runs counted starts differently. The packaged Python evaluator counts every start where some routine can land (the reachable set), and the earlier runs counted only the starts they sampled. The packaged number is the one to use.
-
-Per-jump results and per-difficulty breakdowns are in `simulator/encyclopedia-py.jsonl`. The table has 13,547 states. Jumps that need a bunny-hop are outside the routine set, and 586 starts in the packaged run reached a state the table never visited.
-
-Adding training jumps did not improve generalization. A table cannot interpolate between geometries it has never seen. Closing that gap needs function approximation, not more rows.
+A Minecraft tick is 50 ms, so every learned controller decides well inside one tick. The simulator search does not.
 
 ## mineflayer-pathfinder
 
-Setup: mineflayer-pathfinder 2.4.5 with the default `allowParkour` and `allowSprinting`, on the live server, from each map's nominal start. The goal is a one-block radius around the target.
+mineflayer-pathfinder 2.4.5, defaults, live server, nominal starts:
 
-- Map 1: planned and landed 20/20.
-- Maps 2 and 3: no path in every attempt. The bot does teleport to the start (checked), so the failure is in the plan, not the reset. I have not found the cause, so this is not a planner result I can use for comparison yet.
-- Planning time on Map 1, median 1.4 ms. That times one path, not one decision, so it is not comparable to the table rows above.
+| Map | First jump | Result |
+| --- | --- | --- |
+| 1 | 3 forward, +1 | Planned and landed 20/20. Planning took a median of 1.4 ms per path. |
+| 2 | 4 forward, +1 | No path, every attempt |
+| 3 | 5 forward, flat | No path, every attempt |
 
-`pathfinder/pf.mjs` needs `mineflayer-pathfinder@2.4.5`, which the repo does not depend on. Install it in a scratch folder before running `run.py`.
+The no-path results follow from its source (`lib/movements.js`, `getMoveParkourForward`). Parkour moves go only along the four cardinal directions and land 2–4 blocks ahead (gaps of 1–3). They allow at most one block up, and only up to 3 ahead ("4 Blocks forward 1 block up is very difficult and fails often"). They allow at most one block down. By those rules, only 1 of the 65 encyclopedia jumps (`3`) is in its move set. That count comes from reading the source, not from running it.
+
+Baritone was not measured. Its feature list claims sprint jumps over 1–3 block gaps.
+
+## Simulator validation against mcpk.wiki
+
+`simulator/validate-mcpk.ts` sprint-jumps off a pillar and records the bot's height each tick. All 20 rows match the 1.9+ column of the mcpk.wiki [Tiers](https://www.mcpk.wiki/wiki/Tiers) table to 4 decimals (`simulator/validate-mcpk.txt`, where row 1 is the start pose). Counting the tick that applies the jump as tick 1, the first descending crossing of +1, flat, −1, −2 and −3 comes at tick 9, 12, 14, 15 and 17. Those match the wiki's jump durations for those tiers.
 
 ## Not established
 
-- Live results cover only the nominal start and shifts within ±0.2 blocks. Encyclopedia jumps and rotated layouts have not been run live.
-- The one live miss on Map 3 (seen once in about 200 live attempts before the final checkpoint) was not reproduced in 50 later attempts.
-- Jumps that need a bunny-hop, a midair turn, or ladders are not in the routine set.
-- Whole-course results are not claimed here. Full courses still come from demonstration replay.
-- The pathfinder comparison covers one planner and one setup. Baritone and other frameworks were not measured.
+- **Live coverage:** live runs cover the three maps' first jumps only. The encyclopedia, rotated layouts, and generated jumps are simulator results.
+- **Single jumps only:** neither learner chains jumps, and whole courses still come from demonstration replay. A trajectory-table course runner would also need the landing state (velocity, position) as part of the key.
+- **Routine set limits:** bunny-hops and preplanned midair turns are not in the routine set. 4>2 needs a turn.
+- **Map 3 miss:** one unexplained live miss on Map 3 (nominal start, first reset after joining) did not reproduce in 65 later attempts.

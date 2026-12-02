@@ -16,7 +16,7 @@ import argparse
 import json
 import subprocess
 from collections import Counter
-from collections.abc import Generator, Sequence
+from collections.abc import Callable, Generator, Sequence
 from contextlib import contextmanager, suppress
 from math import atan2, ceil, degrees, floor, hypot, inf, isfinite
 from pathlib import Path
@@ -290,8 +290,12 @@ def load(path: Path) -> Table:
     }
 
 
+Chooser = Callable[[Vec], int | None]
+"""Maps the grounded reset position to a routine index, or None to abstain."""
+
+
 def run_live(
-    stdin: IO[str], stdout: IO[str], layout: Layout, pose: Vec, policy: Policy
+    stdin: IO[str], stdout: IO[str], layout: Layout, pose: Vec, choose: Chooser
 ) -> tuple[str, Routine | None]:
     """Reset once, choose from the grounded reset frame, then play the routine."""
     yaw = aim(pose, layout.target)
@@ -300,7 +304,7 @@ def run_live(
     )
     if not frame["on_ground"]:
         raise RuntimeError("The reset did not settle on the ground")
-    index = act(policy, encode(frame["position"], layout), Random(0))
+    index = choose(frame["position"])
     if index is None:
         return "unseen", None
     routine = ROUTINES[index]
@@ -378,7 +382,7 @@ def main() -> None:
 
     policy = greedy_policy(load(options.checkpoint))
     if options.live:
-        evaluate_live(policy, options)
+        evaluate_live(lambda layout: tabular_chooser(policy, layout), options)
         return
     rng = Random(90731)
     with simulator() as sim:
@@ -417,7 +421,14 @@ def main() -> None:
         print(json.dumps({"encyclopedia": dict(totals)}))
 
 
-def evaluate_live(policy: Policy, options: argparse.Namespace) -> None:
+def tabular_chooser(policy: Policy, layout: Layout) -> Chooser:
+    return lambda position: act(policy, encode(position, layout), Random(0))
+
+
+def evaluate_live(
+    chooser: Callable[[Layout], Chooser], options: argparse.Namespace
+) -> None:
+    """Run starts on the map server that is already running, one reset each."""
     from .train import open_bot
 
     if options.map is None:
@@ -428,12 +439,13 @@ def evaluate_live(policy: Policy, options: argparse.Namespace) -> None:
         shifted(layout, rng, 0.2) for _ in range(options.starts - 1)
     ]
     results: Counter[str] = Counter()
+    choose = chooser(layout)
     with open_bot(options.map, True) as (stdin, stdout):
         # The first teleport after joining can land before the client is in sync,
         # so one uncounted reset comes first.
         request(stdin, stdout, {"op": "reset", "start": layout.pose, "yaw": 0})
         for i, pose in enumerate(starts, 1):
-            ending, routine = run_live(stdin, stdout, layout, pose, policy)
+            ending, routine = run_live(stdin, stdout, layout, pose, choose)
             results[ending] += 1
             print(
                 json.dumps(

@@ -19,6 +19,7 @@ from .grounded import (
     load,
     run_live,
     save,
+    tabular_chooser,
 )
 from .layouts import (
     Jump,
@@ -105,7 +106,7 @@ class GroundedTest(TestCase):
             StringIO("".join(json.dumps({"result": r}) + "\n" for r in replies)),
             layout,
             layout.pose,
-            greedy_policy(table),
+            tabular_chooser(greedy_policy(table), layout),
         )
         self.assertEqual(result, ("landed", Routine(0, 2, 2)))
         sent = [json.loads(line) for line in requests.getvalue().splitlines()]

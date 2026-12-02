@@ -9,9 +9,13 @@ The main learner makes **one decision per jump, while the bot is on the ground**
 | Grounded table, 100 starts shifted up to 0.2 blocks (simulator) | 100/100 | 100/100 | 100/100 |
 | Grounded table, nominal + 49 shifted starts (live Minecraft) | 50/50 | 50/50 | 50/50 |
 | Per-step table trained from the nominal start (simulator, same 100 starts) | 27/100 | 7/100 | 1/100 |
-| mineflayer-pathfinder 2.4.5 with parkour enabled (live, nominal start) | 20/20 | no path found | no path found |
+| Trajectory table, never trained on these maps (simulator, same 100 starts) | 100/100 | 98/100 | 98/100 |
+| Trajectory table (live Minecraft, 50 starts) | 50/50 | 48/50 | 50/50 |
+| mineflayer-pathfinder 2.4.5 with parkour enabled (live, nominal start) | 20/20 | no path (outside its move set) | no path (outside its move set) |
 
-See [results/README.md](results/README.md) for how each number was produced, the decision-time benchmark, the rotation test, and the encyclopedia benchmark. Shifted starts change the per-step table's results, while the grounded table's results are unchanged under rotation and move (see results).
+On the 65 block jumps of the Minecraft Parkour Encyclopedia, which neither learner trained on, the trajectory table lands 960 of 1,049 reachable starts (91.5%). The grounded Q-table, trained on generated jumps, lands 278 of 1,052 (26%).
+
+See [results/README.md](results/README.md) for how each number was produced, the decision-time benchmark, the rotation test, the encyclopedia benchmark, and the simulator's match with mcpk.wiki's jump tables.
 
 ## Setup
 
@@ -68,16 +72,24 @@ uv run --locked python -m parkour.grounded evaluate checkpoints/grounded-maps.js
 
 The state bins the room to the takeoff edge (0.0125 blocks, the finest because it decides the jump tick), room behind the bot, the gap, the landing depth, and the height change, all measured along the line from the bot to the target center. Rotating, mirroring, or moving a jump leaves both the state and every simulated outcome unchanged (`parkour/test_invariance.py`).
 
-## Encyclopedia benchmark
+## Generalize to new jumps: the trajectory table
 
-`parkour/maps/encyclopedia-jumps.csv` lists the 65 block-to-block jumps from Maxaraxa's [Minecraft Parkour Encyclopedia](https://docs.google.com/spreadsheets/d/1hQzEFG6RBvlly71WHPX-Ly1etf7neel8GPU-Xs30-IM/edit?gid=0). To test generalization, train on generated jumps that never appear in it, then evaluate on all 65. The evaluator also reports how many starts any routine can land from.
+```sh
+uv run --locked python -m parkour.trajectory build
+uv run --locked python -m parkour.trajectory evaluate
+uv run --locked python -m parkour.trajectory bench
+```
+
+This is the model-based tabular learner. `build` fills a table from the bot's own jumps off a lone block, with no target, in about 6 minutes. Each cell, (heading angle 0–45°, distance to the takeoff edge), stores every routine's path tick by tick. Turning or mirroring a jump changes no outcome, so 0–45° covers every heading.
+
+To decide, the bot takes the routine whose stored path comes down through the target's top with the widest margin, so it can answer gaps, heights, and sideways offsets it never trained on. `evaluate` runs the three maps (add `--live --map N` for Minecraft). `bench` runs all 65 encyclopedia block jumps and reports, for each, how many starts any routine can land from.
+
+To test the grounded Q-table on the same encyclopedia jumps, train it on generated jumps that are not in the encyclopedia:
 
 ```sh
 uv run --locked python -m parkour.grounded train --set grid
 uv run --locked python -m parkour.grounded evaluate checkpoints/grounded-grid.json --set encyclopedia --starts 30
 ```
-
-Training takes about 7 minutes and evaluation about 20. Packaged result: 278 landed out of 1,052 reachable starts (26%). See `results/README.md` for the comparison with earlier runs.
 
 ## Per-step baseline
 
@@ -119,7 +131,8 @@ The first command runs lint, type checks, and the bot protocol test. The second 
 
 ## Code map
 
-- `parkour/grounded.py` is the grounded learner: state encoding, routines, training, and evaluation.
+- `parkour/grounded.py` is the grounded Q-table: state encoding, routines, training, and evaluation.
+- `parkour/trajectory.py` and `src/trajectory.ts` are the trajectory table: building, deciding, and benchmarks.
 - `parkour/layouts.py` builds two-platform layouts for the maps, the encyclopedia, and the generated grid.
 - `src/routines.ts` plays one routine in the offline simulator per request.
 - `src/offline-player.ts` runs Mineflayer's physics on a set of solid blocks, with no server.
@@ -131,8 +144,8 @@ The first command runs lint, type checks, and the bot protocol test. The second 
 ## Limits
 
 - Learning covers single jumps. Whole courses are only run by demonstration replay.
-- Jumps that need a bunny-hop, a midair turn, or ladders are outside the routine set.
-- The table only answers for states it visited, so it can't extrapolate to gaps or drops beyond its training range.
+- Jumps that need a bunny-hop or a midair turn are outside the routine set. Ladder jumps are out of scope.
+- The grounded Q-table only answers for states it visited. The trajectory table generalizes, but it predicts landings that miss about a third of the time.
 
 ## Scripts
 
@@ -141,7 +154,8 @@ The first command runs lint, type checks, and the bot protocol test. The second 
 | `scripts/headless` | Starts the local server and optionally copies in a map |
 | `scripts/headful` | Opens a Prism client on that server |
 | `node src/minecraft.ts` | Reads reset and movement requests and returns raw player state |
-| `python -m parkour.grounded` | Trains and evaluates the grounded learner |
+| `python -m parkour.grounded` | Trains and evaluates the grounded Q-table |
+| `python -m parkour.trajectory` | Builds, evaluates, and benchmarks the trajectory table |
 | `python -m parkour.full_course` | Replays a demonstration of a whole course headless |
 | `scripts/smoke.py` | Checks the world copy, jump, and reset in a disposable server |
 | `npm run check` | Runs lint, strict type checks, and the protocol test |
