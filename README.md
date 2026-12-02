@@ -59,6 +59,17 @@ The default seed (17) took 3,947 training episodes. Exploration holds actions fo
 
 Pass `--map N` to train a separate single-map checkpoint when debugging. Add `--live` to train that map on a running server. Existing single-map checkpoints still work when supplied as the evaluator's positional argument.
 
+### Train every jump
+
+```sh
+uv run --locked python -m parkour.train --map 1 --jump all
+uv run --locked python -m parkour.train --map 3 --jump 12
+```
+
+`--jump N` builds jump N from `parkour/maps/mapN-platforms.csv`. Each attempt starts standing in the middle of platform N−1, facing the center of platform N. `--jump all` trains a fresh table for each jump, saves the ones that pass to `checkpoints/map-M-jump-N.json`, and prints which jumps it learned. Jumps are learned one at a time, so no momentum carries over from the previous jump.
+
+With seed 17 in the offline simulator, it learned 28/28 jumps on Map 1, 23/24 on Map 2, and 25/28 on Map 3. Every failure is a gap of 6 to 6.5 blocks center to center with a drop, attempted from a standstill: Map 2 jump 15 and Map 3 jumps 12, 15, and 21.
+
 ## Run a full course headless
 
 Use the original course folders from `maps.zip`. This command starts and stops its own server on a temporary copy of the map. It disables fall damage on that copy to match the demonstration.
