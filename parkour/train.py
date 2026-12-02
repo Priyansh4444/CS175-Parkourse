@@ -17,7 +17,7 @@ from typing import IO
 from scripts.smoke import array_items, decode_frame, reply_value
 
 from . import q_learning
-from .courses import COURSES, Course
+from .courses import COURSES, Course, course_for_jump, jump_count
 from .q_learning import (
     ACTIONS,
     Action,
@@ -51,6 +51,7 @@ class Options(argparse.Namespace):
     seed: int
     live: bool
     out: Path | None
+    jump: str | None
 
 
 def request(stdin: IO[str], stdout: IO[str], message: dict[str, object]) -> object:
@@ -172,13 +173,20 @@ def greedy_landings(
     )
 
 
-def save(table: QTable, path: Path, map_number: str, episodes: int, seed: int) -> None:
-    """Save a first-jump table and the total training episodes across its maps."""
+def save(
+    table: QTable,
+    path: Path,
+    map_number: str,
+    episodes: int,
+    seed: int,
+    jump: int = 1,
+) -> None:
+    """Save a jump table and the total training episodes across its maps."""
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "format_version": 3 if map_number == "all" else 2,
         "map": map_number,
-        "jump": 1,
+        "jump": jump,
         "seed": seed,
         "episodes": episodes,
         "position_bins_per_block": q_learning.POSITION_BINS_PER_BLOCK,
@@ -191,8 +199,8 @@ def save(table: QTable, path: Path, map_number: str, episodes: int, seed: int) -
     path.write_text(json.dumps(payload) + "\n", encoding="utf8")
 
 
-def load(path: Path) -> tuple[str, QTable]:
-    """Read a saved table and return its map number and entries."""
+def load(path: Path, jump: int = 1) -> tuple[str, QTable]:
+    """Read a saved table for one jump and return its map number and entries."""
     saved = json.loads(path.read_text(encoding="utf8"))
     bins = (
         saved.get("position_bins_per_block"),
@@ -209,6 +217,8 @@ def load(path: Path) -> tuple[str, QTable]:
     )
     if bins != expected or not supported_scope:
         raise ValueError(f"{path} was saved with a different state encoding")
+    if saved.get("jump", 1) != jump:
+        raise ValueError(f"{path} holds jump {saved.get('jump')}, not jump {jump}")
     table: QTable = {
         (State(**state), Action(action)): value
         for state, action, value in saved["entries"]
@@ -217,10 +227,18 @@ def load(path: Path) -> tuple[str, QTable]:
 
 
 def train_map(
-    map_number: str, episodes: int, seed: int, live: bool, table: QTable
+    map_number: str,
+    episodes: int,
+    seed: int,
+    live: bool,
+    table: QTable,
+    course: Course | None = None,
 ) -> int | None:
-    """Update the caller's table until this map passes its greedy check."""
-    course = COURSES[map_number]
+    """Update the caller's table until this map passes its greedy check.
+
+    The course defaults to the map's first jump.
+    """
+    course = course or COURSES[map_number]
     rng = Random(seed)
     landings = 0
     with open_bot(map_number, live) as (stdin, stdout):
@@ -285,6 +303,35 @@ def train(map_number: str, episodes: int, seed: int, live: bool, out: Path) -> b
     return True
 
 
+def train_jumps(
+    map_number: str, jumps: list[int], episodes: int, seed: int, live: bool
+) -> dict[int, int | None]:
+    """Train a fresh table for each jump, save the ones that pass, and summarize."""
+    results: dict[int, int | None] = {}
+    for jump in jumps:
+        table: QTable = {}
+        course = course_for_jump(map_number, jump)
+        print(json.dumps({"map": map_number, "jump": jump, "training": True}))
+        used = train_map(map_number, episodes, seed, live, table, course)
+        results[jump] = used
+        if used is not None:
+            out = ROOT / "checkpoints" / f"map-{map_number}-jump-{jump}.json"
+            save(table, out, map_number, used, seed, jump)
+        print(json.dumps({"map": map_number, "jump": jump, "episodes": used}))
+    learned = sorted(j for j, used in results.items() if used is not None)
+    print(
+        json.dumps(
+            {
+                "map": map_number,
+                "learned": f"{len(learned)}/{len(jumps)}",
+                "failed": [j for j in jumps if results[j] is None],
+                "episodes": {j: results[j] for j in learned},
+            }
+        )
+    )
+    return results
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--map", choices=("all", *COURSES), default="all")
@@ -300,11 +347,35 @@ def main() -> None:
         type=Path,
         help="checkpoint path (default checkpoints/shared.json for all maps)",
     )
+    parser.add_argument(
+        "--jump",
+        help="train jump N (or 'all') of one map from its platform list",
+    )
     options = parser.parse_args(namespace=Options())
     if options.episodes < 1:
         parser.error("--episodes must be positive")
     if options.live and options.map == "all":
         parser.error("--live requires --map 1, 2, or 3 for the running server")
+    if options.jump is not None:
+        if options.map == "all":
+            parser.error("--jump requires --map 1, 2, or 3")
+        total = jump_count(options.map)
+        if options.jump == "all":
+            jumps = list(range(1, total + 1))
+        elif options.jump.isdigit() and 1 <= int(options.jump) <= total:
+            jumps = [int(options.jump)]
+        else:
+            parser.error(f"--jump must be 'all' or 1 to {total} for map {options.map}")
+        try:
+            results = train_jumps(
+                options.map, jumps, options.episodes, options.seed, options.live
+            )
+        except (OSError, RuntimeError, ValueError) as error:
+            raise SystemExit(f"Training stopped: {error}") from error
+        if None in results.values():
+            raise SystemExit("Some jumps failed a greedy check. See the summary above.")
+        return
+
     name = "shared" if options.map == "all" else f"map-{options.map}"
     out = options.out or ROOT / "checkpoints" / f"{name}.json"
 
