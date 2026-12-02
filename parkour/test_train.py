@@ -7,6 +7,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from . import evaluate
+from .assist import run_plan
 from .courses import COURSES
 from .q_learning import Action, QTable, encode
 from .rewards import Frame, Outcome
@@ -73,3 +74,17 @@ class TrainTest(TestCase):
             self.assertEqual([number for number, _, _ in calls], list(COURSES))
             self.assertEqual(calls[0][1], table)
             self.assertTrue(all(row[1] is calls[0][1] for row in calls))
+
+    def test_assisted_plan_stops_on_first_landing_frame(self) -> None:
+        requests = StringIO()
+        result, decisions = run_plan(
+            requests,
+            replies(START, [LANDING, FALL]),
+            COURSE,
+            [(Action.RUN_JUMP, 2), (Action.IDLE, 4)],
+        )
+        self.assertIs(result, Outcome.LANDED)
+        self.assertEqual(decisions, 1)
+        messages = [json.loads(line) for line in requests.getvalue().splitlines()]
+        self.assertEqual([message["op"] for message in messages], ["reset", "step"])
+        self.assertEqual(messages[1]["ticks"], 2)

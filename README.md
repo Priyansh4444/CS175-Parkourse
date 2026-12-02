@@ -59,6 +59,14 @@ The default seed (17) took 3,947 training episodes. Exploration holds actions fo
 
 Pass `--map N` to train a separate single-map checkpoint when debugging. Add `--live` to train that map on a running server. Existing single-map checkpoints still work when supplied as the evaluator's positional argument.
 
+### Recover from a shifted launch
+
+```sh
+uv run --locked python -m parkour.evaluate --map 3 --offset-x 0.2 --offset-z -0.2 --assist
+```
+
+Add `--live` with that map's server running to execute the same evaluation in Minecraft. Offsets are limited to ±0.2 blocks on each horizontal axis. Assisted mode checks the frozen table in the simulator first. If it predicts a miss, it finds a verified movement sequence before the live attempt. Each live jump still has one initial reset. The logs label `learned` and `planned` attempts separately.
+
 ## Run a full course headless
 
 Use the original course folders from `maps.zip`. This command starts and stops its own server on a temporary copy of the map. It disables fall damage on that copy to match the demonstration.
