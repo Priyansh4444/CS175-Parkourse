@@ -28,11 +28,11 @@ MINECRAFT_EULA=true ./scripts/headless /path/to/server.jar "$HOME/parkourse-maps
 
 Wait for `Done`, then run `node src/minecraft.ts` in another terminal. Paste the reset request for the world you loaded.
 
-| World folder | Reset request |
-| --- | --- |
-| `Map 1` | `{"op":"reset","start":[19.5,-7,10.5],"yaw":0}` |
-| `map 2` | `{"op":"reset","start":[4.5,-5,-8.5],"yaw":0}` |
-| `MAP 3` | `{"op":"reset","start":[-1.5,50,5.5],"yaw":0}` |
+| World folder | Reset request                                   |
+| ------------ | ----------------------------------------------- |
+| `Map 1`      | `{"op":"reset","start":[19.5,-7,10.5],"yaw":0}` |
+| `map 2`      | `{"op":"reset","start":[4.5,-5,-8.5],"yaw":0}`  |
+| `MAP 3`      | `{"op":"reset","start":[-1.5,50,5.5],"yaw":0}`  |
 
 Paste `{"op":"step","action":"run_jump"}` to test one action. The bot takes actions you send it. Routing is a TODO.
 
@@ -69,6 +69,16 @@ uv run --locked python -m parkour.train --map 3 --jump 12
 `--jump N` builds jump N from `parkour/maps/mapN-platforms.csv`. Each attempt starts standing in the middle of platform N−1, facing the center of platform N. `--jump all` trains a fresh table for each jump, saves the ones that pass to `checkpoints/map-M-jump-N.json`, and prints which jumps it learned. Jumps are learned one at a time, so no momentum carries over from the previous jump.
 
 With seed 17 in the offline simulator, it learned 28/28 jumps on Map 1, 23/24 on Map 2, and 25/28 on Map 3. Every failure is a gap of 6 to 6.5 blocks center to center with a drop, attempted from a standstill: Map 2 jump 15 and Map 3 jumps 12, 15, and 21.
+
+### Chain the jump tables into a course
+
+```sh
+uv run --locked python -m parkour.chain --map 1
+```
+
+This will load every `checkpoints/map-M-jump-N.json` and runs the course from the beginning. Afterit lands it switches to the next jump's table without resetting, retaining position adn speed. A failed or missing jump resets onto the following take off platform, so one run reports every jump, the longest unbroken chain, and the number of resets occurred.
+
+With the seed 17 tables in the offline simulator, it landed 15/28 on Map 1, 13/24 on Map 2, and 14/28 on Map 3, with a longest chain of 2, 3, and 1 jumps. The jump after a landing usually fails. The bot lands near the edge of the platform while still moving, and the next table only trained from a standing start in the middle, so it has no values for that state.
 
 ## Run a full course headless
 
@@ -109,11 +119,11 @@ The first command runs lint, type checks, and the bot protocol test. The second 
 
 ## Scripts
 
-| Entry point | What it does |
-| --- | --- |
-| `scripts/headless` | Starts the local server and optionally copies in a map |
-| `scripts/headful` | Opens a Prism client on that server |
-| `node src/minecraft.ts` | Reads reset and movement requests and returns raw player state |
-| `python -m parkour.full_course` | Fits a demonstration policy and runs the course headless |
-| `scripts/smoke.py` | Checks the world copy, jump, and reset in a disposable server |
-| `npm run check` | Runs lint, strict type checks, and the protocol test |
+| Entry point                     | What it does                                                   |
+| ------------------------------- | -------------------------------------------------------------- |
+| `scripts/headless`              | Starts the local server and optionally copies in a map         |
+| `scripts/headful`               | Opens a Prism client on that server                            |
+| `node src/minecraft.ts`         | Reads reset and movement requests and returns raw player state |
+| `python -m parkour.full_course` | Fits a demonstration policy and runs the course headless       |
+| `scripts/smoke.py`              | Checks the world copy, jump, and reset in a disposable server  |
+| `npm run check`                 | Runs lint, strict type checks, and the protocol test           |
