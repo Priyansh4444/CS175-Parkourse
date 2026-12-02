@@ -1,0 +1,66 @@
+jump,gap,side,rise,needs_bhop,difficulty,comment
+3+1,3,0,+1,no,Medium,
+3,3,0,0,no,Easy,
+4,4,0,0,no,Hard,"aka the ""Quad"" jump"
+4-2,4,0,-2,no,Easy,
+5-2,5,0,-2,no,Insane,Tick Perfect
+5-3,5,0,-3,no,Easy,
+6-4,6,0,-4,yes,Hard,
+6-5,6,0,-5,no,Medium,
+6-6,6,0,-6,no,Easy,
+7-7,7,0,-7,yes,Very Hard,
+7-8,7,0,-8,no,Hard,
+7-9,7,0,-9,no,Easy,
+8-10,8,0,-10,yes,Very Hard,
+8-11,8,0,-11,yes,Hard,
+8-12,8,0,-12,yes,Hard,
+8-13,8,0,-13,no,Medium,
+8-14,8,0,-14,no,Easy,
+9-14,9,0,-14,yes,Very Hard,
+9-15,9,0,-15,yes,Hard,
+9-16,9,0,-16,yes,Hard,
+9-17,9,0,-17,no,Easy,
+10-18,10,0,-18,yes,Insane,Double B-Hop
+10-19,10,0,-19,yes,Insane,Double B-Hop
+10-20,10,0,-20,yes,Hard,
+10-23,10,0,-23,no,Easy-Medium,
+3>1+1,3,1,+1,no,Medium,
+3>1,3,1,0,no,Easy,
+4>1,4,1,0,no,Hard,
+4>1-1,4,1,-1,no,Easy,
+5>1-1,5,1,-1,yes,Very Hard,
+5>1-2,5,1,-2,no,Insane,Tick Perfect
+5>1-3,5,1,-3,no,Easy,
+2>2+1,2,2,+1,no,Easy,
+3>2+1,3,2,+1,no,Medium-Hard,
+3>2,3,2,0,no,Easy,
+4>2,4,2,0,no,Very Hard,
+4>2-1,4,2,-1,no,Easy,
+5>2-1,5,2,-1,yes,Very Hard,
+5>2-2,5,2,-2,yes,Hard,Might be doable with no hop
+5>2-3,5,2,-3,no,Easy-Medium,
+2>3+1,2,3,+1,no,Easy,
+3>3+1,3,3,+1,yes,Very Hard,Perfect Alignment/B-Hop
+3>3,3,3,0,no,Easy,
+4>3,4,3,0,yes,Very Hard,
+4>3-1,4,3,-1,no,Medium,
+5>3-2,5,3,-2,yes,Insane,Perfect Alignment/B-Hop
+5>3-3,5,3,-3,no,Medium-Hard,
+5>3-4,5,3,-4,no,Easy-Medium,
+3>4,3,4,0,no,Very Hard,Perfect Alignment
+3>4-1,3,4,-1,no,Easy-Medium,
+4>4-1,4,4,-1,yes,Very Hard,
+4>4-2,4,4,-2,no,Medium,
+5>4-3,5,4,-3,yes,Very Hard,
+5>4-4,5,4,-4,no,Hard,
+5>4-5,5,4,-5,no,Easy-Medium,
+3>5-1,3,5,-1,yes,Very Hard,
+3>5-2,3,5,-2,no,Hard,
+3>5-3,3,5,-3,no,Easy-Medium,
+4>5-2,4,5,-2,yes,Insane,Perfect Alignment/B-Hop
+4>5-3,4,5,-3,no,Hard,
+4>5-4,4,5,-4,no,Medium,
+5>5-4,5,5,-4,yes,Insane,"Incredibly hard with only one B-Hop, Good Luck"
+5>5-5,5,5,-5,yes,Hard,
+5>5-6,5,5,-6,no,Medium-Hard,
+5>5-7,5,5,-7,no,Easy-Medium,

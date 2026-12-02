@@ -1,0 +1,36 @@
+{
+ "jumps": 1,
+ "secs": 13.012,
+ "results": {
+  "rotate 90": {
+   "same": 2475,
+   "total": 2475,
+   "landedOriginal": 39
+  },
+  "rotate 180": {
+   "same": 2475,
+   "total": 2475,
+   "landedOriginal": 39
+  },
+  "rotate 270": {
+   "same": 2475,
+   "total": 2475,
+   "landedOriginal": 39
+  },
+  "mirror": {
+   "same": 2475,
+   "total": 2475,
+   "landedOriginal": 39
+  },
+  "move +1000,+40,-777": {
+   "same": 2475,
+   "total": 2475,
+   "landedOriginal": 39
+  },
+  "rotate 90 + move": {
+   "same": 2475,
+   "total": 2475,
+   "landedOriginal": 39
+  }
+ }
+}

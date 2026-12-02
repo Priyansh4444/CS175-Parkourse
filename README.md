@@ -1,6 +1,17 @@
 # Parkourse
 
-A CS 175 project on learning to time Minecraft parkour jumps.
+A CS 175 project on learning Minecraft parkour jumps with tabular Q-learning.
+
+The main learner makes **one decision per jump, while the bot is on the ground**. It faces the target, so every jump reads as a straight jump. A Q-table maps what the bot sees along that line to a jump routine timed in ticks: back up, sprint, sprint-jump, then sprint in the air. The policy is never asked again until the bot lands, so there are no midair decisions.
+
+| First jump of each map, learned policy only | Map 1 | Map 2 | Map 3 |
+| --- | ---: | ---: | ---: |
+| Grounded table, 100 starts shifted up to 0.2 blocks (simulator) | 100/100 | 100/100 | 100/100 |
+| Grounded table, nominal + 49 shifted starts (live Minecraft) | 50/50 | 50/50 | 50/50 |
+| Per-step table trained from the nominal start (simulator, same 100 starts) | 27/100 | 7/100 | 1/100 |
+| mineflayer-pathfinder 2.4.5 with parkour enabled (live, nominal start) | 20/20 | no path found | no path found |
+
+See [results/README.md](results/README.md) for how each number was produced, the decision-time benchmark, the rotation test, and the encyclopedia benchmark. Shifted starts change the per-step table's results, while the grounded table's results are unchanged under rotation and move (see results).
 
 ## Setup
 
@@ -40,24 +51,42 @@ Each action returns two client physics frames by default with position in blocks
 
 The headless server runs without a game window and plays on a copy of the map. Set `JAVA` to your Java 25 binary if needed. Set `PARKOURSE_RUN_DIR` to an unused folder for a fresh copy. Set `PARKOURSE_PORT` in each terminal to change the default port. Type `stop` in the server console before switching maps.
 
-## Train and evaluate Maps 1–3
+## Learn first jumps: grounded tabular Q-learning
+
+```sh
+uv run --locked python -m parkour.grounded train
+uv run --locked python -m parkour.grounded evaluate checkpoints/grounded-maps.json
+```
+
+Training fills the table in the offline simulator from starts shifted up to 0.25 blocks around each map's start, which takes about 7 minutes. Each episode picks a routine epsilon-greedily for the binned start, plays it, and averages the return into `Q[state][routine]`. With one decision per jump there is no next state, so the Q-learning target is the return itself.
+
+Evaluation freezes the greedy policy and plays 100 starts per map. To run the same checkpoint in Minecraft, start that map's server as shown above and add `--live --map N`.
+
+```sh
+uv run --locked python -m parkour.grounded evaluate checkpoints/grounded-maps.json --live --map 3
+```
+
+The state bins the room to the takeoff edge (0.0125 blocks, the finest because it decides the jump tick), room behind the bot, the gap, the landing depth, and the height change, all measured along the line from the bot to the target center. Rotating, mirroring, or moving a jump leaves both the state and every simulated outcome unchanged (`parkour/test_invariance.py`).
+
+## Encyclopedia benchmark
+
+`parkour/maps/encyclopedia-jumps.csv` lists the 65 block-to-block jumps from Maxaraxa's [Minecraft Parkour Encyclopedia](https://docs.google.com/spreadsheets/d/1hQzEFG6RBvlly71WHPX-Ly1etf7neel8GPU-Xs30-IM/edit?gid=0). To test generalization, train on generated jumps that never appear in it, then evaluate on all 65. The evaluator also reports how many starts any routine can land from.
+
+```sh
+uv run --locked python -m parkour.grounded train --set grid
+uv run --locked python -m parkour.grounded evaluate checkpoints/grounded-grid.json --set encyclopedia --starts 30
+```
+
+Training takes about 7 minutes and evaluation about 20. Packaged result: 278 landed out of 1,052 reachable starts (26%). See `results/README.md` for the comparison with earlier runs.
+
+## Per-step baseline
 
 ```sh
 uv run --locked python -m parkour.train
 uv run --locked python -m parkour.evaluate
 ```
 
-Training updates one Q-table across the first jumps of Maps 1, 2, and 3 in the offline Minecraft simulator. Once all three pass greedy checks with the final table, it saves `checkpoints/shared.json`. Evaluation loads it once and runs 40 attempts per map with exploration and learning disabled.
-
-To check the same checkpoint on a running Minecraft server, load that map's world as shown above and specify its number.
-
-```sh
-uv run --locked python -m parkour.evaluate --map 1 --live
-```
-
-The default seed (17) took 3,947 training episodes. Exploration holds actions for several steps to build speed, and training replays successful jumps backward to propagate the landing reward.
-
-Pass `--map N` to train a separate single-map checkpoint when debugging. Add `--live` to train that map on a running server. Existing single-map checkpoints still work when supplied as the evaluator's positional argument.
+This table decides every two ticks, including in the air, from the nominal start of each map. It lands 40/40 per map from those starts in the simulator and live, but it memorizes one trajectory, so it misses most shifted starts.
 
 ## Run a full course headless
 
@@ -88,13 +117,22 @@ MINECRAFT_EULA=true uv run --locked python scripts/smoke.py /path/to/server.jar
 
 The first command runs lint, type checks, and the bot protocol test. The second starts a disposable Minecraft server, tests a jump, and checks that reset restores the starting position. CI runs the smoke test on Linux, macOS, and Windows.
 
-## Learning code
+## Code map
 
-- `parkour/courses.py` holds the starting poses and first landing platforms.
-- `parkour/rewards.py` scores each action and decides when an attempt ends.
-- `parkour/q_learning.py` bins observations and updates the Q-table.
-- `parkour/train.py` drives the Minecraft bot and runs the training loop.
-- `parkour/routing.py` is the TODO for choosing the next platform (try a DQN).
+- `parkour/grounded.py` is the grounded learner: state encoding, routines, training, and evaluation.
+- `parkour/layouts.py` builds two-platform layouts for the maps, the encyclopedia, and the generated grid.
+- `src/routines.ts` plays one routine in the offline simulator per request.
+- `src/offline-player.ts` runs Mineflayer's physics on a set of solid blocks, with no server.
+- `parkour/q_learning.py`, `parkour/train.py`, and `parkour/evaluate.py` are the per-step baseline.
+- `parkour/rewards.py` holds the shared landing and fall rewards.
+- `parkour/full_course.py` replays a recorded demonstration of a whole course. It is not a learned result.
+- `parkour/routing.py` is the TODO for choosing the next platform.
+
+## Limits
+
+- Learning covers single jumps. Whole courses are only run by demonstration replay.
+- Jumps that need a bunny-hop, a midair turn, or ladders are outside the routine set.
+- The table only answers for states it visited, so it can't extrapolate to gaps or drops beyond its training range.
 
 ## Scripts
 
@@ -103,6 +141,7 @@ The first command runs lint, type checks, and the bot protocol test. The second 
 | `scripts/headless` | Starts the local server and optionally copies in a map |
 | `scripts/headful` | Opens a Prism client on that server |
 | `node src/minecraft.ts` | Reads reset and movement requests and returns raw player state |
-| `python -m parkour.full_course` | Fits a demonstration policy and runs the course headless |
+| `python -m parkour.grounded` | Trains and evaluates the grounded learner |
+| `python -m parkour.full_course` | Replays a demonstration of a whole course headless |
 | `scripts/smoke.py` | Checks the world copy, jump, and reset in a disposable server |
 | `npm run check` | Runs lint, strict type checks, and the protocol test |

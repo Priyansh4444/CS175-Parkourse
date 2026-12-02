@@ -1,0 +1,66 @@
+{"jump": "3+1", "difficulty": "Medium", "needs_bhop": false, "fell": 24, "reachable": 30, "landed": 3, "unseen": 3}
+{"jump": "3", "difficulty": "Easy", "needs_bhop": false, "fell": 7, "reachable": 30, "landed": 21, "unseen": 2}
+{"jump": "4", "difficulty": "Hard", "needs_bhop": false, "fell": 23, "reachable": 30, "landed": 1, "unseen": 6}
+{"jump": "4-2", "difficulty": "Easy", "needs_bhop": false, "landed": 26, "reachable": 30, "fell": 4}
+{"jump": "5-2", "difficulty": "Insane", "needs_bhop": false, "unseen": 30, "reachable": 6}
+{"jump": "5-3", "difficulty": "Easy", "needs_bhop": false, "fell": 19, "reachable": 30, "landed": 6, "unseen": 4, "timeout": 1}
+{"jump": "6-4", "difficulty": "Hard", "needs_bhop": true, "fell": 30}
+{"jump": "6-5", "difficulty": "Medium", "needs_bhop": false, "fell": 28, "reachable": 30, "landed": 2}
+{"jump": "6-6", "difficulty": "Easy", "needs_bhop": false, "fell": 16, "reachable": 30, "landed": 14}
+{"jump": "7-7", "difficulty": "Very Hard", "needs_bhop": true, "fell": 24, "unseen": 5, "timeout": 1}
+{"jump": "7-8", "difficulty": "Hard", "needs_bhop": false, "unseen": 3, "reachable": 11, "fell": 27}
+{"jump": "7-9", "difficulty": "Easy", "needs_bhop": false, "fell": 26, "reachable": 30, "unseen": 4}
+{"jump": "8-10", "difficulty": "Very Hard", "needs_bhop": true, "unseen": 30}
+{"jump": "8-11", "difficulty": "Hard", "needs_bhop": true, "unseen": 30}
+{"jump": "8-12", "difficulty": "Hard", "needs_bhop": true, "unseen": 30, "reachable": 30}
+{"jump": "8-13", "difficulty": "Medium", "needs_bhop": false, "unseen": 30, "reachable": 30}
+{"jump": "8-14", "difficulty": "Easy", "needs_bhop": false, "unseen": 30, "reachable": 30}
+{"jump": "9-14", "difficulty": "Very Hard", "needs_bhop": true, "unseen": 30}
+{"jump": "9-15", "difficulty": "Hard", "needs_bhop": true, "unseen": 30}
+{"jump": "9-16", "difficulty": "Hard", "needs_bhop": true, "unseen": 30}
+{"jump": "9-17", "difficulty": "Easy", "needs_bhop": false, "unseen": 30, "reachable": 4}
+{"jump": "10-18", "difficulty": "Insane", "needs_bhop": true, "unseen": 30}
+{"jump": "10-19", "difficulty": "Insane", "needs_bhop": true, "unseen": 30}
+{"jump": "10-20", "difficulty": "Hard", "needs_bhop": true, "unseen": 30}
+{"jump": "10-23", "difficulty": "Easy-Medium", "needs_bhop": false, "unseen": 30, "reachable": 30}
+{"jump": "3>1+1", "difficulty": "Medium", "needs_bhop": false, "fell": 22, "reachable": 30, "landed": 3, "unseen": 4, "timeout": 1}
+{"jump": "3>1", "difficulty": "Easy", "needs_bhop": false, "landed": 22, "reachable": 30, "fell": 7, "unseen": 1}
+{"jump": "4>1", "difficulty": "Hard", "needs_bhop": false, "fell": 28, "reachable": 27, "unseen": 2}
+{"jump": "4>1-1", "difficulty": "Easy", "needs_bhop": false, "landed": 24, "reachable": 30, "fell": 6}
+{"jump": "5>1-1", "difficulty": "Very Hard", "needs_bhop": true, "fell": 25, "unseen": 5}
+{"jump": "5>1-2", "difficulty": "Insane", "needs_bhop": false, "unseen": 30, "reachable": 1}
+{"jump": "5>1-3", "difficulty": "Easy", "needs_bhop": false, "unseen": 5, "reachable": 30, "landed": 7, "fell": 18}
+{"jump": "2>2+1", "difficulty": "Easy", "needs_bhop": false, "landed": 24, "reachable": 30, "fell": 6}
+{"jump": "3>2+1", "difficulty": "Medium-Hard", "needs_bhop": false, "fell": 29, "reachable": 14, "landed": 1}
+{"jump": "3>2", "difficulty": "Easy", "needs_bhop": false, "landed": 25, "reachable": 30, "fell": 5}
+{"jump": "4>2", "difficulty": "Very Hard", "needs_bhop": false, "fell": 30}
+{"jump": "4>2-1", "difficulty": "Easy", "needs_bhop": false, "landed": 26, "reachable": 30, "fell": 4}
+{"jump": "5>2-1", "difficulty": "Very Hard", "needs_bhop": true, "unseen": 9, "fell": 21}
+{"jump": "5>2-2", "difficulty": "Hard", "needs_bhop": true, "unseen": 30}
+{"jump": "5>2-3", "difficulty": "Easy-Medium", "needs_bhop": false, "landed": 7, "reachable": 30, "fell": 18, "unseen": 5}
+{"jump": "2>3+1", "difficulty": "Easy", "needs_bhop": false, "fell": 15, "reachable": 30, "landed": 1, "unseen": 14}
+{"jump": "3>3+1", "difficulty": "Very Hard", "needs_bhop": true, "unseen": 29, "fell": 1}
+{"jump": "3>3", "difficulty": "Easy", "needs_bhop": false, "landed": 14, "reachable": 30, "fell": 16}
+{"jump": "4>3", "difficulty": "Very Hard", "needs_bhop": true, "fell": 30}
+{"jump": "4>3-1", "difficulty": "Medium", "needs_bhop": false, "landed": 8, "reachable": 28, "fell": 22}
+{"jump": "5>3-2", "difficulty": "Insane", "needs_bhop": true, "fell": 25, "unseen": 5}
+{"jump": "5>3-3", "difficulty": "Medium-Hard", "needs_bhop": false, "unseen": 29, "reachable": 17, "fell": 1}
+{"jump": "5>3-4", "difficulty": "Easy-Medium", "needs_bhop": false, "unseen": 27, "reachable": 30, "fell": 2, "landed": 1}
+{"jump": "3>4", "difficulty": "Very Hard", "needs_bhop": false, "unseen": 14, "reachable": 17, "fell": 16}
+{"jump": "3>4-1", "difficulty": "Easy-Medium", "needs_bhop": false, "landed": 16, "reachable": 30, "unseen": 7, "fell": 7}
+{"jump": "4>4-1", "difficulty": "Very Hard", "needs_bhop": true, "unseen": 14, "fell": 16}
+{"jump": "4>4-2", "difficulty": "Medium", "needs_bhop": false, "unseen": 30, "reachable": 17}
+{"jump": "5>4-3", "difficulty": "Very Hard", "needs_bhop": true, "fell": 19, "unseen": 11}
+{"jump": "5>4-4", "difficulty": "Hard", "needs_bhop": false, "unseen": 20, "reachable": 10, "fell": 10}
+{"jump": "5>4-5", "difficulty": "Easy-Medium", "needs_bhop": false, "fell": 18, "reachable": 30, "unseen": 5, "landed": 7}
+{"jump": "3>5-1", "difficulty": "Very Hard", "needs_bhop": true, "fell": 15, "unseen": 15}
+{"jump": "3>5-2", "difficulty": "Hard", "needs_bhop": false, "unseen": 30, "reachable": 20}
+{"jump": "3>5-3", "difficulty": "Easy-Medium", "needs_bhop": false, "landed": 17, "reachable": 30, "fell": 13}
+{"jump": "4>5-2", "difficulty": "Insane", "needs_bhop": true, "fell": 19, "unseen": 11}
+{"jump": "4>5-3", "difficulty": "Hard", "needs_bhop": false, "unseen": 30, "reachable": 19}
+{"jump": "4>5-4", "difficulty": "Medium", "needs_bhop": false, "unseen": 30, "reachable": 30}
+{"jump": "5>5-4", "difficulty": "Insane", "needs_bhop": true, "fell": 21, "unseen": 9}
+{"jump": "5>5-5", "difficulty": "Hard", "needs_bhop": true, "fell": 23, "unseen": 7}
+{"jump": "5>5-6", "difficulty": "Medium-Hard", "needs_bhop": false, "fell": 25, "reachable": 21, "unseen": 5}
+{"jump": "5>5-7", "difficulty": "Easy-Medium", "needs_bhop": false, "fell": 22, "reachable": 30, "unseen": 6, "landed": 2}
+{"encyclopedia": {"landed": 278, "reachable": 1052}}
