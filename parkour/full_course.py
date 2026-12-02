@@ -18,11 +18,11 @@ from typing import IO, Literal
 
 from scripts.smoke import array_items, decode_frame
 
+from .courses import DATA, load_platforms
 from .q_learning import ACTIONS, Action
 from .rewards import Frame, Platform, is_landing
 from .train import ROOT, request
 
-DATA = Path(__file__).parent / "maps"
 CourseAction = Action | Literal["left", "right", "run_left"]
 COURSE_ACTIONS: tuple[CourseAction, ...] = (*ACTIONS, "left", "right", "run_left")
 
@@ -46,25 +46,6 @@ def matching_frame(actual: Frame, expected: Frame) -> bool:
         and math.dist(actual["position"], expected["position"]) < 0.08
         and math.dist(actual["velocity"], expected["velocity"]) < 0.03
     )
-
-
-def load_platforms(path: Path) -> list[Platform]:
-    platforms: list[Platform] = []
-    with path.open(newline="", encoding="utf8") as source:
-        for row in csv.DictReader(source):
-            if int(row["platform"]) != len(platforms):
-                raise ValueError("Platforms must be numbered in landing order")
-            platforms.append(
-                Platform(
-                    *(
-                        float(row[key])
-                        for key in ("min_x", "max_x", "min_z", "max_z", "top_y")
-                    )
-                )
-            )
-    if len(platforms) < 2:
-        raise ValueError("A course needs a starting platform and a landing")
-    return platforms
 
 
 def fit_policy(path: Path, jumps: int) -> dict[tuple[int, int], Decision]:
