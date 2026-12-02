@@ -76,9 +76,27 @@ With seed 17 in the offline simulator, it learned 28/28 jumps on Map 1, 23/24 on
 uv run --locked python -m parkour.chain --map 1
 ```
 
-This will load every `checkpoints/map-M-jump-N.json` and runs the course from the beginning. Afterit lands it switches to the next jump's table without resetting, retaining position adn speed. A failed or missing jump resets onto the following take off platform, so one run reports every jump, the longest unbroken chain, and the number of resets occurred.
+This loads every `checkpoints/map-M-jump-N.json` and runs the course from the beginning. After it lands it switches to the next jump's table without resetting, retaining position and speed. A failed or missing jump resets onto the following take off platform, so one run reports every jump, the longest unbroken chain, and the number of resets.
 
 With the seed 17 tables in the offline simulator, it landed 15/28 on Map 1, 13/24 on Map 2, and 14/28 on Map 3, with a longest chain of 2, 3, and 1 jumps. The jump after a landing usually fails. The bot lands near the edge of the platform while still moving, and the next table only trained from a standing start in the middle, so it has no values for that state.
+
+### Train jumps from mixed starts
+
+```sh
+uv run --locked python -m parkour.momentum --map 1
+uv run --locked python -m parkour.chain --map 1 --tables mixed
+```
+
+This trains jumps in order in the offline simulator. After jump N−1 is learned, the bot replays it and records where it lands and how fast it moves. Episodes for jump N alternate between that moving arrival and a standing start in the middle of the previous platform, and the greedy check must land from both. Only the offline simulator can reset to a speed; the live bot rejects it. Jump 1 reuses the standalone table.
+
+Seed 17, offline, totals over all 80 jumps on Maps 1–3:
+
+| Tables | Jumps learned | Chained run landings | Longest chain (Maps 1/2/3) |
+| --- | --- | --- | --- |
+| standalone | 76 | 42 | 2 / 3 / 1 |
+| mixed | 64 | 52 | 5 / 4 / 3 |
+
+Mixed tables chain better because they practice both states the runner produces: a moving landing and the standing reset after a failure. They learn fewer jumps in isolation, since each must pass from both starts. Some learned jumps still fail in the chained run when the previous jump started from a reset, because it then lands with a different speed than the one the next table trained on.
 
 ## Run a full course headless
 

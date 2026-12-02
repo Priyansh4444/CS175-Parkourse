@@ -8,7 +8,7 @@ on the offline simulator, which uses the same physics as the live bot. Pass
 import argparse
 import json
 import subprocess
-from collections.abc import Generator
+from collections.abc import Callable, Generator
 from contextlib import contextmanager, suppress
 from pathlib import Path
 from random import Random
@@ -29,7 +29,7 @@ from .q_learning import (
     replay,
     update,
 )
-from .rewards import MAX_STEPS, Outcome, outcome
+from .rewards import MAX_STEPS, Frame, Outcome, outcome
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -43,6 +43,22 @@ REPLAYS = 2
 """Backward replays of each landing episode."""
 CHECKS = 3
 """Greedy attempts that must all land before the table is saved."""
+
+
+LeadIn = Callable[[IO[str], IO[str]], Frame | None]
+"""Moves the bot to where an episode starts. None falls back to the course reset."""
+
+
+def reset_course(stdin: IO[str], stdout: IO[str], course: Course) -> Frame:
+    """Reset onto the course start, with its starting speed when it has one."""
+    message: dict[str, object] = {
+        "op": "reset",
+        "start": course.start,
+        "yaw": course.yaw,
+    }
+    if course.velocity is not None:
+        message["velocity"] = course.velocity
+    return decode_frame(request(stdin, stdout, message))
 
 
 class Options(argparse.Namespace):
@@ -78,6 +94,7 @@ def train_episode(
     rng: Random,
     *,
     learn: bool = True,
+    lead_in: LeadIn | None = None,
 ) -> tuple[Outcome, list[Transition]]:
     """Run one episode and return its outcome and transitions.
 
@@ -85,11 +102,9 @@ def train_episode(
     sampled frames. If the first frame ends the attempt, the second is ignored.
     With learn=False the table is only read, which is how checks evaluate it.
     """
-    previous = decode_frame(
-        request(
-            stdin, stdout, {"op": "reset", "start": course.start, "yaw": course.yaw}
-        )
-    )
+    previous = lead_in(stdin, stdout) if lead_in else None
+    if previous is None:
+        previous = reset_course(stdin, stdout, course)
     trace: list[Transition] = []
     held, remaining = Action.IDLE, 0
     for steps in range(1, MAX_STEPS + 1):
@@ -160,14 +175,28 @@ def open_bot(map_number: str, live: bool) -> Generator[tuple[IO[str], IO[str]]]:
 
 
 def greedy_landings(
-    stdin: IO[str], stdout: IO[str], course: Course, table: QTable, attempts: int
+    stdin: IO[str],
+    stdout: IO[str],
+    course: Course,
+    table: QTable,
+    attempts: int,
+    lead_in: LeadIn | None = None,
 ) -> int:
     """Count landings with exploration and learning off.
 
     The seed only breaks ties between equally valued actions.
     """
     return sum(
-        train_episode(stdin, stdout, course, table, 0, Random(500 + i), learn=False)[0]
+        train_episode(
+            stdin,
+            stdout,
+            course,
+            table,
+            0,
+            Random(500 + i),
+            learn=False,
+            lead_in=lead_in,
+        )[0]
         is Outcome.LANDED
         for i in range(attempts)
     )
@@ -233,6 +262,7 @@ def train_map(
     live: bool,
     table: QTable,
     course: Course | None = None,
+    lead_in: LeadIn | None = None,
 ) -> int | None:
     """Update the caller's table until this map passes its greedy check.
 
@@ -245,7 +275,9 @@ def train_map(
         for episode in range(1, episodes + 1):
             progress = (episode - 1) / max(1, episodes - 1)
             epsilon = EPSILON_START - (EPSILON_START - EPSILON_END) * progress
-            result, trace = train_episode(stdin, stdout, course, table, epsilon, rng)
+            result, trace = train_episode(
+                stdin, stdout, course, table, epsilon, rng, lead_in=lead_in
+            )
             landings += result is Outcome.LANDED
             if episode % 250 == 0 or result is Outcome.LANDED:
                 print(
@@ -266,7 +298,7 @@ def train_map(
 
             for _ in range(REPLAYS):
                 replay(table, trace, course.target, alpha=ALPHA, gamma=GAMMA)
-            checked = greedy_landings(stdin, stdout, course, table, CHECKS)
+            checked = greedy_landings(stdin, stdout, course, table, CHECKS, lead_in)
             print(
                 json.dumps({"map": map_number, "greedy_check": f"{checked}/{CHECKS}"}),
                 flush=True,

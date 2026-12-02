@@ -16,6 +16,8 @@ class Course:
     start: tuple[float, float, float]
     yaw: float
     target: Platform
+    velocity: tuple[float, float, float] | None = None
+    """Starting speed for the offline simulator. None starts standing still."""
 
 
 COURSES: dict[str, Course] = {

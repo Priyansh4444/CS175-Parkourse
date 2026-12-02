@@ -19,35 +19,42 @@ from scripts.smoke import array_items, decode_frame
 from .courses import COURSES, Course, course_for_jump, jump_count
 from .q_learning import QTable, choose_action, encode
 from .rewards import MAX_STEPS, Frame, Outcome, outcome
-from .train import ROOT, load, open_bot, request
+from .train import ROOT, load, open_bot, request, reset_course
+
+TABLE_SETS = ("standalone", "mixed")
+"""standalone tables train from a standing start; mixed tables also from moving starts."""
 
 
 class Options(argparse.Namespace):
     map: str
     seed: int
     live: bool
+    tables: str
 
 
-def jump_path(map_number: str, jump: int) -> Path:
-    return ROOT / "checkpoints" / f"map-{map_number}-jump-{jump}.json"
+def jump_path(map_number: str, jump: int, tables: str = "standalone") -> Path:
+    suffix = "" if tables == "standalone" else f"-{tables}"
+    return ROOT / "checkpoints" / f"map-{map_number}-jump-{jump}{suffix}.json"
 
 
-def load_tables(map_number: str) -> dict[int, QTable]:
-    """Load every saved jump table for a map. Missing jumps are left out."""
-    tables: dict[int, QTable] = {}
+def load_tables(map_number: str, tables: str = "standalone") -> dict[int, QTable]:
+    """Load every saved jump table in a set. Missing jumps are left out.
+
+    The mixed set reuses the standalone table for jump 1, which always
+    starts from the course reset.
+    """
+    loaded: dict[int, QTable] = {}
     for jump in range(1, jump_count(map_number) + 1):
-        path = jump_path(map_number, jump)
+        path = jump_path(map_number, jump, tables)
+        if not path.exists() and jump == 1:
+            path = jump_path(map_number, jump)
         if path.exists():
-            tables[jump] = load(path, jump)[1]
-    return tables
+            loaded[jump] = load(path, jump)[1]
+    return loaded
 
 
 def reset(stdin: IO[str], stdout: IO[str], course: Course) -> Frame:
-    return decode_frame(
-        request(
-            stdin, stdout, {"op": "reset", "start": course.start, "yaw": course.yaw}
-        )
-    )
+    return reset_course(stdin, stdout, course)
 
 
 def run_jump(
@@ -135,9 +142,15 @@ def main() -> None:
     parser.add_argument(
         "--live", action="store_true", help="run on the running Minecraft server"
     )
+    parser.add_argument(
+        "--tables",
+        choices=TABLE_SETS,
+        default="standalone",
+        help="which set of jump tables to chain",
+    )
     options = parser.parse_args(namespace=Options())
     try:
-        tables = load_tables(options.map)
+        tables = load_tables(options.map, options.tables)
         if not tables:
             parser.error(
                 f"no jump tables for map {options.map}; "

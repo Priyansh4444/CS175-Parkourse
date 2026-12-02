@@ -64,3 +64,41 @@ test("validates requests and keeps serving in order after errors", async () => {
     { result: [reset, airborne] },
   ]);
 });
+
+test("passes an optional starting speed to reset", async () => {
+  const moving: Frame = {
+    position: [1, 2, 3],
+    velocity: [0, -0.08, 0.2],
+    on_ground: true,
+  };
+  const input = Readable.from([
+    '{"op":"reset","start":[1,2,3],"yaw":0,"velocity":[0,-0.08,0.2]}\n',
+    '{"op":"reset","start":[1,2,3],"yaw":0,"velocity":[0,"x",0]}\n',
+  ]);
+  const replies: unknown[] = [];
+  const output = new Writable({
+    write(chunk: Buffer, _encoding, done) {
+      replies.push(JSON.parse(chunk.toString()));
+      done();
+    },
+  });
+
+  await serve(
+    {
+      async reset(start, _yaw, velocity) {
+        assert.deepEqual(velocity, [0, -0.08, 0.2]);
+        return { ...moving, position: start };
+      },
+      async step() {
+        throw new Error("no steps in this test");
+      },
+    },
+    input,
+    output,
+  );
+
+  assert.deepEqual(replies, [
+    { result: moving },
+    { error: "reset velocity must be a finite [x, y, z]" },
+  ]);
+});

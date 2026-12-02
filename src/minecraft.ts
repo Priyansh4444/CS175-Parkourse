@@ -91,7 +91,10 @@ try {
   let lastReset = corrections;
 
   await serve({
-    async reset([x, y, z], yaw) {
+    async reset([x, y, z], yaw, velocity) {
+      if (velocity !== undefined) {
+        throw new Error("The live server cannot reset to a starting speed");
+      }
       const before = corrections;
       let stillTicks = 0;
       const settled = runPhysics(() => {
