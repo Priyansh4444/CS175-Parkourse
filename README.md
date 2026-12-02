@@ -67,6 +67,19 @@ uv run --locked python -m parkour.evaluate --map 3 --offset-x 0.2 --offset-z -0.
 
 Add `--live` with that map's server running to execute the same evaluation in Minecraft. Offsets are limited to ±0.2 blocks on each horizontal axis. Assisted mode checks the frozen table in the simulator first. If it predicts a miss, it finds a verified movement sequence before the live attempt. Each live jump still has one initial reset. The logs label `learned` and `planned` attempts separately.
 
+### Choose one routine at a grounded start
+
+```sh
+uv run --locked python -m parkour.train_routines
+uv run --locked python -m parkour.evaluate_routines
+```
+
+This is a second learned policy, separate from the Q-table above and from assisted recovery. Each routine backs up, runs, jumps, runs in the air, and then idles. The policy picks one routine after reset and plays it open-loop, so it is never queried in midair. Each routine is treated as a single terminal action, which makes this a contextual bandit. The routine's measured return in the simulator is its Q value.
+
+Training plays all 600 routines in the offline simulator. It starts from 100 grounded launches per map, shifted from the course start on a 0.05-block grid at ±0.025 to ±0.225 blocks. The grid never includes the original start or any point on the 0.1-block evaluation grid. Maps 1, 2, and 3 share one table in `checkpoints/routines.json`, keyed by yaw, target rise, and target size. A new start averages each routine's return over the 4 nearest training rows with the same key, then takes the best routine. No planner runs during evaluation.
+
+Evaluation covers three sets of starts. `original` is the course start, `grid` is a fixed 5×5 grid of offsets at ±0.2, ±0.1, and 0 blocks, and `random` draws `--count` fresh offsets within ±0.2 blocks from `Random(90731 + map number)`. Pass `--map N --suite grid` to run one set, and add `--live` with that map's server running. Every attempt is logged with `"controller": "learned_routine"`. There is no fallback, so a miss is reported as a miss.
+
 ## Run a full course headless
 
 Use the original course folders from `maps.zip`. This command starts and stops its own server on a temporary copy of the map. It disables fall damage on that copy to match the demonstration.
@@ -102,6 +115,7 @@ The first command runs lint, type checks, and the bot protocol test. The second 
 - `parkour/rewards.py` scores each action and decides when an attempt ends.
 - `parkour/q_learning.py` bins observations and updates the Q-table.
 - `parkour/train.py` drives the Minecraft bot and runs the training loop.
+- `parkour/routines.py` scores whole routines and picks one per grounded start.
 - `parkour/routing.py` is the TODO for choosing the next platform (try a DQN).
 
 ## Scripts
@@ -111,6 +125,8 @@ The first command runs lint, type checks, and the bot protocol test. The second 
 | `scripts/headless` | Starts the local server and optionally copies in a map |
 | `scripts/headful` | Opens a Prism client on that server |
 | `node src/minecraft.ts` | Reads reset and movement requests and returns raw player state |
+| `python -m parkour.train_routines` | Fits the grounded routine table offline |
+| `python -m parkour.evaluate_routines` | Runs that table with one routine per attempt |
 | `python -m parkour.full_course` | Fits a demonstration policy and runs the course headless |
 | `scripts/smoke.py` | Checks the world copy, jump, and reset in a disposable server |
 | `npm run check` | Runs lint, strict type checks, and the protocol test |

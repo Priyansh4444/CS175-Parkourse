@@ -9,7 +9,7 @@ from scripts.smoke import array_items, decode_frame
 
 from .courses import Course
 from .q_learning import Action
-from .rewards import MAX_STEPS, Outcome, outcome
+from .rewards import MAX_STEPS, Outcome, Platform, outcome
 from .train import ROOT, request
 
 
@@ -33,6 +33,13 @@ def run_plan(
     stdin: IO[str], stdout: IO[str], course: Course, plan: list[tuple[Action, int]]
 ) -> tuple[Outcome, int]:
     request(stdin, stdout, {"op": "reset", "start": course.start, "yaw": course.yaw})
+    return execute_plan(stdin, stdout, course.target, plan)
+
+
+def execute_plan(
+    stdin: IO[str], stdout: IO[str], target: Platform, plan: list[tuple[Action, int]]
+) -> tuple[Outcome, int]:
+    """Send a fixed movement sequence from the current pose without replanning."""
     decisions = 0
     for action, ticks in plan:
         while ticks:
@@ -42,7 +49,7 @@ def run_plan(
             )
             decisions += 1
             for frame in frames:
-                result = outcome(decode_frame(frame), course.target, 0)
+                result = outcome(decode_frame(frame), target, 0)
                 if result is not Outcome.RUNNING:
                     return result, decisions
             if decisions == MAX_STEPS:
