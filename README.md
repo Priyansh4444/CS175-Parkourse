@@ -40,30 +40,24 @@ Each action returns two client physics frames by default with position in blocks
 
 The headless server runs without a game window and plays on a copy of the map. Set `JAVA` to your Java 25 binary if needed. Set `PARKOURSE_RUN_DIR` to an unused folder for a fresh copy. Set `PARKOURSE_PORT` in each terminal to change the default port. Type `stop` in the server console before switching maps.
 
-## Train on a course map
-
-Training uses tabular Q-learning from an empty table, with no demonstrations. It learns each map's first jump from the course start. By default it trains offline. `src/offline.ts` runs the same physics engine Mineflayer uses on the live bot, with blocks taken from `parkour/maps/mapN-platforms.csv`, so no server is needed.
+## Train and evaluate Maps 1–3
 
 ```sh
-uv run --locked python -m parkour.train --map 1
-uv run --locked python -m parkour.evaluate checkpoints/map-1.json
+uv run --locked python -m parkour.train
+uv run --locked python -m parkour.evaluate
 ```
 
-Use `--map 2` or `--map 3` for the other courses. Training stops when three greedy attempts in a row land, then saves the table to `checkpoints/map-N.json`. With the default seed it stops after 15 episodes on Map 1, 574 on Map 2, and 3,358 on Map 3. The default cap is 10,000 episodes. Change the seed with `--seed`.
+Training updates one Q-table across the first jumps of Maps 1, 2, and 3 in the offline Minecraft simulator. Once all three pass greedy checks with the final table, it saves `checkpoints/shared.json`. Evaluation loads it once and runs 40 attempts per map with exploration and learning disabled.
 
-To check a saved table in Minecraft, start the server with that map's world as shown above, wait for `Done`, then add `--live`.
+To check the same checkpoint on a running Minecraft server, load that map's world as shown above and specify its number.
 
 ```sh
-uv run --locked python -m parkour.evaluate checkpoints/map-1.json --live
+uv run --locked python -m parkour.evaluate --map 1 --live
 ```
 
-`parkour.train --live` trains on the running server instead. With the default seed, live training took 32 seconds on Map 1 and 9 minutes on Map 2, and saved the same tables as offline training. Map 3 needs thousands of episodes, so train it offline.
+The default seed (17) took 3,947 training episodes. Exploration holds actions for several steps to build speed, and training replays successful jumps backward to propagate the landing reward.
 
-What makes these jumps learnable:
-
-- Exploratory actions repeat for 1 to 4 steps, so random runs build sprint speed.
-- When an episode lands, its updates are replayed backward twice, so the landing reward reaches the run-up quickly.
-- Positions are binned to a quarter block and velocities to 0.05 blocks per tick. Half-block bins put Map 3's back-up and run-up in the same state.
+Pass `--map N` to train a separate single-map checkpoint when debugging. Add `--live` to train that map on a running server. Existing single-map checkpoints still work when supplied as the evaluator's positional argument.
 
 ## Run a full course headless
 

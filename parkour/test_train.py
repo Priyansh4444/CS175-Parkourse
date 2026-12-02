@@ -4,7 +4,9 @@ from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
+from . import evaluate
 from .courses import COURSES
 from .q_learning import Action, QTable, encode
 from .rewards import Frame, Outcome
@@ -55,3 +57,19 @@ class TrainTest(TestCase):
             path = Path(folder) / "map-1.json"
             save(table, path, "1", episodes=12, seed=17)
             self.assertEqual(load(path), ("1", table))
+
+    def test_evaluate_reuses_one_shared_checkpoint(self) -> None:
+        table: QTable = {(encode(START, COURSE.target), Action.RUN): -3.5}
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "shared.json"
+            save(table, path, "all", episodes=12, seed=17)
+            self.assertEqual(load(path), ("all", table))
+            with (
+                patch("sys.argv", ["evaluate", str(path)]),
+                patch.object(evaluate, "evaluate_map") as evaluate_map,
+            ):
+                evaluate.main()
+            calls = [call.args for call in evaluate_map.call_args_list]
+            self.assertEqual([number for number, _, _ in calls], list(COURSES))
+            self.assertEqual(calls[0][1], table)
+            self.assertTrue(all(row[1] is calls[0][1] for row in calls))
