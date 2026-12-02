@@ -50,6 +50,17 @@ uv run --locked python -m parkour.train --map 1 --episodes 40
 
 Use `--map 2` with `map 2` or `--map 3` with `MAP 3`. Each attempt resets to the course start and trains toward its first landing platform. The command prints each attempt's result. The Q-table stays in memory for the run. Saving it and evaluating on held-out jumps are tracked in [#9](https://github.com/Priyansh4444/CS175-Parkourse/issues/9).
 
+## Train one shared jump policy
+
+```sh
+node sim/shared-jumps.ts train /tmp/shared-q.json
+node sim/shared-jumps.ts evaluate /tmp/shared-q.json > /tmp/shared-jumps-results.json
+```
+
+The trainer uses the offline Minecraft physics engine to try jump routines from a grid of starting positions. Each routine varies the backup, run-up, and airborne sprint durations. The policy aims at the landing and averages nearby Q-values using target distance, rise, and the space available on the takeoff block. One saved table serves every jump.
+
+The evaluator loads that table unchanged and gives it one attempt per start on six unseen single-block geometries, including their rotations. It excludes rotations and reflections of those geometries from training. It compares against a random routine and the best fixed routine from training on the same starts. This benchmark covers stationary starts on flat and one-block-up jumps with clear paths.
+
 ## Run a full course headless
 
 Use the original course folders from `maps.zip`. This command starts and stops its own server on a temporary copy of the map. It disables fall damage on that copy to match the demonstration.

@@ -13,7 +13,7 @@
     "check:ts": "tsc --noEmit",
     "check:python": "pyright",
     "lint": "biome check --error-on-warnings src && uv run --locked ruff check && uv run --locked ruff format --check",
-    "test": "node --test src/controls.test.ts"
+    "test": "node --test src/controls.test.ts sim/shared-q.test.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
