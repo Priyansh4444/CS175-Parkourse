@@ -40,6 +40,15 @@ Each action returns two client physics frames by default with position in blocks
 
 The headless server runs without a game window and plays on a copy of the map. Set `JAVA` to your Java 25 binary if needed. Set `PARKOURSE_RUN_DIR` to an unused folder for a fresh copy. Set `PARKOURSE_PORT` in each terminal to change the default port. Type `stop` in the server console before switching maps.
 
+## Train a shared jump policy
+
+```sh
+node src/jumps.ts train shared-q.json
+node src/jumps.ts evaluate shared-q.json
+```
+
+One table scores backup, run-up, and airborne sprint durations from relative jump geometry. The evaluator loads it once, then tries six unseen jump shapes without updating it. This covers single-block jumps from rest, including flat and one-block rises.
+
 ## Train on a course map
 
 Training uses tabular Q-learning from an empty table, with no demonstrations. It learns each map's first jump from the course start. By default it trains offline. `src/offline.ts` runs the same physics engine Mineflayer uses on the live bot, with blocks taken from `parkour/maps/mapN-platforms.csv`, so no server is needed.
