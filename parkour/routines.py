@@ -94,9 +94,13 @@ class Simulator:
         return request(self.stdin, self.stdout, query)
 
     def play(self, layout: Layout, pose: Vec, routine: Routine) -> tuple[str, int]:
-        result = object_fields(
-            self._ask(layout, pose, {"op": "play", "steps": routine.steps()})
-        )
+        return self.play_steps(layout, pose, routine.steps())
+
+    def play_steps(
+        self, layout: Layout, pose: Vec, steps: list[tuple[str, int]]
+    ) -> tuple[str, int]:
+        """Play any fixed list of (button, ticks), facing the target."""
+        result = object_fields(self._ask(layout, pose, {"op": "play", "steps": steps}))
         ending, ticks = result["ending"], result["ticks"]
         if not isinstance(ending, str) or not isinstance(ticks, int):
             raise ValueError(f"Bad routine result {result!r}")

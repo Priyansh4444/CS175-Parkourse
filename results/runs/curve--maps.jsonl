@@ -1,0 +1,6 @@
+{"episodes": 1000, "rows": 127, "cases": 300, "abstained": 1, "landed": 139, "fell": 160}
+{"episodes": 3000, "rows": 131, "cases": 300, "landed": 197, "fell": 103}
+{"episodes": 10000, "rows": 131, "cases": 300, "landed": 259, "fell": 41}
+{"episodes": 30000, "rows": 131, "cases": 300, "landed": 299, "fell": 1}
+{"episodes": 100000, "rows": 131, "cases": 300, "landed": 300}
+{"episodes": 300000, "rows": 131, "cases": 300, "landed": 300}

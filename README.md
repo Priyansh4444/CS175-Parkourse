@@ -18,6 +18,9 @@ The bot makes one decision per jump, while it is still on the ground. It picks a
 | Per-step Q-table (baseline), trained from each map's nominal start | same maps, new starts | 12/100 | 4/100 | 1/100 |
 | Grounded Q-table, trained on generated jumps | held out | 93/100 | 10/100 | 2/100 |
 | Trajectory table, trained on a lone block | held out | 100/100 | 98/100 | 99/100 |
+| Hand-coded: one fixed routine per map, picked on training starts | same maps, new starts | 100/100 | 52/100 | 21/100 |
+| Random buttons, a new one every 0.1 s (no learning) | no training | 7/100 | 0/100 | 0/100 |
+| Fixed-key script: run and jump whenever grounded (no learning) | no training | 0/100 | 0/100 | 0/100 |
 | Ceiling: any routine lands | | 100/100 | 100/100 | 100/100 |
 
 **Live Minecraft, first jump of each map (50 starts each)**
@@ -33,6 +36,8 @@ The bot makes one decision per jump, while it is still on the ground. It picks a
 | --- | --- | ---: | ---: | ---: | ---: |
 | Grounded Q-table, trained on generated jumps | held out | 269/1052 (25.6%) | 269/1950 (13.8%) | 880 | 269/1070 (25.1%) |
 | Trajectory table, trained on a lone block | held out | 1004/1052 (95.4%) | 1004/1950 (51.5%) | 458 | 1004/1492 (67.3%) |
+| Random buttons, a new one every 0.1 s (no learning) | no training | 3/1052 (0.3%) | 3/1950 (0.2%) | 0 | 3/1950 (0.2%) |
+| Fixed-key script: run and jump whenever grounded (no learning) | no training | 0/1052 (0.0%) | 0/1950 (0.0%) | 0 | 0/1950 (0.0%) |
 
 <!-- summary:end -->
 

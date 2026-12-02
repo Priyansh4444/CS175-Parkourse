@@ -13,6 +13,9 @@
 | Per-step Q-table (baseline), trained from each map's nominal start | same maps, new starts | 12/100 | 4/100 | 1/100 |
 | Grounded Q-table, trained on generated jumps | held out | 93/100 | 10/100 | 2/100 |
 | Trajectory table, trained on a lone block | held out | 100/100 | 98/100 | 99/100 |
+| Hand-coded: one fixed routine per map, picked on training starts | same maps, new starts | 100/100 | 52/100 | 21/100 |
+| Random buttons, a new one every 0.1 s (no learning) | no training | 7/100 | 0/100 | 0/100 |
+| Fixed-key script: run and jump whenever grounded (no learning) | no training | 0/100 | 0/100 | 0/100 |
 | Ceiling: any routine lands | | 100/100 | 100/100 | 100/100 |
 
 **Live Minecraft, first jump of each map (50 starts each)**
@@ -22,22 +25,35 @@
 | Grounded Q-table, trained on the three maps | same maps, new starts | 50/50 | 50/50 | 50/50 |
 | Trajectory table, trained on a lone block | held out | 50/50 | 48/50 | 50/50 |
 
+**Grounded Q-table (maps): the same 300 test starts after more training**
+
+| Training jumps | Table rows | Landed |
+| ---: | ---: | ---: |
+| 1,000 | 127 | 139/300 (46.3%) |
+| 3,000 | 131 | 197/300 (65.7%) |
+| 10,000 | 131 | 259/300 (86.3%) |
+| 30,000 | 131 | 299/300 (99.7%) |
+| 100,000 | 131 | 300/300 (100.0%) |
+| 300,000 | 131 | 300/300 (100.0%) |
+
 **Simulator, the 65 encyclopedia block jumps, 30 starts each (1950 starts, 1052 reachable)**
 
 | Learner | Test is | Landed / reachable | Landed / all starts | Abstained | Landed when it chose a routine |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Grounded Q-table, trained on generated jumps | held out | 269/1052 (25.6%) | 269/1950 (13.8%) | 880 | 269/1070 (25.1%) |
 | Trajectory table, trained on a lone block | held out | 1004/1052 (95.4%) | 1004/1950 (51.5%) | 458 | 1004/1492 (67.3%) |
+| Random buttons, a new one every 0.1 s (no learning) | no training | 3/1052 (0.3%) | 3/1950 (0.2%) | 0 | 3/1950 (0.2%) |
+| Fixed-key script: run and jump whenever grounded (no learning) | no training | 0/1052 (0.0%) | 0/1950 (0.0%) | 0 | 0/1950 (0.0%) |
 
-| Difficulty (sheet) | Grounded Q-table, trained on generated jumps | Trajectory table, trained on a lone block |
-| --- | ---: | ---: |
-| Easy | 220/424 | 414/424 |
-| Easy-Medium | 36/210 | 201/210 |
-| Medium | 12/195 | 186/195 |
-| Medium-Hard | 1/52 | 48/52 |
-| Hard | 0/147 | 134/147 |
-| Very Hard | 0/17 | 15/17 |
-| Insane | 0/7 | 6/7 |
+| Difficulty (sheet) | Grounded Q-table, trained on generated jumps | Trajectory table, trained on a lone block | Random buttons, a new one every 0.1 s (no learning) | Fixed-key script: run and jump whenever grounded (no learning) |
+| --- | ---: | ---: | ---: | ---: |
+| Easy | 220/424 | 414/424 | 2/424 | 0/424 |
+| Easy-Medium | 36/210 | 201/210 | 1/210 | 0/210 |
+| Medium | 12/195 | 186/195 | 0/195 | 0/195 |
+| Medium-Hard | 1/52 | 48/52 | 0/52 | 0/52 |
+| Hard | 0/147 | 134/147 | 0/147 | 0/147 |
+| Very Hard | 0/17 | 15/17 | 0/17 | 0/17 |
+| Insane | 0/7 | 6/7 | 0/7 | 0/7 |
 
 **Decision time on Intel(R) Core(TM) Ultra 7 255H** (median and 95th percentile)
 

@@ -17,6 +17,7 @@ import json
 import os
 import subprocess
 import sys
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import ExitStack
 from dataclasses import replace
@@ -27,7 +28,14 @@ from . import grounded, trajectory
 from .courses import COURSES
 from .layouts import course_layout
 from .routines import ROUTINES, Chooser, play_live, simulator
-from .splits import SUITES, Case, live_cases
+from .splits import (
+    SUITES,
+    TRAIN_SEED,
+    Case,
+    live_cases,
+    training_layouts,
+    training_start,
+)
 from .train import ROOT, load, open_bot, request, train_episode
 
 RUNS = ROOT / "results" / "runs"
@@ -37,6 +45,9 @@ LEARNERS = {
     "grounded-grid": "Grounded Q-table, trained on generated jumps",
     "trajectory": "Trajectory table, trained on a lone block",
     "per-step": "Per-step Q-table (baseline), trained from each map's nominal start",
+    "random-buttons": "Random buttons, a new one every 0.1 s (no learning)",
+    "fixed-script": "Fixed-key script: run and jump whenever grounded (no learning)",
+    "one-routine": "Hand-coded: one fixed routine per map, picked on training starts",
 }
 
 # (learner, suite) -> how the test relates to training. This is the only list
@@ -48,7 +59,16 @@ OFFLINE = {
     ("trajectory", "maps"): "held out",
     ("grounded-grid", "encyclopedia"): "held out",
     ("trajectory", "encyclopedia"): "held out",
+    ("one-routine", "maps"): "same maps, new starts",
+    ("random-buttons", "maps"): "no training",
+    ("fixed-script", "maps"): "no training",
+    ("random-buttons", "encyclopedia"): "no training",
+    ("fixed-script", "encyclopedia"): "no training",
 }
+BUTTONS = ("idle", "walk", "run", "walk_jump", "run_jump", "back", "sneak")
+"""The seven button choices from the original plan, each held for 2 ticks."""
+CURVE = (1000, 3000, 10000, 30000, 100000, 300000)
+"""Training jumps at which the maps Q-table is scored, to show it learns."""
 LIVE = {
     ("grounded-maps", "live"): "same maps, new starts",
     ("trajectory", "live"): "held out",
@@ -102,6 +122,56 @@ def row(learner: str, case: Case, outcome: str) -> dict[str, object]:
     }
 
 
+def score_baseline(name: str, cases: list[Case]) -> list[dict[str, object]]:
+    """The original plan's two comparisons. Both face the target, like the learners."""
+    rows: list[dict[str, object]] = []
+    with simulator() as sim:
+        for i, case in enumerate(cases):
+            if name == "fixed-script":
+                steps = [("run_jump", 100)]
+            else:
+                rng = Random(i)
+                steps = [(rng.choice(BUTTONS), 2) for _ in range(50)]
+            outcome, _ = sim.play_steps(case.layout, case.pose, steps)
+            rows.append(row(name, case, outcome))
+    return rows
+
+
+def score_one_routine(cases: list[Case]) -> list[dict[str, object]]:
+    """A hand-coded controller: per map, the single routine that lands most often
+    from 30 training starts, then played from every test start."""
+    rows: list[dict[str, object]] = []
+    with simulator() as sim:
+        for layout in training_layouts("maps"):
+            rng = Random(TRAIN_SEED)
+            starts = [training_start("maps", layout, rng) for _ in range(30)]
+            wins = [
+                sum(sim.play(layout, p, r)[0] == "landed" for p in starts)
+                for r in ROUTINES
+            ]
+            best = ROUTINES[wins.index(max(wins))]
+            for case in (c for c in cases if c.layout.name == layout.name):
+                rows.append(
+                    row("one-routine", case, sim.play(layout, case.pose, best)[0])
+                )
+    return rows
+
+
+def curve_point(episodes: int) -> dict[str, object]:
+    """Train the maps Q-table for this many jumps, then score it on the map tests."""
+    cases = SUITES["maps"]()
+    with simulator() as sim:
+        table = grounded.train(sim, "maps", episodes, TRAIN_SEED)
+        policy = grounded.greedy_policy(table)
+        outcomes = Counter(
+            "abstained"
+            if (index := grounded.chooser(policy, c.layout)(c.pose)) is None
+            else sim.play(c.layout, c.pose, ROUTINES[index])[0]
+            for c in cases
+        )
+    return {"episodes": episodes, "rows": len(table), "cases": len(cases), **outcomes}
+
+
 def score_per_step(cases: list[Case]) -> list[dict[str, object]]:
     """The baseline decides every two ticks, so it drives the offline bot itself."""
     _, table = load(ROOT / "checkpoints" / "shared.json")
@@ -133,11 +203,14 @@ def ceiling_chunk(cases: list[Case]) -> list[dict[str, object]]:
 def run_offline(pair: tuple[str, str]) -> str:
     learner, suite = pair
     cases = SUITES[suite]()
-    rows = (
-        score_per_step(cases)
-        if learner == "per-step"
-        else score_routines(learner, cases)
-    )
+    if learner == "per-step":
+        rows = score_per_step(cases)
+    elif learner == "one-routine":
+        rows = score_one_routine(cases)
+    elif learner in ("random-buttons", "fixed-script"):
+        rows = score_baseline(learner, cases)
+    else:
+        rows = score_routines(learner, cases)
     write(run_path(learner, suite), rows)
     return f"{learner} on {suite}: {len(rows)} cases"
 
@@ -200,6 +273,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("train")
+    commands.add_parser(
+        "curve", help="score the maps Q-table at several training sizes"
+    )
     offline = commands.add_parser("offline")
     offline.add_argument("--workers", type=int, default=os.cpu_count() or 4)
     live = commands.add_parser("live")
@@ -209,6 +285,11 @@ def main() -> None:
 
     if options.command == "train":
         train_all()
+        return
+    if options.command == "curve":
+        with ProcessPoolExecutor(len(CURVE)) as pool:
+            points = list(pool.map(curve_point, CURVE))
+        write(RUNS / "curve--maps.jsonl", points)
         return
     if options.command == "offline":
         with ProcessPoolExecutor(len(OFFLINE)) as pool:

@@ -162,9 +162,32 @@ def tables() -> dict[str, str]:
         + "\n\n"
         + encyclopedia_table.split("\n\n| Difficulty")[0],
         "results": "\n\n".join(
-            [maps_table, encyclopedia_table, speed_table(), pathfinder_table()]
+            [
+                maps_table,
+                curve_table(),
+                encyclopedia_table,
+                speed_table(),
+                pathfinder_table(),
+            ]
         ),
     }
+
+
+def curve_table() -> str:
+    """The maps Q-table scored after more and more training jumps."""
+    rows = read_rows(RUNS / "curve--maps.jsonl")
+    lines = [
+        "**Grounded Q-table (maps): the same 300 test starts after more training**",
+        "",
+        "| Training jumps | Table rows | Landed |",
+        "| ---: | ---: | ---: |",
+    ]
+    for r in rows:
+        n = int(str(r["cases"]))
+        lines.append(
+            f"| {int(str(r['episodes'])):,} | {r['rows']} | {pct(int(str(r.get('landed', 0))), n)} |"
+        )
+    return "\n".join(lines)
 
 
 def speed_table() -> str:
