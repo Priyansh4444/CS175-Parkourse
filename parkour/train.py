@@ -1,4 +1,4 @@
-"""Train a tabular Q-learning policy for a course map's first jump.
+"""Train one tabular Q-learning policy for the three course maps' first jumps.
 
 Training starts from an empty table with no demonstrations. By default it runs
 on the offline simulator, which uses the same physics as the live bot. Pass
@@ -210,10 +210,11 @@ def load(path: Path) -> tuple[str, QTable]:
     return saved["map"], table
 
 
-def train(map_number: str, episodes: int, seed: int, live: bool, out: Path) -> bool:
-    """Train until greedy checks land, then save. Return whether it saved."""
+def train_map(
+    map_number: str, episodes: int, seed: int, live: bool, table: QTable
+) -> int | None:
+    """Update the caller's table until this map passes its greedy check."""
     course = COURSES[map_number]
-    table: QTable = {}
     rng = Random(seed)
     landings = 0
     with open_bot(map_number, live) as (stdin, stdout):
@@ -226,6 +227,7 @@ def train(map_number: str, episodes: int, seed: int, live: bool, out: Path) -> b
                 print(
                     json.dumps(
                         {
+                            "map": map_number,
                             "episode": episode,
                             "outcome": result.value,
                             "landings": landings,
@@ -241,37 +243,63 @@ def train(map_number: str, episodes: int, seed: int, live: bool, out: Path) -> b
             for _ in range(REPLAYS):
                 replay(table, trace, course.target, alpha=ALPHA, gamma=GAMMA)
             checked = greedy_landings(stdin, stdout, course, table, CHECKS)
-            print(json.dumps({"greedy_check": f"{checked}/{CHECKS}"}), flush=True)
+            print(
+                json.dumps({"map": map_number, "greedy_check": f"{checked}/{CHECKS}"}),
+                flush=True,
+            )
             if checked == CHECKS:
-                save(table, out, map_number, episode, seed)
-                print(
-                    json.dumps(
-                        {"map": course.folder, "episodes": episode, "saved": str(out)}
-                    ),
-                    flush=True,
-                )
-                return True
-    print(json.dumps({"map": course.folder, "episodes": episodes, "saved": None}))
-    return False
+                return episode
+    return None
+
+
+def train(map_number: str, episodes: int, seed: int, live: bool, out: Path) -> bool:
+    maps = tuple(COURSES) if map_number == "all" else (map_number,)
+    table: QTable = {}
+    total = 0
+    for number in maps:
+        used = train_map(number, episodes, seed, live, table)
+        if used is None:
+            return False
+        total += used
+
+    # Later maps can overwrite entries earlier maps rely on. Check the final table.
+    if len(maps) > 1:
+        for number in maps:
+            with open_bot(number, live) as (stdin, stdout):
+                checked = greedy_landings(stdin, stdout, COURSES[number], table, CHECKS)
+            print(
+                json.dumps({"map": number, "final_greedy_check": f"{checked}/{CHECKS}"})
+            )
+            if checked != CHECKS:
+                return False
+
+    save(table, out, map_number, total, seed)
+    print(json.dumps({"maps": maps, "episodes": total, "saved": str(out)}))
+    return True
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--map", choices=tuple(COURSES), required=True)
+    parser.add_argument("--map", choices=("all", *COURSES), default="all")
     parser.add_argument(
-        "--episodes", type=int, default=10000, help="maximum training episodes"
+        "--episodes", type=int, default=10000, help="maximum training episodes per map"
     )
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument(
         "--live", action="store_true", help="train on the running Minecraft server"
     )
     parser.add_argument(
-        "--out", type=Path, help="checkpoint path (default checkpoints/map-N.json)"
+        "--out",
+        type=Path,
+        help="checkpoint path (default checkpoints/shared.json for all maps)",
     )
     options = parser.parse_args(namespace=Options())
     if options.episodes < 1:
         parser.error("--episodes must be positive")
-    out = options.out or ROOT / "checkpoints" / f"map-{options.map}.json"
+    if options.live and options.map == "all":
+        parser.error("--live requires --map 1, 2, or 3 for the running server")
+    name = "shared" if options.map == "all" else f"map-{options.map}"
+    out = options.out or ROOT / "checkpoints" / f"{name}.json"
 
     try:
         saved = train(options.map, options.episodes, options.seed, options.live, out)
