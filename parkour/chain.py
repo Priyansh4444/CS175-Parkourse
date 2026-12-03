@@ -1,11 +1,7 @@
-"""Run a whole course by chaining the learned jumps tables.
+"""Chain learned jumps, carrying the bot's position and speed between landings.
 
-After each landing, the bot retain its position and speed, while switching to the next
-jump's table without resetting, carrying momentum.
-Failing a jump or having no table will reset the bot onto the next take off platform
-and will continue so one run reports every jump.
-
-Must train the tables first with `python -m parkour.train --map N --jump all`.
+After a failed or missing jump, reset onto the next takeoff platform so the
+run reports every jump. Train tables first with `parkour.train --map N --jump all`.
 """
 
 import argparse
@@ -17,12 +13,12 @@ from typing import IO
 from scripts.smoke import array_items, decode_frame
 
 from .courses import COURSES, Course, course_for_jump, jump_count
-from .q_learning import QTable, choose_action, encode
+from .q_learning import Action, QTable, choose_action, encode
 from .rewards import MAX_STEPS, Frame, Outcome, outcome
 from .train import ROOT, load, open_bot, request, reset_course
 
 TABLE_SETS = ("standalone", "mixed")
-"""standalone tables train from a standing start; mixed tables also from moving starts."""
+"""Standalone tables train from rest. Mixed tables also train from moving starts."""
 
 
 class Options(argparse.Namespace):
@@ -49,12 +45,26 @@ def load_tables(map_number: str, tables: str = "standalone") -> dict[int, QTable
         if not path.exists() and jump == 1:
             path = jump_path(map_number, jump)
         if path.exists():
-            loaded[jump] = load(path, jump)[1]
+            saved_map, table = load(path, jump)
+            if saved_map != map_number:
+                raise ValueError(f"{path} holds a table for map {saved_map}")
+            loaded[jump] = table
     return loaded
 
 
-def reset(stdin: IO[str], stdout: IO[str], course: Course) -> Frame:
-    return reset_course(stdin, stdout, course)
+def step_tick(
+    stdin: IO[str],
+    stdout: IO[str],
+    action: Action,
+    yaw: float | None = None,
+) -> Frame:
+    command: dict[str, object] = {"op": "step", "action": action, "ticks": 1}
+    if yaw is not None:
+        command["yaw"] = yaw
+    ticks = array_items(request(stdin, stdout, command))
+    if len(ticks) != 1:
+        raise RuntimeError(f"Expected one physics frame, got {len(ticks)}")
+    return decode_frame(ticks[0])
 
 
 def run_jump(
@@ -65,20 +75,14 @@ def run_jump(
     frame: Frame,
     rng: Random,
 ) -> tuple[Outcome, Frame, int]:
-    """Act greedily from the given frame until this jump lands, falls, or time out."""
+    """Choose an action every two ticks and stop on the actual landing tick."""
     for steps in range(1, MAX_STEPS + 1):
         action = choose_action(table, encode(frame, course.target), epsilon=0, rng=rng)
-        ticks = array_items(
-            request(stdin, stdout, {"op": "step", "action": action, "yaw": course.yaw})
-        )
-        if len(ticks) != 2:
-            raise RuntimeError(f"Expected two physics frames, got {len(ticks)}")
-        first, second = map(decode_frame, ticks)
-        frame = (
-            second
-            if outcome(first, course.target, steps - 1) is Outcome.RUNNING
-            else first
-        )
+        frame = step_tick(stdin, stdout, action, course.yaw if steps == 1 else None)
+        # A held jump can take off again on tick two. Hand control to the next
+        # table as soon as the bot lands, while it is still in the observed state.
+        if outcome(frame, course.target, steps - 1) is Outcome.RUNNING:
+            frame = step_tick(stdin, stdout, action)
         result = outcome(frame, course.target, steps)
         if result is not Outcome.RUNNING:
             return result, frame, steps
@@ -92,13 +96,13 @@ def run_course(
     tables: dict[int, QTable],
     seed: int,
 ) -> dict[str, object]:
-    """Run every jump once and summarize landings, resets, and the longest chain"""
+    """Run every jump once and summarize landings, resets, and the longest chain."""
     rng = Random(seed)
     total = jump_count(map_number)
     landed: list[int] = []
     failed: list[int] = []
     resets, chain, longest = 1, 0, 0
-    frame = reset(stdin, stdout, course_for_jump(map_number, 1))
+    frame = reset_course(stdin, stdout, course_for_jump(map_number, 1))
     for jump in range(1, total + 1):
         course = course_for_jump(map_number, jump)
         if jump in tables:
@@ -122,7 +126,7 @@ def run_course(
         failed.append(jump)
         chain = 0
         if jump < total:
-            frame = reset(stdin, stdout, course_for_jump(map_number, jump + 1))
+            frame = reset_course(stdin, stdout, course_for_jump(map_number, jump + 1))
             resets += 1
     return {
         "map": COURSES[map_number].folder,

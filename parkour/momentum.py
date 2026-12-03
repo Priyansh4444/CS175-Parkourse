@@ -1,15 +1,8 @@
-"""Train each jump from mixed starts, so chained jumps keep their momentum.
+"""Train per-jump Q-tables from standing and varied moving starts.
 
-Jumps train in order in the offline simulator. After jump N-1 is learned, the
-bot replays it and records where it lands and how fast it is moving. Episodes
-for jump N alternate between that moving arrival and a standing start in the
-middle of the previous platform, and the greedy check must land from both.
-The table then handles a chained landing and the reset after a failure.
-
-Jump 1 always starts from the course reset and reuses the standalone table.
-If the previous jump has no table or does not land, jump N trains from the
-standing start only. Train the standalone tables first with
-`python -m parkour.train --map N --jump all`.
+Train standalone tables first with `python -m parkour.train --map N --jump all`.
+Jump 1 reuses its standalone table. For each later jump, replay the previous
+policy and practice from recorded arrivals and nearby horizontal speeds.
 """
 
 import argparse
@@ -20,9 +13,13 @@ from typing import IO
 
 from .chain import jump_path, load_tables, run_jump
 from .courses import COURSES, Course, course_for_jump, jump_count
-from .q_learning import QTable
-from .rewards import Frame, Outcome
-from .train import LeadIn, open_bot, reset_course, save, train_map
+from .q_learning import QTable, State, encode
+from .rewards import Frame, Outcome, Platform
+from .train import open_bot, reset_course, save, train_map
+
+# Speed differences on the live server can put a landing into the next Q-table bin.
+SPEED_FACTORS = (1.0, 0.9, 1.1)
+MAX_ARRIVALS = 2
 
 
 class Options(argparse.Namespace):
@@ -31,54 +28,88 @@ class Options(argparse.Namespace):
     seed: int
 
 
-def arrival(map_number: str, course: Course, table: QTable) -> Frame | None:
-    """Run one learned jump greedily from its start and return the landing frame."""
-    with open_bot(map_number, False) as (stdin, stdout):
-        frame = reset_course(stdin, stdout, course)
-        result, frame, _ = run_jump(stdin, stdout, course, table, frame, Random(0))
-    return frame if result is Outcome.LANDED else None
+def collect_arrivals(
+    stdin: IO[str],
+    stdout: IO[str],
+    starts: tuple[Course, ...],
+    table: QTable,
+    target: Platform,
+    seed: int,
+) -> list[Frame]:
+    """Keep distinct arrivals from the previous jump's standing and moving starts."""
+    arrivals: list[Frame] = []
+    states: set[State] = set()
+    for start in starts:
+        frame = reset_course(stdin, stdout, start)
+        result, frame, _ = run_jump(stdin, stdout, start, table, frame, Random(seed))
+        if result is not Outcome.LANDED:
+            continue
+        state = encode(frame, target)
+        if state in states:
+            continue
+        arrivals.append(frame)
+        states.add(state)
+        if len(arrivals) == MAX_ARRIVALS:
+            break
+    return arrivals
 
 
-def alternate(courses: list[Course]) -> LeadIn:
-    """Reset onto each course in turn, one per episode."""
-    turn = 0
-
-    def lead_in(stdin: IO[str], stdout: IO[str]) -> Frame:
-        nonlocal turn
-        course = courses[turn % len(courses)]
-        turn += 1
-        return reset_course(stdin, stdout, course)
-
-    return lead_in
+def moving_starts(course: Course, arrivals: list[Frame]) -> tuple[Course, ...]:
+    """Vary horizontal speed while preserving the landing position and vertical speed."""
+    starts: list[Course] = []
+    for frame in arrivals:
+        vx, vy, vz = frame["velocity"]
+        for factor in SPEED_FACTORS:
+            start = replace(
+                course, start=frame["position"], velocity=(vx * factor, vy, vz * factor)
+            )
+            if start not in starts:
+                starts.append(start)
+    return tuple(starts)
 
 
 def train_mixed(map_number: str, episodes: int, seed: int) -> dict[int, int | None]:
     standalone = load_tables(map_number)
     total = jump_count(map_number)
     results: dict[int, int | None] = {1: 0 if 1 in standalone else None}
-    previous: QTable | None = standalone.get(1)
-    previous_course = course_for_jump(map_number, 1)
-    for jump in range(2, total + 1):
-        course = course_for_jump(map_number, jump)
-        lead_in: LeadIn | None = None
-        landed = arrival(map_number, previous_course, previous) if previous else None
-        if landed is not None:
-            moving = replace(
-                course, start=landed["position"], velocity=landed["velocity"]
+    previous_table = standalone.get(1)
+    previous_starts = (course_for_jump(map_number, 1),)
+    with open_bot(map_number, False) as (stdin, stdout):
+        for jump in range(2, total + 1):
+            course = course_for_jump(map_number, jump)
+            arrivals = (
+                collect_arrivals(
+                    stdin, stdout, previous_starts, previous_table, course.target, seed
+                )
+                if previous_table is not None
+                else []
             )
-            lead_in = alternate([moving, course])
-            course = moving
-
-        table: QTable = {}
-        print(json.dumps({"map": map_number, "jump": jump}), flush=True)
-        used = train_map(map_number, episodes, seed, False, table, course, lead_in)
-        results[jump] = used
-        if used is not None:
-            path = jump_path(map_number, jump, "mixed")
-            save(table, path, map_number, used, seed, jump)
-        print(json.dumps({"map": map_number, "jump": jump, "episodes": used}))
-        previous = table if used is not None else None
-        previous_course = course
+            moving = moving_starts(course, arrivals)
+            table = standalone.get(jump, {}).copy()
+            print(
+                json.dumps(
+                    {"map": map_number, "jump": jump, "moving_starts": len(moving)}
+                ),
+                flush=True,
+            )
+            used = (
+                train_map(map_number, episodes, seed, False, table, course, moving)
+                if moving or jump not in standalone
+                else 0
+            )
+            results[jump] = used
+            if used is not None:
+                save(
+                    table,
+                    jump_path(map_number, jump, "mixed"),
+                    map_number,
+                    used,
+                    seed,
+                    jump,
+                )
+            print(json.dumps({"map": map_number, "jump": jump, "episodes": used}))
+            previous_table = table if used is not None else None
+            previous_starts = (course, *moving)
 
     learned = [j for j, used in results.items() if used is not None]
     print(

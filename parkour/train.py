@@ -8,7 +8,7 @@ on the offline simulator, which uses the same physics as the live bot. Pass
 import argparse
 import json
 import subprocess
-from collections.abc import Callable, Generator
+from collections.abc import Generator
 from contextlib import contextmanager, suppress
 from pathlib import Path
 from random import Random
@@ -43,10 +43,6 @@ REPLAYS = 2
 """Backward replays of each landing episode."""
 CHECKS = 3
 """Greedy attempts that must all land before the table is saved."""
-
-
-LeadIn = Callable[[IO[str], IO[str]], Frame | None]
-"""Moves the bot to where an episode starts. None falls back to the course reset."""
 
 
 def reset_course(stdin: IO[str], stdout: IO[str], course: Course) -> Frame:
@@ -94,7 +90,6 @@ def train_episode(
     rng: Random,
     *,
     learn: bool = True,
-    lead_in: LeadIn | None = None,
 ) -> tuple[Outcome, list[Transition]]:
     """Run one episode and return its outcome and transitions.
 
@@ -102,9 +97,7 @@ def train_episode(
     sampled frames. If the first frame ends the attempt, the second is ignored.
     With learn=False the table is only read, which is how checks evaluate it.
     """
-    previous = lead_in(stdin, stdout) if lead_in else None
-    if previous is None:
-        previous = reset_course(stdin, stdout, course)
+    previous = reset_course(stdin, stdout, course)
     trace: list[Transition] = []
     held, remaining = Action.IDLE, 0
     for steps in range(1, MAX_STEPS + 1):
@@ -180,7 +173,6 @@ def greedy_landings(
     course: Course,
     table: QTable,
     attempts: int,
-    lead_in: LeadIn | None = None,
 ) -> int:
     """Count landings with exploration and learning off.
 
@@ -195,7 +187,6 @@ def greedy_landings(
             0,
             Random(500 + i),
             learn=False,
-            lead_in=lead_in,
         )[0]
         is Outcome.LANDED
         for i in range(attempts)
@@ -262,22 +253,22 @@ def train_map(
     live: bool,
     table: QTable,
     course: Course | None = None,
-    lead_in: LeadIn | None = None,
+    moving_starts: tuple[Course, ...] = (),
 ) -> int | None:
     """Update the caller's table until this map passes its greedy check.
 
     The course defaults to the map's first jump.
     """
     course = course or COURSES[map_number]
+    starts = (course, *moving_starts)
     rng = Random(seed)
     landings = 0
     with open_bot(map_number, live) as (stdin, stdout):
         for episode in range(1, episodes + 1):
             progress = (episode - 1) / max(1, episodes - 1)
             epsilon = EPSILON_START - (EPSILON_START - EPSILON_END) * progress
-            result, trace = train_episode(
-                stdin, stdout, course, table, epsilon, rng, lead_in=lead_in
-            )
+            start = starts[(episode - 1) % len(starts)]
+            result, trace = train_episode(stdin, stdout, start, table, epsilon, rng)
             landings += result is Outcome.LANDED
             if episode % 250 == 0 or result is Outcome.LANDED:
                 print(
@@ -298,12 +289,20 @@ def train_map(
 
             for _ in range(REPLAYS):
                 replay(table, trace, course.target, alpha=ALPHA, gamma=GAMMA)
-            checked = greedy_landings(stdin, stdout, course, table, CHECKS, lead_in)
+            checked = greedy_landings(stdin, stdout, course, table, CHECKS)
+            if checked == CHECKS:
+                checked += sum(
+                    greedy_landings(stdin, stdout, start, table, 1)
+                    for start in moving_starts
+                )
+            required = CHECKS + len(moving_starts)
             print(
-                json.dumps({"map": map_number, "greedy_check": f"{checked}/{CHECKS}"}),
+                json.dumps(
+                    {"map": map_number, "greedy_check": f"{checked}/{required}"}
+                ),
                 flush=True,
             )
-            if checked == CHECKS:
+            if checked == required:
                 return episode
     return None
 
@@ -391,6 +390,8 @@ def main() -> None:
     if options.jump is not None:
         if options.map == "all":
             parser.error("--jump requires --map 1, 2, or 3")
+        if options.out is not None:
+            parser.error("--jump uses the per-jump checkpoint paths in checkpoints/")
         total = jump_count(options.map)
         if options.jump == "all":
             jumps = list(range(1, total + 1))
