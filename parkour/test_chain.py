@@ -60,7 +60,8 @@ class ChainTest(TestCase):
         self.assertEqual(commands[2]["yaw"], second.yaw)
         self.assertEqual(summary["landed"], f"1/{jump_count('1')}")
         self.assertEqual(summary["longest_chain"], 1)
-        self.assertEqual(summary["failed"], list(range(2, jump_count("1") + 1)))
+        self.assertEqual(summary["failed"], [2])
+        self.assertEqual(summary["missing_tables"], list(range(3, jump_count("1") + 1)))
 
     def test_moving_course_reset_sends_its_speed(self) -> None:
         course = replace(course_for_jump("1", 2), velocity=(0, -0.08, 0.2))

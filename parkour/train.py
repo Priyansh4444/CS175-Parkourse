@@ -1,8 +1,9 @@
-"""Train one tabular Q-learning policy for the three course maps' first jumps.
+"""Train tabular Q-learning policies for Minecraft parkour.
 
-Training starts from an empty table with no demonstrations. By default it runs
-on the offline simulator, which uses the same physics as the live bot. Pass
---live to train against a Minecraft server you started yourself.
+By default, one table covers the three course maps' first jumps. Pass --jump
+to train separate tables for a map's jumps. Training starts without
+demonstrations. Pass --live to use a running Minecraft server instead of the
+offline simulator.
 """
 
 import argparse
@@ -12,6 +13,7 @@ from collections.abc import Generator
 from contextlib import contextmanager, suppress
 from pathlib import Path
 from random import Random
+from tempfile import NamedTemporaryFile
 from typing import IO
 
 from scripts.smoke import array_items, decode_frame, reply_value
@@ -79,6 +81,43 @@ def request(stdin: IO[str], stdout: IO[str], message: dict[str, object]) -> obje
             "The Minecraft bot disconnected. Check the server and bot logs."
         )
     return reply_value(line)
+
+
+def _step_tick(
+    stdin: IO[str],
+    stdout: IO[str],
+    action: Action,
+    yaw: float | None = None,
+) -> Frame:
+    command: dict[str, object] = {"op": "step", "action": action, "ticks": 1}
+    if yaw is not None:
+        command["yaw"] = yaw
+    ticks = array_items(request(stdin, stdout, command))
+    if len(ticks) != 1:
+        raise RuntimeError(f"Expected one physics frame, got {len(ticks)}")
+    return decode_frame(ticks[0])
+
+
+def run_jump(
+    stdin: IO[str],
+    stdout: IO[str],
+    course: Course,
+    table: QTable,
+    frame: Frame,
+    rng: Random,
+) -> tuple[Outcome, Frame, int]:
+    """Choose an action every two ticks and stop on the actual landing tick."""
+    for steps in range(1, MAX_STEPS + 1):
+        action = choose_action(table, encode(frame, course.target), epsilon=0, rng=rng)
+        frame = _step_tick(stdin, stdout, action, course.yaw if steps == 1 else None)
+        # A held jump can take off again on tick two. Hand control to the next
+        # table as soon as the bot lands, while it is still in the observed state.
+        if outcome(frame, course.target, steps - 1) is Outcome.RUNNING:
+            frame = _step_tick(stdin, stdout, action)
+        result = outcome(frame, course.target, steps)
+        if result is not Outcome.RUNNING:
+            return result, frame, steps
+    raise RuntimeError("The reward rules did not terminate the jump")
 
 
 def train_episode(
@@ -193,6 +232,17 @@ def greedy_landings(
     )
 
 
+def jump_path(map_number: str, jump: int, tables: str = "standalone") -> Path:
+    suffix = "" if tables == "standalone" else f"-{tables}"
+    return ROOT / "checkpoints" / f"map-{map_number}-jump-{jump}{suffix}.json"
+
+
+def clear_mixed_tables(map_number: str) -> None:
+    """Discard tables trained against an earlier set of predecessor policies."""
+    for jump in range(1, jump_count(map_number) + 1):
+        jump_path(map_number, jump, "mixed").unlink(missing_ok=True)
+
+
 def save(
     table: QTable,
     path: Path,
@@ -216,7 +266,18 @@ def save(
             for (state, action), value in table.items()
         ],
     }
-    path.write_text(json.dumps(payload) + "\n", encoding="utf8")
+    temporary: Path | None = None
+    try:
+        with NamedTemporaryFile(
+            mode="w", encoding="utf8", dir=path.parent, delete=False
+        ) as output:
+            temporary = Path(output.name)
+            json.dump(payload, output)
+            output.write("\n")
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def load(path: Path, jump: int = 1) -> tuple[str, QTable]:
@@ -261,6 +322,7 @@ def train_map(
     """
     course = course or COURSES[map_number]
     starts = (course, *moving_starts)
+    landed_starts: set[Course] = set()
     rng = Random(seed)
     landings = 0
     with open_bot(map_number, live) as (stdin, stdout):
@@ -289,20 +351,37 @@ def train_map(
 
             for _ in range(REPLAYS):
                 replay(table, trace, course.target, alpha=ALPHA, gamma=GAMMA)
-            checked = greedy_landings(stdin, stdout, course, table, CHECKS)
-            if checked == CHECKS:
-                checked += sum(
-                    greedy_landings(stdin, stdout, start, table, 1)
-                    for start in moving_starts
+            landed_starts.add(start)
+            if len(landed_starts) < len(starts):
+                continue
+            if moving_starts:
+                passed = all(
+                    run_jump(
+                        stdin,
+                        stdout,
+                        start,
+                        table,
+                        reset_course(stdin, stdout, start),
+                        Random(500 + attempt),
+                    )[0]
+                    is Outcome.LANDED
+                    for start in starts
+                    for attempt in range(CHECKS)
                 )
-            required = CHECKS + len(moving_starts)
+                print(
+                    json.dumps({"map": map_number, "mixed_greedy_check": passed}),
+                    flush=True,
+                )
+                if passed:
+                    return episode
+                continue
+
+            checked = greedy_landings(stdin, stdout, course, table, CHECKS)
             print(
-                json.dumps(
-                    {"map": map_number, "greedy_check": f"{checked}/{required}"}
-                ),
+                json.dumps({"map": map_number, "greedy_check": f"{checked}/{CHECKS}"}),
                 flush=True,
             )
-            if checked == required:
+            if checked == CHECKS:
                 return episode
     return None
 
@@ -338,6 +417,9 @@ def train_jumps(
     map_number: str, jumps: list[int], episodes: int, seed: int, live: bool
 ) -> dict[int, int | None]:
     """Train a fresh table for each jump, save the ones that pass, and summarize."""
+    clear_mixed_tables(map_number)
+    for jump in jumps:
+        jump_path(map_number, jump).unlink(missing_ok=True)
     results: dict[int, int | None] = {}
     for jump in jumps:
         table: QTable = {}
@@ -346,8 +428,7 @@ def train_jumps(
         used = train_map(map_number, episodes, seed, live, table, course)
         results[jump] = used
         if used is not None:
-            out = ROOT / "checkpoints" / f"map-{map_number}-jump-{jump}.json"
-            save(table, out, map_number, used, seed, jump)
+            save(table, jump_path(map_number, jump), map_number, used, seed, jump)
         print(json.dumps({"map": map_number, "jump": jump, "episodes": used}))
     learned = sorted(j for j, used in results.items() if used is not None)
     print(

@@ -66,7 +66,7 @@ uv run --locked python -m parkour.train --map 1 --jump all
 uv run --locked python -m parkour.train --map 3 --jump 12
 ```
 
-`--jump N` builds jump N from `parkour/maps/mapN-platforms.csv`. Each attempt starts standing in the middle of platform N−1, facing the center of platform N. `--jump all` trains a fresh table for each jump, saves the ones that pass to `checkpoints/map-M-jump-N.json`, and reports which jumps failed. It exits with an error if any jump fails, and the tables that passed are ready to use.
+`--jump N` builds jump N from `parkour/maps/mapN-platforms.csv`. Each attempt starts standing in the middle of platform N−1, facing the center of platform N. `--jump all` trains a fresh table for each jump and saves the ones that pass to `checkpoints/map-M-jump-N.json`. Retraining replaces the selected standalone tables and clears that map's mixed tables, which were trained using the old standalones. A partial run exits with an error and leaves the newly saved tables ready to use.
 
 With seed 17 in the offline simulator, it learned 28/28 jumps on Map 1, 23/24 on Map 2, and 25/28 on Map 3. Every failure is a gap of 6 to 6.5 blocks center to center with a drop, attempted from a standstill: Map 2 jump 15 and Map 3 jumps 12, 15, and 21.
 
@@ -76,7 +76,7 @@ With seed 17 in the offline simulator, it learned 28/28 jumps on Map 1, 23/24 on
 uv run --locked python -m parkour.chain --map 1
 ```
 
-This loads the saved per-jump tables and runs the course from the beginning. The bot switches tables on the landing tick, keeping its position and speed. A failed or missing jump resets onto the next takeoff platform. The run reports every jump, the longest unbroken chain, and the number of resets.
+This loads the saved per-jump tables and runs the course from the beginning. The bot switches tables on the landing tick, keeping its position and speed. A failed or missing jump resets onto the next takeoff platform. The summary separates failed attempts from missing tables and reports the longest unbroken chain and the number of resets.
 
 With the seed 17 tables in the offline simulator, it landed 15/28 on Map 1, 13/24 on Map 2, and 14/28 on Map 3, with a longest chain of 2, 3, and 1 jumps. The jump after a landing usually fails. The bot lands near the edge of the platform while still moving, and the next table only trained from a standing start in the middle, so it has no values for that state.
 
@@ -87,7 +87,9 @@ uv run --locked python -m parkour.momentum --map 1
 uv run --locked python -m parkour.chain --map 1 --tables mixed
 ```
 
-Train the standalone tables for the map first. Jump 1 reuses its standalone table. For each later jump, training starts from the standalone table if one exists. The bot replays the previous policy from its standing and moving starts and records up to two distinct arrivals. It practices from rest and from each recorded position at the observed horizontal speed and at 90% and 110% of that speed. A table with moving starts is saved only if it passes greedy checks from every sampled start.
+Train the standalone tables for the map first. Jump 1 reuses its standalone table. For each later jump, training starts from the standalone table if one exists. The bot replays the previous policy from its standing and moving starts and records up to two distinct arrivals. It practices from rest and from each recorded position at the observed horizontal speed and at 90% and 110% of that speed.
+
+For a jump with moving starts, training must land from each sampled start. Then the course runner tests each start with three seeds for breaking ties between equally valued actions. Each rerun replaces the map's mixed tables and exits with an error if some jumps fail, while keeping the newly saved tables available.
 
 Add `--live` to the chain command to use the saved tables on a running Minecraft server. The simulator can reset to a specified velocity. On the server, the bot gets moving starts by actually landing the previous jump.
 

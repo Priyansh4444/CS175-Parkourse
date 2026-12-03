@@ -47,7 +47,7 @@ def load_platforms(path: Path) -> list[Platform]:
 
 
 def center(platform: Platform) -> tuple[float, float, float]:
-    """The point on top of the platform, utilizing the middle of its x and z positions."""
+    """Return the center of the platform's top face."""
     return (
         (platform.min_x + platform.max_x) / 2,
         platform.top_y,
@@ -56,7 +56,7 @@ def center(platform: Platform) -> tuple[float, float, float]:
 
 
 def facing(start: tuple[float, float, float], target: Platform) -> float:
-    """Yaw in degrees that from start toward the target's center
+    """Return the yaw in degrees from the start toward the target's center.
 
     REFERENCE GUIDE: Yaw 0 faces +z, 90 faces -x, 180 faces -z, and -90 faces +x
     """

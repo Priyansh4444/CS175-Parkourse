@@ -11,11 +11,19 @@ from dataclasses import replace
 from random import Random
 from typing import IO
 
-from .chain import jump_path, load_tables, run_jump
+from .chain import load_tables
 from .courses import COURSES, Course, course_for_jump, jump_count
 from .q_learning import QTable, State, encode
 from .rewards import Frame, Outcome, Platform
-from .train import open_bot, reset_course, save, train_map
+from .train import (
+    clear_mixed_tables,
+    jump_path,
+    open_bot,
+    reset_course,
+    run_jump,
+    save,
+    train_map,
+)
 
 # Speed differences on the live server can put a landing into the next Q-table bin.
 SPEED_FACTORS = (1.0, 0.9, 1.1)
@@ -70,6 +78,7 @@ def moving_starts(course: Course, arrivals: list[Frame]) -> tuple[Course, ...]:
 
 def train_mixed(map_number: str, episodes: int, seed: int) -> dict[int, int | None]:
     standalone = load_tables(map_number)
+    clear_mixed_tables(map_number)
     total = jump_count(map_number)
     results: dict[int, int | None] = {1: 0 if 1 in standalone else None}
     previous_table = standalone.get(1)
@@ -136,9 +145,11 @@ def main() -> None:
     if options.episodes < 1:
         parser.error("--episodes must be positive")
     try:
-        train_mixed(options.map, options.episodes, options.seed)
+        results = train_mixed(options.map, options.episodes, options.seed)
     except (OSError, RuntimeError, ValueError) as error:
         raise SystemExit(f"Training stopped: {error}") from error
+    if None in results.values():
+        raise SystemExit("Some jumps failed a greedy check. See the summary above.")
 
 
 if __name__ == "__main__":
