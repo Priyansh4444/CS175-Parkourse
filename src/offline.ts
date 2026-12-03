@@ -110,13 +110,13 @@ const radians = (yaw: number) => Math.PI - ((yaw % 360) * Math.PI) / 180;
 
 console.error("Offline ParkourseBot ready");
 await serve({
-  async reset(start, yaw) {
+  async reset(start, yaw, velocity) {
     controls = released();
     bot = {
       version: "26.1.2",
       entity: {
         position: new Vec3(...start),
-        velocity: new Vec3(0, 0, 0),
+        velocity: new Vec3(...(velocity ?? [0, 0, 0])),
         onGround: true,
         isInWater: false,
         isInLava: false,
@@ -134,6 +134,10 @@ await serve({
       fireworkRocketDuration: 0,
       inventory: { slots: Array(46).fill(null) },
     };
+    // A moving start resumes from the given state, as if a jump just landed.
+    if (velocity !== undefined) {
+      return { position: start, velocity, on_ground: true };
+    }
     // Let the player settle on the platform, like the live reset does.
     tick(bot);
     return tick(bot);

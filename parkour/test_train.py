@@ -1,4 +1,6 @@
 import json
+from contextlib import nullcontext, redirect_stdout
+from dataclasses import replace
 from io import StringIO
 from pathlib import Path
 from random import Random
@@ -10,7 +12,7 @@ from . import evaluate
 from .courses import COURSES
 from .q_learning import Action, QTable, encode
 from .rewards import Frame, Outcome
-from .train import load, save, train_episode
+from .train import jump_path, load, save, train_episode, train_jumps, train_map
 
 COURSE = COURSES["1"]
 START: Frame = {"position": COURSE.start, "velocity": (0, 0, 0), "on_ground": True}
@@ -50,6 +52,52 @@ class TrainTest(TestCase):
         )
         self.assertIs(result, Outcome.FELL)
         self.assertEqual(table, before)
+
+    def test_mixed_training_rejects_a_failed_tie_seed_on_a_moving_start(self) -> None:
+        moving = replace(COURSE, velocity=(0, -0.08, 0.2))
+        pipes = (StringIO(), StringIO())
+        landing = (Outcome.LANDED, LANDING, 1)
+        fall = (Outcome.FELL, FALL, 1)
+        with (
+            patch("parkour.train.open_bot", return_value=nullcontext(pipes)),
+            patch("parkour.train.train_episode", return_value=(Outcome.LANDED, [])),
+            patch("parkour.train.reset_course", return_value=START),
+            patch("parkour.train.run_jump", side_effect=[landing] * 4 + [fall]) as run,
+            redirect_stdout(StringIO()),
+        ):
+            self.assertIsNone(train_map("1", 2, 17, False, {}, COURSE, (moving,)))
+        self.assertEqual(
+            [call.args[2] for call in run.call_args_list],
+            [
+                COURSE,
+                COURSE,
+                COURSE,
+                moving,
+                moving,
+            ],
+        )
+
+    def test_standalone_retrain_clears_failed_table_and_dependent_mixed_tables(
+        self,
+    ) -> None:
+        with (
+            TemporaryDirectory() as directory,
+            patch("parkour.train.ROOT", Path(directory)),
+            patch("parkour.train.train_map", return_value=None),
+            redirect_stdout(StringIO()),
+        ):
+            for number, jump, tables in (
+                ("1", 1, "standalone"),
+                ("1", 2, "standalone"),
+                ("1", 2, "mixed"),
+                ("2", 2, "mixed"),
+            ):
+                save({}, jump_path(number, jump, tables), number, 1, 17, jump)
+            self.assertEqual(train_jumps("1", [1], 1, 17, False), {1: None})
+            self.assertFalse(jump_path("1", 1).exists())
+            self.assertFalse(jump_path("1", 2, "mixed").exists())
+            self.assertTrue(jump_path("1", 2).exists())
+            self.assertTrue(jump_path("2", 2, "mixed").exists())
 
     def test_checkpoint_round_trip(self) -> None:
         table: QTable = {(encode(START, COURSE.target), Action.RUN): -3.5}

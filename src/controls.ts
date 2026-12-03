@@ -21,13 +21,13 @@ export type ActionFrames = readonly [Frame] | readonly [Frame, Frame];
 type StepTicks = 1 | 2;
 
 type Request =
-  | { op: "reset"; start: Vec; yaw: number }
+  | { op: "reset"; start: Vec; yaw: number; velocity?: Vec }
   | { op: "step"; action: Action; yaw?: number; ticks: StepTicks };
 
 type Reply = { result: Frame | ActionFrames } | { error: string };
 
 interface Player {
-  reset(start: Vec, yaw: number): Promise<Frame>;
+  reset(start: Vec, yaw: number, velocity?: Vec): Promise<Frame>;
   step(
     buttons: readonly Button[],
     yaw: number | undefined,
@@ -72,6 +72,17 @@ function parseRequest(line: string): Request {
     ) {
       throw new Error("reset requires a finite [x, y, z] start and yaw");
     }
+    if ("velocity" in message) {
+      if (!isPosition(message.velocity)) {
+        throw new Error("reset velocity must be a finite [x, y, z]");
+      }
+      return {
+        op: "reset",
+        start: message.start,
+        yaw: message.yaw,
+        velocity: message.velocity,
+      };
+    }
     return { op: "reset", start: message.start, yaw: message.yaw };
   }
   if ("op" in message && message.op === "step") {
@@ -99,7 +110,13 @@ async function handle(player: Player, line: string): Promise<Reply> {
     const request = parseRequest(line);
     switch (request.op) {
       case "reset":
-        return { result: await player.reset(request.start, request.yaw) };
+        return {
+          result: await player.reset(
+            request.start,
+            request.yaw,
+            request.velocity,
+          ),
+        };
       case "step":
         return {
           result: await player.step(

@@ -28,13 +28,13 @@ MINECRAFT_EULA=true ./scripts/headless /path/to/server.jar "$HOME/parkourse-maps
 
 Wait for `Done`, then run `node src/minecraft.ts` in another terminal. Paste the reset request for the world you loaded.
 
-| World folder | Reset request |
-| --- | --- |
-| `Map 1` | `{"op":"reset","start":[19.5,-7,10.5],"yaw":0}` |
-| `map 2` | `{"op":"reset","start":[4.5,-5,-8.5],"yaw":0}` |
-| `MAP 3` | `{"op":"reset","start":[-1.5,50,5.5],"yaw":0}` |
+| World folder | Reset request                                   |
+| ------------ | ----------------------------------------------- |
+| `Map 1`      | `{"op":"reset","start":[19.5,-7,10.5],"yaw":0}` |
+| `map 2`      | `{"op":"reset","start":[4.5,-5,-8.5],"yaw":0}`  |
+| `MAP 3`      | `{"op":"reset","start":[-1.5,50,5.5],"yaw":0}`  |
 
-Paste `{"op":"step","action":"run_jump"}` to test one action. The bot takes actions you send it. Routing is a TODO.
+Paste `{"op":"step","action":"run_jump"}` to test one action.
 
 Each action returns two client physics frames by default with position in blocks, velocity in blocks per tick, and ground contact. Replies are JSON lines on stdout with either a `result` or an `error`. Reset settles within 0.15 blocks of the start. The actions are `idle`, `walk`, `run`, `walk_jump`, `run_jump`, `back`, `sneak`, `left`, `right`, and `run_left`. Set `"ticks":1` on a step to request one frame.
 
@@ -58,6 +58,42 @@ uv run --locked python -m parkour.evaluate --map 1 --live
 The default seed (17) took 3,947 training episodes. Exploration holds actions for several steps to build speed, and training replays successful jumps backward to propagate the landing reward.
 
 Pass `--map N` to train a separate single-map checkpoint when debugging. Add `--live` to train that map on a running server. Existing single-map checkpoints still work when supplied as the evaluator's positional argument.
+
+### Train every jump
+
+```sh
+uv run --locked python -m parkour.train --map 1 --jump all
+uv run --locked python -m parkour.train --map 3 --jump 12
+```
+
+`--jump N` builds jump N from `parkour/maps/mapN-platforms.csv`. Each attempt starts standing in the middle of platform N−1, facing the center of platform N. `--jump all` trains a fresh table for each jump and saves the ones that pass to `checkpoints/map-M-jump-N.json`. Retraining replaces the selected standalone tables and clears that map's mixed tables, which were trained using the old standalones. A partial run exits with an error and leaves the newly saved tables ready to use.
+
+With seed 17 in the offline simulator, it learned 28/28 jumps on Map 1, 23/24 on Map 2, and 25/28 on Map 3. Every failure is a gap of 6 to 6.5 blocks center to center with a drop, attempted from a standstill: Map 2 jump 15 and Map 3 jumps 12, 15, and 21.
+
+### Chain the jump tables into a course
+
+```sh
+uv run --locked python -m parkour.chain --map 1
+```
+
+This loads the saved per-jump tables and runs the course from the beginning. The bot switches tables on the landing tick, keeping its position and speed. A failed or missing jump resets onto the next takeoff platform. The summary separates failed attempts from missing tables and reports the longest unbroken chain and the number of resets.
+
+With the seed 17 tables in the offline simulator, it landed 15/28 on Map 1, 13/24 on Map 2, and 14/28 on Map 3, with a longest chain of 2, 3, and 1 jumps. The jump after a landing usually fails. The bot lands near the edge of the platform while still moving, and the next table only trained from a standing start in the middle, so it has no values for that state.
+
+### Train jumps from mixed starts
+
+```sh
+uv run --locked python -m parkour.momentum --map 1
+uv run --locked python -m parkour.chain --map 1 --tables mixed
+```
+
+Train the standalone tables for the map first. Jump 1 reuses its standalone table. For each later jump, training starts from the standalone table if one exists. The bot replays the previous policy from its standing and moving starts and records up to two distinct arrivals. It practices from rest and from each recorded position at the observed horizontal speed and at 90% and 110% of that speed.
+
+For a jump with moving starts, training must land from each sampled start. Then the course runner tests each start with three seeds for breaking ties between equally valued actions. Each rerun replaces the map's mixed tables and exits with an error if some jumps fail, while keeping the newly saved tables available.
+
+Add `--live` to the chain command to use the saved tables on a running Minecraft server. The simulator can reset to a specified velocity. On the server, the bot gets moving starts by actually landing the previous jump.
+
+Each table is trained for one jump geometry. Long gaps and arrivals outside the sampled range can still break a chain.
 
 ## Run a full course headless
 
@@ -98,11 +134,11 @@ The first command runs lint, type checks, and the bot protocol test. The second 
 
 ## Scripts
 
-| Entry point | What it does |
-| --- | --- |
-| `scripts/headless` | Starts the local server and optionally copies in a map |
-| `scripts/headful` | Opens a Prism client on that server |
-| `node src/minecraft.ts` | Reads reset and movement requests and returns raw player state |
-| `python -m parkour.full_course` | Fits a demonstration policy and runs the course headless |
-| `scripts/smoke.py` | Checks the world copy, jump, and reset in a disposable server |
-| `npm run check` | Runs lint, strict type checks, and the protocol test |
+| Entry point                     | What it does                                                   |
+| ------------------------------- | -------------------------------------------------------------- |
+| `scripts/headless`              | Starts the local server and optionally copies in a map         |
+| `scripts/headful`               | Opens a Prism client on that server                            |
+| `node src/minecraft.ts`         | Reads reset and movement requests and returns raw player state |
+| `python -m parkour.full_course` | Fits a demonstration policy and runs the course headless       |
+| `scripts/smoke.py`              | Checks the world copy, jump, and reset in a disposable server  |
+| `npm run check`                 | Runs lint, strict type checks, and the protocol test           |
