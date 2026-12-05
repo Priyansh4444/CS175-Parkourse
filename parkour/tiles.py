@@ -8,7 +8,7 @@ gets the values of its neighbors: this is still a table, but it generalizes.
 """
 
 import json
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from math import floor
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -127,11 +127,80 @@ def ranges_from_json(saved: object) -> Ranges | None:
     return {(int(g), int(c)): (low, high) for g, c, low, high in rows}
 
 
-def values(table: ReadTable, keys: Keys) -> list[float]:
+class Neighbors:
+    """Fill rows the table has never seen from the nearest rows it has.
+
+    Used only when playing a frozen table, never in training. An unseen key
+    takes the mean row of the populated keys in the same tile that differ only
+    in the height bin, at the smallest height difference. If no such key exists
+    it takes the nearest populated key in the same tile by L1 distance over all
+    bins. Without this, a decision whose keys are all unseen scores every
+    action 0 and picks a button at random.
+    """
+
+    def __init__(self, table: ReadTable) -> None:
+        self.groups: dict[Key, list[tuple[Key, Sequence[float]]]] = {}
+        for key, row in table.items():
+            self.groups.setdefault(key[:2], []).append((key[2:], row))
+        self.cache: dict[Key, list[float]] = {}
+
+    def row(self, key: Key) -> list[float]:
+        hit = self.cache.get(key)
+        if hit is None:
+            hit = self.cache[key] = self._fill(key)
+        return hit
+
+    def _fill(self, key: Key) -> list[float]:
+        grounded, tile = key[:2]
+        group = self.groups.get(key[:2])
+        if not group:
+            return [0.0] * len(ACTIONS)
+        if tile == len(GROUNDED_TILES):
+            columns = BACKBONE[grounded][0]
+        else:
+            columns = (GROUNDED_TILES if grounded else AIR_TILES)[tile][0]
+        height = columns.index(1)
+        want = key[2:]
+        near = nearest(
+            (abs(bins[height] - want[height]), row)
+            for bins, row in group
+            if all(
+                a == b
+                for i, (a, b) in enumerate(zip(bins, want, strict=True))
+                if i != height
+            )
+        )
+        if near:
+            return near
+        return nearest(
+            (sum(abs(a - b) for a, b in zip(bins, want, strict=True)), row)
+            for bins, row in group
+        )
+
+
+def nearest(candidates: Iterable[tuple[int, Sequence[float]]]) -> list[float]:
+    """The mean row of the candidates at the smallest distance ([] if none)."""
+    best: int | None = None
+    rows: list[Sequence[float]] = []
+    for distance, row in candidates:
+        if best is None or distance < best:
+            best, rows = distance, [row]
+        elif distance == best:
+            rows.append(row)
+    return [sum(column) / len(rows) for column in zip(*rows, strict=True)]
+
+
+def values(
+    table: ReadTable, keys: Keys, fallback: Neighbors | None = None
+) -> list[float]:
     """Each action's value: the mean of its rows over the active keys.
 
-    A key the table has never seen counts as a row of zeros.
+    A key the table has never seen counts as a row of zeros, or as its
+    neighbors' row when a `fallback` is given.
     """
+    if fallback is not None and not all(key in table for key in keys):
+        rows = [table[key] if key in table else fallback.row(key) for key in keys]
+        return [sum(column) / len(keys) for column in zip(*rows, strict=True)]
     rows = [table[key] for key in keys if key in table]
     if not rows:
         return [0.0] * len(ACTIONS)

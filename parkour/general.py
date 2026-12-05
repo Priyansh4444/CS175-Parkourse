@@ -35,6 +35,7 @@ from .rewards import (
 from .tiles import (
     REPLAYS,
     Keys,
+    Neighbors,
     Ranges,
     ReadTable,
     Table,
@@ -137,6 +138,7 @@ def attempt(
     reaim: bool = True,
     landing_tick: bool = True,
     ranges: Ranges | None = None,
+    fallback: Neighbors | None = None,
 ) -> tuple[End, Frame, int]:
     """Play one jump from `frame`, choosing a button every two ticks.
 
@@ -145,8 +147,11 @@ def attempt(
     a decision stops after a tick that ends the jump, so the next jump starts
     from the landing frame instead of a second, airborne tick. With `train`,
     `table` must be writable: every decision updates it and a landing episode
-    is replayed backward.
+    is replayed backward. `fallback` fills unseen rows when playing a frozen
+    table; training never uses it.
     """
+    if train and fallback is not None:
+        raise ValueError("Training must read the table itself, not filled rows")
     view = JumpFrame(frame["position"], jump)
     keys = encode(frame, view, ranges)
     trace: list[Transition] = []
@@ -158,7 +163,7 @@ def attempt(
             action = rng.randrange(len(ACTIONS))
             held = rng.randrange(MAX_HOLD)
         else:
-            scores = values(table, keys)
+            scores = values(table, keys, fallback)
             best = max(scores)
             action = rng.choice([i for i, score in enumerate(scores) if score == best])
         button = ACTIONS[action]
@@ -308,6 +313,7 @@ def score(
     table: ReadTable,
     seed: int,
     ranges: Ranges | None = None,
+    fallback: Neighbors | None = None,
 ) -> int:
     """Landings from 12 starts per jump: centered, 5 at rest, 6 moving."""
     landed = 0
@@ -324,6 +330,7 @@ def score(
                 table,
                 Random(f"{seed}/{jump.id}/{i}/action"),
                 ranges=ranges,
+                fallback=fallback,
             )
             landed += end == "landed"
     return landed
@@ -335,6 +342,7 @@ def run_course(
     table: ReadTable,
     trial: int,
     ranges: Ranges | None = None,
+    fallback: Neighbors | None = None,
 ) -> list[End]:
     """Play a course without resets until the first miss.
 
@@ -352,7 +360,9 @@ def run_course(
     ends: list[End] = []
     for jump in route:
         rng = Random(500 + jump.number if trial == 0 else f"{key}/{jump.number}")
-        end, frame, _ = attempt(pipes, jump, frame, table, rng, ranges=ranges)
+        end, frame, _ = attempt(
+            pipes, jump, frame, table, rng, ranges=ranges, fallback=fallback
+        )
         ends.append(end)
         if end != "landed":
             break
@@ -375,6 +385,7 @@ class Options(argparse.Namespace):
     map: list[str]
     starts: int
     live: bool
+    no_fallback: bool
 
 
 def main() -> None:
@@ -393,12 +404,18 @@ def main() -> None:
     chained.add_argument("--out", type=Path)
     evaluator = commands.add_parser("evaluate", help="validation, held-out, and routes")
     evaluator.add_argument("table", type=Path)
+    evaluator.add_argument(
+        "--no-fallback", action="store_true", help="score unseen rows as zeros"
+    )
     runner = commands.add_parser("run", help="run courses without resets")
     runner.add_argument("table", type=Path)
     runner.add_argument("--map", nargs="+", choices=MAPS, default=list(MAPS))
     runner.add_argument("--starts", type=int, default=STARTS)
     runner.add_argument(
         "--live", action="store_true", help="use the running Minecraft server"
+    )
+    runner.add_argument(
+        "--no-fallback", action="store_true", help="score unseen rows as zeros"
     )
     options = parser.parse_args(namespace=Options())
 
@@ -442,20 +459,21 @@ def main() -> None:
 
     table, meta = load(options.table)
     ranges = ranges_from_json(meta.get("clip_ranges"))
+    fallback = None if options.no_fallback else Neighbors(table)
     if options.command == "evaluate":
         sets = split(all_jumps())
         with bots() as pipes:
             routes = {
                 m: [
-                    landed_prefix(run_course(pipes[m], m, table, t, ranges))
+                    landed_prefix(run_course(pipes[m], m, table, t, ranges, fallback))
                     for t in range(STARTS)
                 ]
                 for m in MAPS
             }
             report = {
-                "validation": f"{score(pipes, sets['validation'], table, VALIDATION_SEED, ranges)}"
+                "validation": f"{score(pipes, sets['validation'], table, VALIDATION_SEED, ranges, fallback)}"
                 f"/{STARTS * len(sets['validation'])}",
-                "heldout": f"{score(pipes, sets['heldout'], table, TEST_SEED, ranges)}"
+                "heldout": f"{score(pipes, sets['heldout'], table, TEST_SEED, ranges, fallback)}"
                 f"/{STARTS * len(sets['heldout'])}",
                 "routes": sum(sum(prefixes) for prefixes in routes.values()),
                 **{f"map{m}": prefixes for m, prefixes in routes.items()},
@@ -468,7 +486,7 @@ def main() -> None:
     for m in options.map:
         with open_bot(m, options.live) as pipes:
             prefixes = [
-                landed_prefix(run_course(pipes, m, table, t, ranges))
+                landed_prefix(run_course(pipes, m, table, t, ranges, fallback))
                 for t in range(options.starts)
             ]
         print(
