@@ -32,7 +32,21 @@ from .rewards import (
     Frame,
     is_landing,
 )
-from .tiles import REPLAYS, Keys, ReadTable, Table, encode, load, save, update, values
+from .tiles import (
+    REPLAYS,
+    Keys,
+    Ranges,
+    ReadTable,
+    Table,
+    clip_ranges,
+    encode,
+    load,
+    ranges_from_json,
+    ranges_to_json,
+    save,
+    update,
+    values,
+)
 from .train import ROOT, open_bot, request
 
 Pipes = tuple[IO[str], IO[str]]
@@ -46,6 +60,10 @@ WARM_UP = (Action.WALK, Action.RUN, Action.BACK)
 """A moving start holds one of these for 1-2 ticks, so its speed is real physics."""
 BASE_EPISODES = 24000
 BASE_EPSILON = (0.85, 0.08)
+CHAINED_UPDATES = 18000
+CHAINED_EPSILON = (0.30, 0.08)
+SEGMENT_CAP = 8
+"""A chained practice run stops after this many jumps."""
 MAX_HOLD = 4
 """An exploratory action repeats for 1 to MAX_HOLD decisions, so runs build speed."""
 STARTS = 12
@@ -118,6 +136,7 @@ def attempt(
     train: bool = False,
     reaim: bool = True,
     landing_tick: bool = True,
+    ranges: Ranges | None = None,
 ) -> tuple[End, Frame, int]:
     """Play one jump from `frame`, choosing a button every two ticks.
 
@@ -129,7 +148,7 @@ def attempt(
     is replayed backward.
     """
     view = JumpFrame(frame["position"], jump)
-    keys = encode(frame, view)
+    keys = encode(frame, view, ranges)
     trace: list[Transition] = []
     held = action = 0
     for step in range(1, MAX_STEPS + 1):
@@ -153,7 +172,7 @@ def attempt(
         frame = frames[-1]
         if reaim and end is None and on_takeoff(frame, jump):
             view = JumpFrame(frame["position"], jump)
-        after = None if end else encode(frame, view)
+        after = None if end else encode(frame, view, ranges)
         if train:
             reward = STEP_PENALTY
             if end == "landed":
@@ -218,8 +237,77 @@ def train_base(pipes: dict[str, Pipes], seed: int, episodes: int) -> Table:
     return table
 
 
+def train_chained(
+    pipes: dict[str, Pipes],
+    base: ReadTable,
+    seed: int,
+    replicate: int,
+    updates: int,
+) -> tuple[Table, Ranges]:
+    """Keep training on the states the course actually hands each jump.
+
+    A practice run starts on a random training jump and plays on with the
+    current table, carrying each landing frame unchanged into the next jump,
+    as a course run does. It stops at a miss, at a jump outside the training
+    set, at the end of the course, or after SEGMENT_CAP jumps. Validation and
+    held-out jumps are never played, so they are never updated.
+
+    It continues `base` with the backbone tile, whose clip ranges come from
+    `base`, and re-aims and hands over on the landing tick like evaluation.
+    """
+    training = split(all_jumps())["train"]
+    trainable = {jump.id for jump in training}
+    routes = {m: jumps_of(m) for m in MAPS}
+    ranges = clip_ranges(base)
+    table: Table = {key: list(row) for key, row in base.items()}
+    rng = Random(f"onpolicy:D2:{seed}:r{replicate}")
+    high, low = CHAINED_EPSILON
+    updated = 0
+    ends: Counter[str] = Counter()
+    while updated < updates:
+        jump = rng.choice(training)
+        run_rng = Random(rng.getrandbits(64))
+        route = routes[jump.map]
+        index = jump.number - 1
+        frame = prepare(pipes[jump.map], jump, run_rng, start_mode(run_rng))
+        for k in range(SEGMENT_CAP):
+            jump = route[index]
+            if k > 0 and jump.id not in trainable:
+                break
+            policy_rng = Random(run_rng.getrandbits(64))
+            epsilon = high - (high - low) * updated / (updates - 1)
+            end, landing, _ = attempt(
+                pipes[jump.map],
+                jump,
+                frame,
+                table,
+                policy_rng,
+                epsilon=epsilon,
+                train=True,
+                ranges=ranges,
+            )
+            updated += 1
+            ends[f"{'carried' if k else 'isolated'} {end}"] += 1
+            if updated % 3000 == 0:
+                print(json.dumps({"updated": updated, "rows": len(table)}), flush=True)
+            if (
+                end != "landed"
+                or updated >= updates
+                or index + 1 >= len(route)
+                or k == SEGMENT_CAP - 1
+            ):
+                break
+            frame, index = landing, index + 1
+    print(json.dumps({"ends": ends}))
+    return table, ranges
+
+
 def score(
-    pipes: dict[str, Pipes], jumps: list[Jump], table: ReadTable, seed: int
+    pipes: dict[str, Pipes],
+    jumps: list[Jump],
+    table: ReadTable,
+    seed: int,
+    ranges: Ranges | None = None,
 ) -> int:
     """Landings from 12 starts per jump: centered, 5 at rest, 6 moving."""
     landed = 0
@@ -235,13 +323,18 @@ def score(
                 frame,
                 table,
                 Random(f"{seed}/{jump.id}/{i}/action"),
+                ranges=ranges,
             )
             landed += end == "landed"
     return landed
 
 
 def run_course(
-    pipes: Pipes, map_number: str, table: ReadTable, trial: int
+    pipes: Pipes,
+    map_number: str,
+    table: ReadTable,
+    trial: int,
+    ranges: Ranges | None = None,
 ) -> list[End]:
     """Play a course without resets until the first miss.
 
@@ -259,7 +352,7 @@ def run_course(
     ends: list[End] = []
     for jump in route:
         rng = Random(500 + jump.number if trial == 0 else f"{key}/{jump.number}")
-        end, frame, _ = attempt(pipes, jump, frame, table, rng)
+        end, frame, _ = attempt(pipes, jump, frame, table, rng, ranges=ranges)
         ends.append(end)
         if end != "landed":
             break
@@ -272,6 +365,9 @@ def landed_prefix(ends: list[End]) -> int:
 
 class Options(argparse.Namespace):
     command: str
+    base: Path
+    replicate: int
+    updates: int
     seed: int
     episodes: int
     out: Path | None
@@ -288,6 +384,13 @@ def main() -> None:
     trainer.add_argument("--seed", type=int, default=17)
     trainer.add_argument("--episodes", type=int, default=BASE_EPISODES)
     trainer.add_argument("--out", type=Path)
+    chained = commands.add_parser(
+        "chain-train", help="continue a base table on chained course arrivals"
+    )
+    chained.add_argument("base", type=Path)
+    chained.add_argument("--replicate", type=int, default=0)
+    chained.add_argument("--updates", type=int, default=CHAINED_UPDATES)
+    chained.add_argument("--out", type=Path)
     evaluator = commands.add_parser("evaluate", help="validation, held-out, and routes")
     evaluator.add_argument("table", type=Path)
     runner = commands.add_parser("run", help="run courses without resets")
@@ -311,21 +414,48 @@ def main() -> None:
         print(json.dumps({"saved": str(out), "rows": len(table)}))
         return
 
-    table, _ = load(options.table)
+    if options.command == "chain-train":
+        base, meta = load(options.base)
+        if meta.get("stage") != "base":
+            parser.error(f"{options.base} is not a base table")
+        seed = int(str(meta["seed"]))
+        out = options.out or ROOT / "checkpoints" / (
+            f"general-seed{seed}-chained-r{options.replicate}.json"
+        )
+        with bots() as pipes:
+            table, ranges = train_chained(
+                pipes, base, seed, options.replicate, options.updates
+            )
+        save(
+            out,
+            table,
+            {
+                "stage": "chained",
+                "seed": seed,
+                "replicate": options.replicate,
+                "updates": options.updates,
+                "clip_ranges": ranges_to_json(ranges),
+            },
+        )
+        print(json.dumps({"saved": str(out), "rows": len(table)}))
+        return
+
+    table, meta = load(options.table)
+    ranges = ranges_from_json(meta.get("clip_ranges"))
     if options.command == "evaluate":
         sets = split(all_jumps())
         with bots() as pipes:
             routes = {
                 m: [
-                    landed_prefix(run_course(pipes[m], m, table, t))
+                    landed_prefix(run_course(pipes[m], m, table, t, ranges))
                     for t in range(STARTS)
                 ]
                 for m in MAPS
             }
             report = {
-                "validation": f"{score(pipes, sets['validation'], table, VALIDATION_SEED)}"
+                "validation": f"{score(pipes, sets['validation'], table, VALIDATION_SEED, ranges)}"
                 f"/{STARTS * len(sets['validation'])}",
-                "heldout": f"{score(pipes, sets['heldout'], table, TEST_SEED)}"
+                "heldout": f"{score(pipes, sets['heldout'], table, TEST_SEED, ranges)}"
                 f"/{STARTS * len(sets['heldout'])}",
                 "routes": sum(sum(prefixes) for prefixes in routes.values()),
                 **{f"map{m}": prefixes for m, prefixes in routes.items()},
@@ -338,7 +468,7 @@ def main() -> None:
     for m in options.map:
         with open_bot(m, options.live) as pipes:
             prefixes = [
-                landed_prefix(run_course(pipes, m, table, t))
+                landed_prefix(run_course(pipes, m, table, t, ranges))
                 for t in range(options.starts)
             ]
         print(

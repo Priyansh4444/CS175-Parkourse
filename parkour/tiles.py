@@ -12,6 +12,7 @@ from collections.abc import Mapping, Sequence
 from math import floor
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from typing import cast
 
 from .jumps import Features, JumpFrame, on_takeoff
 from .q_learning import ACTIONS
@@ -54,14 +55,76 @@ def bins(features: Features, tile: Tile) -> tuple[int, ...]:
     )
 
 
-def encode(frame: Frame, view: JumpFrame) -> Keys:
+Ranges = dict[tuple[int, int], tuple[float, float]]
+"""(grounded, feature column) -> the interval the backbone tile clips that feature to."""
+BACKBONE: dict[int, tuple[tuple[int, ...], tuple[float, ...], tuple[float, ...]]] = {
+    1: ((4, 2, 1), (0.30, 0.08, 3.0), (0.5, 0.5, 0.0)),
+    0: ((0, 2, 3, 1), (0.90, 0.10, 0.30, 3.0), (0.5, 0.5, 0.5, 0.0)),
+}
+"""A fourth, very coarse tile: grounded it reads the distance to the takeoff
+edge, forward speed and height; airborne the distance to the target, forward
+and vertical speed and height. Height bins of 3 blocks group drops of
++1..0, -1..-3 and -4..-6. Features are clipped to the range the base table has
+visited, so a state outside it still lands in a populated backbone row."""
+
+
+def encode(frame: Frame, view: JumpFrame, ranges: Ranges | None = None) -> Keys:
+    """Return the decision's tile keys, plus the backbone key when `ranges` is given."""
     features = view.features(frame)
     grounded = on_takeoff(frame, view.jump)
     tiles = GROUNDED_TILES if grounded else AIR_TILES
-    return tuple(
+    keys = tuple(
         (int(grounded), index, *bins(features, tile))
         for index, tile in enumerate(tiles)
     )
+    if ranges is None:
+        return keys
+    columns, widths, shifts = BACKBONE[int(grounded)]
+    clipped = [
+        min(max(value, ranges[int(grounded), c][0]), ranges[int(grounded), c][1])
+        if (int(grounded), c) in ranges
+        else value
+        for c, value in enumerate(features)
+    ]
+    backbone = tuple(
+        floor(clipped[c] / width + shift + 1e-8)
+        for c, width, shift in zip(columns, widths, shifts, strict=True)
+    )
+    return (*keys, (int(grounded), len(tiles), *backbone))
+
+
+def clip_ranges(table: ReadTable) -> Ranges:
+    """Per (grounded, feature): the interval whose bins every tile using it has visited.
+
+    Computed from a table trained without the backbone tile.
+    """
+    ranges: Ranges = {}
+    for grounded, tiles in ((1, GROUNDED_TILES), (0, AIR_TILES)):
+        for index, (columns, widths, shift) in enumerate(tiles):
+            seen = [key[2:] for key in table if key[0] == grounded and key[1] == index]
+            if not seen:
+                raise ValueError(f"The table has no rows for tile {grounded, index}")
+            for i, (column, width) in enumerate(zip(columns, widths, strict=True)):
+                low = (min(b[i] for b in seen) - shift) * width
+                high = (max(b[i] for b in seen) + 1 - shift) * width
+                old = ranges.get((grounded, column))
+                ranges[grounded, column] = (
+                    (low, high)
+                    if old is None
+                    else (max(old[0], low), min(old[1], high))
+                )
+    return {k: (low + 1e-6, high - 1e-6) for k, (low, high) in ranges.items()}
+
+
+def ranges_to_json(ranges: Ranges) -> list[list[float]]:
+    return [[g, c, low, high] for (g, c), (low, high) in sorted(ranges.items())]
+
+
+def ranges_from_json(saved: object) -> Ranges | None:
+    if not isinstance(saved, list):
+        return None
+    rows = cast(list[list[float]], saved)
+    return {(int(g), int(c)): (low, high) for g, c, low, high in rows}
 
 
 def values(table: ReadTable, keys: Keys) -> list[float]:

@@ -9,7 +9,17 @@ from .general import attempt, run_course
 from .jumps import Jump, JumpFrame, jumps_of
 from .q_learning import ACTIONS, Action
 from .rewards import Frame, Platform
-from .tiles import Table, encode, load, save, update, values
+from .tiles import (
+    Table,
+    clip_ranges,
+    encode,
+    load,
+    ranges_from_json,
+    ranges_to_json,
+    save,
+    update,
+    values,
+)
 
 JUMP = Jump("t", 1, Platform(0, 1, 0, 1, 0), Platform(0, 1, 3, 4, 0))
 START: Frame = {"position": (0.5, 0.0, 0.5), "velocity": (0, 0, 0), "on_ground": True}
@@ -17,6 +27,11 @@ LANDED: Frame = {"position": (0.5, 0.0, 3.5), "velocity": (0, 0, 0), "on_ground"
 FALLEN: Frame = {
     "position": (0.5, -2.0, 2.0),
     "velocity": (0, -1, 0),
+    "on_ground": False,
+}
+AIRBORNE: Frame = {
+    "position": (0.5, 0.6, 1.5),
+    "velocity": (0, 0.1, 0.2),
     "on_ground": False,
 }
 RUN_JUMP = ACTIONS.index(Action.RUN_JUMP)
@@ -59,6 +74,29 @@ class TilesTest(TestCase):
             loaded, meta = load(path)
         self.assertEqual(loaded, table)
         self.assertEqual(meta["seed"], 1)
+
+
+class BackboneTest(TestCase):
+    def test_backbone_clips_features_to_the_visited_range(self) -> None:
+        view = JumpFrame(START["position"], JUMP)
+        base = prefer(RUN_JUMP, START, JUMP) | prefer(RUN_JUMP, AIRBORNE, JUMP)
+        ranges = clip_ranges(base)
+        keys = encode(START, view, ranges)
+        self.assertEqual(len(keys), 4)
+        self.assertEqual(keys[3][:2], (1, 3))
+        # Far behind the takeoff edge, the backbone still reads the visited row.
+        far: Frame = {**START, "position": (0.5, 0.0, -20.0)}
+        self.assertEqual(encode(far, view, ranges)[3], keys[3])
+        self.assertNotEqual(encode(far, view)[0], keys[0])
+
+    def test_clip_ranges_survive_a_save(self) -> None:
+        ranges = clip_ranges(
+            prefer(RUN_JUMP, START, JUMP) | prefer(RUN_JUMP, AIRBORNE, JUMP)
+        )
+        self.assertEqual(ranges_from_json(ranges_to_json(ranges)), ranges)
+        self.assertIsNone(ranges_from_json(None))
+        with self.assertRaises(ValueError):
+            clip_ranges(prefer(RUN_JUMP, START, JUMP))
 
 
 class AttemptTest(TestCase):
