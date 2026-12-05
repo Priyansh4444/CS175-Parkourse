@@ -19,7 +19,7 @@ from typing import IO
 from scripts.smoke import array_items, decode_frame, reply_value
 
 from . import q_learning
-from .courses import COURSES, Course, course_for_jump, jump_count
+from .courses import COURSES, Course, aim, course_for_jump, jump_count
 from .q_learning import (
     ACTIONS,
     Action,
@@ -83,6 +83,24 @@ def request(stdin: IO[str], stdout: IO[str], message: dict[str, object]) -> obje
     return reply_value(line)
 
 
+TAKEOFF_TOLERANCE = 0.1
+"""Blocks between the feet and the takeoff top that still count as standing on it."""
+
+
+def heading(frame: Frame, course: Course, yaw: float) -> float:
+    """Re-aim at the target while still standing on the takeoff platform.
+
+    Speed carried from a landing or a run-up can slide the bot sideways, and the
+    buttons cannot strafe, so a heading fixed at the first frame ends up
+    pointing past the target. Once airborne the last heading is kept.
+    """
+    on_takeoff = (
+        frame["on_ground"]
+        and abs(frame["position"][1] - course.start[1]) < TAKEOFF_TOLERANCE
+    )
+    return aim(frame["position"], course.target) if on_takeoff else yaw
+
+
 def _step_tick(
     stdin: IO[str],
     stdout: IO[str],
@@ -107,9 +125,11 @@ def run_jump(
     rng: Random,
 ) -> tuple[Outcome, Frame, int]:
     """Choose an action every two ticks and stop on the actual landing tick."""
+    yaw = course.yaw
     for steps in range(1, MAX_STEPS + 1):
         action = choose_action(table, encode(frame, course.target), epsilon=0, rng=rng)
-        frame = _step_tick(stdin, stdout, action, course.yaw if steps == 1 else None)
+        yaw = heading(frame, course, yaw)
+        frame = _step_tick(stdin, stdout, action, yaw)
         # A held jump can take off again on tick two. Hand control to the next
         # table as soon as the bot lands, while it is still in the observed state.
         if outcome(frame, course.target, steps - 1) is Outcome.RUNNING:
@@ -139,6 +159,7 @@ def train_episode(
     previous = reset_course(stdin, stdout, course)
     trace: list[Transition] = []
     held, remaining = Action.IDLE, 0
+    yaw = course.yaw
     for steps in range(1, MAX_STEPS + 1):
         if remaining:
             action, remaining = held, remaining - 1
@@ -148,7 +169,10 @@ def train_episode(
         else:
             state = encode(previous, course.target)
             action = choose_action(table, state, epsilon=0, rng=rng)
-        ticks = array_items(request(stdin, stdout, {"op": "step", "action": action}))
+        yaw = heading(previous, course, yaw)
+        ticks = array_items(
+            request(stdin, stdout, {"op": "step", "action": action, "yaw": yaw})
+        )
         if len(ticks) != 2:
             raise RuntimeError(f"Expected two physics frames, got {len(ticks)}")
 
