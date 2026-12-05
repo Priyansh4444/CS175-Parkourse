@@ -2,7 +2,7 @@
 
 import csv
 from dataclasses import dataclass
-from math import atan2, degrees
+from math import atan2, degrees, hypot
 from pathlib import Path
 
 from .rewards import Platform
@@ -62,6 +62,43 @@ def facing(start: tuple[float, float, float], target: Platform) -> float:
     """
     target_x, _, target_z = center(target)
     return degrees(atan2(-(target_x - start[0]), target_z - start[2]))
+
+
+LANE_MARGIN = 0.2
+"""Blocks inside a target edge that still count as already lined up on that axis."""
+
+
+def direction(
+    position: tuple[float, float, float], target: Platform
+) -> tuple[float, float]:
+    """Return the unit (x, z) direction from the position toward the target.
+
+    The bot aims at the target's center, except on an axis where it already
+    lines up with the target: then it keeps its lane, so a jump straight ahead
+    stays straight even when the bot stands off-center.
+    """
+    x, _, z = position
+    target_x, _, target_z = center(target)
+    dx = (
+        0.0
+        if target.min_x + LANE_MARGIN <= x <= target.max_x - LANE_MARGIN
+        else target_x - x
+    )
+    dz = (
+        0.0
+        if target.min_z + LANE_MARGIN <= z <= target.max_z - LANE_MARGIN
+        else target_z - z
+    )
+    length = hypot(dx, dz)
+    if length == 0:
+        raise ValueError("The target overlaps the player's position horizontally")
+    return dx / length, dz / length
+
+
+def aim(position: tuple[float, float, float], target: Platform) -> float:
+    """Return the Minecraft yaw for `direction` (see `facing` for the convention)."""
+    fx, fz = direction(position, target)
+    return degrees(atan2(-fx, fz))
 
 
 def jump_count(map_number: str) -> int:

@@ -12,7 +12,15 @@ from . import evaluate
 from .courses import COURSES
 from .q_learning import Action, QTable, encode
 from .rewards import Frame, Outcome
-from .train import jump_path, load, save, train_episode, train_jumps, train_map
+from .train import (
+    heading,
+    jump_path,
+    load,
+    save,
+    train_episode,
+    train_jumps,
+    train_map,
+)
 
 COURSE = COURSES["1"]
 START: Frame = {"position": COURSE.start, "velocity": (0, 0, 0), "on_ground": True}
@@ -37,6 +45,27 @@ class TrainTest(TestCase):
         self.assertEqual(reset, {"op": "reset", "start": [19.5, -7, 10.5], "yaw": 0})
         self.assertEqual(step["op"], "step")
         self.assertEqual(len(table), 1)
+
+    def test_heading_re_aims_only_while_on_the_takeoff_platform(self) -> None:
+        drifted: Frame = {**START, "position": (19.0, -7, 11.5)}
+        self.assertEqual(heading(START, COURSE, 0.0), 0.0)
+        # Slid off the target's lane toward -x, the bot turns back toward +x
+        # (negative yaw).
+        self.assertLess(heading(drifted, COURSE, 0.0), 0)
+        airborne: Frame = {
+            **drifted,
+            "position": (19.0, -6.5, 11.5),
+            "on_ground": False,
+        }
+        self.assertEqual(heading(airborne, COURSE, 12.5), 12.5)
+
+    def test_every_training_step_sends_the_current_heading(self) -> None:
+        requests = StringIO()
+        train_episode(
+            requests, replies(START, [LANDING, FALL]), COURSE, {}, 0, Random(17)
+        )
+        _, step = map(json.loads, requests.getvalue().splitlines())
+        self.assertEqual(step["yaw"], 0)
 
     def test_greedy_check_reads_the_table_without_writing(self) -> None:
         table: QTable = {(encode(START, COURSE.target), Action.RUN_JUMP): 5.0}
