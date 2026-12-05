@@ -39,6 +39,7 @@ from .tiles import (
     Ranges,
     ReadTable,
     Table,
+    average,
     clip_ranges,
     encode,
     load,
@@ -377,6 +378,8 @@ class Options(argparse.Namespace):
     command: str
     base: Path
     replicate: int
+    tables: list[Path]
+    merged: Path
     updates: int
     seed: int
     episodes: int
@@ -402,6 +405,11 @@ def main() -> None:
     chained.add_argument("--replicate", type=int, default=0)
     chained.add_argument("--updates", type=int, default=CHAINED_UPDATES)
     chained.add_argument("--out", type=Path)
+    merger = commands.add_parser(
+        "merge", help="average chained tables trained from the same base"
+    )
+    merger.add_argument("merged", type=Path, help="where to save the average")
+    merger.add_argument("tables", type=Path, nargs="+")
     evaluator = commands.add_parser("evaluate", help="validation, held-out, and routes")
     evaluator.add_argument("table", type=Path)
     evaluator.add_argument(
@@ -455,6 +463,24 @@ def main() -> None:
             },
         )
         print(json.dumps({"saved": str(out), "rows": len(table)}))
+        return
+
+    if options.command == "merge":
+        loaded = [load(path) for path in options.tables]
+        clip = {json.dumps(meta.get("clip_ranges")) for _, meta in loaded}
+        if len(clip) != 1:
+            parser.error("Average tables that share one base table and its clip ranges")
+        table = average([t for t, _ in loaded])
+        save(
+            options.merged,
+            table,
+            {
+                "stage": "averaged",
+                "sources": [path.name for path in options.tables],
+                "clip_ranges": loaded[0][1].get("clip_ranges"),
+            },
+        )
+        print(json.dumps({"saved": str(options.merged), "rows": len(table)}))
         return
 
     table, meta = load(options.table)

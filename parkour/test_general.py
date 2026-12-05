@@ -12,6 +12,7 @@ from .rewards import Frame, Platform
 from .tiles import (
     Neighbors,
     Table,
+    average,
     clip_ranges,
     encode,
     load,
@@ -137,6 +138,20 @@ class FallbackTest(TestCase):
                 train=True,
                 fallback=Neighbors({}),
             )
+
+
+class AverageTest(TestCase):
+    def test_average_counts_a_missing_key_as_zeros(self) -> None:
+        shared, only = (1, 0, 0, 0, 0, 0), (1, 0, 1, 0, 0, 0)
+        merged = average(
+            [
+                {shared: [2.0] * len(ACTIONS), only: [4.0] * len(ACTIONS)},
+                {shared: [4.0] * len(ACTIONS)},
+            ]
+        )
+        self.assertEqual(
+            merged, {shared: [3.0] * len(ACTIONS), only: [2.0] * len(ACTIONS)}
+        )
 
 
 class AttemptTest(TestCase):

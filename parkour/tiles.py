@@ -217,6 +217,22 @@ def update(
         table.setdefault(key, [0.0] * len(ACTIONS))[action] += delta
 
 
+def average(tables: Sequence[ReadTable]) -> Table:
+    """Key-wise mean of several tables; a table without a key counts as zeros.
+
+    The values of the average equal the average of each table's values, so
+    the merged table acts like a vote weighted by each table's confidence.
+    """
+    merged: Table = {}
+    union: set[Key] = set()
+    for table in tables:
+        union.update(table)
+    for key in sorted(union):
+        rows = [table[key] for table in tables if key in table]
+        merged[key] = [sum(column) / len(tables) for column in zip(*rows, strict=True)]
+    return merged
+
+
 def save(path: Path, table: ReadTable, meta: dict[str, object]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {

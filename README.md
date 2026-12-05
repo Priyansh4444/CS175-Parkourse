@@ -131,6 +131,22 @@ Training takes about 55 seconds. For seed 17, replicate 0, the offline simulator
 
 The same seed 17 replicate 0 table then scores 158/192 on validation, 101/108 on held-out jumps, and 419 route landings, up from 239. It lands all 28 jumps of Map 1 in a row from one start, 14 on Map 2, and 11 on Map 3. Over ten research tables (seeds 17 and 43, five replicates each), the fill raised route landings from 268 to 316 on average, with 9 of 10 tables improving. It changed held-out scores by under one landing.
 
+### Average several tables
+
+```sh
+for r in 0 1 2 3 4; do
+  uv run --locked python -m parkour.general chain-train checkpoints/general-seed17.json --replicate $r
+done
+uv run --locked python -m parkour.general merge checkpoints/general-seed17-averaged.json checkpoints/general-seed17-chained-r*.json
+uv run --locked python -m parkour.general run checkpoints/general-seed17-averaged.json
+```
+
+Each replicate practices with its own random stream, and single tables vary a lot. Over 36 routes, the five seed 17 tables score 292 to 419 route landings, and the five seed 43 tables 221 to 328. `merge` takes the key-wise mean of tables trained from the same base, counting a missing key as zeros. The averaged table's values are then the mean of the five tables' values. The five trainings take about 70 seconds in parallel.
+
+The seed 17 average scores 166/192 on validation, 93/108 on held-out jumps, and 357 route landings: Map 1 207, Map 2 90, Map 3 60. In research runs, averaging improved validation over the left-out single table in 10 of 10 comparisons (+12 landings on average). The route gain (+22) was not significant. A single table such as replicate 0 can score more route landings, but picking it by its route score uses the evaluation to choose the table. In headless Minecraft, the averaged table landed 347 of its 357 simulator landings, and 32 of 36 routes ended on the same jump.
+
+Some jumps stay out of reach. Map 3 jumps 12, 15 and 21 are long drops that need backing up while facing away from the target, which the seven forward buttons cannot do. Map 2 jump 15 can be landed with the seven buttons (a hop, then a sprint-jump), but no training run has found it.
+
 Python 3.12 and later sum floats with compensated rounding. Under Python 3.13, `train --seed 17` reproduces the research table bit for bit. Under Python 3.11 the visited states are the same, and the values differ by at most 2e-13.
 
 ## Run a full course headless
