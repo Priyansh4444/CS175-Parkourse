@@ -10,6 +10,7 @@ from .jumps import Jump, JumpFrame, jumps_of
 from .q_learning import ACTIONS, Action
 from .rewards import Frame, Platform
 from .tiles import (
+    Neighbors,
     Table,
     clip_ranges,
     encode,
@@ -97,6 +98,45 @@ class BackboneTest(TestCase):
         self.assertIsNone(ranges_from_json(None))
         with self.assertRaises(ValueError):
             clip_ranges(prefer(RUN_JUMP, START, JUMP))
+
+
+class FallbackTest(TestCase):
+    def test_unseen_rows_prefer_a_neighbor_that_differs_only_in_height(self) -> None:
+        # Grounded tile 0 reads (to_target, height, forward_speed, to_takeoff_edge).
+        table: Table = {
+            (1, 0, 5, 2, 0, 1): [1.0] * len(ACTIONS),  # height 2 bins up
+            (1, 0, 5, 0, 1, 1): [9.0] * len(ACTIONS),  # L1 distance 1, other speed
+        }
+        fill = Neighbors(table)
+        self.assertEqual(fill.row((1, 0, 5, 0, 0, 1)), [1.0] * len(ACTIONS))
+        # No height-only neighbor: the nearest key by L1 distance.
+        self.assertEqual(fill.row((1, 0, 6, 0, 1, 1)), [9.0] * len(ACTIONS))
+        # A tile the table never used stays zero.
+        self.assertEqual(fill.row((0, 1, 0, 0, 0, 0)), [0.0] * len(ACTIONS))
+
+    def test_values_fill_only_unseen_keys(self) -> None:
+        seen = (1, 0, 5, 2, 0, 1)
+        table: Table = {seen: [4.0] * len(ACTIONS)}
+        fill = Neighbors(table)
+        self.assertEqual(values(table, (seen,), fill), [4.0] * len(ACTIONS))
+        self.assertEqual(
+            values(table, (seen, (1, 0, 5, 0, 0, 1)), fill), [4.0] * len(ACTIONS)
+        )
+        self.assertEqual(
+            values(table, (seen, (1, 0, 5, 0, 0, 1))), [2.0] * len(ACTIONS)
+        )
+
+    def test_training_refuses_filled_rows(self) -> None:
+        with self.assertRaises(ValueError):
+            attempt(
+                (StringIO(), replies()),
+                JUMP,
+                START,
+                {},
+                Random(0),
+                train=True,
+                fallback=Neighbors({}),
+            )
 
 
 class AttemptTest(TestCase):

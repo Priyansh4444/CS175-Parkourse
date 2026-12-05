@@ -125,6 +125,12 @@ It also adds a fourth, very coarse "backbone" tile. That tile reads the distance
 
 Training takes about 55 seconds. For seed 17, replicate 0, the offline simulator scores 92/192 on validation, 78/108 on held-out jumps, and 239 route landings, up from 80. Map 1 reaches 21 jumps in a row. Under Python 3.13 the table reproduces the research table `bbD2long` r0 bit for bit.
 
+### Fill unseen states from their neighbors
+
+`evaluate` and `run` fill rows the table has never seen. An unseen key takes the mean row of the populated keys in the same tile that differ only in the height bin, at the smallest height difference. If none exists, it takes the nearest populated key by distance over all bins. Without this, a decision whose keys are all unseen scores every action 0 and presses a random button. That random choice caused every miss on validation jump 1:8. Training never fills rows, and `--no-fallback` turns the fill off.
+
+The same seed 17 replicate 0 table then scores 158/192 on validation, 101/108 on held-out jumps, and 419 route landings, up from 239. It lands all 28 jumps of Map 1 in a row from one start, 14 on Map 2, and 11 on Map 3. Over ten research tables (seeds 17 and 43, five replicates each), the fill raised route landings from 268 to 316 on average, with 9 of 10 tables improving. It changed held-out scores by under one landing.
+
 Python 3.12 and later sum floats with compensated rounding. Under Python 3.13, `train --seed 17` reproduces the research table bit for bit. Under Python 3.11 the visited states are the same, and the values differ by at most 2e-13.
 
 ## Run a full course headless
