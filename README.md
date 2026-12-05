@@ -95,6 +95,25 @@ Add `--live` to the chain command to use the saved tables on a running Minecraft
 
 Each table is trained for one jump geometry. Long gaps and arrivals outside the sampled range can still break a chain.
 
+## Learn every jump with one table
+
+```sh
+uv run --locked python -m parkour.general train --seed 17
+uv run --locked python -m parkour.general evaluate checkpoints/general-seed17.json
+uv run --locked python -m parkour.general run checkpoints/general-seed17.json --map 1
+```
+
+This trains one Q-table for all 80 jumps of Maps 1–3 instead of one table per jump. It uses the same seven buttons, the same reward (+100 land, −100 fall, −1 per decision) and the same 50-decision limit. Two things make one table work on every jump:
+
+- **The jump's own frame** (`parkour/jumps.py`). The state is measured along the heading toward the target, not in world x and z. It holds the distance to the target's near edge and to the takeoff edge, the height, the forward, vertical and sideways speed, and the sideways margin. A rotated or mirrored copy of a jump gives the same state.
+- **Tile coding** (`parkour/tiles.py`). Each decision reads three coarse, overlapping grids, and an action's value is the mean of its three rows. Nearby states share rows, so an unvisited state still gets its neighbors' values.
+
+The jumps are split by geometry. Training uses 55 jumps, and 16 validation and 9 held-out jumps have shapes the table never trains on. `evaluate` scores validation and held-out jumps from 12 starts each. It then runs each course from 12 starts without resets: start 0 is the spawn, odd starts are at rest and even starts are moving. A run ends at its first miss. `run` prints how many jumps each start lands in a row. Add `--live --map N` to use a running server with that map's world loaded. The table is never updated outside training.
+
+`train` runs 24,000 episodes from isolated starts on random training jumps, which takes about 75 seconds. With seed 17 the offline simulator scores 61/192 on validation, 42/108 on held-out jumps, and 80 route landings over 36 runs. Training keeps the heading fixed at each jump's first frame, matching how the stored research tables were made. Evaluation re-aims every grounded decision and hands over on the landing tick.
+
+Python 3.12 and later sum floats with compensated rounding. Under Python 3.13, `train --seed 17` reproduces the research table bit for bit. Under Python 3.11 the visited states are the same, and the values differ by at most 2e-13.
+
 ## Run a full course headless
 
 Use the original course folders from `maps.zip`. This command starts and stops its own server on a temporary copy of the map. It disables fall damage on that copy to match the demonstration.
@@ -130,6 +149,9 @@ The first command runs lint, type checks, and the bot protocol test. The second 
 - `parkour/rewards.py` scores each action and decides when an attempt ends.
 - `parkour/q_learning.py` bins observations and updates the Q-table.
 - `parkour/train.py` drives the Minecraft bot and runs the training loop.
+- `parkour/jumps.py` lists every jump, splits them by shape, and measures the state in the jump's frame.
+- `parkour/tiles.py` is the tile-coded table shared by every jump.
+- `parkour/general.py` trains, evaluates, and runs that table along whole courses.
 - `parkour/routing.py` is the TODO for choosing the next platform (try a DQN).
 
 ## Scripts
