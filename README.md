@@ -112,6 +112,19 @@ The jumps are split by geometry. Training uses 55 jumps, and 16 validation and 9
 
 `train` runs 24,000 episodes from isolated starts on random training jumps, which takes about 75 seconds. With seed 17 the offline simulator scores 61/192 on validation, 42/108 on held-out jumps, and 80 route landings over 36 runs. Training keeps the heading fixed at each jump's first frame, matching how the stored research tables were made. Evaluation re-aims every grounded decision and hands over on the landing tick.
 
+### Practice on the states the course hands each jump
+
+```sh
+uv run --locked python -m parkour.general chain-train checkpoints/general-seed17.json
+uv run --locked python -m parkour.general evaluate checkpoints/general-seed17-chained-r0.json
+```
+
+A jump inside a course starts wherever and however fast the previous landing left the bot, and isolated starts rarely look like that. `chain-train` continues the base table on chained practice runs. Each run starts on a random training jump and keeps playing with the current table, carrying each landing frame unchanged into the next jump, exactly as a course run does. A run stops at a miss, at a jump outside the training set, at the end of the course, or after 8 jumps, so validation and held-out jumps are never played or updated. It runs 18,000 updated jumps with exploration falling from 0.30 to 0.08, re-aims every grounded decision, and hands over on the landing tick.
+
+It also adds a fourth, very coarse "backbone" tile. That tile reads the distance to the edge, the speed and height, clipped to the range the base table visited, so a state far outside training still reads a populated row. The clip ranges are saved with the table.
+
+Training takes about 55 seconds. For seed 17, replicate 0, the offline simulator scores 92/192 on validation, 78/108 on held-out jumps, and 239 route landings, up from 80. Map 1 reaches 21 jumps in a row. Under Python 3.13 the table reproduces the research table `bbD2long` r0 bit for bit.
+
 Python 3.12 and later sum floats with compensated rounding. Under Python 3.13, `train --seed 17` reproduces the research table bit for bit. Under Python 3.11 the visited states are the same, and the values differ by at most 2e-13.
 
 ## Run a full course headless
