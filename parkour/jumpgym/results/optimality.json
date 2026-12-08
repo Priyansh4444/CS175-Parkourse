@@ -1,0 +1,1061 @@
+{
+ "notes": "Held-out = 150 practice courses, generator seed 999, never trained on. chain = landings in a row from each course's first jump (max 1200); solo = one try per jump from standing (1199). Offline simulator only.",
+ "ceiling": {
+  "solo": 1114,
+  "chain_lower_bound": 911,
+  "chain_capped_courses": 20,
+  "chain_per_course": {
+   "0": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "1": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "2": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "3": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "4": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "5": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "6": {
+    "ceiling": 7,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "7": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "8": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "9": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "10": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "11": {
+    "ceiling": 3,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "12": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "13": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "14": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "15": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "16": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "17": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "18": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "19": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "20": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "21": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "22": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "23": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "24": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "25": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "26": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "27": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "28": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "29": {
+    "ceiling": 7,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "30": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "31": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "32": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "33": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "34": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "35": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "36": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "37": {
+    "ceiling": 1,
+    "jumps": 8
+   },
+   "38": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "39": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "40": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "41": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "42": {
+    "ceiling": 3,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "43": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "44": {
+    "ceiling": 2,
+    "jumps": 8
+   },
+   "45": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "46": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "47": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "48": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "49": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "50": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "51": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "52": {
+    "ceiling": 2,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "53": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "54": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "55": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "56": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "57": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "58": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "59": {
+    "ceiling": 2,
+    "jumps": 8
+   },
+   "60": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "61": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "62": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "63": {
+    "ceiling": 2,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "64": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "65": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "66": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "67": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "68": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "69": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "70": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "71": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "72": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "73": {
+    "ceiling": 6,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "74": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "75": {
+    "ceiling": 3,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "76": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "77": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "78": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "79": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "80": {
+    "ceiling": 1,
+    "jumps": 8
+   },
+   "81": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "82": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "83": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "84": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "85": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "86": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "87": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "88": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "89": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "90": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "91": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "92": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "93": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "94": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "95": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "96": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "97": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "98": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "99": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "100": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "101": {
+    "ceiling": 6,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "102": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "103": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "104": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "105": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "106": {
+    "ceiling": 4,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "107": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "108": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "109": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "110": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "111": {
+    "ceiling": 1,
+    "jumps": 8
+   },
+   "112": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "113": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "114": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "115": {
+    "ceiling": 1,
+    "jumps": 8
+   },
+   "116": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "117": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "118": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "119": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "120": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "121": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "122": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "123": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "124": {
+    "ceiling": 6,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "125": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "126": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "127": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "128": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "129": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "130": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "131": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "132": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "133": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "134": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "135": {
+    "ceiling": 1,
+    "jumps": 8
+   },
+   "136": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "137": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "138": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "139": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "140": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "141": {
+    "ceiling": 7,
+    "jumps": 7
+   },
+   "142": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "143": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "144": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "145": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "146": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "147": {
+    "ceiling": 6,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "148": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "149": {
+    "ceiling": 8,
+    "jumps": 8
+   }
+  }
+ },
+ "plan_table_final": {
+  "17": {
+   "chain": 550,
+   "solo": 1050
+  },
+  "43": {
+   "chain": 568,
+   "solo": 1097
+  },
+  "71": {
+   "chain": 621,
+   "solo": 1091
+  }
+ },
+ "hill": {
+  "base-17": {
+   "runs": 60000,
+   "heldout_chain": 606,
+   "heldout_solo": 1097,
+   "map1_streaks": 233
+  },
+  "base-43": {
+   "runs": 60000,
+   "heldout_chain": 576,
+   "heldout_solo": 1097,
+   "map1_streaks": 164
+  },
+  "count-17": {
+   "runs": 60000,
+   "heldout_chain": 621,
+   "heldout_solo": 1090,
+   "map1_streaks": 286
+  },
+  "count-43": {
+   "runs": 60000,
+   "heldout_chain": 636,
+   "heldout_solo": 1098,
+   "map1_streaks": 218
+  },
+  "decay-17": {
+   "runs": 60000,
+   "heldout_chain": 587,
+   "heldout_solo": 1084,
+   "map1_streaks": 209
+  },
+  "decay-43": {
+   "runs": 60000,
+   "heldout_chain": 631,
+   "heldout_solo": 1096,
+   "map1_streaks": 231
+  },
+  "lcb-17": {
+   "runs": 60000,
+   "heldout_chain": 665,
+   "heldout_solo": 1099,
+   "map1_streaks": 221
+  },
+  "lcb-43": {
+   "runs": 60000,
+   "heldout_chain": 609,
+   "heldout_solo": 1103,
+   "map1_streaks": 100
+  },
+  "lcb-71": {
+   "runs": 60000,
+   "heldout_chain": 612,
+   "heldout_solo": 1102,
+   "map1_streaks": 359
+  },
+  "nogo-17": {
+   "runs": 60000,
+   "heldout_chain": 605,
+   "heldout_solo": 1085,
+   "map1_streaks": 178
+  },
+  "nogo-lcb-17": {
+   "runs": 60000,
+   "heldout_chain": 618,
+   "heldout_solo": 1097,
+   "map1_streaks": 227
+  },
+  "nogo-own-17": {
+   "runs": 60000,
+   "heldout_chain": 606,
+   "heldout_solo": 1105,
+   "map1_streaks": 190
+  },
+  "own-17": {
+   "runs": 60000,
+   "heldout_chain": 617,
+   "heldout_solo": 1096,
+   "map1_streaks": 148
+  },
+  "prio-17": {
+   "runs": 60000,
+   "heldout_chain": 592,
+   "heldout_solo": 1103,
+   "map1_streaks": 239
+  },
+  "prio-43": {
+   "runs": 60000,
+   "heldout_chain": 605,
+   "heldout_solo": 1094,
+   "map1_streaks": 137
+  },
+  "prio-decay-count-17": {
+   "runs": 60000,
+   "heldout_chain": 650,
+   "heldout_solo": 1098,
+   "map1_streaks": 231
+  },
+  "prio-decay-count-43": {
+   "runs": 60000,
+   "heldout_chain": 628,
+   "heldout_solo": 1106,
+   "map1_streaks": 266
+  },
+  "gap10-17": {
+   "runs": 60000,
+   "heldout_chain": 553,
+   "heldout_solo": 1094,
+   "map1_streaks": 282
+  },
+  "gap10-43": {
+   "runs": 60000,
+   "heldout_chain": 539,
+   "heldout_solo": 1092,
+   "map1_streaks": 319
+  },
+  "gap4-17": {
+   "runs": 60000,
+   "heldout_chain": 573,
+   "heldout_solo": 1100,
+   "map1_streaks": 325
+  },
+  "gap4-43": {
+   "runs": 60000,
+   "heldout_chain": 558,
+   "heldout_solo": 1103,
+   "map1_streaks": 204
+  },
+  "gap4-ahead-17": {
+   "runs": 60000,
+   "heldout_chain": 494,
+   "heldout_solo": 1096,
+   "map1_streaks": 119
+  },
+  "gap4-ahead-43": {
+   "runs": 60000,
+   "heldout_chain": 504,
+   "heldout_solo": 1099,
+   "map1_streaks": 183
+  }
+ },
+ "deep": {
+  "dqn-buttons-17": {
+   "map1_validation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "stopped by hand at 700k steps to free CPU"
+  },
+  "dqn-plans-17": {
+   "held_out": {
+    "chain": 678,
+    "solo": 1110,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 28,
+    "solo": 28,
+    "streaks": 384
+   },
+   "map1_validation": [
+    135,
+    177,
+    234,
+    298,
+    153,
+    227,
+    127,
+    295,
+    301,
+    181,
+    300,
+    238,
+    384,
+    204,
+    199,
+    218,
+    353,
+    352,
+    207,
+    274,
+    277,
+    383,
+    286,
+    183,
+    200,
+    156,
+    283,
+    330,
+    182,
+    132,
+    132
+   ]
+  },
+  "fqi-17": {
+   "held_out": {
+    "chain": 732,
+    "solo": 1114,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 20,
+    "solo": 28,
+    "streaks": 248
+   }
+  },
+  "fqi-43": {
+   "held_out": {
+    "chain": 734,
+    "solo": 1114,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 28,
+    "solo": 28,
+    "streaks": 378
+   }
+  },
+  "ppo-buttons-17": {
+   "map1_validation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "ppo-buttons-jsrl-17": {
+   "map1_validation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "ppo-buttons-shaped-17": {
+   "map1_validation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "ppo-plans-17": {
+   "held_out": {
+    "chain": 714,
+    "solo": 1104,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 28,
+    "solo": 28,
+    "streaks": 388
+   },
+   "map1_validation": [
+    228,
+    147,
+    378,
+    388,
+    322,
+    240,
+    372,
+    270,
+    248,
+    388,
+    254,
+    325,
+    306,
+    315,
+    386,
+    336,
+    282,
+    280,
+    215,
+    209,
+    348,
+    212,
+    222,
+    218,
+    252,
+    218,
+    272,
+    268,
+    302,
+    230,
+    230,
+    230,
+    230,
+    230,
+    230,
+    230,
+    230,
+    230,
+    230
+   ],
+   "note": "the last ten map1_validation entries repeat: a since-fixed end-of-training bug validated on every step after the end"
+  },
+  "ppo-plans-43": {
+   "held_out": {
+    "chain": 748,
+    "solo": 1100,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 28,
+    "solo": 28,
+    "streaks": 406
+   },
+   "map1_validation": [
+    185,
+    377,
+    280,
+    278,
+    320,
+    306,
+    346,
+    286,
+    406,
+    368,
+    179,
+    229,
+    250,
+    220,
+    137,
+    234,
+    234,
+    374,
+    354,
+    266,
+    354,
+    316,
+    276,
+    270,
+    319,
+    207,
+    312,
+    380,
+    204,
+    238
+   ]
+  }
+ }
+}
