@@ -8,6 +8,16 @@ dependencies = [
 
 [dependency-groups]
 dev = ["ruff"]
+# Deep RL baselines (DQN, PPO). CPU-only PyTorch keeps the install small.
+deep = ["stable-baselines3>=2.3", "torch>=2.4"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
 
 [tool.uv]
 package = false
