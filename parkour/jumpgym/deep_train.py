@@ -74,7 +74,9 @@ def make_env(
     shape: bool = False,
     guide: Path | None = None,
 ) -> gym.Env[Observation, np.int64]:
-    base = practice_env(2000, seed, Path(folder))
+    # Each process writes its own course file: a shared one could be read
+    # by one simulator while another process rewrites it.
+    base = practice_env(2000, seed, Path(tempfile.mkdtemp(dir=folder)))
     env: gym.Env[Observation, np.int64] = Practice(
         PlanEnv(base) if level == "plans" else base
     )
@@ -94,23 +96,23 @@ def greedy(model: BaseAlgorithm, norm: VecNormalize) -> Act:
 
 
 class Validate(BaseCallback):
-    """Every `every` steps, score Map 1 streaks; keep the best model."""
+    """Every `every` steps, and once after the last update, score Map 1
+    streaks; keep the best model."""
 
     def __init__(self, level: str, out: Path, every: int) -> None:
         super().__init__()
         self.level, self.out, self.every = level, out, every
         self.best, self.history = -1, list[dict[str, int]]()
-        self.end, self.finished = 0, False
-
-    def _on_training_start(self) -> None:
-        self.end = self.locals["total_timesteps"]
 
     def _on_step(self) -> bool:
-        n = self.training_env.num_envs
-        last = self.num_timesteps >= self.end and not self.finished
-        if self.num_timesteps % self.every >= n and not last:
-            return True
-        self.finished = self.finished or last
+        if self.num_timesteps % self.every < self.training_env.num_envs:
+            self.check()
+        return True
+
+    def _on_training_end(self) -> None:
+        self.check()
+
+    def check(self) -> None:
         norm = self.model.get_vec_normalize_env()
         assert norm is not None
         score = int(score_map("1", greedy(self.model, norm), self.level)["streaks"])  # type: ignore[arg-type]
@@ -121,7 +123,6 @@ class Validate(BaseCallback):
             self.model.save(self.out / "model.zip")
             norm.save(str(self.out / "normalize.pkl"))
         (self.out / "history.json").write_text(json.dumps(self.history))
-        return True
 
 
 def train(
@@ -162,7 +163,7 @@ def train(
             norm.close()
 
 
-def test(out: Path, maps: str = "123") -> None:
+def test(out: Path, maps: str = "1") -> None:
     """Score the saved best model on fresh practice courses and on `maps`.
     Maps 2-3 are the test maps: score them once, at the very end."""
     meta = json.loads((out / "settings.json").read_text())
@@ -199,7 +200,9 @@ def main() -> None:
         "--guide", type=Path, help="plan table for Jump-Start RL (buttons)"
     )
     parser.add_argument("--test", type=Path, help="score a saved run")
-    parser.add_argument("--maps", default="123", help='maps for --test, e.g. "1"')
+    parser.add_argument(
+        "--maps", default="1", help='maps for --test; "123" adds the test maps'
+    )
     options = parser.parse_args()
     if options.test:
         test(options.test, options.maps)

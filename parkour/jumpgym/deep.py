@@ -65,9 +65,11 @@ class Shape(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
     """Potential-based shaping (Ng, Harada & Russell 1999) for button learners.
 
     Potential = -SCALE * |blocks to the landing block's centre|. Each step adds
-    gamma * potential(next) - potential(now), with potential 0 after a fall,
-    so the shaping sums to a constant per run and cannot change which policy
-    is best; it only says "closer to the landing block is warmer".
+    gamma * potential(next) - potential(now), with potential 0 after a fall
+    or the course's end. The discounted shaping then sums to minus the
+    starting potential, so the best policy is unchanged (Ng et al.'s
+    theorem; how fast PPO finds it can change). It only says "closer to the
+    landing block is warmer".
     """
 
     SCALE = 10.0  # 5 blocks away = -50, half a landing's +100
@@ -99,9 +101,12 @@ class JumpStart(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
 
     After each reset a guide (a plan table trained on practice courses)
     plays the first 0..most button steps of the jump, a random number each
-    time; the learner takes over from there. Short hand-overs leave only
-    the landing to learn, long ones the whole jump, so landings (+100) are
-    found early. Scores never use the guide.
+    time; the learner takes over from there. Late hand-overs leave only
+    the landing to learn, early ones (or none) the whole jump, so landings
+    (+100) are found early. The number of steps is uniform, not shrunk on a
+    schedule as in the paper. The guide's table was trained at 1-tick steps
+    and here plays 2-tick steps, so it lands less often than in its own
+    tests. Scores never use the guide.
     """
 
     def __init__(

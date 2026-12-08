@@ -397,56 +397,77 @@ uv run --locked python -m parkour.jumpgym.results.learn_speed --seed 17
 
 Everything here is judged on **150 fresh practice courses** (seed 999) that
 no learner trains on. Map 1 is too noisy to rank ideas: one PPO run scored
-406, 368, then 179 in three checks 10,000 steps apart.
+406, 368, then 179 in three checks 10,000 steps apart. Two caveats: every
+jump type on these courses also occurs in training, and ideas were compared
+on them, so they act as a second validation set, not a test.
 
-- **chain**: jumps landed in a row from each course's start (at most 1,200)
+- **chain**: jumps landed in a row from each course's start (at most 1,199)
 - **solo**: each jump tried once from standing (1,199)
 
 The simulator always gives the same result for the same moves, so a search
-can try all 150 plans and find the best any learner could do with them:
+can try all 150 plans and find about the best any learner could do with them
+(`results/ceiling.py`). Nearby states are merged at 0.01 blocks, and 20
+courses hit a 3-minute cap, so the chain ceiling is a lower bound (at most
+65 more).
 
 | | Solo | Chain |
 |---|---|---|
-| Search ceiling (`results/ceiling.py`) | 1,114 | ≥ 911 (20 courses hit the 3-minute cap) |
-| Plan Q-table, 3 seeds | 1,050–1,097 | 550–621 |
-| Plan Q-table, best learning tweaks (`results/hill.py`) | ~1,100 | ~640 |
-| DQN over plans (`deep_train.py`) | 1,110 | 678 |
-| PPO over plans, 2 seeds | 1,100–1,104 | 714 / 748 |
-| Fitted Q-iteration with Extra-Trees (`fqi.py`), 2 seeds | **1,114** | **732 / 734** |
-| PPO over the 7 buttons: plain, with shaping, with Jump-Start guides | 0 on Map 1 | – |
+| Search ceiling | 1,114 | ≥ 911 |
+| Plan Q-table, copy picked on Map 1 (3 seeds) | 1,050 / 1,097 / 1,091 | 550 / 568 / 621 |
+| Plan Q-table after all 60,000 runs (2 seeds) | 1,097 / 1,097 | 606 / 576 |
+| Same, with learning tweaks (`results/hill.py`, 1–3 seeds each) | ~1,100 | at most ~50 more on average (59 on one seed) |
+| DQN over plans, 300k plan steps | 1,110 | 678 |
+| PPO over plans, 300k plan steps (2 seeds) | 1,104 / 1,100 | 714 / 748 |
+| Fitted Q-iteration with Extra-Trees (`fqi.py`), on the table's own 60,000 runs (2 seeds) | **1,114 / 1,114** | **732 / 734** |
+| The same trees seeing only the table's row | 1,110 / 1,102 | 704 / 686 |
+| A batch table: the table's rows, solved exactly on the same jumps | 1,026 / 1,001 | 445 / 425 |
+| PPO over the 7 buttons: plain, with shaping, with Jump-Start guides (1 seed each, 3M steps) | greedy policy: 0 Map 1 landings at every check | |
 
 What this says:
 
-1. **From standing, learning is done.** Every learner lands 99–100% of the
-   jumps some plan can land. The 85 jumps no plan lands need new moves
-   (strafing, turning in the air), not more training.
-2. **On chains, the table's rows are the limit.** Seven learning tweaks
-   (visit-count step size, epsilon decay, practising missed shapes,
-   own-row bootstrapping, no "keep running" air plans, lower-confidence-bound
-   play, combinations) stay within the ±40 seed noise. Fitted Q-iteration
-   learns from the *same* practice jumps with the same plans and gets
-   about 120 more. The trees choose their own cut points, and they lean on
-   the landing distance, rise and gap. Simply cutting gap finer made it
-   worse (quarter blocks 573 / 558, tenth blocks 553 / 539, plus quarter-block
-   landing distance 494 / 504, against 606 / 576): each row then gets fewer
-   tries. The trees cut finely only where it pays.
-3. **Buttons alone never find a landing.** A landing takes about 20
-   well-timed presses. Potential-based shaping ("closer is warmer") and
-   Jump-Start guides (a plan table plays the first few presses) did not
-   change that within 2–3 million steps. Plans work because they turn the
-   run-up into one choice.
+1. **From standing, the good learners are at the ceiling.** The trees land
+   all 1,114 jumps some plan can land, and DQN and PPO about 99%. The tables
+   land 94–98.5%. The 85 jumps no plan lands come in five shapes, mostly
+   sideways ones (gap 4 sideways flat, gap 3 sideways up 1, ...). They need
+   new moves, not more training.
+2. **On chains, the table's weak spot is how it generalises, not its
+   rows.** The decisive comparison uses one fixed set of logged practice
+   jumps:
+   - **Trees that see only the table's rounded row** get about 105 more
+     landings than the table.
+   - **Giving the trees the raw measurements** adds only about 40 more.
+   - **A table solved exactly on the same jumps** does worse: most of its
+     ~600,000 row-and-plan cells have few or no tries.
+
+   The table keeps every cell separate and borrows only from the coarse
+   shape row. The trees share what they learn across nearby rows and
+   similar plans. Learning tweaks to the table (visit-count step size,
+   epsilon decay, practising missed shapes, own-row bootstrapping, no "keep
+   running" air plans, lower-confidence-bound play, finer gap bins) gained
+   at most about 50, and finer bins made it worse.
+3. **Buttons alone: the greedy policy never landed a Map 1 jump.** A
+   landing takes about 20 well-timed presses. Potential-based shaping
+   ("closer is warmer") and Jump-Start guides did not change that within 3
+   million steps. With guides the learner does see landings in practice;
+   it does not learn the run-up from standing. Plans work because they turn
+   the run-up into one choice.
 
 Every number is in `results/optimality.json`. Honesty notes:
-- the tables, DQN and PPO kept their best Map 1 copy, so their Map 1
-  numbers are optimistic. Fitted Q-iteration used no Map 1 selection.
-- the ppo-plans-17 history ends with repeated checks, from a since-fixed
+- The tables, DQN and PPO kept their best Map 1 copy, so their Map 1
+  numbers are optimistic. That copy can also be an early one (the tables
+  were picked at 16k, 34k and 60k runs), which is why both table rows are
+  shown. Fitted Q-iteration used no Map 1 selection.
+- DQN and PPO had 300k plan steps. The tables and trees had the ~146k
+  jumps of 60,000 practice runs.
+- The ppo-plans-17 history ends with repeated checks, from a since-fixed
   end-of-training bug.
 - Maps 2–3 were not scored for any of this.
 
 ```sh
 uv run --group deep python -m parkour.jumpgym.deep_train --algo ppo --level plans --steps 300000 --seed 43 --out runs/ppo-plans-43
-uv run --group deep python -m parkour.jumpgym.deep_train --test runs/ppo-plans-43 --maps 1
+uv run --group deep python -m parkour.jumpgym.deep_train --test runs/ppo-plans-43   # Map 1 only by default
 uv run --group deep python -m parkour.jumpgym.fqi --runs 60000 --seed 17 --out runs/fqi-17
+uv run --group deep python -m parkour.jumpgym.fqi --learner trees-row --data runs/fqi-17/data.npz --out runs/trees-row-17
 uv run python -m parkour.jumpgym.results.ceiling chain --part 0 --parts 6 --out chain-0.json
 uv run python -m parkour.jumpgym.results.hill --variant lcb --seed 17 --out runs/lcb-17
 ```
