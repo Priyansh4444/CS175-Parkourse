@@ -13,6 +13,9 @@ changes, joined by "-":
   actions:   nogo   drop the plans that keep pressing forward in the air
   states:    gap4 / gap10   gap in quarter / tenth blocks (not half blocks)
              ahead          landing distance in quarter blocks, not depth
+  sharing:   backoff  an untried plan borrows from the nearest of four
+                      ever coarser rows (full, no arrival speed, shape,
+                      gap and rise only), not just the shape row
 
 uv run python -m parkour.jumpgym.results.hill --variant lcb --seed 17 --out runs/lcb-17
 """
@@ -35,7 +38,18 @@ from ..plans import PLANS, PlanEnv
 
 K = 100.0  # lcb: how strongly a little-tried plan is distrusted (score units)
 CHECK_EVERY = 10_000
-FLAGS = ("count", "decay", "prio", "own", "lcb", "nogo", "gap4", "gap10", "ahead")
+FLAGS = (
+    "count",
+    "decay",
+    "prio",
+    "own",
+    "lcb",
+    "nogo",
+    "gap4",
+    "gap10",
+    "ahead",
+    "backoff",
+)
 
 
 @dataclass(frozen=True)
@@ -49,6 +63,7 @@ class Variant:
     gap4: bool = False
     gap10: bool = False
     ahead: bool = False
+    backoff: bool = False
 
     @staticmethod
     def parse(name: str) -> "Variant":
@@ -82,10 +97,26 @@ class Learner:
         self.allowed = variant.allowed()
         self.epsilon = EPSILON
 
+    def levels(self, r: Row) -> list[Row]:
+        """The rows a result updates, finest first; each borrows from the next."""
+        if not self.variant.backoff:
+            return list(dict.fromkeys((r, shape(r))))
+        return list(dict.fromkeys((r, r[:6], shape(r), (r[1], r[2]))))
+
+    def scores(self, r: Row) -> list[float | None]:
+        if not self.variant.backoff:
+            return scores_of(self.table, r)
+        out: list[float | None] = [None] * len(PLANS)
+        for key in reversed(self.levels(r)):  # finer levels overwrite coarser
+            for p, v in enumerate(self.table.get(key, ())):
+                if v is not None:
+                    out[p] = v
+        return out
+
     def choose(self, r: Row, explore: bool, rng: Random | None = None) -> int:
         """rng: tie-breaks when judging, kept apart from the training stream."""
         rng = rng or self.rng
-        scores = scores_of(self.table, r)
+        scores = self.scores(r)
         tried = [p for p in self.allowed if scores[p] is not None]
         if explore:
             untried = [p for p in self.allowed if scores[p] is None]
@@ -117,12 +148,12 @@ class Learner:
             pool = (
                 own
                 if own and any(v is not None for v in own)
-                else scores_of(self.table, next_row)
+                else self.scores(next_row)
             )
             known = [v for p in self.allowed if (v := pool[p]) is not None]
             future = GAMMA * max(known, default=0.0)
         target = reward + future
-        for key in dict.fromkeys((r, shape(r))):
+        for key in self.levels(r):
             scores = self.table.setdefault(key, [None] * len(PLANS))
             visits = self.visits[key]
             visits[plan] += 1
