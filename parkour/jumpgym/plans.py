@@ -46,6 +46,10 @@ since the body (BODY either side) still stands on the block."""
 CARRY = 4
 """Ticks of backward speed allowed for when deciding to back up once more."""
 
+NEAR = 0.05
+"""Aiming "near": look at the closest point of the landing block that is this
+far inside its edges (a landing counts once the centre is on the block)."""
+
 BODY = 0.3
 """Half the player's width: the body still touches a block whose edge is this
 far from the bot's centre."""
@@ -57,6 +61,7 @@ class Plan:
     pace: str  # "run" (sprint) or "walk"
     takeoff: float  # jump once this close to the edge, in blocks
     air: str  # over the landing block: "go" keep pressing, "stop" let go, "brake" press back
+    aim: str = "centre"  # look at the landing block's "centre", or its "near" part
 
 
 PLANS = tuple(
@@ -68,6 +73,12 @@ PLANS = tuple(
     for takeoff in (AT_ONCE, 0.5, 0.0, -0.25, -0.5)
     for air in ("go", "stop", "brake")
 )
+
+
+AIMED_PLANS = PLANS + tuple(
+    Plan(p.runup, p.pace, p.takeoff, p.air, "near") for p in PLANS
+)
+"""The 150 plans looking at the landing centre, then the same 150 aiming near."""
 
 
 def stopped(seen: Seen) -> bool:
@@ -115,24 +126,26 @@ def button(plan: Plan, seen: Seen, phase: str = "go") -> tuple[str, str]:
 class PlanEnv(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
     """One step = one jump, played by PLANS[action]."""
 
-    def __init__(self, env: ParkourEnv) -> None:
+    def __init__(self, env: ParkourEnv, plans: tuple[Plan, ...] = PLANS) -> None:
         super().__init__(env)
-        self.parkour = env
+        self.parkour, self.plans = env, plans
         env.step_ticks = 1  # a plan reacts every tick, to time the jump exactly
-        self.action_space = gym.spaces.Discrete(len(PLANS))
+        self.action_space = gym.spaces.Discrete(len(plans))
         self.last: Observation = np.zeros(len(Seen._fields), dtype=np.float32)
 
     def reset(
         self, *, seed: int | None = None, options: dict[str, Any] | None = None
     ) -> tuple[Observation, dict[str, Any]]:
+        self.parkour.aim_near = None
         self.last, info = self.parkour.reset(seed=seed, options=options)
         return self.last, info
 
     def step(
         self, action: np.int64 | int
     ) -> tuple[Observation, float, bool, bool, dict[str, Any]]:
-        plan, total = PLANS[int(action)], 0.0
+        plan, total = self.plans[int(action)], 0.0
         phase = first_phase(plan)
+        self.parkour.aim_near = NEAR if plan.aim == "near" else None
         while True:
             press, phase = button(plan, Seen(*map(float, self.last)), phase)
             self.last, reward, terminated, truncated, info = self.parkour.step(

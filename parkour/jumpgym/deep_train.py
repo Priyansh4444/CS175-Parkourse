@@ -29,17 +29,24 @@ from stable_baselines3.common.vec_env import (
     VecNormalize,
 )
 
-from .deep import Act, JumpStart, Practice, Shape, score_map, score_practice
+from .deep import (
+    Act,
+    JumpStart,
+    Practice,
+    Shape,
+    level_env,
+    score_map,
+    score_practice,
+)
 from .env import Observation, practice_env
 from .plan_learn import load
-from .plans import PlanEnv
 
 REWARD_SCALE = 0.01  # +-100 becomes +-1, which networks learn more easily
 ALGOS = {"dqn": DQN, "ppo": PPO}
 
 
 def settings(algo: str, level: str) -> dict[str, Any]:
-    gamma = 0.9 if level == "plans" else 0.99
+    gamma = 0.99 if level == "buttons" else 0.9
     if algo == "dqn":
         return {
             "learning_rate": 1e-3,
@@ -56,7 +63,7 @@ def settings(algo: str, level: str) -> dict[str, Any]:
         }
     return {
         "learning_rate": 3e-4,
-        "n_steps": 128 if level == "plans" else 512,
+        "n_steps": 512 if level == "buttons" else 128,
         "batch_size": 256,
         "n_epochs": 10,
         "gamma": gamma,
@@ -77,9 +84,7 @@ def make_env(
     # Each process writes its own course file: a shared one could be read
     # by one simulator while another process rewrites it.
     base = practice_env(2000, seed, Path(tempfile.mkdtemp(dir=folder)))
-    env: gym.Env[Observation, np.int64] = Practice(
-        PlanEnv(base) if level == "plans" else base
-    )
+    env: gym.Env[Observation, np.int64] = Practice(level_env(base, level))
     if guide is not None:
         env = JumpStart(env, load(guide))
     if shape:
@@ -157,7 +162,7 @@ def train(
             )
         )
         try:
-            every = 10_000 if level == "plans" else 100_000
+            every = 100_000 if level == "buttons" else 10_000
             model.learn(steps, callback=Validate(level, out, every))  # pyright: ignore[reportUnknownMemberType]
         finally:
             norm.close()
@@ -188,7 +193,9 @@ def test(out: Path, maps: str = "1") -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--algo", choices=tuple(ALGOS), default="dqn")
-    parser.add_argument("--level", choices=("plans", "buttons"), default="plans")
+    parser.add_argument(
+        "--level", choices=("plans", "aimed", "buttons"), default="plans"
+    )
     parser.add_argument("--steps", type=int, default=200_000)
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--envs", type=int, default=4)
