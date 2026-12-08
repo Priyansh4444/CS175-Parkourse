@@ -515,3 +515,28 @@ uv run python -m parkour.jumpgym.results.hill --variant lcb --seed 17 --out runs
 uv run python -m parkour.jumpgym.results.parallel --variant count --workers 14 --runs 1200000 --out runs/par-count
 uv run --group deep python -m parkour.jumpgym.results.dqn_curve --seed 17 --out runs/dqn-curve-17
 ```
+
+## 10. A new move: aim at the near part of the landing block
+
+The bot always looked at the landing block's centre. A player aims for the
+closest part of a far block, which is a shorter jump, and the landing still
+counts once the bot's centre is just inside the edge. A plan can now aim
+"near": at the closest point 0.05 blocks inside the edges
+(`plans.AIMED_PLANS`: the 150 plans twice, 300 in all).
+
+- **Search.** Of the 85 held-out jumps no centre-aimed plan lands, 21
+  become landable (gap 3 sideways up 1: 12 of 16; gap 6 sideways down 5: 9
+  of 12). Aiming 0.3 blocks inside unlocks only 1
+  (`results/aim-near.json`).
+- **PPO over the 300 plans** (2 seeds, 300k plan steps): held-out chain 748
+  / 759, against 714 / 748 for the 150 plans. Solo stays at 1,102 / 1,104,
+  so PPO has not yet learned the newly possible jumps, which are rare in
+  practice.
+- **Disclosure:** an old default made this test also score Maps 2–3, once
+  (`results/aim.json`): streaks 123 / 109 of 300 on Map 2 and 97 / 91 of
+  406 on Map 3. The #36 plan tables scored 107 / 129 / 123 and 62 / 89 /
+  76. Nothing was tuned on these numbers.
+
+```sh
+uv run --group deep python -m parkour.jumpgym.deep_train --algo ppo --level aimed --steps 300000 --seed 17 --out runs/ppo-aimed-17
+```
