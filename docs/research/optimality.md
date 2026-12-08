@@ -127,6 +127,8 @@ DQN over buttons was stopped at 700,000 steps, also at 0. A landing needs about 
 
 - **From standing:** at the ceiling of our action set with the trees, DQN and PPO. Only new moves will help.
   - First new move tried, on branch `gym/6-aim`: aim at the *near part* of the landing block instead of its centre. It makes 21 of the 85 unlandable jumps landable: gap 3 sideways up 1 (12 of 16) and gap 6 sideways down 5 (9 of 12).
+  - PPO over the 300 plans (#39) reached held-out chain 748 / 759, against 714 / 748, but solo did not change: it has not yet learned the rare new jumps.
+  - Disclosure: those two PPO runs also scored Maps 2–3 once, through an old default (Map 2 streaks 123 / 109 of 300, Map 3 97 / 91 of 406; the #36 tables scored 107–129 and 62–89). Nothing was tuned on them.
 - **Chains:** a learner that shares across situations (trees, PPO) reaches about 80% of the search ceiling, DQN 74%, the table 63–68%.
   - For the table, the fix is generalisation, not more training or finer rows.
 - **The rest:** the last ~20% is what an all-knowing search finds and no learner does. One way to attack it is to train a learner to imitate the search (DAgger, Ross et al. 2011).
