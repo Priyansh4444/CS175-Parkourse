@@ -58,6 +58,8 @@ class Seen(NamedTuple):
     ahead: float  # blocks to the landing block's centre (negative: past it)
     speed: float  # forward speed along the line
     up_speed: float  # vertical speed (positive: going up)
+    side_speed: float = 0.0  # sideways speed, either way (after a 90 degree turn)
+    behind: float = 0.0  # blocks left behind the bot before the takeoff block ends
 
 
 def leave(p: tuple[float, float], u: tuple[float, float], box: Platform) -> float:
@@ -98,6 +100,8 @@ def measure(frame: Frame, takeoff: Platform, landing: Platform) -> Seen:
         ahead=(bx - x) * u[0] + (bz - z) * u[1],
         speed=vx * u[0] + vz * u[1],
         up_speed=vy,
+        side_speed=abs(vx * u[1] - vz * u[0]),
+        behind=leave((x, z), (-u[0], -u[1]), takeoff),
     )
 
 
@@ -106,6 +110,7 @@ class ParkourEnv(gym.Env[Observation, np.int64]):
         """courses: each a list of blocks in landing order.
         simulator: "1", "2" or "3" for a map, a platforms CSV path, or "live"."""
         self.courses = courses
+        self.step_ticks = 2  # game ticks per step: 2, or 1 for finer timing
         self.observation_space = spaces.Box(
             -np.inf, np.inf, (len(Seen._fields),), np.float32
         )
@@ -119,7 +124,7 @@ class ParkourEnv(gym.Env[Observation, np.int64]):
             command, cwd=ROOT, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE
         )
         self.course: list[Platform] = courses[0]
-        self.jump, self.steps = 1, 0
+        self.jump, self.ticks = 1, 0
         self.frame: Frame = {
             "position": (0, 0, 0),
             "velocity": (0, 0, 0),
@@ -140,24 +145,39 @@ class ParkourEnv(gym.Env[Observation, np.int64]):
     def reset(
         self, *, seed: int | None = None, options: dict[str, Any] | None = None
     ) -> tuple[Observation, dict[str, Any]]:
-        """options: {"course": index, "jump": first jump, from rest}."""
+        """options: {"course": index, "jump": first jump, "arrival": frame}.
+
+        Without an arrival the bot starts standing in the middle of the
+        takeoff block. With one, it resumes from that position and speed,
+        as if it had just landed there.
+        """
         super().reset(seed=seed)
         options = options or {}
         random_course = int(self.np_random.integers(len(self.courses)))
         self.course = self.courses[int(options.get("course", random_course))]
-        self.jump, self.steps = int(options.get("jump", 1)), 0
-        start = center(self.course[self.jump - 1])
-        yaw = facing(start, self.course[self.jump])
-        self.frame = decode_frame(
-            self.send({"op": "reset", "start": start, "yaw": yaw})
-        )
+        self.jump, self.ticks = int(options.get("jump", 1)), 0
+        message: dict[str, object] = {"op": "reset"}
+        arrival: Frame | None = options.get("arrival")
+        if arrival is None:
+            message["start"] = center(self.course[self.jump - 1])
+        else:
+            message["start"], message["velocity"] = (
+                arrival["position"],
+                arrival["velocity"],
+            )
+        message["yaw"] = facing(message["start"], self.course[self.jump])  # type: ignore[arg-type]
+        self.frame = decode_frame(self.send(message))
         return self.observe(), {"jump": self.jump}
 
     def step(
         self, action: np.int64 | int
     ) -> tuple[Observation, float, bool, bool, dict[str, Any]]:
         landing = self.course[self.jump]
-        message: dict[str, object] = {"op": "step", "action": BUTTONS[int(action)]}
+        message: dict[str, object] = {
+            "op": "step",
+            "action": BUTTONS[int(action)],
+            "ticks": self.step_ticks,
+        }
         # Look at the landing block before each grounded step.
         if self.frame["on_ground"]:
             message["yaw"] = facing(self.frame["position"], landing)
@@ -165,17 +185,18 @@ class ParkourEnv(gym.Env[Observation, np.int64]):
         # Keep the last tick: that is where the simulator really is. A landing
         # on tick 1 still counts, even if a held jump takes off again on tick 2.
         self.frame = ticks[-1]
-        self.steps += 1
+        self.ticks += len(ticks)
         landed = any(is_landing(t, landing) for t in ticks)
         fell = not landed and is_fall(self.frame, landing)
-        reward = STEP_PENALTY + LAND_REWARD * landed + FALL_REWARD * fell
+        time_cost = STEP_PENALTY * len(ticks) / 2  # -1 per two ticks
+        reward = time_cost + LAND_REWARD * landed + FALL_REWARD * fell
         info = {"jump": self.jump, "landed": landed, "fell": fell}
         if landed:
-            self.jump, self.steps = self.jump + 1, 0
+            self.jump, self.ticks = self.jump + 1, 0
         finished = landed and self.jump == len(self.course)
         if finished:
             self.jump -= 1  # keep observing the last jump
-        truncated = self.steps >= MAX_STEPS
+        truncated = self.ticks >= 2 * MAX_STEPS  # 50 two-tick steps per jump
         return self.observe(), reward, fell or finished, truncated and not fell, info
 
     def close(self) -> None:
