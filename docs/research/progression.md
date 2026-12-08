@@ -326,7 +326,7 @@ Full write-up: [optimality.md](optimality.md).
 
 **Why the table "fails" here.**
 - From standing, learning is at the ceiling. The 85 unlandable jumps are action errors that need new moves (strafing, mid-air turns).
-- On chains, learning tweaks stay within noise. The trees learn from the *same* jumps with the same plans and reach 80% of the ceiling. So the table's limit is its hand-made bins (state error), not exploration or the update rule. The trees lean on landing distance, rise and gap, so the bins lose on jump geometry.
+- On chains, learning tweaks stay within noise. The trees learn from the *same* jumps with the same plans and reach 80% of the ceiling. So the table's limit is its hand-made bins (state error), not exploration or the update rule. The trees lean on landing distance, rise and gap, so the bins lose on jump geometry. Cutting those finer by hand made things worse (494–573), because each row then gets fewer tries: the case for adaptive bins (Munos & Moore 2002).
 - Raw buttons never see a landing. That repeats Stage 2's lesson in deep-RL form: a function approximator does not fix sparse reward.
 
 **Course concepts.**
