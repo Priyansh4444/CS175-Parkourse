@@ -452,6 +452,17 @@ What this says:
    it does not learn the run-up from standing. Plans work because they turn
    the run-up into one choice.
 
+**A final check on untouched courses.** After all choices were made, the
+main learners were scored once on 150 practice courses from a seed never
+used before (`results/fresh-4242.json`). Chain, seed 17 / 43:
+- plan table: 645 / 650
+- DQN: 723 (seed 17 only)
+- trees on the table's row: 741 / 748
+- PPO: 773 / 806
+- trees on raw measurements: 815 / 797
+
+The order and the gaps match the main table.
+
 Every number is in `results/optimality.json`. Honesty notes:
 - The tables, DQN and PPO kept their best Map 1 copy, so their Map 1
   numbers are optimistic. That copy can also be an early one (the tables

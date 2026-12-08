@@ -1,0 +1,55 @@
+{
+ "notes": "Scored once, after all choices were made, on 150 practice courses from generator seed 4242 that were never used before (one course here has 9 jumps, so 1200 solo tries). table-60k = plan table after all 60,000 runs (hill base); table-pick = the #36 copy picked on Map 1; trees = fitted Q-iteration on raw measurements; trees-row = on the table's row only.",
+ "scores": {
+  "dqn-17": {
+   "chain": 723,
+   "solo": 1126,
+   "solo_tries": 1200
+  },
+  "ppo-17": {
+   "chain": 773,
+   "solo": 1123,
+   "solo_tries": 1200
+  },
+  "ppo-43": {
+   "chain": 806,
+   "solo": 1122,
+   "solo_tries": 1200
+  },
+  "table-60k-17": {
+   "chain": 645,
+   "solo": 1119,
+   "solo_tries": 1200
+  },
+  "table-60k-43": {
+   "chain": 650,
+   "solo": 1111,
+   "solo_tries": 1200
+  },
+  "table-pick-43": {
+   "chain": 651,
+   "solo": 1106,
+   "solo_tries": 1200
+  },
+  "trees-17": {
+   "chain": 815,
+   "solo": 1131,
+   "solo_tries": 1200
+  },
+  "trees-43": {
+   "chain": 797,
+   "solo": 1131,
+   "solo_tries": 1200
+  },
+  "trees-row-17": {
+   "chain": 741,
+   "solo": 1125,
+   "solo_tries": 1200
+  },
+  "trees-row-43": {
+   "chain": 748,
+   "solo": 1106,
+   "solo_tries": 1200
+  }
+ }
+}
