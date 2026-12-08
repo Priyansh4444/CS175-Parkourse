@@ -1,0 +1,2114 @@
+[
+ {
+  "gap": 1,
+  "rise": 1,
+  "working_plans": 96,
+  "wiki_share": 0.217296827466319,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 98,
+    "tried": 150,
+    "best_score": 895.7902882176154,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 90,
+    "tried": 150,
+    "best_score": 899.8849360176984,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "walk",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 94,
+    "tried": 150,
+    "best_score": 813.1814687269296,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 9.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 2,
+  "rise": 1,
+  "working_plans": 42,
+  "wiki_share": 0.434593654932638,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 36,
+    "tried": 150,
+    "best_score": 889.6567551974639,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 35,
+    "tried": 150,
+    "best_score": 871.8349188533437,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 40,
+    "tried": 150,
+    "best_score": 825.534984301871,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 3,
+  "rise": 1,
+  "working_plans": 15,
+  "wiki_share": 0.6518904823989571,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 8,
+    "tried": 150,
+    "best_score": 610.8064040009049,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 8,
+    "tried": 150,
+    "best_score": 342.7715333144653,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 11,
+    "tried": 150,
+    "best_score": 408.82924227146225,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 4,
+  "rise": 1,
+  "working_plans": 0,
+  "wiki_share": 0.869187309865276,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 0,
+    "tried": 14,
+    "best_score": -104.5,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": -0.5,
+     "air": "go"
+    },
+    "best_lands": false
+   },
+   "plans-seed43": {
+    "believed_working": 1,
+    "tried": 50,
+    "best_score": 896.5201351370101,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": false
+   },
+   "plans-seed71": {
+    "believed_working": 6,
+    "tried": 146,
+    "best_score": 892.4900005217033,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "walk",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 5,
+  "rise": 1,
+  "working_plans": 0,
+  "wiki_share": 1.086484137331595,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 0,
+    "tried": 1,
+    "best_score": -115.0,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "go"
+    },
+    "best_lands": false
+   },
+   "plans-seed43": {
+    "believed_working": 1,
+    "tried": 8,
+    "best_score": 906.6609175391153,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": false
+   },
+   "plans-seed71": {
+    "believed_working": 5,
+    "tried": 26,
+    "best_score": 896.6508752436689,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 6,
+  "rise": 1,
+  "working_plans": 0,
+  "wiki_share": 1.3037809647979142,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 1,
+    "tried": 1,
+    "best_score": 713.5213115238131,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": false
+   },
+   "plans-seed43": {
+    "believed_working": 0,
+    "tried": 2,
+    "best_score": -112.5,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "go"
+    },
+    "best_lands": false
+   },
+   "plans-seed71": {
+    "believed_working": 0,
+    "tried": 3,
+    "best_score": -102.0,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": -0.5,
+     "air": "brake"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 1,
+  "rise": 0,
+  "working_plans": 91,
+  "wiki_share": 0.20312817387771684,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 85,
+    "tried": 150,
+    "best_score": 892.6073481402241,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 92,
+    "tried": 150,
+    "best_score": 883.3919127149431,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 88,
+    "tried": 150,
+    "best_score": 855.507061739582,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": 0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 2,
+  "rise": 0,
+  "working_plans": 69,
+  "wiki_share": 0.4062563477554337,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 62,
+    "tried": 150,
+    "best_score": 878.1909776313862,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 65,
+    "tried": 150,
+    "best_score": 844.1059974054803,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "walk",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 59,
+    "tried": 150,
+    "best_score": 769.632818352905,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 3,
+  "rise": 0,
+  "working_plans": 39,
+  "wiki_share": 0.6093845216331505,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 35,
+    "tried": 150,
+    "best_score": 852.8482445805226,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 39,
+    "tried": 150,
+    "best_score": 838.8958124711626,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 36,
+    "tried": 150,
+    "best_score": 812.6992638289504,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 4,
+  "rise": 0,
+  "working_plans": 9,
+  "wiki_share": 0.8125126955108674,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 5,
+    "tried": 150,
+    "best_score": 568.9818855054667,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 3,
+    "tried": 150,
+    "best_score": 423.589951993473,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 7,
+    "tried": 150,
+    "best_score": 178.0139197123401,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 5,
+  "rise": 0,
+  "working_plans": 0,
+  "wiki_share": 1.015640869388584,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 3,
+    "tried": 10,
+    "best_score": 869.1820616508201,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "walk",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": false
+   },
+   "plans-seed43": {
+    "believed_working": 2,
+    "tried": 37,
+    "best_score": 895.3183094609782,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": false
+   },
+   "plans-seed71": {
+    "believed_working": 1,
+    "tried": 122,
+    "best_score": 891.3950925817173,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 6,
+  "rise": 0,
+  "working_plans": 0,
+  "wiki_share": 1.218769043266301,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 1,
+    "tried": 3,
+    "best_score": 898.7134517160581,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": false
+   },
+   "plans-seed43": {
+    "believed_working": 0,
+    "tried": 3,
+    "best_score": -108.0,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "brake"
+    },
+    "best_lands": false
+   },
+   "plans-seed71": {
+    "believed_working": 2,
+    "tried": 11,
+    "best_score": 881.2820538002288,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 1,
+  "rise": -1,
+  "working_plans": 105,
+  "wiki_share": 0.19083969465648856,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 101,
+    "tried": 150,
+    "best_score": 897.2195833380972,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 95,
+    "tried": 150,
+    "best_score": 881.3208385531561,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "walk",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 97,
+    "tried": 150,
+    "best_score": 836.2751132814733,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "walk",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 2,
+  "rise": -1,
+  "working_plans": 80,
+  "wiki_share": 0.3816793893129771,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 66,
+    "tried": 150,
+    "best_score": 884.0433535800296,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "walk",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 70,
+    "tried": 150,
+    "best_score": 853.4106297984623,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "walk",
+     "takeoff": 0.0,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 82,
+    "tried": 150,
+    "best_score": 796.2932133733811,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "stop"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 3,
+  "rise": -1,
+  "working_plans": 34,
+  "wiki_share": 0.5725190839694657,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 37,
+    "tried": 150,
+    "best_score": 861.2491314345011,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 40,
+    "tried": 150,
+    "best_score": 810.3474987363797,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 37,
+    "tried": 150,
+    "best_score": 773.5136117860874,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 4,
+  "rise": -1,
+  "working_plans": 30,
+  "wiki_share": 0.7633587786259542,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 22,
+    "tried": 150,
+    "best_score": 864.1223326708612,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 27,
+    "tried": 150,
+    "best_score": 810.5003877675867,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 28,
+    "tried": 150,
+    "best_score": 800.0227103541597,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 5,
+  "rise": -1,
+  "working_plans": 0,
+  "wiki_share": 0.9541984732824429,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 0,
+    "tried": 5,
+    "best_score": -107.5,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "brake"
+    },
+    "best_lands": false
+   },
+   "plans-seed43": {
+    "believed_working": 6,
+    "tried": 42,
+    "best_score": 900.8182384060885,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": -0.5,
+     "air": "go"
+    },
+    "best_lands": false
+   },
+   "plans-seed71": {
+    "believed_working": 9,
+    "tried": 74,
+    "best_score": 889.1787684688,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 6,
+  "rise": -1,
+  "working_plans": 0,
+  "wiki_share": 1.1450381679389314,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 0,
+    "tried": 2,
+    "best_score": -109.5,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": false
+   },
+   "plans-seed43": {
+    "believed_working": 1,
+    "tried": 5,
+    "best_score": 863.0033618685774,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": false
+   },
+   "plans-seed71": {
+    "believed_working": 4,
+    "tried": 20,
+    "best_score": 892.6212078271344,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 1,
+  "rise": -2,
+  "working_plans": 100,
+  "wiki_share": 0.18001800180018002,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 87,
+    "tried": 150,
+    "best_score": 898.2028657498946,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 90,
+    "tried": 150,
+    "best_score": 909.8449738029001,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 96,
+    "tried": 150,
+    "best_score": 850.0593719900246,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 2,
+  "rise": -2,
+  "working_plans": 89,
+  "wiki_share": 0.36003600360036003,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 71,
+    "tried": 150,
+    "best_score": 888.9856293225496,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 9.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 77,
+    "tried": 150,
+    "best_score": 841.8220442407795,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": 0.0,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 84,
+    "tried": 150,
+    "best_score": 785.9786999653269,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 9.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 3,
+  "rise": -2,
+  "working_plans": 59,
+  "wiki_share": 0.54005400540054,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 49,
+    "tried": 150,
+    "best_score": 885.0500352758481,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 51,
+    "tried": 150,
+    "best_score": 780.0495290433031,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 51,
+    "tried": 150,
+    "best_score": 767.430778803381,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 4,
+  "rise": -2,
+  "working_plans": 39,
+  "wiki_share": 0.7200720072007201,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 32,
+    "tried": 150,
+    "best_score": 885.8879787278763,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 31,
+    "tried": 150,
+    "best_score": 837.3626280668508,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 38,
+    "tried": 150,
+    "best_score": 827.4903527025083,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 5,
+  "rise": -2,
+  "working_plans": 0,
+  "wiki_share": 0.9000900090009001,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 0,
+    "tried": 150,
+    "best_score": -108.5,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "go"
+    },
+    "best_lands": false
+   },
+   "plans-seed43": {
+    "believed_working": 0,
+    "tried": 150,
+    "best_score": -108.5,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "go"
+    },
+    "best_lands": false
+   },
+   "plans-seed71": {
+    "believed_working": 0,
+    "tried": 150,
+    "best_score": -108.49397320318783,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 9.0,
+     "air": "brake"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 6,
+  "rise": -2,
+  "working_plans": 0,
+  "wiki_share": 1.08010801080108,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 2,
+    "tried": 12,
+    "best_score": 876.230977083089,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "go"
+    },
+    "best_lands": false
+   },
+   "plans-seed43": {
+    "believed_working": 0,
+    "tried": 35,
+    "best_score": -107.0,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "walk",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": false
+   },
+   "plans-seed71": {
+    "believed_working": 5,
+    "tried": 59,
+    "best_score": 885.3660989652309,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "walk",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 1,
+  "rise": -3,
+  "working_plans": 91,
+  "wiki_share": 0.17041581458759375,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 80,
+    "tried": 150,
+    "best_score": 899.3222657573015,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": -0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 80,
+    "tried": 150,
+    "best_score": 885.7929664313586,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "walk",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 80,
+    "tried": 150,
+    "best_score": 810.5217661202051,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 2,
+  "rise": -3,
+  "working_plans": 89,
+  "wiki_share": 0.3408316291751875,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 91,
+    "tried": 150,
+    "best_score": 878.3574447529868,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 80,
+    "tried": 150,
+    "best_score": 881.8585092996816,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 9.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 90,
+    "tried": 150,
+    "best_score": 799.3281597721164,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": -0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 3,
+  "rise": -3,
+  "working_plans": 65,
+  "wiki_share": 0.5112474437627812,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 63,
+    "tried": 150,
+    "best_score": 894.4822025346928,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": 9.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 63,
+    "tried": 150,
+    "best_score": 833.1001240182692,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": 9.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 66,
+    "tried": 150,
+    "best_score": 804.2658361326854,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 4,
+  "rise": -3,
+  "working_plans": 37,
+  "wiki_share": 0.681663258350375,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 34,
+    "tried": 150,
+    "best_score": 844.0881051164179,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 38,
+    "tried": 150,
+    "best_score": 782.058872389533,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 39,
+    "tried": 150,
+    "best_score": 753.5024950039472,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 5,
+  "rise": -3,
+  "working_plans": 24,
+  "wiki_share": 0.8520790729379687,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 18,
+    "tried": 150,
+    "best_score": 872.3893346273018,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 23,
+    "tried": 150,
+    "best_score": 793.7758475760361,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 24,
+    "tried": 150,
+    "best_score": 788.1244027796929,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 6,
+  "rise": -3,
+  "working_plans": 0,
+  "wiki_share": 1.0224948875255624,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 2,
+    "tried": 18,
+    "best_score": 882.9328617414948,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": false
+   },
+   "plans-seed43": {
+    "believed_working": 4,
+    "tried": 28,
+    "best_score": 903.5229527285532,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": false
+   },
+   "plans-seed71": {
+    "believed_working": 11,
+    "tried": 48,
+    "best_score": 895.1266978781812,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "go"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 1,
+  "rise": -4,
+  "working_plans": 87,
+  "wiki_share": 0.16186468112657817,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 75,
+    "tried": 150,
+    "best_score": 894.6355676185775,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "walk",
+     "takeoff": -0.5,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 79,
+    "tried": 150,
+    "best_score": 863.7790626016841,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": -0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 81,
+    "tried": 150,
+    "best_score": 838.232913528058,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 2,
+  "rise": -4,
+  "working_plans": 100,
+  "wiki_share": 0.32372936225315635,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 89,
+    "tried": 150,
+    "best_score": 878.8962815618665,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "walk",
+     "takeoff": 0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 96,
+    "tried": 150,
+    "best_score": 868.3114095324206,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": -0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 97,
+    "tried": 150,
+    "best_score": 796.8280448209572,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 3,
+  "rise": -4,
+  "working_plans": 71,
+  "wiki_share": 0.48559404337973455,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 67,
+    "tried": 150,
+    "best_score": 876.4786216146724,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 69,
+    "tried": 150,
+    "best_score": 852.3945929791012,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 69,
+    "tried": 150,
+    "best_score": 786.5272380367107,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "walk",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 4,
+  "rise": -4,
+  "working_plans": 32,
+  "wiki_share": 0.6474587245063127,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 42,
+    "tried": 150,
+    "best_score": 885.4201081121656,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 42,
+    "tried": 150,
+    "best_score": 860.9401337555851,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 39,
+    "tried": 150,
+    "best_score": 828.1558174120547,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "go"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 5,
+  "rise": -4,
+  "working_plans": 30,
+  "wiki_share": 0.809323405632891,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 30,
+    "tried": 150,
+    "best_score": 894.1767756439128,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 33,
+    "tried": 150,
+    "best_score": 824.8145876445998,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 32,
+    "tried": 150,
+    "best_score": 796.3208779201486,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 6,
+  "rise": -4,
+  "working_plans": 0,
+  "wiki_share": 0.9711880867594691,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 2,
+    "tried": 10,
+    "best_score": 900.522218879956,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": false
+   },
+   "plans-seed43": {
+    "believed_working": 8,
+    "tried": 38,
+    "best_score": 904.07448513701,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": false
+   },
+   "plans-seed71": {
+    "believed_working": 10,
+    "tried": 56,
+    "best_score": 904.5704363197754,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": false
+   }
+  }
+ },
+ {
+  "gap": 1,
+  "rise": -5,
+  "working_plans": 82,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 68,
+    "tried": 150,
+    "best_score": 895.4053186636077,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": 0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 77,
+    "tried": 150,
+    "best_score": 884.671933348837,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 79,
+    "tried": 150,
+    "best_score": 830.0909736757812,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 2,
+  "rise": -5,
+  "working_plans": 100,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 92,
+    "tried": 150,
+    "best_score": 887.4751940472142,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 99,
+    "tried": 150,
+    "best_score": 873.248077600792,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": 9.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 98,
+    "tried": 150,
+    "best_score": 791.4901527268013,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "walk",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 3,
+  "rise": -5,
+  "working_plans": 87,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 72,
+    "tried": 150,
+    "best_score": 891.6274543060618,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 87,
+    "tried": 150,
+    "best_score": 858.9188683917222,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 78,
+    "tried": 150,
+    "best_score": 800.2669198662084,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 4,
+  "rise": -5,
+  "working_plans": 30,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 35,
+    "tried": 150,
+    "best_score": 874.7063117931286,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 33,
+    "tried": 150,
+    "best_score": 799.4008350262311,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 35,
+    "tried": 150,
+    "best_score": 792.3833035127952,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 5,
+  "rise": -5,
+  "working_plans": 39,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 37,
+    "tried": 150,
+    "best_score": 874.8445298578996,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 37,
+    "tried": 150,
+    "best_score": 859.0284034593166,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 36,
+    "tried": 150,
+    "best_score": 794.9161627930956,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 6,
+  "rise": -5,
+  "working_plans": 9,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 2,
+    "tried": 150,
+    "best_score": 257.92697972173784,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 5,
+    "tried": 150,
+    "best_score": 451.33208153310966,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 3,
+    "tried": 150,
+    "best_score": 208.72799221395516,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 1,
+  "rise": -6,
+  "working_plans": 77,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 69,
+    "tried": 150,
+    "best_score": 883.0616258144125,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 73,
+    "tried": 150,
+    "best_score": 871.9159988188642,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "walk",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 78,
+    "tried": 150,
+    "best_score": 842.4539811804028,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "walk",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 2,
+  "rise": -6,
+  "working_plans": 97,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 94,
+    "tried": 150,
+    "best_score": 881.6239091651508,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "walk",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 93,
+    "tried": 150,
+    "best_score": 853.7186947591836,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "walk",
+     "takeoff": -0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 100,
+    "tried": 150,
+    "best_score": 819.9923788853025,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "walk",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 3,
+  "rise": -6,
+  "working_plans": 91,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 75,
+    "tried": 150,
+    "best_score": 872.2091766841182,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "walk",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 90,
+    "tried": 150,
+    "best_score": 854.8322758420004,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "brake"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 84,
+    "tried": 150,
+    "best_score": 818.1817761747939,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "walk",
+     "takeoff": 9.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 4,
+  "rise": -6,
+  "working_plans": 52,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 41,
+    "tried": 150,
+    "best_score": 875.0394858774179,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 47,
+    "tried": 150,
+    "best_score": 847.2060940488999,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 38,
+    "tried": 150,
+    "best_score": 786.969242854768,
+    "best_plan": {
+     "runup": 0.0,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 5,
+  "rise": -6,
+  "working_plans": 42,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 38,
+    "tried": 150,
+    "best_score": 867.5096787098663,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": 0.5,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 42,
+    "tried": 150,
+    "best_score": 864.2595413781087,
+    "best_plan": {
+     "runup": -1.0,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 40,
+    "tried": 150,
+    "best_score": 806.6651382549763,
+    "best_plan": {
+     "runup": 9.0,
+     "pace": "run",
+     "takeoff": 0.0,
+     "air": "stop"
+    },
+    "best_lands": true
+   }
+  }
+ },
+ {
+  "gap": 6,
+  "rise": -6,
+  "working_plans": 24,
+  "wiki_share": null,
+  "tables": {
+   "plans-seed17": {
+    "believed_working": 14,
+    "tried": 150,
+    "best_score": 731.0261132672886,
+    "best_plan": {
+     "runup": 0.8,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "stop"
+    },
+    "best_lands": true
+   },
+   "plans-seed43": {
+    "believed_working": 18,
+    "tried": 150,
+    "best_score": 693.650874422559,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "go"
+    },
+    "best_lands": true
+   },
+   "plans-seed71": {
+    "believed_working": 23,
+    "tried": 150,
+    "best_score": 757.4189737371508,
+    "best_plan": {
+     "runup": 1.6,
+     "pace": "run",
+     "takeoff": -0.25,
+     "air": "brake"
+    },
+    "best_lands": true
+   }
+  }
+ }
+]

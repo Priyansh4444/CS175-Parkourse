@@ -321,3 +321,74 @@ What this shows:
 - Each practice course's last jump is never played (as in section 5), so
   about 1 in 8 generated jumps goes unused.
 - Nothing here was run live in Minecraft.
+
+## 8. Reading the table like a jump encyclopedia
+
+### How the bot decides, in one line
+
+Every time it lands (or starts), the bot measures the next jump (gap, rise,
+block sizes, where it stands, how fast it moves). That is its **row**. It
+picks the plan with the highest **score** in that row, and the plan plays
+the whole jump. One decision per jump.
+
+A score is "how many landings this plan leads to", discounted: roughly
+100 for this landing, plus 0.9 × the best score at the next jump, and so
+on. A sure plan on a long course approaches 1,000. A plan that falls scores
+about −100.
+
+### Which jumps are hard
+
+![The jump encyclopedia](figures/encyclopedia.svg)
+
+For every straight jump from standing on a 1x1 block, the simulator tried
+all 150 plans (big number = how many land). The table's view is the small
+text. Reading it:
+
+- **The table's beliefs match physics.** On 36 of the 37 landable types,
+  all three seeds' favourite plans really land. The one exception is
+  gap 2 down 1, where 2 of 3 do.
+- **Hard = few plans work.** The hardest landable jumps are gap 4 flat
+  (9 plans), gap 6 down 5 (9) and gap 3 up 1 (15). The table's score is
+  lowest exactly there (about 300–450, against about 850 for easy jumps),
+  because its favourite still fails from some arrivals.
+- **The wiki says what is possible; the bot reaches less.** Red dashed
+  cells are wider than the wiki's longest jump, so nobody can make them.
+  Gap 5 down 1 and down 2, and gap 4 up 1, are inside the wiki's limits but
+  no plan lands them: the bot cannot strafe or turn mid-air like a skilled
+  player.
+- **The maps lean on hard jumps.** Gap 4 flat is the most common map jump
+  (17 of 80) and one of the hardest. Practice picks it about 1 time in 68,
+  since every catalog shape is equally likely.
+
+### What it takes to learn a jump type
+
+`learn_speed.py` trained one fresh table (seed 17) and checked it every
+few thousand runs. A "try" is any decision on that jump shape, from any
+arrival.
+
+| Jump | Plans that land | Favourite first lands after | Tries of that shape by then |
+|---|---|---|---|
+| gap 1 down 1 | 105 | 250 runs | 2 |
+| gap 4 down 1 | 30 | 500 runs | 13 |
+| gap 4 flat | 9 | 2,000 runs | 62 |
+| gap 6 down 5 | 9 | 2,000 runs | 53 |
+| gap 3 up 1 | 15 | 4,000 runs | 100 |
+
+The fewer plans that work, the more tries it takes, roughly as with
+guessing: with 9 good plans out of 150, random guesses need about 17 tries
+on average to hit one, and the table needs a few hits to trust it. Some
+easy types flip back and forth early on: many plans score about the same,
+and scores borrowed from moving arrivals mix in (`results/learn-speed.json`
+has every check).
+
+### What this suggests next
+
+Practice should spend its time where the table is unsure. For example,
+practise each shape in proportion to how often its favourite plan still
+misses. That uses only practice results, not the maps, and would give gap
+4 flat and gap 3 up 1 many more tries.
+
+```sh
+uv run --locked python -m parkour.jumpgym.results.encyclopedia TABLE.json ...  # survey + figure
+uv run --locked python -m parkour.jumpgym.results.learn_speed --seed 17
+```
