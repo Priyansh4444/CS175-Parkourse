@@ -141,7 +141,8 @@ def fit(
 def batch_table(data: dict[str, Array], iterations: int) -> Table:
     """Tabular Q-iteration on the same logged jumps, with the plan table's own
     rows and shape-row borrowing: each score is the average target of every
-    logged jump with that row and plan, repeated until the values settle.
+    logged jump with that row and plan, recomputed for `iterations` sweeps
+    (30 in the reported runs; no convergence test).
     Same bins as the table; only the learning rule differs."""
     rows = [row(Seen(*map(float, s))) for s in data["seen"]]
     nexts = [row(Seen(*map(float, s))) for s in data["after"]]

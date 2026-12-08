@@ -415,7 +415,7 @@ courses hit a 3-minute cap, so the chain ceiling is a lower bound (at most
 | Search ceiling | 1,114 | ≥ 911 |
 | Plan Q-table, copy picked on Map 1 (3 seeds) | 1,050 / 1,097 / 1,091 | 550 / 568 / 621 |
 | Plan Q-table after all 60,000 runs (2 seeds) | 1,097 / 1,097 | 606 / 576 |
-| Same, with learning tweaks (`results/hill.py`, 1–3 seeds each) | ~1,100 | at most ~50 more on average (59 on one seed) |
+| Same, with learning tweaks (`results/hill.py`, 1–3 seeds each) | ~1,100 | at most ~50 more on average (60 on one seed) |
 | DQN over plans, 300k plan steps | 1,110 | 678 |
 | PPO over plans, 300k plan steps (2 seeds) | 1,104 / 1,100 | 714 / 748 |
 | Fitted Q-iteration with Extra-Trees (`fqi.py`), on the table's own 60,000 runs (2 seeds) | **1,114 / 1,114** | **732 / 734** |
@@ -436,15 +436,23 @@ What this says:
    - **Trees that see only the table's rounded row** get about 105 more
      landings than the table.
    - **Giving the trees the raw measurements** adds only about 40 more.
-   - **A table solved exactly on the same jumps** does worse: most of its
-     ~600,000 row-and-plan cells have few or no tries.
+   - **A batch table** on the same jumps does worse. It has the same rows,
+     borrowing and tried cells (80,198 of ~611,000), but its scores are
+     plain averages updated over 30 sweeps. Why it is worse is not
+     isolated; likely causes are maxing over noisy estimates and fixed
+     tie-breaks.
 
    The table keeps every cell separate and borrows only from the coarse
    shape row. The trees share what they learn across nearby rows and
-   similar plans. Learning tweaks to the table (visit-count step size,
+   similar plans (their most-used plan features are takeoff distance and
+   run vs walk, `results/tree-importance.json`). The +105 mixes that sharing
+   with batch fitting, but batch fitting alone did not help the table, so
+   sharing is the likely source. Learning tweaks to the table (visit-count step size,
    epsilon decay, practising missed shapes, own-row bootstrapping, no "keep
    running" air plans, lower-confidence-bound play, finer gap bins) gained
-   at most about 50, and finer bins made it worse.
+   at most about 50, and finer bins made it worse. (Those runs used the
+   scratch scripts that became `results/hill.py`; the training logic is the
+   same.)
 3. **Buttons alone: the greedy policy never landed a Map 1 jump.** A
    landing takes about 20 well-timed presses. Potential-based shaping
    ("closer is warmer") and Jump-Start guides did not change that within 3
@@ -479,6 +487,7 @@ uv run --group deep python -m parkour.jumpgym.deep_train --algo ppo --level plan
 uv run --group deep python -m parkour.jumpgym.deep_train --test runs/ppo-plans-43   # Map 1 only by default
 uv run --group deep python -m parkour.jumpgym.fqi --runs 60000 --seed 17 --out runs/fqi-17
 uv run --group deep python -m parkour.jumpgym.fqi --learner trees-row --data runs/fqi-17/data.npz --out runs/trees-row-17
+uv run --group deep python -m parkour.jumpgym.fqi --learner table --iterations 30 --data runs/fqi-17/data.npz --out runs/batch-table-17
 uv run python -m parkour.jumpgym.results.ceiling chain --part 0 --parts 6 --out chain-0.json
 uv run python -m parkour.jumpgym.results.hill --variant lcb --seed 17 --out runs/lcb-17
 ```
