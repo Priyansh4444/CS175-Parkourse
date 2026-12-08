@@ -18,13 +18,15 @@ jumps landed in a row until the first miss, summed.
 import tempfile
 from collections.abc import Callable
 from pathlib import Path
+from random import Random
 from typing import Any
 
 import gymnasium as gym
 import numpy as np
 
-from .env import Observation, ParkourEnv, map_env, practice_env
-from .plans import PlanEnv
+from .env import BUTTONS, Observation, ParkourEnv, Seen, map_env, practice_env
+from .plan_learn import Table, choose, row
+from .plans import PLANS, PlanEnv, button, first_phase
 
 Act = Callable[[Observation], int]
 """A greedy policy: the action to take for one observation."""
@@ -57,6 +59,82 @@ class Practice(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
         obs, reward, terminated, truncated, info = self.env.step(np.int64(action))
         done_course = bool(info["landed"]) and info["jump"] == self.last - 1
         return obs, float(reward), terminated, truncated or done_course, info
+
+
+class Shape(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
+    """Potential-based shaping (Ng, Harada & Russell 1999) for button learners.
+
+    Potential = -SCALE * |blocks to the landing block's centre|. Each step adds
+    gamma * potential(next) - potential(now), with potential 0 after a fall,
+    so the shaping sums to a constant per run and cannot change which policy
+    is best; it only says "closer to the landing block is warmer".
+    """
+
+    SCALE = 10.0  # 5 blocks away = -50, half a landing's +100
+    AHEAD = 4  # index of Seen.ahead
+
+    def __init__(self, env: gym.Env[Observation, np.int64], gamma: float) -> None:
+        super().__init__(env)
+        self.gamma, self.potential = gamma, 0.0
+
+    def reset(
+        self, *, seed: int | None = None, options: dict[str, Any] | None = None
+    ) -> tuple[Observation, dict[str, Any]]:
+        obs, info = self.env.reset(seed=seed, options=options)
+        self.potential = -self.SCALE * abs(float(obs[self.AHEAD]))
+        return obs, info
+
+    def step(
+        self, action: np.int64 | int
+    ) -> tuple[Observation, float, bool, bool, dict[str, Any]]:
+        obs, reward, terminated, truncated, info = self.env.step(np.int64(action))
+        after = 0.0 if terminated else -self.SCALE * abs(float(obs[self.AHEAD]))
+        reward = float(reward) + self.gamma * after - self.potential
+        self.potential = after
+        return obs, reward, terminated, truncated, info
+
+
+class JumpStart(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
+    """Jump-Start RL (Uchendu et al. 2023) for button learners.
+
+    After each reset a guide (a plan table trained on practice courses)
+    plays the first 0..most button steps of the jump, a random number each
+    time; the learner takes over from there. Short hand-overs leave only
+    the landing to learn, long ones the whole jump, so landings (+100) are
+    found early. Scores never use the guide.
+    """
+
+    def __init__(
+        self, env: gym.Env[Observation, np.int64], guide: Table, most: int = 30
+    ) -> None:
+        """most: two-tick steps; 30 is about one whole jump."""
+        super().__init__(env)
+        self.guide, self.most, self.rng = guide, most, np.random.default_rng()
+        self.choice_rng = Random(0)
+
+    def reset(
+        self, *, seed: int | None = None, options: dict[str, Any] | None = None
+    ) -> tuple[Observation, dict[str, Any]]:
+        if seed is not None:
+            self.rng = np.random.default_rng(seed)
+        while True:
+            obs, info = self.env.reset(seed=seed, options=options)
+            seed = None
+            seen = Seen(*map(float, obs))
+            plan = PLANS[choose(self.guide, row(seen), self.choice_rng, explore=False)]
+            phase = first_phase(plan)
+            for _ in range(int(self.rng.integers(self.most + 1))):
+                press, phase = button(plan, seen, phase)
+                obs, _, terminated, truncated, info = self.env.step(
+                    np.int64(BUTTONS.index(press))
+                )
+                seen = Seen(*map(float, obs))
+                if info["landed"] or terminated or truncated:
+                    break
+            else:
+                return obs, info
+            if not (terminated or truncated):
+                return obs, info  # the guide landed: the learner plays on
 
 
 def streak(env: ParkourEnv | PlanEnv, act: Act, jump: int, solo: bool) -> int:

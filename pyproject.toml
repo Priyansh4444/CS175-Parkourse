@@ -9,7 +9,11 @@ dependencies = [
 [dependency-groups]
 dev = ["ruff"]
 # Deep RL baselines (DQN, PPO). CPU-only PyTorch keeps the install small.
-deep = ["stable-baselines3>=2.3", "torch>=2.4"]
+deep = [
+    "scikit-learn>=1.5",
+    "stable-baselines3>=2.3",
+    "torch>=2.4",
+]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"

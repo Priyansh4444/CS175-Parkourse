@@ -22,10 +22,16 @@ from stable_baselines3 import DQN, PPO
 from stable_baselines3.common.base_class import BaseAlgorithm
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.monitor import Monitor
-from stable_baselines3.common.vec_env import SubprocVecEnv, VecEnv, VecNormalize
+from stable_baselines3.common.vec_env import (
+    DummyVecEnv,
+    SubprocVecEnv,
+    VecEnv,
+    VecNormalize,
+)
 
-from .deep import Act, Practice, score_map, score_practice
+from .deep import Act, JumpStart, Practice, Shape, score_map, score_practice
 from .env import Observation, practice_env
+from .plan_learn import load
 from .plans import PlanEnv
 
 REWARD_SCALE = 0.01  # +-100 becomes +-1, which networks learn more easily
@@ -61,9 +67,21 @@ def settings(algo: str, level: str) -> dict[str, Any]:
     }
 
 
-def make_env(level: str, seed: int, folder: str) -> gym.Env[Observation, np.int64]:
+def make_env(
+    level: str,
+    seed: int,
+    folder: str,
+    shape: bool = False,
+    guide: Path | None = None,
+) -> gym.Env[Observation, np.int64]:
     base = practice_env(2000, seed, Path(folder))
-    env = Practice(PlanEnv(base) if level == "plans" else base)
+    env: gym.Env[Observation, np.int64] = Practice(
+        PlanEnv(base) if level == "plans" else base
+    )
+    if guide is not None:
+        env = JumpStart(env, load(guide))
+    if shape:
+        env = Shape(env, settings("ppo", level)["gamma"])
     return Monitor(gym.wrappers.TransformReward(env, lambda r: float(r) * REWARD_SCALE))
 
 
@@ -106,18 +124,36 @@ class Validate(BaseCallback):
         return True
 
 
-def train(algo: str, level: str, steps: int, seed: int, out: Path, envs: int) -> None:
+def train(
+    algo: str,
+    level: str,
+    steps: int,
+    seed: int,
+    out: Path,
+    envs: int,
+    shape: bool,
+    guide: Path | None,
+) -> None:
     torch.set_num_threads(1)  # small networks: the simulator is the slow part
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         vec: VecEnv = SubprocVecEnv(
-            [lambda: make_env(level, seed, folder) for _ in range(envs)]
+            [lambda: make_env(level, seed, folder, shape, guide) for _ in range(envs)]
         )
         vec.seed(seed)
         norm = VecNormalize(vec, norm_obs=True, norm_reward=False, gamma=0.99)
         model = ALGOS[algo]("MlpPolicy", norm, seed=seed, **settings(algo, level))
         (out / "settings.json").write_text(
-            json.dumps({"algo": algo, "level": level, "steps": steps, "seed": seed})
+            json.dumps(
+                {
+                    "algo": algo,
+                    "level": level,
+                    "steps": steps,
+                    "seed": seed,
+                    "shape": shape,
+                    "guide": str(guide) if guide else None,
+                }
+            )
         )
         try:
             every = 10_000 if level == "plans" else 100_000
@@ -132,7 +168,7 @@ def test(out: Path, maps: str = "123") -> None:
     meta = json.loads((out / "settings.json").read_text())
     model = ALGOS[meta["algo"]].load(out / "model.zip")  # pyright: ignore[reportUnknownMemberType]
     with tempfile.TemporaryDirectory() as folder:
-        dummy = SubprocVecEnv([lambda: make_env(meta["level"], 0, folder)])
+        dummy = DummyVecEnv([lambda: make_env(meta["level"], 0, folder)])
         norm = VecNormalize.load(str(out / "normalize.pkl"), dummy)
         norm.training = False
         act = greedy(model, norm)
@@ -156,6 +192,12 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--envs", type=int, default=4)
     parser.add_argument("--out", type=Path, default=Path("deep-run"))
+    parser.add_argument(
+        "--shape", action="store_true", help="potential-based shaping (buttons)"
+    )
+    parser.add_argument(
+        "--guide", type=Path, help="plan table for Jump-Start RL (buttons)"
+    )
     parser.add_argument("--test", type=Path, help="score a saved run")
     parser.add_argument("--maps", default="123", help='maps for --test, e.g. "1"')
     options = parser.parse_args()
@@ -169,6 +211,8 @@ def main() -> None:
         options.seed,
         options.out,
         options.envs,
+        options.shape,
+        options.guide,
     )
 
 
