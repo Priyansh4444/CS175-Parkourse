@@ -299,42 +299,50 @@ A six-PR stack that "ports the research's best shared Q-table controller into `m
 
 ## Stage 8: How close to optimal? Search ceilings, deep RL and trees (`gym/5-deep-rl`)
 
-Full write-up: [optimality.md](optimality.md).
+Full write-up: [optimality.md](optimality.md). Numbers: `results/optimality.json` on `gym/5-deep-rl`.
 
 **What was tried.**
-- An exhaustive search over the 150 plans in the deterministic simulator gives the best any plan sequence can do. This is the *hierarchical optimum* (Dietterich 2000).
-- Every miss is sorted into one of three kinds:
-  - an **action error**: no plan works;
-  - a **state error**: the table's row lumps together jumps that need different plans;
-  - a **learning error**: the right plan existed and the row could tell, but the table picked another.
-- Seven learning tweaks for the table were tried: visit-count α, ε decay, prioritised practice, own-row bootstrap, banning "go", lower-confidence-bound play, and combinations.
-- Three other learners were trained over the same 150 plans on the same practice courses: DQN, PPO, and fitted Q-iteration with Extra-Trees.
+- An exhaustive search over the 150 plans in the deterministic simulator gives approximately the best any plan sequence can do. This is the *hierarchical optimum* (Dietterich 2000).
+- Misses are sorted into three kinds:
+  - **action** errors: no plan works;
+  - **generalisation** errors: the learner fails to carry lessons over to similar jumps;
+  - **state-detail** errors: its view of the jump leaves something out.
+- Eleven tweaks to the table were tried: learning rules, banning "go", lower-confidence-bound play, finer bins.
+- Four other learners were trained over the same 150 plans and practice courses: DQN, PPO, fitted Q-iteration with Extra-Trees, and a batch table.
 - PPO was trained over the 7 raw buttons, plain, with potential-based shaping, and with Jump-Start guides.
 
-**Why it seemed reasonable.** The user asked for confidence that the table is at an optimum before any more hill-climbing. Search gives a hard reference line, and swapping the learner while keeping the plans and data fixed shows which part is weak.
+**Why it seemed reasonable.** The user asked for confidence that the table is at an optimum before more hill-climbing. Search gives a hard reference line. Swapping only the learner while keeping the plans and logged data fixed shows which part is weak.
 
-**What happened** (150 fresh practice courses, never trained on):
+**What happened** (150 fresh practice courses, never trained on; maximum 1,199):
 
-| | Solo (of 1,199) | Chain (of 1,200) |
+| | Solo | Chain |
 |---|---|---|
 | Search ceiling | 1,114 | ≥ 911 |
-| Plan Q-table (#36) | 1,050–1,105 | 550–621 |
-| Best table tweaks | ~1,100 | ~640 |
-| DQN / PPO over plans | 1,100–1,110 | 678 / 714–748 |
-| Trees (fitted Q-iteration) | **1,114** | **732–734** |
-| PPO over buttons (3 variants) | – | 0 on Map 1 |
+| Plan Q-table (Map 1 pick / after all 60k runs) | 1,050–1,097 | 550–621 / 606, 576 |
+| Batch table on the same jumps | 1,001–1,026 | 445 / 425 |
+| DQN / PPO over plans | 1,100–1,110 | 678 / 714, 748 |
+| Trees seeing only the table's row | 1,102–1,110 | 704 / 686 |
+| Trees on raw measurements | **1,114** | **732 / 734** |
+| PPO over buttons (3 variants, 1 seed each) | greedy: 0 Map 1 landings | |
 
 **Why the table "fails" here.**
-- From standing, learning is at the ceiling. The 85 unlandable jumps are action errors that need new moves (strafing, mid-air turns).
-- On chains, learning tweaks stay within noise. The trees learn from the *same* jumps with the same plans and reach 80% of the ceiling. So the table's limit is its hand-made bins (state error), not exploration or the update rule. The trees lean on landing distance, rise and gap, so the bins lose on jump geometry. Cutting those finer by hand made things worse (494–573), because each row then gets fewer tries: the case for adaptive bins (Munos & Moore 2002).
-- Raw buttons never see a landing. That repeats Stage 2's lesson in deep-RL form: a function approximator does not fix sparse reward.
+- **From standing**, the trees, DQN and PPO are at 99–100% of the ceiling, the tables at 94–98.5%. The 85 unlandable jumps are action errors that need new moves.
+- **On chains**, learning tweaks to the table gain at most ~50 on average, and finer bins make it worse. Given the *same* logged jumps:
+  - trees that see only the table's rounded row get ~105 more than the table;
+  - raw measurements add ~40 more;
+  - a table solved exactly gets ~150 fewer.
+
+  The table's weakness is that every row-and-plan cell (~600,000 of them, for 146,000 jumps) learns alone. That is generalisation, not exploration, and only partly the bins.
+- **Raw buttons**: the greedy policy never landed a Map 1 jump. This is Stage 2's sparse-reward lesson again: a function approximator doesn't fix it, and abstraction (plans) does.
+
+**What a new move can do** (branch `gym/6-aim`). Aiming at the near part of the landing block, not its centre, makes 21 of the 85 unlandable jumps landable.
 
 **Course concepts.**
-- State aggregation and aliasing: Abel et al. 2016 bound the loss from merging states.
-- Exploration vs exploitation: optimism to explore (try every plan once) and pessimism to exploit (LCB). LCB helped a little on one seed, but not reliably.
-- Function approximation: trees and networks generalise across arrival states that a table must bin.
-- Sparse rewards and shaping: Ng 1999's shaping is policy-invariant, but it cannot teach timing.
-- Credit assignment: options put the ±100 on one choice.
+- **Function approximation and generalisation:** sharing across similar states and actions is the whole chain gap.
+- **State aggregation:** finer bins mean less data per cell. That is the bias–variance trade-off; Abel et al. 2016 bound the loss from merging states.
+- **Exploration vs exploitation:** optimism to explore (try every plan once), pessimism to exploit (LCB). LCB helped on one seed, not reliably.
+- **Sparse rewards and shaping:** Ng 1999's shaping is policy-invariant, but it cannot teach timing.
+- **Credit assignment:** options put the ±100 on one choice.
 
 ---
 
@@ -375,7 +383,7 @@ Verified: `git log main..gym/4-jump-plans` contains only jumpgym commits, #27's 
 
 ## 2. Draft thesis paragraph (~320 words)
 
-> Our first agents learned parkour the way a toddler mashes buttons. A tabular Q-learner pressed one of seven buttons every two game ticks, waiting for a single +100 or −100 at the end of a jump. It could memorise a single jump from a fixed start: 40/40 live landings on each map's first jump. But it collapsed to 3–40 landings out of 100 once the start shifted by a fraction of a block. Tile coding, nearest-neighbour fill-in and chained practice pushed one shared table to 347 live route landings, but only by training on the very maps it was scored on. The breakthrough came from copying how human parkour players think: stop, back up, sprint, and jump at the edge. Packaging those habits as 150 "jump plans" turned each jump into a single decision. That fixed credit assignment, because the reward lands on the choice that earned it. It removed state aliasing, because stopping first erases the messy arrival speed. And it made exploration tractable, because 9 good plans out of 150 is a findable target. Trained only on generated practice courses, with Map 1 for validation and Maps 2–3 held out, the plan learner lands 46–48 of 52 unseen test jumps and roughly doubles test-map streaks over the per-tick table. Temporal abstraction, not a bigger table, made the problem learnable. An exhaustive search over the plans then showed where the rest of the error lives. From standing, every learner lands 99–100% of the jumps the plans can land, so only new moves (strafing, mid-air turns) can help there. On chains of jumps, learning tweaks to the table stayed within noise. Fitted Q-iteration with Extra-Trees, trained on the very same practice jumps, reached 80% of the search ceiling against the table's 60–70%. The table's limit is its hand-made state bins, not exploration. Deep RL on raw buttons, even with reward shaping and guided starts, never landed a jump: function approximation does not cure sparse reward, but abstraction does.
+> Our first agents learned parkour the way a toddler mashes buttons. A tabular Q-learner pressed one of seven buttons every two game ticks, waiting for a single +100 or −100 at the end of a jump. It could memorise a single jump from a fixed start: 40/40 live landings on each map's first jump. But it collapsed to 3–40 landings out of 100 once the start shifted by a fraction of a block. Tile coding, nearest-neighbour fill-in and chained practice pushed one shared table to 347 live route landings, but only by training on the very maps it was scored on. The breakthrough came from copying how human parkour players think: stop, back up, sprint, and jump at the edge. Packaging those habits as 150 "jump plans" turned each jump into a single decision. That fixed credit assignment, because the reward lands on the choice that earned it. It removed state aliasing, because stopping first erases the messy arrival speed. And it made exploration tractable, because 9 good plans out of 150 is a findable target. Trained only on generated practice courses, with Map 1 for validation and Maps 2–3 held out, the plan learner lands 46–48 of 52 unseen test jumps and roughly doubles test-map streaks over the per-tick table. Temporal abstraction, not a bigger table, made the problem learnable. An exhaustive search over the plans then showed where the rest of the error lives. From standing, the trees, DQN and PPO land 99–100% of the jumps the plans can land, so only new moves help there. Aiming at the near edge of the landing block, a human habit, already unlocks 21 of the 85 unlandable jumps. On chains of jumps, tweaks to how the table learns stayed within about 50 landings. On the very same logged practice jumps, trees that see only the table's rounded rows gained about 105 landings, and raw measurements about 40 more. The table's limit is that each situation learns alone: generalisation, not exploration. Deep RL on raw buttons, even with reward shaping and guided starts, never landed a Map 1 jump. Function approximation does not cure sparse reward; abstraction does.
 
 ---
 
@@ -391,6 +399,6 @@ Verified: `git log main..gym/4-jump-plans` contains only jumpgym commits, #27's 
 8. **Attempt 5: jump plans (#36).** Stop → back up → sprint/walk → jump at the edge → air control: 150 plans, one choice per jump, shape-row borrowing. Results table: streaks 39→82% / 17→40% / 10→19%; solo test 46–48/52. Concepts: options and temporal abstraction.
 9. **The jump encyclopedia, and what's next.** Heatmap of plans-that-land per (gap, rise). Hard jumps have few good plans and take longer to learn (9/150 → ~2,000 runs). The maps over-use gap 4 flat (17/80). Next: miss-weighted curriculum, live runs, strafing. Takeaway: human intuition → abstraction → learnable.
 
-10. **How close to optimal? (Stage 8).** Search ceiling vs learners (figure `chain-vs-ceiling.svg`): solo 1,114/1,114 for trees, ~99% for everyone. Chains: table 60–70%, PPO/trees ~80% of the ceiling. Three error kinds: actions / states / learning. Raw-button PPO stays at 0, even with shaping and Jump-Start. Takeaway: the plans fixed credit assignment; what's left is better state description plus new moves.
+10. **How close to optimal? (Stage 8).** Search ceiling vs learners (figure `chain-vs-ceiling.svg`): solo 1,114/1,114 for trees, ~99% for DQN/PPO, 94–98.5% for tables. Chains: table 63–68%, PPO/trees ~80% of the ceiling. Same-data comparison: batch table 435 → table 591 → trees on rows 695 → trees on raw 733. Three error kinds: action / generalisation / state detail. Raw-button PPO stays at 0, even with shaping and Jump-Start. Aim-near unlocks 21 of 85 impossible jumps. Takeaway: plans fixed credit assignment; what's left is generalisation plus new moves.
 
 (Optional 11th backup slide: honesty notes. Map 1 shaped the design, validation-selection bias, Maps 2–3 seen in an earlier pilot, nothing in #33–#36 run live.)

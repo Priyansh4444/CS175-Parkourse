@@ -1,45 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" font-family="system-ui, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 324" font-family="system-ui, sans-serif" font-size="13">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="16" y="24" font-size="15" font-weight="600" fill="#1f2328">Jumps landed in a row on 150 fresh practice courses (of 1200)</text>
-<line x1="230.0" y1="40" x2="230.0" y2="222" stroke="#d0d7de" stroke-width="1"/>
-<text x="230.0" y="238" text-anchor="middle" fill="#59636e">0</text>
-<line x1="306.7" y1="40" x2="306.7" y2="222" stroke="#d0d7de" stroke-width="1"/>
-<text x="306.7" y="238" text-anchor="middle" fill="#59636e">200</text>
-<line x1="383.3" y1="40" x2="383.3" y2="222" stroke="#d0d7de" stroke-width="1"/>
-<text x="383.3" y="238" text-anchor="middle" fill="#59636e">400</text>
-<line x1="460.0" y1="40" x2="460.0" y2="222" stroke="#d0d7de" stroke-width="1"/>
-<text x="460.0" y="238" text-anchor="middle" fill="#59636e">600</text>
-<line x1="536.7" y1="40" x2="536.7" y2="222" stroke="#d0d7de" stroke-width="1"/>
-<text x="536.7" y="238" text-anchor="middle" fill="#59636e">800</text>
-<line x1="613.3" y1="40" x2="613.3" y2="222" stroke="#d0d7de" stroke-width="1"/>
-<text x="613.3" y="238" text-anchor="middle" fill="#59636e">1000</text>
-<line x1="690.0" y1="40" x2="690.0" y2="222" stroke="#d0d7de" stroke-width="1"/>
-<text x="690.0" y="238" text-anchor="middle" fill="#59636e">1200</text>
-<text x="220" y="61" text-anchor="end" fill="#1f2328">Plan Q-table (#36)</text>
-<rect x="230" y="49" width="222.2" height="16" rx="4" fill="#3b6fd4"/>
-<circle cx="440.8" cy="57" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>550</title></circle>
-<circle cx="447.7" cy="57" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>568</title></circle>
-<circle cx="468.1" cy="57" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>621</title></circle>
-<text x="478.1" y="61" fill="#1f2328">550 / 568 / 621</text>
-<text x="220" y="95" text-anchor="end" fill="#1f2328">Q-table + best learning tweaks</text>
-<rect x="230" y="83" width="244.9" height="16" rx="4" fill="#3b6fd4"/>
-<circle cx="479.2" cy="91" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>650</title></circle>
-<circle cx="470.7" cy="91" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>628</title></circle>
-<text x="489.2" y="95" fill="#1f2328">650 / 628</text>
-<text x="220" y="129" text-anchor="end" fill="#1f2328">DQN over plans</text>
-<rect x="230" y="117" width="259.9" height="16" rx="4" fill="#3b6fd4"/>
-<circle cx="489.9" cy="125" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>678</title></circle>
-<text x="499.9" y="129" fill="#1f2328">678</text>
-<text x="220" y="163" text-anchor="end" fill="#1f2328">PPO over plans</text>
-<rect x="230" y="151" width="280.2" height="16" rx="4" fill="#3b6fd4"/>
-<circle cx="503.7" cy="159" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>714</title></circle>
-<circle cx="516.7" cy="159" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>748</title></circle>
-<text x="526.7" y="163" fill="#1f2328">714 / 748</text>
-<text x="220" y="197" text-anchor="end" fill="#1f2328">Fitted Q-iteration (trees)</text>
-<rect x="230" y="185" width="281.0" height="16" rx="4" fill="#3b6fd4"/>
-<circle cx="510.6" cy="193" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>732</title></circle>
-<circle cx="511.4" cy="193" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>734</title></circle>
-<text x="521.4" y="197" fill="#1f2328">732 / 734</text>
-<line x1="579.2" y1="36" x2="579.2" y2="222" stroke="#c4314b" stroke-width="2" stroke-dasharray="5 4"/>
-<text x="585.2" y="34" fill="#c4314b">search ceiling ≥ 911</text>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#1f2328">Jumps landed in a row on 150 fresh practice courses (of 1199)</text>
+<line x1="290.0" y1="40" x2="290.0" y2="290" stroke="#d0d7de" stroke-width="1"/>
+<text x="290.0" y="306" text-anchor="middle" fill="#59636e">0</text>
+<line x1="363.3" y1="40" x2="363.3" y2="290" stroke="#d0d7de" stroke-width="1"/>
+<text x="363.3" y="306" text-anchor="middle" fill="#59636e">200</text>
+<line x1="436.7" y1="40" x2="436.7" y2="290" stroke="#d0d7de" stroke-width="1"/>
+<text x="436.7" y="306" text-anchor="middle" fill="#59636e">400</text>
+<line x1="510.0" y1="40" x2="510.0" y2="290" stroke="#d0d7de" stroke-width="1"/>
+<text x="510.0" y="306" text-anchor="middle" fill="#59636e">600</text>
+<line x1="583.3" y1="40" x2="583.3" y2="290" stroke="#d0d7de" stroke-width="1"/>
+<text x="583.3" y="306" text-anchor="middle" fill="#59636e">800</text>
+<line x1="656.7" y1="40" x2="656.7" y2="290" stroke="#d0d7de" stroke-width="1"/>
+<text x="656.7" y="306" text-anchor="middle" fill="#59636e">1000</text>
+<line x1="730.0" y1="40" x2="730.0" y2="290" stroke="#d0d7de" stroke-width="1"/>
+<text x="730.0" y="306" text-anchor="middle" fill="#59636e">1200</text>
+<text x="280" y="61" text-anchor="end" fill="#1f2328">Batch table (same rows, solved exactly)</text>
+<rect x="290" y="49" width="159.5" height="16" rx="4" fill="#3b6fd4"/>
+<circle cx="453.2" cy="57" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>445</title></circle>
+<circle cx="445.8" cy="57" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>425</title></circle>
+<text x="463.2" y="61" fill="#1f2328">445 / 425</text>
+<text x="280" y="95" text-anchor="end" fill="#1f2328">Plan Q-table, picked on Map 1</text>
+<rect x="290" y="83" width="212.5" height="16" rx="4" fill="#3b6fd4"/>
+<circle cx="491.7" cy="91" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>550</title></circle>
+<circle cx="498.3" cy="91" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>568</title></circle>
+<circle cx="517.7" cy="91" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>621</title></circle>
+<text x="527.7" y="95" fill="#1f2328">550 / 568 / 621</text>
+<text x="280" y="129" text-anchor="end" fill="#1f2328">Plan Q-table, all 60k runs</text>
+<rect x="290" y="117" width="216.7" height="16" rx="4" fill="#3b6fd4"/>
+<circle cx="512.2" cy="125" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>606</title></circle>
+<circle cx="501.2" cy="125" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>576</title></circle>
+<text x="522.2" y="129" fill="#1f2328">606 / 576</text>
+<text x="280" y="163" text-anchor="end" fill="#1f2328">DQN over plans</text>
+<rect x="290" y="151" width="248.6" height="16" rx="4" fill="#3b6fd4"/>
+<circle cx="538.6" cy="159" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>678</title></circle>
+<text x="548.6" y="163" fill="#1f2328">678</text>
+<text x="280" y="197" text-anchor="end" fill="#1f2328">Trees seeing only the table's row</text>
+<rect x="290" y="185" width="254.8" height="16" rx="4" fill="#3b6fd4"/>
+<circle cx="548.1" cy="193" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>704</title></circle>
+<circle cx="541.5" cy="193" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>686</title></circle>
+<text x="558.1" y="197" fill="#1f2328">704 / 686</text>
+<text x="280" y="231" text-anchor="end" fill="#1f2328">PPO over plans</text>
+<rect x="290" y="219" width="268.0" height="16" rx="4" fill="#3b6fd4"/>
+<circle cx="551.8" cy="227" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>714</title></circle>
+<circle cx="564.3" cy="227" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>748</title></circle>
+<text x="574.3" y="231" fill="#1f2328">714 / 748</text>
+<text x="280" y="265" text-anchor="end" fill="#1f2328">Trees on raw measurements</text>
+<rect x="290" y="253" width="268.8" height="16" rx="4" fill="#3b6fd4"/>
+<circle cx="558.4" cy="261" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>732</title></circle>
+<circle cx="559.1" cy="261" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"><title>734</title></circle>
+<text x="569.1" y="265" fill="#1f2328">732 / 734</text>
+<line x1="624.0" y1="36" x2="624.0" y2="290" stroke="#c4314b" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="630.0" y="34" fill="#c4314b">search ceiling ≥ 911</text>
 </svg>
