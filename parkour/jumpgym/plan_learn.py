@@ -24,7 +24,6 @@ from random import Random
 from tempfile import TemporaryDirectory
 from typing import cast
 
-from ..rewards import Frame
 from .env import Seen, map_env, practice_env
 from .evaluate import VALIDATION
 from .plans import PLANS, PlanEnv
@@ -33,12 +32,8 @@ ALPHA = 0.1  # how far a score moves toward each new result
 GAMMA = 0.9  # how much the next jump's best score counts now
 EPSILON = 0.1  # chance of a random plan once every plan in a row was tried
 CHECK_EVERY = 2000  # practice runs between validation checks
-REPLAY_SHARE = 0.5  # share of practice runs that resume from a remembered landing
-ARRIVALS = 20000  # how many practice landings to remember
 
 Row = tuple[int, ...]
-Arrival = tuple[int, int, Frame]
-"""Practice course, the jump about to start, and the frame the bot landed in."""
 Table = dict[Row, list[float | None]]
 """None marks a plan this row has never tried."""
 
@@ -97,44 +92,24 @@ def learn(table: Table, r: Row, plan: int, reward: float, next_row: Row | None) 
         scores[plan] = target if old is None else old + ALPHA * (target - old)
 
 
-def practice_run(
-    env: PlanEnv, table: Table, rng: Random, arrivals: list[Arrival]
-) -> int:
-    """Play one practice course until a miss; never its last jump.
-
-    Half the runs start standing on a random jump. The other half resume
-    from a remembered practice landing (position and speed), so moving
-    arrivals, where chains break, get as much practice as standing starts.
-    """
+def practice_run(env: PlanEnv, table: Table, rng: Random) -> int:
+    """Play one practice course from standing on a random jump; never its last jump."""
     courses = env.parkour.courses
-    if arrivals and rng.random() < REPLAY_SHARE:
-        course, jump, frame = rng.choice(arrivals)
-        options: dict[str, object] = {"course": course, "jump": jump, "arrival": frame}
-    else:
-        course = rng.randrange(len(courses))
-        jump = rng.randint(1, max(len(courses[course]) - 2, 1))
-        options = {"course": course, "jump": jump}
+    course = rng.randrange(len(courses))
     last = len(courses[course]) - 1
-    obs, _ = env.reset(options=options)
+    obs, _ = env.reset(
+        options={"course": course, "jump": rng.randint(1, max(last - 1, 1))}
+    )
     landed = 0
     while True:
         r = row(Seen(*obs))
         plan = choose(table, r, rng, explore=True)
         obs, reward, terminated, truncated, info = env.step(plan)
-        learn(table, r, plan, reward, None if info["fell"] else row(Seen(*obs)))
+        end = terminated  # fell, or finished the course: no next jump to count
+        learn(table, r, plan, reward, None if end else row(Seen(*obs)))
         landed += info["landed"]
-        if info["landed"] and info["jump"] < last - 1:
-            remember(arrivals, (course, info["jump"] + 1, env.parkour.frame), rng)
         if terminated or truncated or (info["landed"] and info["jump"] == last - 1):
             return landed
-
-
-def remember(arrivals: list[Arrival], arrival: Arrival, rng: Random) -> None:
-    """Keep up to ARRIVALS landings, replacing random old ones when full."""
-    if len(arrivals) < ARRIVALS:
-        arrivals.append(arrival)
-    else:
-        arrivals[rng.randrange(ARRIVALS)] = arrival
 
 
 def play(
@@ -197,9 +172,9 @@ def train(runs: int, seed: int, out: Path, courses: int = 2000) -> dict[str, obj
     with TemporaryDirectory() as folder:
         env = PlanEnv(practice_env(courses, seed, Path(folder)))
         try:
-            landed, arrivals = 0, list[Arrival]()
+            landed = 0
             for n in range(1, runs + 1):
-                landed += practice_run(env, table, rng, arrivals)
+                landed += practice_run(env, table, rng)
                 if n % CHECK_EVERY == 0 or n == runs:
                     v = score_map(VALIDATION[0], table)
                     score = cast(int, v["streaks"])
