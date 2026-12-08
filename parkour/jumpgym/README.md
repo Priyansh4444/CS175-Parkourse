@@ -529,9 +529,10 @@ counts once the bot's centre is just inside the edge. A plan can now aim
   of 12). Aiming 0.3 blocks inside unlocks only 1
   (`results/aim-near.json`).
 - **PPO over the 300 plans** (2 seeds, 300k plan steps): held-out chain 748
-  / 759, against 714 / 748 for the 150 plans. Solo stays at 1,102 / 1,104,
-  so PPO has not yet learned the newly possible jumps, which are rare in
-  practice.
+  / 759, against 714 / 748 for the 150 plans (+34 / +11, two seeds, copies
+  picked on Map 1, so not a clear gain yet). Solo totals are about the same
+  (1,102 / 1,104). Per-jump results were not saved, so whether PPO uses the
+  newly possible jumps is not known.
 - **Disclosure:** an old default made this test also score Maps 2–3, once
   (`results/aim.json`): streaks 123 / 109 of 300 on Map 2 and 97 / 91 of
   406 on Map 3. The #36 plan tables scored 107 / 129 / 123 and 62 / 89 /

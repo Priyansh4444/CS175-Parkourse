@@ -129,5 +129,6 @@
  "compare_plain_ppo_held_out_chain": {
   "17": 714,
   "43": 748
- }
+ },
+ "trained_and_scored_with": "commit 00c9185 (aim logic as in 7f01593; trainer before 4eef2a0: shared course file, no final Validate check, --test default 123). The plain-PPO runs compared against used the same older trainer."
 }
