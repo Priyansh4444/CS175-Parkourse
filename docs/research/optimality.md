@@ -1,7 +1,7 @@
 # How close to optimal are we, and what is holding us back?
 
 Research notes for the report, written 2026-12-08.
-- All numbers are from the offline simulator. Nothing here was run live, and Maps 2–3 were not scored.
+- All numbers are from the offline simulator. Nothing here was run live. Maps 2–3 were not scored for this work, except once by accident for the aimed-PPO runs (disclosed below).
 - Code: `gym/5-deep-rl` (DQN, PPO, fitted Q-iteration, search ceilings, hill-climb harness).
 - Every number: `parkour/jumpgym/results/optimality.json` on that branch. Raw runs: `parkour-runs/jumpgym-{plans,hill,deep,ceiling}-20261208/`.
 
@@ -79,8 +79,8 @@ Fitted Q-iteration (Ernst, Geurts & Wehenkel 2005) learns from **exactly the pra
 | Extra-Trees that see the raw measurements | 732 / 734 |
 
 Reading it from the top:
-- **Keeping every row-and-plan cell separate is the problem.** There are about 600,000 cells and only 146,000 jumps, so most cells have one try or none. Solving those cells exactly makes things *worse*.
-- **Sharing across rows and plans is worth about +105.** The trees, seeing the same rounded rows as the table, carry what one cell learned to nearby rows and similar plans. Their most important plan features are takeoff distance and run vs walk.
+- **Solving the table's cells as a batch does not help.** The batch table has the same rows, borrowing and tried cells as the online table (80,198 of ~611,000), yet it scores ~150 fewer. Its scores are plain averages updated over 30 sweeps. Why it is worse is not isolated; likely causes are maxing over noisy estimates and fixed tie-breaks.
+- **Sharing across rows and plans is worth about +105.** The trees, seeing the same rounded rows as the table, carry what one cell learned to nearby rows and similar plans. Their most-used plan features are takeoff distance and run vs walk (`results/tree-importance.json`, impurity-based). This +105 mixes sharing with batch fitting, but batch fitting alone did not help the table, so sharing is the likely source.
 - **Finer state detail is worth only about +40.** Raw measurements add little beyond the rows.
 
 So the remaining table gap is mostly **generalisation**, which is the function-approximation lesson of the course. It is not exploration, and only partly the bins.
@@ -104,8 +104,8 @@ All runs used 60,000 practice runs. Chain is given as seed 17 / seed 43, plus se
 | Finer gap bins (quarter / tenth block) | State: cut the geometry finer | 573 / 558, 553 / 539 |
 | Quarter-block gap + landing distance | State: cut the geometry finer | 494 / 504 |
 
-- **Learning tweaks:** none gains more than about 50 on average (59 on one seed). The tweaks were picked by looking at this same held-out set, with 1–3 seeds each.
-- **Finer bins:** they make things worse, because they spread the same practice over more cells. This is the same lesson as the batch table.
+- **Learning tweaks:** none gains more than about 50 on average (60 on one seed, count-43). The tweaks were picked by looking at this same held-out set, with 1–3 seeds each. They were run with the scratch scripts that became `results/hill.py` (same training logic).
+- **Finer bins:** they make things worse, because they spread the same practice over more cells, so each cell has fewer tries.
 - **The right fix:** share across cells, not cut them finer. Options are adaptive bins (Munos & Moore 2002), tile coding, or simply a tree or network as above.
 
 ### What PPO learned that the table did not
@@ -143,9 +143,9 @@ These courses are slightly easier, but the order and the gaps match:
 
 - **From standing:** at the ceiling of our action set with the trees, DQN and PPO. Only new moves will help.
   - First new move tried, on branch `gym/6-aim`: aim at the *near part* of the landing block instead of its centre. It makes 21 of the 85 unlandable jumps landable: gap 3 sideways up 1 (12 of 16) and gap 6 sideways down 5 (9 of 12).
-  - PPO over the 300 plans (#39) reached held-out chain 748 / 759, against 714 / 748, but solo did not change: it has not yet learned the rare new jumps.
+  - PPO over the 300 plans (#39) reached held-out chain 748 / 759, against 714 / 748 (+34 / +11, two seeds, Map 1 picks: not a clear gain yet). Solo totals are about the same; per-jump results were not saved, so whether it uses the new jumps is not known.
   - Disclosure: those two PPO runs also scored Maps 2–3 once, through an old default (Map 2 streaks 123 / 109 of 300, Map 3 97 / 91 of 406; the #36 tables scored 107–129 and 62–89). Nothing was tuned on them.
-- **Chains:** a learner that shares across situations (trees, PPO) reaches about 80% of the search ceiling, DQN 74%, the table 63–68%.
+- **Chains:** a learner that shares across situations (trees, PPO) reaches about 80% of the search ceiling, DQN 74%, the table 60–68%.
   - For the table, the fix is generalisation, not more training or finer rows.
 - **The rest:** the last ~20% is what an all-knowing search finds and no learner does. One way to attack it is to train a learner to imitate the search (DAgger, Ross et al. 2011).
 
