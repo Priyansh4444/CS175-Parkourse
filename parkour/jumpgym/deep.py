@@ -26,7 +26,7 @@ import numpy as np
 
 from .env import BUTTONS, Observation, ParkourEnv, Seen, map_env, practice_env
 from .plan_learn import Table, choose, row
-from .plans import PLANS, PlanEnv, button, first_phase
+from .plans import AIMED_PLANS, PLANS, PlanEnv, button, first_phase
 
 Act = Callable[[Observation], int]
 """A greedy policy: the action to take for one observation."""
@@ -142,6 +142,13 @@ class JumpStart(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
                 return obs, info  # the guide landed: the learner plays on
 
 
+def level_env(base: ParkourEnv, level: str) -> ParkourEnv | PlanEnv:
+    """buttons: the bare env; plans: 150 plans; aimed: 300 plans (aim centre/near)."""
+    if level == "buttons":
+        return base
+    return PlanEnv(base, AIMED_PLANS if level == "aimed" else PLANS)
+
+
 def streak(env: ParkourEnv | PlanEnv, act: Act, jump: int, solo: bool) -> int:
     """Jumps landed in a row from standing on `jump` (one try when solo)."""
     return streak_on(env, act, 0, jump, solo)
@@ -150,7 +157,7 @@ def streak(env: ParkourEnv | PlanEnv, act: Act, jump: int, solo: bool) -> int:
 def score_map(map_number: str, act: Act, level: str) -> dict[str, object]:
     """Route, solo and streak scores for one map, like plan_learn.score_map."""
     base = map_env(map_number)
-    env = PlanEnv(base) if level == "plans" else base
+    env = level_env(base, level)
     try:
         n = len(base.courses[0]) - 1
         streaks = [streak(env, act, j, solo=False) for j in range(1, n + 1)]
@@ -178,7 +185,7 @@ def score_practice(
     """
     with tempfile.TemporaryDirectory() as folder:
         base = practice_env(courses, seed, Path(folder))
-        env = PlanEnv(base) if level == "plans" else base
+        env = level_env(base, level)
         chain = solo = tries = 0
         try:
             for c, course in enumerate(base.courses):

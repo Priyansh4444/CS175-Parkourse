@@ -12,7 +12,7 @@ real Maps 1-3 (for validation and testing). Only the list of blocks differs.
 
 import subprocess
 from contextlib import suppress
-from math import hypot
+from math import atan2, degrees, hypot
 from pathlib import Path
 from random import Random
 from typing import Any, NamedTuple
@@ -86,6 +86,19 @@ def enter(p: tuple[float, float], u: tuple[float, float], box: Platform) -> floa
     )
 
 
+def aim(
+    start: tuple[float, float, float], target: Platform, near: float | None
+) -> float:
+    """Yaw toward the landing block: its centre, or (near = margin in blocks)
+    the closest point that is still `near` inside its edges, as a player
+    aims for the near part of a far block."""
+    if near is None:
+        return facing(start, target)
+    x = min(max(start[0], target.min_x + near), target.max_x - near)
+    z = min(max(start[2], target.min_z + near), target.max_z - near)
+    return degrees(atan2(-(x - start[0]), z - start[2]))
+
+
 def measure(frame: Frame, takeoff: Platform, landing: Platform) -> Seen:
     (x, y, z), (vx, vy, vz) = frame["position"], frame["velocity"]
     (ax, _, az), (bx, _, bz) = center(takeoff), center(landing)
@@ -111,6 +124,7 @@ class ParkourEnv(gym.Env[Observation, np.int64]):
         simulator: "1", "2" or "3" for a map, a platforms CSV path, or "live"."""
         self.courses = courses
         self.step_ticks = 2  # game ticks per step: 2, or 1 for finer timing
+        self.aim_near: float | None = None  # None: look at the landing centre
         self.observation_space = spaces.Box(
             -np.inf, np.inf, (len(Seen._fields),), np.float32
         )
@@ -169,7 +183,7 @@ class ParkourEnv(gym.Env[Observation, np.int64]):
         }
         # Look at the landing block before each grounded step.
         if self.frame["on_ground"]:
-            message["yaw"] = facing(self.frame["position"], landing)
+            message["yaw"] = aim(self.frame["position"], landing, self.aim_near)
         ticks = [decode_frame(t) for t in array_items(self.send(message))]
         # Keep the last tick: that is where the simulator really is. A landing
         # on tick 1 still counts, even if a held jump takes off again on tick 2.

@@ -1,13 +1,25 @@
+from math import atan2, degrees
 from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
+from ..courses import facing
 from ..rewards import Platform
-from .env import ParkourEnv, Seen
+from .env import ParkourEnv, Seen, aim
 from .jumps import write_platforms
 from .plan_learn import Table, choose, learn, row
-from .plans import AT_ONCE, FARTHEST, KEEP, PLANS, Plan, PlanEnv, button, first_phase
+from .plans import (
+    AIMED_PLANS,
+    AT_ONCE,
+    FARTHEST,
+    KEEP,
+    PLANS,
+    Plan,
+    PlanEnv,
+    button,
+    first_phase,
+)
 
 STANDING = Seen(
     on_ground=1, gap=3, rise=0, to_edge=0.8, ahead=4.3, speed=0, up_speed=0, behind=1.0
@@ -101,3 +113,19 @@ class PlanLearnTest(TestCase):
         self.assertAlmostEqual(table[(0,)][2] or 0, 99 + 0.9 * 10)
         learn(table, (0,), 2, reward=-101, next_row=None)
         self.assertAlmostEqual(table[(0,)][2] or 0, 108 + 0.1 * (-101 - 108))
+
+
+class AimTest(TestCase):
+    def test_near_aims_at_the_closest_part_of_the_landing_block(self) -> None:
+        landing = Platform(4, 5, 0, 1, 0)  # x 4..5, z 0..1
+        start = (0.5, 1.0, 2.5)  # off to the side, past the block's far z edge
+        centre, near = aim(start, landing, None), aim(start, landing, 0.05)
+        self.assertAlmostEqual(centre, facing(start, landing))
+        # Near aims at (4.05, 0.95): flatter toward +x than the centre (4.5, 0.5).
+        self.assertAlmostEqual(near, degrees(atan2(-(4.05 - 0.5), 0.95 - 2.5)))
+        self.assertNotAlmostEqual(near, centre)
+
+    def test_aimed_plans_double_the_plans(self) -> None:
+        self.assertEqual(len(AIMED_PLANS), 2 * len(PLANS))
+        self.assertEqual(AIMED_PLANS[: len(PLANS)], PLANS)
+        self.assertTrue(all(p.aim == "near" for p in AIMED_PLANS[len(PLANS) :]))
