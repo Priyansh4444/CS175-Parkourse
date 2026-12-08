@@ -449,10 +449,11 @@ What this says:
    with batch fitting, but batch fitting alone did not help the table, so
    sharing is the likely source. Learning tweaks to the table (visit-count step size,
    epsilon decay, practising missed shapes, own-row bootstrapping, no "keep
-   running" air plans, lower-confidence-bound play, finer gap bins) gained
+   running" air plans, lower-confidence-bound play, finer gap bins, a ladder of borrowing
+   levels) gained
    at most about 50, and finer bins made it worse. (Those runs used the
-   scratch scripts that became `results/hill.py`; the training logic is the
-   same.)
+   scratch scripts that became `results/hill.py`; re-running the baseline
+   with `hill.py` gives the identical 606 / 1,097 / 233.)
 3. **Buttons alone: the greedy policy never landed a Map 1 jump.** A
    landing takes about 20 well-timed presses. Potential-based shaping
    ("closer is warmer") and Jump-Start guides did not change that within 3

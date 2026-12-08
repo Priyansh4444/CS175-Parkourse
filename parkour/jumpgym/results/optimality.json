@@ -794,6 +794,37 @@
    "heldout_chain": 628,
    "heldout_solo": 1106,
    "map1_streaks": 266
+  },
+  "backoff-17": {
+   "runs": 60000,
+   "heldout_chain": 597,
+   "heldout_solo": 1082,
+   "map1_streaks": 259
+  },
+  "backoff-43": {
+   "runs": 60000,
+   "heldout_chain": 608,
+   "heldout_solo": 1097,
+   "map1_streaks": 356
+  },
+  "backoff-count-17": {
+   "runs": 60000,
+   "heldout_chain": 665,
+   "heldout_solo": 1103,
+   "map1_streaks": 225
+  },
+  "backoff-count-43": {
+   "runs": 60000,
+   "heldout_chain": 620,
+   "heldout_solo": 1101,
+   "map1_streaks": 253
+  },
+  "hillpy-base-17": {
+   "runs": 60000,
+   "heldout_chain": 606,
+   "heldout_solo": 1097,
+   "map1_streaks": 233,
+   "note": "base-17 re-run with the committed results/hill.py: identical to the scratch-script run"
   }
  },
  "deep": {
