@@ -123,6 +123,22 @@ PPO over the seven buttons ran on one seed per variant, for 3 million steps each
 
 DQN over buttons was stopped at 700,000 steps, also at 0. A landing needs about 20 well-timed presses in a row. Plans succeed because they make the run-up a single decision.
 
+## Final check on untouched courses
+
+After every choice above was made, the main learners were scored **once** on 150 practice courses from a seed never used before (4242; `results/fresh-4242.json`):
+
+| Learner | Chain (seed 17 / 43) | Solo (of 1,200) |
+|---|---|---|
+| Plan Q-table after 60k runs | 645 / 650 | 1,119 / 1,111 |
+| DQN over plans | 723 (seed 17 only) | 1,126 |
+| Trees seeing only the table's row | 741 / 748 | 1,125 / 1,106 |
+| PPO over plans | 773 / 806 | 1,123 / 1,122 |
+| Trees on raw measurements | **815 / 797** | **1,131 / 1,131** |
+
+These courses are slightly easier, but the order and the gaps match:
+- sharing across situations is worth about +95;
+- raw detail is worth about +60 more.
+
 ## So where are we?
 
 - **From standing:** at the ceiling of our action set with the trees, DQN and PPO. Only new moves will help.
