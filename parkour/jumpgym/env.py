@@ -145,28 +145,17 @@ class ParkourEnv(gym.Env[Observation, np.int64]):
     def reset(
         self, *, seed: int | None = None, options: dict[str, Any] | None = None
     ) -> tuple[Observation, dict[str, Any]]:
-        """options: {"course": index, "jump": first jump, "arrival": frame}.
-
-        Without an arrival the bot starts standing in the middle of the
-        takeoff block. With one, it resumes from that position and speed,
-        as if it had just landed there.
-        """
+        """options: {"course": index, "jump": first jump, from rest}."""
         super().reset(seed=seed)
         options = options or {}
         random_course = int(self.np_random.integers(len(self.courses)))
         self.course = self.courses[int(options.get("course", random_course))]
         self.jump, self.ticks = int(options.get("jump", 1)), 0
-        message: dict[str, object] = {"op": "reset"}
-        arrival: Frame | None = options.get("arrival")
-        if arrival is None:
-            message["start"] = center(self.course[self.jump - 1])
-        else:
-            message["start"], message["velocity"] = (
-                arrival["position"],
-                arrival["velocity"],
-            )
-        message["yaw"] = facing(message["start"], self.course[self.jump])  # type: ignore[arg-type]
-        self.frame = decode_frame(self.send(message))
+        start = center(self.course[self.jump - 1])
+        yaw = facing(start, self.course[self.jump])
+        self.frame = decode_frame(
+            self.send({"op": "reset", "start": start, "yaw": yaw})
+        )
         return self.observe(), {"jump": self.jump}
 
     def step(

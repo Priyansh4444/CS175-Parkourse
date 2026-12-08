@@ -63,7 +63,9 @@ PLANS = tuple(
     Plan(runup, pace, takeoff, air)
     for runup in (KEEP, 0.0, 0.8, 1.6, FARTHEST)
     for pace in ("run", "walk")
-    for takeoff in (AT_ONCE, 0.5, 0.0, -0.25, -0.5)  # negative: centre past the edge
+    # Negative: the centre is past the edge. At -0.5 the bot usually runs off
+    # the edge without jumping, which suits short drops.
+    for takeoff in (AT_ONCE, 0.5, 0.0, -0.25, -0.5)
     for air in ("go", "stop", "brake")
 )
 
