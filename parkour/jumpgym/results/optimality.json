@@ -916,65 +916,6 @@
     "streaks": 378
    }
   },
-  "ppo-aimed-17": {
-   "map1_validation": [
-    123,
-    358,
-    306,
-    252,
-    262,
-    230,
-    232,
-    228,
-    232,
-    274,
-    242,
-    318,
-    272,
-    230,
-    230,
-    370,
-    210
-   ],
-   "settings": {
-    "algo": "ppo",
-    "level": "aimed",
-    "steps": 300000,
-    "seed": 17,
-    "shape": false,
-    "guide": null
-   }
-  },
-  "ppo-aimed-43": {
-   "map1_validation": [
-    218,
-    238,
-    340,
-    254,
-    252,
-    226,
-    317,
-    281,
-    264,
-    290,
-    251,
-    217,
-    240,
-    242,
-    240,
-    292,
-    249,
-    247
-   ],
-   "settings": {
-    "algo": "ppo",
-    "level": "aimed",
-    "steps": 300000,
-    "seed": 43,
-    "shape": false,
-    "guide": null
-   }
-  },
   "ppo-buttons-17": {
    "map1_validation": [
     0,

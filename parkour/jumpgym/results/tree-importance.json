@@ -1,0 +1,33 @@
+{
+ "notes": "Impurity-based feature importance of the fitted Q-iteration trees (raw measurements + plan features). Biased toward features with many split points; most logged decisions are standing starts.",
+ "17": {
+  "ahead": 0.219,
+  "plan_takeoff": 0.173,
+  "rise": 0.165,
+  "gap": 0.161,
+  "plan_run": 0.109,
+  "plan_runup": 0.035,
+  "to_edge": 0.033,
+  "side_speed": 0.033,
+  "plan_air": 0.032,
+  "behind": 0.022,
+  "speed": 0.019,
+  "on_ground": 0.0,
+  "up_speed": 0.0
+ },
+ "43": {
+  "ahead": 0.234,
+  "gap": 0.176,
+  "rise": 0.17,
+  "plan_takeoff": 0.167,
+  "plan_run": 0.085,
+  "plan_air": 0.035,
+  "to_edge": 0.032,
+  "plan_runup": 0.032,
+  "side_speed": 0.03,
+  "behind": 0.023,
+  "speed": 0.018,
+  "on_ground": 0.0,
+  "up_speed": 0.0
+ }
+}
