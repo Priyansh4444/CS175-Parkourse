@@ -71,3 +71,52 @@ block to the landing block, so a jump looks the same whichever way it faces:
 | `ahead` | blocks to the landing block's centre |
 | `speed` | forward speed, blocks per tick (sprinting is 0.28) |
 | `up_speed` | vertical speed, blocks per tick |
+
+## 4. The Q-table: one row per kind of moment
+
+![One moment becomes one table row with seven scores](figures/row.svg)
+
+`qtable.py` rounds what the bot sees into a short row of whole numbers, and
+the row holds one learned score per button.
+
+| Where | Row |
+|---|---|
+| On the ground | (1, gap ÷ 0.5, rise ÷ 0.5, to_edge ÷ 0.25, speed ÷ 0.05) |
+| In the air | (0, ahead ÷ 0.5, rise ÷ 0.5, speed ÷ 0.05, still rising?) |
+
+The box sizes come from the physics. A sprinting bot moves about 0.56
+blocks per two-tick step, so 0.25-block edge boxes are finer than one step.
+Walking (0.22 blocks per tick) and sprinting (0.28) fall in different
+speed boxes. No row mentions a map, a jump number or a direction, so a row
+learned on practice courses is reused on the maps.
+
+The update is the one from the slides:
+
+```text
+score[row, button] += alpha * (reward + gamma * best score of the next row - score[row, button])
+```
+
+## 5. Train, validate, test
+
+```sh
+uv run --locked python -m parkour.jumpgym.train --seed 17 --out table.json
+uv run --locked python -m parkour.jumpgym.evaluate table.json
+```
+
+`train.py` plays 600,000 practice runs (about an hour). Each run starts
+standing on a random jump of a random practice course and carries on until a
+miss. With chance epsilon (0.5 falling to 0.05) the bot starts holding a
+random button for 1–4 steps; otherwise it presses the best one. After each jump it replays
+that jump's steps backwards twice, so the +100 or −100 reaches the run-up.
+A practice course's last jump is never played: landing on the block before
+it ends the run like a time-out, so the table never learns that a landing
+is the end. On the maps a route keeps going after a landing too.
+
+Every 1,000 runs the table is scored on Map 1, and the best copy is kept.
+That copy is what `evaluate.py` scores:
+
+- **route**: start at the beginning of the map and count jumps landed in a
+  row until the first miss, with no resets (12 runs per map; the simulator
+  has no randomness, so the runs only differ where two buttons tie).
+- **solo**: each jump on its own, from standing in the middle of its block.
+- **unseen rows**: how often the bot reached a row that practice never filled.
