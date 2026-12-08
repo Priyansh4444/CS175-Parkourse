@@ -1,9 +1,18 @@
 {
- "notes": "Held-out = 150 practice courses, generator seed 999, never trained on. chain = landings in a row from each course's first jump (max 1200); solo = one try per jump from standing (1199). Offline simulator only.",
+ "notes": "Held-out = 150 practice courses, generator seed 999, never trained on (but its jump shapes all occur in training, and these courses were used to compare ideas, so treat it as a second validation set). chain = landings in a row from each course's first jump (at most 1199: one course has 7 jumps); solo = one try per jump from standing (1199). Offline simulator only; Maps 2-3 not scored.",
  "ceiling": {
   "solo": 1114,
+  "solo_unlandable_by_shape": {
+   "gap 4 side 1 rise 0": 24,
+   "gap 5 side 0 rise -2": 19,
+   "gap 3 side 1 rise 1": 16,
+   "gap 5 side 1 rise -2": 14,
+   "gap 6 side 1 rise -5": 12
+  },
   "chain_lower_bound": 911,
   "chain_capped_courses": 20,
+  "chain_capped_room": 65,
+  "chain_max": 1199,
   "chain_per_course": {
    "0": {
     "ceiling": 8,
@@ -630,15 +639,21 @@
  "plan_table_final": {
   "17": {
    "chain": 550,
-   "solo": 1050
+   "solo": 1050,
+   "tries": 1199,
+   "picked_at_runs": 16000
   },
   "43": {
    "chain": 568,
-   "solo": 1097
+   "solo": 1097,
+   "tries": 1199,
+   "picked_at_runs": 34000
   },
   "71": {
    "chain": 621,
-   "solo": 1091
+   "solo": 1091,
+   "tries": 1199,
+   "picked_at_runs": 60000
   }
  },
  "hill": {
@@ -677,6 +692,42 @@
    "heldout_chain": 631,
    "heldout_solo": 1096,
    "map1_streaks": 231
+  },
+  "gap10-17": {
+   "runs": 60000,
+   "heldout_chain": 553,
+   "heldout_solo": 1094,
+   "map1_streaks": 282
+  },
+  "gap10-43": {
+   "runs": 60000,
+   "heldout_chain": 539,
+   "heldout_solo": 1092,
+   "map1_streaks": 319
+  },
+  "gap4-17": {
+   "runs": 60000,
+   "heldout_chain": 573,
+   "heldout_solo": 1100,
+   "map1_streaks": 325
+  },
+  "gap4-43": {
+   "runs": 60000,
+   "heldout_chain": 558,
+   "heldout_solo": 1103,
+   "map1_streaks": 204
+  },
+  "gap4-ahead-17": {
+   "runs": 60000,
+   "heldout_chain": 494,
+   "heldout_solo": 1096,
+   "map1_streaks": 119
+  },
+  "gap4-ahead-43": {
+   "runs": 60000,
+   "heldout_chain": 504,
+   "heldout_solo": 1099,
+   "map1_streaks": 183
   },
   "lcb-17": {
    "runs": 60000,
@@ -743,45 +794,35 @@
    "heldout_chain": 628,
    "heldout_solo": 1106,
    "map1_streaks": 266
-  },
-  "gap10-17": {
-   "runs": 60000,
-   "heldout_chain": 553,
-   "heldout_solo": 1094,
-   "map1_streaks": 282
-  },
-  "gap10-43": {
-   "runs": 60000,
-   "heldout_chain": 539,
-   "heldout_solo": 1092,
-   "map1_streaks": 319
-  },
-  "gap4-17": {
-   "runs": 60000,
-   "heldout_chain": 573,
-   "heldout_solo": 1100,
-   "map1_streaks": 325
-  },
-  "gap4-43": {
-   "runs": 60000,
-   "heldout_chain": 558,
-   "heldout_solo": 1103,
-   "map1_streaks": 204
-  },
-  "gap4-ahead-17": {
-   "runs": 60000,
-   "heldout_chain": 494,
-   "heldout_solo": 1096,
-   "map1_streaks": 119
-  },
-  "gap4-ahead-43": {
-   "runs": 60000,
-   "heldout_chain": 504,
-   "heldout_solo": 1099,
-   "map1_streaks": 183
   }
  },
  "deep": {
+  "batch-table-17": {
+   "held_out": {
+    "chain": 445,
+    "solo": 1026,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 1,
+    "solo": 21,
+    "streaks": 176
+   },
+   "note": "tabular Q-iteration (30 sweeps) with the plan table's rows and shape borrowing, on fqi-17/data.npz"
+  },
+  "batch-table-43": {
+   "held_out": {
+    "chain": 425,
+    "solo": 1001,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 1,
+    "solo": 26,
+    "streaks": 107
+   },
+   "note": "tabular Q-iteration (30 sweeps) with the plan table's rows and shape borrowing, on fqi-43/data.npz"
+  },
   "dqn-buttons-17": {
    "map1_validation": [
     0,
@@ -792,6 +833,12 @@
     0,
     0
    ],
+   "settings": {
+    "algo": "dqn",
+    "level": "buttons",
+    "steps": 2000000,
+    "seed": 17
+   },
    "note": "stopped by hand at 700k steps to free CPU"
   },
   "dqn-plans-17": {
@@ -837,7 +884,13 @@
     182,
     132,
     132
-   ]
+   ],
+   "settings": {
+    "algo": "dqn",
+    "level": "plans",
+    "steps": 300000,
+    "seed": 17
+   }
   },
   "fqi-17": {
    "held_out": {
@@ -861,6 +914,65 @@
     "route": 28,
     "solo": 28,
     "streaks": 378
+   }
+  },
+  "ppo-aimed-17": {
+   "map1_validation": [
+    123,
+    358,
+    306,
+    252,
+    262,
+    230,
+    232,
+    228,
+    232,
+    274,
+    242,
+    318,
+    272,
+    230,
+    230,
+    370,
+    210
+   ],
+   "settings": {
+    "algo": "ppo",
+    "level": "aimed",
+    "steps": 300000,
+    "seed": 17,
+    "shape": false,
+    "guide": null
+   }
+  },
+  "ppo-aimed-43": {
+   "map1_validation": [
+    218,
+    238,
+    340,
+    254,
+    252,
+    226,
+    317,
+    281,
+    264,
+    290,
+    251,
+    217,
+    240,
+    242,
+    240,
+    292,
+    249,
+    247
+   ],
+   "settings": {
+    "algo": "ppo",
+    "level": "aimed",
+    "steps": 300000,
+    "seed": 43,
+    "shape": false,
+    "guide": null
    }
   },
   "ppo-buttons-17": {
@@ -895,7 +1007,13 @@
     0,
     0,
     0
-   ]
+   ],
+   "settings": {
+    "algo": "ppo",
+    "level": "buttons",
+    "steps": 3000000,
+    "seed": 17
+   }
   },
   "ppo-buttons-jsrl-17": {
    "map1_validation": [
@@ -922,8 +1040,22 @@
     0,
     0,
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0
-   ]
+   ],
+   "settings": {
+    "algo": "ppo",
+    "level": "buttons",
+    "steps": 3000000,
+    "seed": 17,
+    "shape": false,
+    "guide": "/home/pronsh/School/parkour-runs/jumpgym-plans-20261208/final/plans-seed17.json"
+   }
   },
   "ppo-buttons-shaped-17": {
    "map1_validation": [
@@ -957,7 +1089,14 @@
     0,
     0,
     0
-   ]
+   ],
+   "settings": {
+    "algo": "ppo",
+    "level": "buttons",
+    "steps": 3000000,
+    "seed": 17,
+    "shape": true
+   }
   },
   "ppo-plans-17": {
    "held_out": {
@@ -1011,7 +1150,13 @@
     230,
     230
    ],
-   "note": "the last ten map1_validation entries repeat: a since-fixed end-of-training bug validated on every step after the end"
+   "settings": {
+    "algo": "ppo",
+    "level": "plans",
+    "steps": 300000,
+    "seed": 17
+   },
+   "note": "the last ten map1_validation entries repeat: a since-fixed end-of-training bug"
   },
   "ppo-plans-43": {
    "held_out": {
@@ -1055,7 +1200,85 @@
     380,
     204,
     238
-   ]
+   ],
+   "settings": {
+    "algo": "ppo",
+    "level": "plans",
+    "steps": 300000,
+    "seed": 43
+   }
+  },
+  "trees-row-17": {
+   "held_out": {
+    "chain": 704,
+    "solo": 1110,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 20,
+    "solo": 28,
+    "streaks": 233
+   },
+   "note": "Extra-Trees fitted Q-iteration seeing only the plan table's row tuple, on fqi-17/data.npz"
+  },
+  "trees-row-43": {
+   "held_out": {
+    "chain": 686,
+    "solo": 1102,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 18,
+    "solo": 28,
+    "streaks": 278
+   },
+   "note": "Extra-Trees fitted Q-iteration seeing only the plan table's row tuple, on fqi-43/data.npz"
   }
- }
+ },
+ "air_habits_heldout_chain": [
+  {
+   "learner": "table",
+   "counts": {
+    "moving keep brake land": 56,
+    "moving keep brake miss": 12,
+    "moving keep go land": 21,
+    "moving keep go miss": 15,
+    "moving keep stop land": 25,
+    "moving keep stop miss": 10,
+    "moving stop brake land": 127,
+    "moving stop brake miss": 12,
+    "moving stop go land": 63,
+    "moving stop go miss": 23,
+    "moving stop stop land": 87,
+    "moving stop stop miss": 16,
+    "still keep brake land": 33,
+    "still keep brake miss": 1,
+    "still keep go land": 7,
+    "still keep go miss": 8,
+    "still keep stop land": 14,
+    "still keep stop miss": 4,
+    "still stop brake land": 54,
+    "still stop brake miss": 6,
+    "still stop go land": 37,
+    "still stop go miss": 2,
+    "still stop stop land": 44,
+    "still stop stop miss": 15
+   }
+  },
+  {
+   "learner": "ppo",
+   "counts": {
+    "moving keep brake land": 47,
+    "moving keep brake miss": 1,
+    "moving stop brake land": 211,
+    "moving stop brake miss": 3,
+    "moving stop stop land": 198,
+    "moving stop stop miss": 53,
+    "still keep brake land": 39,
+    "still stop brake land": 115,
+    "still stop stop land": 104,
+    "still stop stop miss": 40
+   }
+  }
+ ]
 }

@@ -105,9 +105,9 @@ class Learner:
             n = own[p] if own and own[p] else (borrowed[p] if borrowed else 0)
             return score - (K / n**0.5 if n else 0.0)
 
+        if (self.variant.lcb or self.variant.nogo) and not explore:
+            return max(tried, key=value)  # first best, as in the runs reported
         best = max(value(p) for p in tried)
-        if self.variant.lcb and not explore:
-            return max(tried, key=value)
         return rng.choice([p for p in tried if value(p) == best])
 
     def learn(self, r: Row, plan: int, reward: float, next_row: Row | None) -> None:
