@@ -392,3 +392,61 @@ misses. That uses only practice results, not the maps, and would give gap
 uv run --locked python -m parkour.jumpgym.results.encyclopedia TABLE.json ...  # survey + figure
 uv run --locked python -m parkour.jumpgym.results.learn_speed --seed 17
 ```
+
+## 9. How close to the best? Search ceilings and other learners
+
+Everything here is judged on **150 fresh practice courses** (seed 999) that
+no learner trains on. Map 1 is too noisy to rank ideas: one PPO run scored
+406, 368, then 179 in three checks 10,000 steps apart.
+
+- **chain**: jumps landed in a row from each course's start (at most 1,200)
+- **solo**: each jump tried once from standing (1,199)
+
+The simulator always gives the same result for the same moves, so a search
+can try all 150 plans and find the best any learner could do with them:
+
+| | Solo | Chain |
+|---|---|---|
+| Search ceiling (`results/ceiling.py`) | 1,114 | ≥ 911 (20 courses hit the 3-minute cap) |
+| Plan Q-table, 3 seeds | 1,050–1,097 | 550–621 |
+| Plan Q-table, best learning tweaks (`results/hill.py`) | ~1,100 | ~640 |
+| DQN over plans (`deep_train.py`) | 1,110 | 678 |
+| PPO over plans, 2 seeds | 1,100–1,104 | 714 / 748 |
+| Fitted Q-iteration with Extra-Trees (`fqi.py`), 2 seeds | **1,114** | **732 / 734** |
+| PPO over the 7 buttons: plain, with shaping, with Jump-Start guides | 0 on Map 1 | – |
+
+What this says:
+
+1. **From standing, learning is done.** Every learner lands 99–100% of the
+   jumps some plan can land. The 85 jumps no plan lands need new moves
+   (strafing, turning in the air), not more training.
+2. **On chains, the table's rows are the limit.** Seven learning tweaks
+   (visit-count step size, epsilon decay, practising missed shapes,
+   own-row bootstrapping, no "keep running" air plans, lower-confidence-bound
+   play, combinations) stay within the ±40 seed noise. Fitted Q-iteration
+   learns from the *same* practice jumps with the same plans and gets
+   about 120 more. The trees choose their own cut points, and they lean on
+   the landing distance, rise and gap. Simply cutting gap finer made it
+   worse (quarter blocks 573 / 558, tenth blocks 553 / 539, plus quarter-block
+   landing distance 494 / 504, against 606 / 576): each row then gets fewer
+   tries. The trees cut finely only where it pays.
+3. **Buttons alone never find a landing.** A landing takes about 20
+   well-timed presses. Potential-based shaping ("closer is warmer") and
+   Jump-Start guides (a plan table plays the first few presses) did not
+   change that within 2–3 million steps. Plans work because they turn the
+   run-up into one choice.
+
+Every number is in `results/optimality.json`. Honesty notes:
+- the tables, DQN and PPO kept their best Map 1 copy, so their Map 1
+  numbers are optimistic. Fitted Q-iteration used no Map 1 selection.
+- the ppo-plans-17 history ends with repeated checks, from a since-fixed
+  end-of-training bug.
+- Maps 2–3 were not scored for any of this.
+
+```sh
+uv run --group deep python -m parkour.jumpgym.deep_train --algo ppo --level plans --steps 300000 --seed 43 --out runs/ppo-plans-43
+uv run --group deep python -m parkour.jumpgym.deep_train --test runs/ppo-plans-43 --maps 1
+uv run --group deep python -m parkour.jumpgym.fqi --runs 60000 --seed 17 --out runs/fqi-17
+uv run python -m parkour.jumpgym.results.ceiling chain --part 0 --parts 6 --out chain-0.json
+uv run python -m parkour.jumpgym.results.hill --variant lcb --seed 17 --out runs/lcb-17
+```
