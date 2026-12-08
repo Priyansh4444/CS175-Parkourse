@@ -197,3 +197,117 @@ Redraw the figures, or recompute the streaks, with:
 uv run --locked python -m parkour.jumpgym.results.draw
 uv run --locked python -m parkour.jumpgym.results.streaks parkour/jumpgym/results/streaks.json table-seed17.json ...
 ```
+
+## 7. Jump plans: one choice per jump instead of one every 2 ticks
+
+### Why the table above did not transfer
+
+The row design was not the problem: every step on every map reached a row
+with learned scores (0% unseen, section 6). What went wrong was **what the
+table chose between**:
+
+- **About 20 button choices per jump.** The +100 or −100 comes at the end,
+  so most choices get only a faint, shared share of the credit. Validation
+  stopped improving after about 100,000 runs, and 9 different learning
+  settings all ended near the same score.
+- **One row, many situations.** A row like "0.75 blocks from the edge, slow"
+  happens on the run-up of a 2-gap and of a 4-gap. The best button differs,
+  but it is the same row.
+- **Chains broke on moving landings.** In a trace of failed Map 1 chains,
+  every miss started from a landing with speed. Those rows get far less
+  practice than standing starts.
+- **2 ticks is too coarse to time a long jump.** The longest jumps need a
+  takeoff at the last moment, with the bot's centre already past the edge.
+  At 0.28 blocks per tick, a 2-tick decision can skip that moment.
+
+### The new action: a jump plan
+
+![What one plan does](figures/plans.svg)
+
+`plans.py` turns the seven buttons into 150 **plans**. A plan is a small
+fixed routine that a parkour player would recognise. It looks only at what
+the bot measures (`Seen`), never at which map or jump it is on. Stopping
+first (steps 1–3) turns any landing, fast or slow, into the same standing
+start. So the long-standing weak spot, chaining after a moving landing,
+becomes the solved problem of a standing jump.
+
+`PlanEnv` wraps the gym so that **one step plays one whole plan**. The bot
+presses buttons every tick until it lands, falls, or runs out of time (the
+same 100-tick limit per jump). The Q-table (`plan_learn.py`) now makes one
+choice per jump, so the +100 or −100 lands directly on that choice.
+
+A row is still what the bot sees at the start of a jump: (gap, rise,
+landing length, takeoff length, distance to the edge, speed, moving
+sideways?). Each result also updates a shorter **shape row**, the first
+five numbers: just the jump, not how the bot arrived. When the full row
+has never tried a plan, it borrows the shape row's score. Without this
+borrowing, validation reached only 166 of 406 (one seed). With it, the
+same seed reached 374–381.
+
+Training is the same idea as before: practice courses only, Map 1 to pick
+the saved copy. Exploring tries every untried plan in a row first, then a
+random plan 10% of the time.
+
+```sh
+uv run --locked python -m parkour.jumpgym.plan_learn --runs 60000 --seed 17 --out plans.json
+uv run --locked python -m parkour.jumpgym.plan_learn --test plans.json   # Maps 1-3
+uv run --locked python -m parkour.jumpgym.results.draw_plans             # figures
+```
+
+60,000 practice runs take about 7 minutes per seed.
+
+### Results (simulator only, 3 seeds)
+
+![Old and new tables compared](figures/results-plans.svg)
+
+Each cell lists seeds 17 / 43 / 71. Section 6's per-tick table is in
+brackets.
+
+| | Map 1 (validation) | Map 2 (test) | Map 3 (test) |
+|---|---|---|---|
+| **Solo** | 28 / 28 / 28 of 28 (25 / 24 / 27) | 23 / 23 / 23 of 24 (15 / 16 / 20) | 23 / 23 / 25 of 28 (16 / 17 / 23) |
+| **Route** | 28 / 28 / 28 of 28 (18 / 20 / 18) | 13 / 13 / 6 of 24 (0 / 6 / 0) | 1 / 11 / 6 of 28 (0 / 0 / 0) |
+| **Streaks** | 302 / 368 / 330 of 406 (145 / 137 / 192) | 107 / 129 / 123 of 300 (29 / 48 / 80) | 62 / 89 / 76 of 406 (25 / 39 / 53) |
+| Shape row never practised | 0% | 0% | 0% |
+
+What this shows:
+
+1. **Almost every test jump lands alone:** 46–48 of the 52 test jumps, up
+   from 31–43. Map 3's three gap-5-at-rise-−1 jumps are out of reach from
+   standing with these plans, so 49 is the practical best.
+2. **Test streaks are about twice as high** (Map 2: 40% of the most
+   possible against 17%; Map 3: 19% against 10%), and every test route now gets
+   past its first jump (6–13 jumps on Map 2). Map 1 routes go start to
+   finish.
+3. **Chaining is still the weak spot on the test maps.** A 95% per-jump
+   success rate still breaks most long chains. Map 3 has the most drops
+   and turns, and it scores lowest.
+4. **Validation is noisy** (below). The kept copy is the best of 30 checks,
+   so Map 1's numbers are optimistic. Maps 2–3 are the honest measure.
+
+![Validation while training](figures/results-plans-curve.svg)
+
+### What was tried and dropped
+
+- **Arrival replay** restarted practice from remembered practice landings
+  (position and speed). Over one seed, the best validation was 374 with it
+  and 381 without, so it was removed to keep the learner simple.
+- **Fixed back-up step counts** ("back up 2 steps") behaved differently
+  after a moving landing. They were replaced by "back up until this far
+  from the edge".
+
+### Honesty notes
+
+- **Map 1 shaped the design, not just the saved copy.** Traces of Map 1
+  misses led to stopping first, letting the centre hang off the back edge
+  while backing up, the "landing lip" rule, and 1-tick timing. None of
+  these name a map, jump or position. An independent review of the code
+  found no map-specific code; its points are fixed or disclosed here.
+- **Maps 2–3 were scored once, at the end, for these plans.** The pilot
+  sweep in section 6 had scored them earlier with the per-tick table.
+- **Practice never includes gap 5 at rise −1** (`MAX_GAP`). Re-checked with
+  these plans on a 1x1 block, it is still out of reach from standing.
+  Three Map 3 jumps have that shape.
+- A takeoff of −0.5 usually means "run off the edge without jumping",
+  which suits short drops.
+- Nothing here was run live in Minecraft.
