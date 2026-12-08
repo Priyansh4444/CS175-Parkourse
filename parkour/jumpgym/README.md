@@ -240,9 +240,9 @@ A row is still what the bot sees at the start of a jump: (gap, rise,
 landing length, takeoff length, distance to the edge, speed, moving
 sideways?). Each result also updates a shorter **shape row**, the first
 five numbers: just the jump, not how the bot arrived. When the full row
-has never tried a plan, it borrows the shape row's score. Without this
-borrowing, validation reached only 166 of 406 (one seed). With it, the
-same seed reached 374–381.
+has never tried a plan, it borrows the shape row's score. In a pilot sweep
+(seed 17, 60,000 runs, Map 1 only, `results/plans-sweep.json`), the best
+validation was 166 of 406 without borrowing and 374 with it.
 
 Training is the same idea as before: practice courses only, Map 1 to pick
 the saved copy. Exploring tries every untried plan in a row first, then a
@@ -276,11 +276,12 @@ What this shows:
    from 31–43. Map 3's three gap-5-at-rise-−1 jumps are out of reach from
    standing with these plans, so 49 is the practical best.
 2. **Test streaks are about twice as high** (Map 2: 40% of the most
-   possible against 17%; Map 3: 19% against 10%), and every test route now gets
-   past its first jump (6–13 jumps on Map 2). Map 1 routes go start to
-   finish.
-3. **Chaining is still the weak spot on the test maps.** A 95% per-jump
-   success rate still breaks most long chains. Map 3 has the most drops
+   possible against 17%; Map 3: 19% against 10%). Test routes from the
+   start: Map 2 lands 13 / 13 / 6 (was 0 / 6 / 0), Map 3 lands 1 / 11 / 6
+   (was 0 / 0 / 0). Map 1 routes go start to finish.
+3. **Chaining is still the weak spot on the test maps.** Test jumps land
+   alone about 90% of the time; at 90% per jump, 10 in a row succeed only
+   about a third of the time. Map 3 has the most drops
    and turns, and it scores lowest.
 4. **Validation is noisy** (below). The kept copy is the best of 30 checks,
    so Map 1's numbers are optimistic. Maps 2–3 are the honest measure.
@@ -290,8 +291,9 @@ What this shows:
 ### What was tried and dropped
 
 - **Arrival replay** restarted practice from remembered practice landings
-  (position and speed). Over one seed, the best validation was 374 with it
-  and 381 without, so it was removed to keep the learner simple.
+  (position and speed). In the same pilot sweep, the best validation was
+  374 with it and 381 without, so it was removed to keep the learner
+  simple. The final runs use the code without it.
 - **Fixed back-up step counts** ("back up 2 steps") behaved differently
   after a moving landing. They were replaced by "back up until this far
   from the edge".
@@ -302,12 +304,20 @@ What this shows:
   misses led to stopping first, letting the centre hang off the back edge
   while backing up, the "landing lip" rule, and 1-tick timing. None of
   these name a map, jump or position. An independent review of the code
-  found no map-specific code; its points are fixed or disclosed here.
+  found no map-specific code.
 - **Maps 2–3 were scored once, at the end, for these plans.** The pilot
-  sweep in section 6 had scored them earlier with the per-tick table.
+  sweep above scored Map 1 only. The section 6 pilot sweep had scored
+  Maps 2–3 earlier with the per-tick table.
 - **Practice never includes gap 5 at rise −1** (`MAX_GAP`). Re-checked with
   these plans on a 1x1 block, it is still out of reach from standing.
-  Three Map 3 jumps have that shape.
+  Three Map 3 jumps have that shape. They still count as "practised" in
+  the table above because diagonal practice jumps, measured along the line
+  between block centres, produce the same gap and rise numbers. So 0%
+  means "the table had a score to use", not "this exact jump was
+  practised".
 - A takeoff of −0.5 usually means "run off the edge without jumping",
-  which suits short drops.
+  which suits short drops. A takeoff of −0.25 leaves only about 0.05
+  blocks in which to jump, so at full sprint it is sometimes missed.
+- Each practice course's last jump is never played (as in section 5), so
+  about 1 in 8 generated jumps goes unused.
 - Nothing here was run live in Minecraft.
