@@ -310,11 +310,11 @@ What this shows:
   Maps 2–3 earlier with the per-tick table.
 - **Practice never includes gap 5 at rise −1** (`MAX_GAP`). Re-checked with
   these plans on a 1x1 block, it is still out of reach from standing.
-  Three Map 3 jumps have that shape. They still count as "practised" in
-  the table above because diagonal practice jumps, measured along the line
-  between block centres, produce the same gap and rise numbers. So 0%
-  means "the table had a score to use", not "this exact jump was
-  practised".
+  Three Map 3 jumps have that shape. No standing start in practice has
+  their shape row, yet the table above shows 0% unseen. Most likely the
+  scores came from practice jumps started off-centre after a landing: the
+  run-up is then slanted, so a 4-gap measures as 5. So 0% means "the table
+  had a score to use", not "this exact jump was practised".
 - A takeoff of −0.5 usually means "run off the edge without jumping",
   which suits short drops. A takeoff of −0.25 leaves only about 0.05
   blocks in which to jump, so at full sprint it is sometimes missed.
