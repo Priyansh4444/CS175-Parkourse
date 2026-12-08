@@ -1,0 +1,1741 @@
+[
+ {
+  "gap": 1,
+  "rise": 1,
+  "working_plans": 96,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 3,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 3,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 10,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 30,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 49,
+    "favourite_lands": false
+   },
+   {
+    "runs": 8000,
+    "tries": 114,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 265,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 579,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 2,
+  "rise": 1,
+  "working_plans": 42,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 4,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 10,
+    "favourite_lands": false
+   },
+   {
+    "runs": 1000,
+    "tries": 21,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 41,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 92,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 198,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 486,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 974,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 3,
+  "rise": 1,
+  "working_plans": 15,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 6,
+    "favourite_lands": false
+   },
+   {
+    "runs": 500,
+    "tries": 13,
+    "favourite_lands": false
+   },
+   {
+    "runs": 1000,
+    "tries": 30,
+    "favourite_lands": false
+   },
+   {
+    "runs": 2000,
+    "tries": 53,
+    "favourite_lands": false
+   },
+   {
+    "runs": 4000,
+    "tries": 100,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 207,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 495,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1032,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 1,
+  "rise": 0,
+  "working_plans": 91,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 6,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 10,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 18,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 26,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 57,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 126,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 309,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 661,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 2,
+  "rise": 0,
+  "working_plans": 69,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 7,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 12,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 28,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 61,
+    "favourite_lands": false
+   },
+   {
+    "runs": 4000,
+    "tries": 112,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 236,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 508,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1062,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 3,
+  "rise": 0,
+  "working_plans": 39,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 8,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 12,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 24,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 48,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 87,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 197,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 453,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1020,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 4,
+  "rise": 0,
+  "working_plans": 9,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 8,
+    "favourite_lands": false
+   },
+   {
+    "runs": 500,
+    "tries": 20,
+    "favourite_lands": false
+   },
+   {
+    "runs": 1000,
+    "tries": 36,
+    "favourite_lands": false
+   },
+   {
+    "runs": 2000,
+    "tries": 62,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 117,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 230,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 508,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1123,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 1,
+  "rise": -1,
+  "working_plans": 105,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 2,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 7,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 15,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 26,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 48,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 92,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 256,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 570,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 2,
+  "rise": -1,
+  "working_plans": 80,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 6,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 10,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 23,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 44,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 86,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 181,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 451,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 976,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 3,
+  "rise": -1,
+  "working_plans": 34,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 5,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 8,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 22,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 45,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 88,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 189,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 495,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1072,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 4,
+  "rise": -1,
+  "working_plans": 30,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 3,
+    "favourite_lands": false
+   },
+   {
+    "runs": 500,
+    "tries": 13,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 26,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 48,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 93,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 229,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 522,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1091,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 1,
+  "rise": -2,
+  "working_plans": 100,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 3,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 6,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 10,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 29,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 58,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 136,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 304,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 704,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 2,
+  "rise": -2,
+  "working_plans": 89,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 4,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 8,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 13,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 32,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 80,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 166,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 419,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 885,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 3,
+  "rise": -2,
+  "working_plans": 59,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 5,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 8,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 16,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 41,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 83,
+    "favourite_lands": false
+   },
+   {
+    "runs": 8000,
+    "tries": 207,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 460,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1011,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 4,
+  "rise": -2,
+  "working_plans": 39,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 9,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 15,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 37,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 61,
+    "favourite_lands": false
+   },
+   {
+    "runs": 4000,
+    "tries": 118,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 256,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 610,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1328,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 1,
+  "rise": -3,
+  "working_plans": 91,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 2,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 5,
+    "favourite_lands": false
+   },
+   {
+    "runs": 1000,
+    "tries": 9,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 26,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 58,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 129,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 271,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 604,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 2,
+  "rise": -3,
+  "working_plans": 89,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 4,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 9,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 21,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 45,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 94,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 216,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 457,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 950,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 3,
+  "rise": -3,
+  "working_plans": 65,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 4,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 7,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 19,
+    "favourite_lands": false
+   },
+   {
+    "runs": 2000,
+    "tries": 43,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 87,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 184,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 446,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 946,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 4,
+  "rise": -3,
+  "working_plans": 37,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 5,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 11,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 26,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 44,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 95,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 222,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 524,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1136,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 5,
+  "rise": -3,
+  "working_plans": 24,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 10,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 19,
+    "favourite_lands": false
+   },
+   {
+    "runs": 1000,
+    "tries": 29,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 61,
+    "favourite_lands": false
+   },
+   {
+    "runs": 4000,
+    "tries": 117,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 255,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 597,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1315,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 1,
+  "rise": -4,
+  "working_plans": 87,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 6,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 8,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 12,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 26,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 51,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 134,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 315,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 674,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 2,
+  "rise": -4,
+  "working_plans": 100,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 10,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 17,
+    "favourite_lands": false
+   },
+   {
+    "runs": 1000,
+    "tries": 38,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 53,
+    "favourite_lands": false
+   },
+   {
+    "runs": 4000,
+    "tries": 106,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 179,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 414,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 872,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 3,
+  "rise": -4,
+  "working_plans": 71,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 1,
+    "favourite_lands": false
+   },
+   {
+    "runs": 500,
+    "tries": 11,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 23,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 43,
+    "favourite_lands": false
+   },
+   {
+    "runs": 4000,
+    "tries": 93,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 214,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 484,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1002,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 4,
+  "rise": -4,
+  "working_plans": 32,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 10,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 16,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 31,
+    "favourite_lands": false
+   },
+   {
+    "runs": 2000,
+    "tries": 65,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 135,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 290,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 632,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1268,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 5,
+  "rise": -4,
+  "working_plans": 30,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 8,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 14,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 33,
+    "favourite_lands": false
+   },
+   {
+    "runs": 2000,
+    "tries": 60,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 116,
+    "favourite_lands": false
+   },
+   {
+    "runs": 8000,
+    "tries": 245,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 539,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1099,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 1,
+  "rise": -5,
+  "working_plans": 82,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 2,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 4,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 7,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 13,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 35,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 89,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 236,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 501,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 2,
+  "rise": -5,
+  "working_plans": 100,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 6,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 14,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 22,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 45,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 87,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 167,
+    "favourite_lands": false
+   },
+   {
+    "runs": 16000,
+    "tries": 375,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 813,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 3,
+  "rise": -5,
+  "working_plans": 87,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 8,
+    "favourite_lands": false
+   },
+   {
+    "runs": 500,
+    "tries": 11,
+    "favourite_lands": false
+   },
+   {
+    "runs": 1000,
+    "tries": 26,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 45,
+    "favourite_lands": false
+   },
+   {
+    "runs": 4000,
+    "tries": 96,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 208,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 515,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1105,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 4,
+  "rise": -5,
+  "working_plans": 30,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 12,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 23,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 28,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 60,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 112,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 242,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 558,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1134,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 5,
+  "rise": -5,
+  "working_plans": 39,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 4,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 13,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 20,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 46,
+    "favourite_lands": false
+   },
+   {
+    "runs": 4000,
+    "tries": 79,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 190,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 489,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1068,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 6,
+  "rise": -5,
+  "working_plans": 9,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 8,
+    "favourite_lands": false
+   },
+   {
+    "runs": 500,
+    "tries": 13,
+    "favourite_lands": false
+   },
+   {
+    "runs": 1000,
+    "tries": 24,
+    "favourite_lands": false
+   },
+   {
+    "runs": 2000,
+    "tries": 53,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 104,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 214,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 495,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1094,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 1,
+  "rise": -6,
+  "working_plans": 77,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 6,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 9,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 18,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 36,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 79,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 150,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 352,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 747,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 2,
+  "rise": -6,
+  "working_plans": 97,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 6,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 11,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 22,
+    "favourite_lands": false
+   },
+   {
+    "runs": 2000,
+    "tries": 34,
+    "favourite_lands": false
+   },
+   {
+    "runs": 4000,
+    "tries": 84,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 192,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 422,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 928,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 3,
+  "rise": -6,
+  "working_plans": 91,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 5,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 8,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 23,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 43,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 93,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 201,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 477,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1033,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 4,
+  "rise": -6,
+  "working_plans": 52,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 5,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 13,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 32,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 55,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 98,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 209,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 495,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1137,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 5,
+  "rise": -6,
+  "working_plans": 42,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 7,
+    "favourite_lands": false
+   },
+   {
+    "runs": 500,
+    "tries": 13,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 31,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 61,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 104,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 246,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 598,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1273,
+    "favourite_lands": true
+   }
+  ]
+ },
+ {
+  "gap": 6,
+  "rise": -6,
+  "working_plans": 24,
+  "checks": [
+   {
+    "runs": 250,
+    "tries": 6,
+    "favourite_lands": true
+   },
+   {
+    "runs": 500,
+    "tries": 12,
+    "favourite_lands": true
+   },
+   {
+    "runs": 1000,
+    "tries": 28,
+    "favourite_lands": true
+   },
+   {
+    "runs": 2000,
+    "tries": 57,
+    "favourite_lands": true
+   },
+   {
+    "runs": 4000,
+    "tries": 109,
+    "favourite_lands": true
+   },
+   {
+    "runs": 8000,
+    "tries": 218,
+    "favourite_lands": true
+   },
+   {
+    "runs": 16000,
+    "tries": 524,
+    "favourite_lands": true
+   },
+   {
+    "runs": 30000,
+    "tries": 1224,
+    "favourite_lands": true
+   }
+  ]
+ }
+]
