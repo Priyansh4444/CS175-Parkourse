@@ -2,17 +2,19 @@
 
 Research notes for the report, written 2026-12-08.
 - All numbers are from the offline simulator. Nothing here was run live, and Maps 2–3 were not scored.
-- Code: `gym/4-jump-plans` (#36) for the plan table and `gym/5-deep-rl` for DQN, PPO and fitted Q-iteration.
-- Raw runs: `parkour-runs/jumpgym-{plans,hill,deep,ceiling}-20261208/`.
+- Code: `gym/5-deep-rl` (DQN, PPO, fitted Q-iteration, search ceilings, hill-climb harness).
+- Every number: `parkour/jumpgym/results/optimality.json` on that branch. Raw runs: `parkour-runs/jumpgym-{plans,hill,deep,ceiling}-20261208/`.
 
 ## The yardstick: fresh practice courses
 
-Map 1 validation is too noisy to rank ideas. PPO's Map 1 streak score went 406 → 368 → 179 in three checks 10,000 steps apart. Every learner below is therefore judged on the same **150 fresh practice courses** (generator seed 999). No learner ever trains on them. Each course has 8 jumps.
+Map 1 validation is too noisy to rank ideas. PPO's Map 1 streak score went 406 → 368 → 179 in three checks 10,000 steps apart. Every learner below is therefore judged on the same **150 fresh practice courses** (generator seed 999) that no learner trains on.
 
 - **Solo**: each jump tried once from standing (1,199 tries).
-- **Chain**: jumps landed in a row from each course's start, summed (at most 1,200).
+- **Chain**: jumps landed in a row from each course's start, summed. The maximum is 1,199, because one course has 7 jumps.
 
-These courses come from the same generator as the training courses, so this measures generalisation to new courses of the same kind. It does not measure the maps.
+Caveats:
+- These courses come from the same generator as the training courses. Every jump type on them also occurs in training.
+- We compared ideas on them, so they now act as a second validation set, not a test. A final comparison should use another untouched seed.
 
 ## Three kinds of error
 
@@ -21,41 +23,71 @@ When the bot misses, one of three things went wrong:
 | Error | Question | How we measure it |
 |---|---|---|
 | **Action error** | Could *any* of our moves have made it? | Exhaustive search over all 150 plans in the deterministic simulator |
-| **State error** (aliasing) | Does the table lump together situations that need different moves? | Find rows where no single plan fits every visit; compare learners that see raw numbers |
-| **Learning error** | The right move existed and the row could tell, but the table picked another | Compare with the search ceiling, and try learning tweaks |
+| **Generalisation error** | Did the learner fail to carry what it learned from similar jumps over to this one? | Same plans and same logged jumps, different learners |
+| **State-detail error** | Does the learner's view of the situation leave out something that matters? | The same learner seeing the table's rounded row vs the raw measurements |
 
-The textbook name for "the best this action set allows" is *hierarchical optimality* (Dietterich 2000). Sutton, Precup & Singh (1999) point out that the best policy over options can be worse than the true optimum. The search ceiling below is exactly that hierarchical optimum, measured.
+The textbook name for "the best this action set allows" is *hierarchical optimality* (Dietterich 2000). Sutton, Precup & Singh (1999) point out that the best policy over options can be worse than the true optimum.
 
-## Result 1: from standing, learning is at the ceiling
+The search gives approximately this optimum:
+- states within 0.01 blocks are merged;
+- on 20 of 150 courses the chain search hit a 3-minute cap, which leaves room for at most 65 more landings.
+
+So the chain ceiling is a lower bound, between 911 and 976.
+
+## Result 1: from standing, the good learners are at the ceiling
 
 | Learner | Solo (of 1,199) | Share of ceiling |
 |---|---|---|
 | **Search ceiling** (best of 150 plans per jump) | **1,114** | 100% |
-| Plan Q-table, 3 seeds | 1,050–1,105 | 94–99% |
+| Plan Q-table, copy picked on Map 1 (3 seeds) | 1,050 / 1,097 / 1,091 | 94–98.5% |
 | DQN over plans | 1,110 | 99.6% |
-| PPO over plans, 2 seeds | 1,100–1,104 | 99% |
-| Fitted Q-iteration (Extra-Trees), 2 seeds | **1,114 / 1,114** | **100%** |
+| PPO over plans (2 seeds) | 1,104 / 1,100 | 99% |
+| Fitted Q-iteration (Extra-Trees, 2 seeds) | **1,114 / 1,114** | **100%** |
 
-The 85 jumps no plan lands (7%) are pure **action error**. Examples are gap 5 at rise −1 and gap 4 up 1, which human players land with strafe-jumps or by turning mid-air.
+The 85 jumps no plan lands are pure **action error**. They come in five shapes (gap / sideways / rise):
 
-## Result 2: chains are where the table falls behind
+| Shape | Unlandable |
+|---|---|
+| 4 / 1 / flat | 24 of 30 |
+| 5 / 0 / down 2 | 19 of 19 |
+| 3 / 1 / up 1 | 16 of 18 |
+| 5 / 1 / down 2 | 14 of 16 |
+| 6 / 1 / down 5 | 12 of 12 |
+
+## Result 2: on chains, the table's weak spot is how it generalises
 
 ![Chain landings by learner against the search ceiling](figures/chain-vs-ceiling.svg)
 
-The chain ceiling comes from a depth-first search over every plan at every arrival state, with memo. On 20 of the 150 courses the search hit a 3-minute cap, so its 911 is a **lower bound**.
-
-| Learner | Chain (of 1,200) | Share of ≥ 911 |
+| Learner | Chain (of 1,199) | Share of ≥ 911 |
 |---|---|---|
 | **Search ceiling** | **≥ 911** | 100% |
-| Plan Q-table (#36), 3 seeds | 550 / 568 / 621 | 60–68% |
-| Plan Q-table, best learning tweak (LCB), 3 seeds | 665 / 609 / 612 | 67–73% |
-| DQN over plans (seed 17) | 678 | 74% |
-| PPO over plans (seeds 17, 43) | 714 / 748 | 78–82% |
-| **Fitted Q-iteration, Extra-Trees** (seeds 17, 43) | **732 / 734** | **80%** |
+| Plan Q-table, copy picked on Map 1 (3 seeds) | 550 / 568 / 621 | 60–68% |
+| Plan Q-table after all 60,000 runs (2 seeds) | 606 / 576 | 63–67% |
+| DQN over plans (300k plan steps) | 678 | 74% |
+| PPO over plans (300k plan steps, 2 seeds) | 714 / 748 | 78–82% |
+| Fitted Q-iteration, Extra-Trees (the table's own 60k runs, 2 seeds) | **732 / 734** | **80%** |
 
-### Learning tweaks change nothing (the table is at a local optimum)
+### The decisive comparison: same data, different learners
 
-Every change to *how* the table learns stays within the seed-to-seed noise of about ±40. All runs used 60,000 practice runs, and the numbers are the final held-out chain per seed (seed 17 / seed 43, plus seed 71 for lcb). The best combination averages about 640, against 591 for the baseline, which is still far below the trees' 733.
+Fitted Q-iteration (Ernst, Geurts & Wehenkel 2005) learns from **exactly the practice jumps the table played** while learning. The landing totals in `data.npz` match the table's training logs. The plans, γ and reward are also the same. Only the learner changes:
+
+| Learner, on the same ~146k logged jumps | Chain (seeds 17 / 43) |
+|---|---|
+| A *batch* table: the table's rows and borrowing, solved exactly | 445 / 425 |
+| The online plan Q-table itself | 606 / 576 |
+| Extra-Trees that see **only the table's rounded row** | 704 / 686 |
+| Extra-Trees that see the raw measurements | 732 / 734 |
+
+Reading it from the top:
+- **Keeping every row-and-plan cell separate is the problem.** There are about 600,000 cells and only 146,000 jumps, so most cells have one try or none. Solving those cells exactly makes things *worse*.
+- **Sharing across rows and plans is worth about +105.** The trees, seeing the same rounded rows as the table, carry what one cell learned to nearby rows and similar plans. Their most important plan features are takeoff distance and run vs walk.
+- **Finer state detail is worth only about +40.** Raw measurements add little beyond the rows.
+
+So the remaining table gap is mostly **generalisation**, which is the function-approximation lesson of the course. It is not exploration, and only partly the bins.
+
+### Tweaks to the table that did not close it
+
+All runs used 60,000 practice runs. Chain is given as seed 17 / seed 43, plus seed 71 for lcb.
 
 | Tweak | Idea (course concept) | Chain |
 |---|---|---|
@@ -67,44 +99,41 @@ Every change to *how* the table learns stays within the seed-to-seed noise of ab
 | Bootstrap from own row only ("own") | No optimistic borrowing for the next jump | 617 |
 | No "keep running in the air" plans ("nogo") | Copy PPO's habit of braking | 605 |
 | nogo + own | – | 606 |
+| Lower-confidence-bound play ("lcb") | Optimism to explore, pessimism to exploit | 665 / 609 / 612 |
 | nogo + lcb | – | 618 |
 | Finer gap bins (quarter / tenth block) | State: cut the geometry finer | 573 / 558, 553 / 539 |
 | Quarter-block gap + landing distance | State: cut the geometry finer | 494 / 504 |
-| Lower-confidence-bound play ("lcb") | Optimism to explore, pessimism to exploit | 665 / 609 / 612 |
 
-### The trees prove it is the table's bins
-
-Fitted Q-iteration (Ernst, Geurts & Wehenkel 2005) learns from **the same practice jumps the table explored**, with the same 150 plans, γ and reward. The one difference: the trees read the raw numbers and pick their own cut points. It gains about 120 chain landings over the table and reaches the solo ceiling exactly. So the remaining table gap is **state error**: the hand-made bins lump together situations that need different plans. It is not a lack of exploration, and not the update rule.
-
-The trees' feature importance says *which* numbers matter:
-- distance to the landing centre (`ahead`), `rise` and `gap` dominate;
-- arrival speed, distance to the edge and room behind barely matter.
-
-So the table loses on jump *geometry*, not arrival details. Its rows cut gap at half-block bins and landing depth at whole blocks. On a turning jump the gap along the line is rarely a whole number.
-
-Cutting the geometry finer by hand made things *worse* (494–573). Finer bins spread the same practice over more rows, so each row learns from fewer tries. This is the bias–variance trade-off of state aggregation. The trees escape it by cutting finely only where the returns differ. Their published name is adaptive or variable-resolution discretisation (Munos & Moore 2002, Uther & Veloso 1998).
+- **Learning tweaks:** none gains more than about 50 on average (59 on one seed). The tweaks were picked by looking at this same held-out set, with 1–3 seeds each.
+- **Finer bins:** they make things worse, because they spread the same practice over more cells. This is the same lesson as the batch table.
+- **The right fix:** share across cells, not cut them finer. Options are adaptive bins (Munos & Moore 2002), tile coding, or simply a tree or network as above.
 
 ### What PPO learned that the table did not
 
-On held-out chains, PPO almost never presses forward in the air. Once over the landing block it either brakes or lets go. The table often keeps running ("go"), and from a moving start those plans miss 15 of 36 times, against 1 miss in 48 for PPO's choice. A "go" landing is a few ticks faster, so the table scores it a hair higher. The cost appears only on the next jump. Shape-row borrowing then makes that next jump look like a fresh standing start, which hides the cost. Yet banning "go" from the table did not help (605), because the bigger problem is the geometry bins above.
+On held-out chains, PPO almost never keeps pressing forward in the air. Once over the landing block it either brakes or lets go. The table often keeps running ("go"). From a moving arrival with keep-speed plans, those "go" choices missed 15 of 36 times; PPO's keep-speed-and-brake choice missed 1 of 48.
 
-## Result 3: primitive buttons hit the sparse-reward wall
+The reason: a "go" landing is a few ticks faster, so the table scores it a hair higher, and the cost appears only on the next jump. Banning "go" from the table did not help (605), though, which fits the generalisation story above.
 
-PPO over the seven buttons scored **0** Map 1 streak landings at every check:
-- plain, for 3 million steps;
-- with potential-based shaping, for 2.6 million steps. The potential was minus 10 × the distance to the landing centre (Ng, Harada & Russell 1999), which provably cannot change the best policy.
-- with Jump-Start RL guides, for 1.9 million steps. Here a practice-trained plan table plays the first 0–30 button steps of each practice jump (Uchendu et al. 2023).
+## Result 3: buttons alone, the greedy policy never landed a jump
 
-DQN over buttons was stopped at 700,000 steps, also at 0. A landing needs about 20 well-timed presses in a row, so random exploration almost never sees +100. "Closer is warmer" does not teach *when to jump*. Jump-start guides give the learner landings, but only partway through a jump, never the run-up from standing that validation asks for. Plans succeed because they make the run-up a single decision.
+PPO over the seven buttons ran on one seed per variant, for 3 million steps each. Its greedy policy landed **0** Map 1 jumps at every check:
+- **Plain.**
+- **Potential-based shaping.** Potential = −10 × the distance to the landing centre (Ng, Harada & Russell 1999). This leaves the best policy unchanged but cannot teach *when* to jump.
+- **Jump-Start RL guides** (Uchendu et al. 2023). A practice-trained plan table plays the first 0–30 button steps of each practice jump. The learner then does see landings in practice, but it never learned the run-up from standing.
+
+DQN over buttons was stopped at 700,000 steps, also at 0. A landing needs about 20 well-timed presses in a row. Plans succeed because they make the run-up a single decision.
 
 ## So where are we?
 
-- **From standing:** at the ceiling of our action set. Another learner will not add anything. Only new moves will: strafe-jumps, mid-air turns, and possibly a finer takeoff grid.
-- **Chains:** a learner that picks its own bins (trees, or a network) reaches ~80% of the search ceiling. The plain table reaches 60–70%, and no learning tweak moves it. The fix is a better *state* description for the table, not more training. Hand-made finer bins made it worse, so the next table should split rows only where results disagree, as the trees do.
-- **The other ~20%** is shared by every learner. It is the gap between the best learner and an all-knowing search, which knows exactly how each landing will leave the bot. The research suggests imitating the search (DAgger, Ross et al. 2011) to see whether a learner can close it.
+- **From standing:** at the ceiling of our action set with the trees, DQN and PPO. Only new moves will help.
+  - First new move tried, on branch `gym/6-aim`: aim at the *near part* of the landing block instead of its centre. It makes 21 of the 85 unlandable jumps landable: gap 3 sideways up 1 (12 of 16) and gap 6 sideways down 5 (9 of 12).
+- **Chains:** a learner that shares across situations (trees, PPO) reaches about 80% of the search ceiling, DQN 74%, the table 63–68%.
+  - For the table, the fix is generalisation, not more training or finer rows.
+- **The rest:** the last ~20% is what an all-knowing search finds and no learner does. One way to attack it is to train a learner to imitate the search (DAgger, Ross et al. 2011).
 
 ## Honesty notes
 
-- The final Q-tables, DQN and PPO each kept the copy with the best Map 1 score. Their Map 1 numbers, including PPO's 406/406, are therefore optimistic. Fitted Q-iteration used no Map 1 selection.
-- The chain ceiling's 20 capped courses make it a lower bound, so every share above is an upper bound on the true share.
-- Two seeds is thin for the deep learners. Results are within about ±40 between seeds.
+- **Map 1 selection.** The tables, DQN and PPO kept the copy with the best Map 1 score, so their Map 1 numbers, including PPO's 406/406, are optimistic. That copy can also be an early one (the tables were picked at 16k, 34k and 60k runs), so both table rows are shown. Fitted Q-iteration used no Map 1 selection.
+- **Budgets.** DQN and PPO had 300k plan steps. The tables and trees had the ~146k jumps of 60,000 practice runs.
+- **Seeds.** Two seeds is thin for the deep learners and the trees. The button variants had one seed each.
+- **Feature importance.** It is impurity-based. Arrival speed matters little partly because most practice decisions are standing starts.
