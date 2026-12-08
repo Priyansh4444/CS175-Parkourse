@@ -68,6 +68,8 @@ Every change to *how* the table learns stays within the seed-to-seed noise of ab
 | No "keep running in the air" plans ("nogo") | Copy PPO's habit of braking | 605 |
 | nogo + own | – | 606 |
 | nogo + lcb | – | 618 |
+| Finer gap bins (quarter / tenth block) | State: cut the geometry finer | 573 / 558, 553 / 539 |
+| Quarter-block gap + landing distance | State: cut the geometry finer | 494 / 504 |
 | Lower-confidence-bound play ("lcb") | Optimism to explore, pessimism to exploit | 665 / 609 / 612 |
 
 ### The trees prove it is the table's bins
@@ -79,6 +81,8 @@ The trees' feature importance says *which* numbers matter:
 - arrival speed, distance to the edge and room behind barely matter.
 
 So the table loses on jump *geometry*, not arrival details. Its rows cut gap at half-block bins and landing depth at whole blocks. On a turning jump the gap along the line is rarely a whole number.
+
+Cutting the geometry finer by hand made things *worse* (494–573). Finer bins spread the same practice over more rows, so each row learns from fewer tries. This is the bias–variance trade-off of state aggregation. The trees escape it by cutting finely only where the returns differ. Their published name is adaptive or variable-resolution discretisation (Munos & Moore 2002, Uther & Veloso 1998).
 
 ### What PPO learned that the table did not
 
@@ -96,7 +100,7 @@ DQN over buttons was stopped at 700,000 steps, also at 0. A landing needs about 
 ## So where are we?
 
 - **From standing:** at the ceiling of our action set. Another learner will not add anything. Only new moves will: strafe-jumps, mid-air turns, and possibly a finer takeoff grid.
-- **Chains:** a learner that picks its own bins (trees, or a network) reaches ~80% of the search ceiling. The plain table reaches 60–70%, and no learning tweak moves it. The fix is a better *state* description for the table, not more training. Finer geometry bins are being tested now.
+- **Chains:** a learner that picks its own bins (trees, or a network) reaches ~80% of the search ceiling. The plain table reaches 60–70%, and no learning tweak moves it. The fix is a better *state* description for the table, not more training. Hand-made finer bins made it worse, so the next table should split rows only where results disagree, as the trees do.
 - **The other ~20%** is shared by every learner. It is the gap between the best learner and an all-knowing search, which knows exactly how each landing will leave the bot. The research suggests imitating the search (DAgger, Ross et al. 2011) to see whether a learner can close it.
 
 ## Honesty notes
