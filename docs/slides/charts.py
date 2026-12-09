@@ -291,7 +291,7 @@ def speed():
     f, ax = fig(5.45, 3.3)
     pts = [
         ("Q-table", 80e-6, 638, CYAN, (8, -2), "left"),
-        ("Table copying\nthe planner", 22e-6, 676, CYAN, (0, 20), "center"),
+        ("Table copying\nthe planner", 22e-6, 676, CYAN, (7, 13), "left"),
         ("DQN", 509e-6, 678, CYAN, (8, -10), "left"),
         ("PPO", 720e-6, 748, CYAN, (0, 13), "center"),
         ("Trees", 25.6e-3, 732, CYAN, (0, 13), "center"),
@@ -329,7 +329,7 @@ def two_ticks():
     ax.spines["left"].set_visible(False)
     ax.set_xticks([0, 1], ["buttons\nevery tick", "buttons every\n2 ticks"], color=TEXT)
     ax.tick_params(axis="x", length=0, labelcolor=TEXT)
-    look(ax, "look here: the 27 jumps it\nloses are hard shapes that\nneed the last takeoff tick", (1.1, 1096), (-0.3, 1215), curve=-0.3, ha="left")
+    look(ax, "look here: loses 27 hard\njumps, gains 1 (net 26);\nthe 27 need the last\ntakeoff tick", (1.31, 1078), (-0.3, 1215), curve=-0.3, ha="left")
     better(ax, "higher is better: standing\njumps some plan lands", y=1.03)
     save(f, "two-ticks")
 
@@ -372,7 +372,7 @@ def hard_maps():
         ax.text(107, y, f"−{cut:.0%}", va="center", ha="left", fontsize=10.5, color=BAD, fontweight="semibold")
     ax.set_yticks(range(len(names)), names, color=TEXT)
     ax.tick_params(axis="y", length=0, labelcolor=TEXT)
-    ax.set_ylim(-0.6, len(names) + 0.55)
+    ax.set_ylim(-0.6, len(names) + 0.9)
     ax.invert_yaxis()
     ax.set_xlim(20, 118)
     ax.set_xticks([25, 50, 75, 100], ["25%", "50%", "75%", "100%"])

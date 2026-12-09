@@ -317,7 +317,7 @@ s.card(6.45, 1.6, 3.05, 1.6)
 s.stat(6.63, 1.68, 2.75, "46–48 of 52", "test jumps landed from standing, up from 31–43. No plan can land more than 49.", CYAN, 24, 11.5, 0.75)
 s.card(6.45, 3.4, 3.05, 1.6)
 s.stat(6.63, 3.48, 2.75, "7 min", "of training per seed (60k plan runs), down from 55 min (600k button runs)", CYAN, 24, 11.5, 0.75)
-s.foot("Streak = jumps landed in a row from every start on the map, as a share of the most possible. Mean of seeds 17, 43, 71. Times: 60k plan runs vs 600k button runs.")
+s.foot("Streak = jumps landed in a row from every start, % of max. Mean of seeds 17, 43, 71. Times: 60k plan vs 600k button runs.")
 NOTES["sl_06"] = [
     "It worked. These bars are streaks: jumps landed in a row from every start, as a share of the most possible. Grey is the old button table, cyan is plans.",
     "Map 1 went from 39 to 82 percent, and the two test maps it never trained on roughly doubled as well, so this isn't memorising.",
@@ -328,7 +328,7 @@ NOTES["sl_06"] = [
 s = new("sl_07", 7)
 s.head("Fixing our yardstick · bias and variance", "Map 1 scores swung by 100+ between checks, so we moved to 150 held-out courses")
 s.chart("spiky.png", 0.5, 1.55, 9.0, 2.95)
-for i, (a, b) in enumerate([("1", "Judge on 1,199 jumps, not 28"), ("2", "Step size 1 / visits, not 0.1"), ("3", "Report the mean of the last 3 checks")]):
+for i, (a, b) in enumerate([("1", "Judge 1,199 jumps, not 28"), ("2", "Step size 1 / visits, not 0.1"), ("3", "Average the last 3 checks")]):
     x = 0.5 + i * 3.05
     s.card(x, 4.62, 2.9, 0.45)
     s.text(x + 0.12, 4.62, 0.4, 0.45, a, 14, CYAN, HEAD, True, valign="MIDDLE")
@@ -361,7 +361,7 @@ NOTES["sl_08"] = [
 s = new("sl_09", 9)
 s.head("Table vs DQN · function approximation (lectures 9–10)", "DQN needs 20–40× fewer jumps; the table catches up, then levels off 30–50 below")
 s.chart("learning-curve.png", 0.5, 1.55, 9.0, 3.5)
-s.foot("Simulator, 150 held-out courses (seed 999). Q-table: step size 1/visits, 14 workers merged each round. Both: mean of 2 seeds, no checkpoint picking.")
+s.foot("Held-out courses (seed 999). Table: step size 1/visits, 14 workers merged per round. Mean of 2 seeds, no checkpoint picking.")
 NOTES["sl_09"] = [
     "Next we raced the table against DQN, a deep Q-network: a neural network that estimates the same scores, from lectures 9 and 10.",
     "The height is the chain score: jumps landed in a row across the 150 held-out courses, out of 1,199. DQN passes 640 after 50 thousand jumps. The table needs about a million, twenty to forty times more, then levels off 30 to 50 points below.",
@@ -372,7 +372,7 @@ NOTES["sl_09"] = [
 s = new("sl_10", 10)
 s.head("How good can it get? · search ceiling", "Our best learner reaches 82% of the best the 150 plans allow; only planners get there")
 s.chart("ceiling.png", 0.5, 1.55, 9.0, 3.5)
-s.foot("Search = try every plan from every state on the 150 held-out courses (seed 999). Planners call the simulator while playing; learners do not.")
+s.foot("Search = try every plan from every state, held-out courses (seed 999). Planners use the simulator in play; learners don't.")
 NOTES["sl_10"] = [
     "How good could any agent be with these 150 plans? We searched every plan from every state, which takes minutes per course, and got at least 911.",
     "Our best learner, PPO, a policy-gradient method, reaches 748: 82 percent of that. Our Q-table is at 638.",
@@ -383,7 +383,7 @@ NOTES["sl_10"] = [
 s = new("sl_11", 11)
 s.head("Error analysis · where the 451 missed jumps go", "About half the missed jumps are impossible with these plans; only 1 in 3 is the learner's fault")
 s.chart("waterfall.png", 0.5, 1.55, 9.0, 3.05)
-s.text(0.5, 4.66, 9.0, 0.4, "Learner mistakes = picked a plan that misses when one would land (choice), or landed where the next jump is impossible (set-up).",
+s.text(0.5, 4.66, 9.0, 0.4, "Learner mistakes = picked a plan that misses when another lands, or landed where the next jump is impossible.",
        11, MUTED, BODY, valign="MIDDLE", runs=[("Learner mistakes", {"color": RED, "bold": True})])
 s.foot("Simulator, 150 held-out courses (seed 999). Each missing jump is classified by searching every plan from that state.")
 NOTES["sl_11"] = [
@@ -437,7 +437,7 @@ s = new("sl_13", 15)
 s.head("Speed vs accuracy · action timing", "Every learner decides within one tick; pressing buttons every 2 ticks costs 27 hard jumps")
 s.chart("speed.png", 0.5, 1.55, 5.85, 3.5)
 s.chart("two-ticks.png", 6.5, 1.55, 3.0, 3.5)
-s.foot("Left: median per decision, one CPU thread; planners' slowest 5% take 0.6 s and 1.3 s. Right: standing jumps some plan lands, by press timing.")
+s.foot("Left: median time per decision, one CPU thread. Right: standing jumps some plan lands, by how often buttons are pressed.")
 NOTES["sl_13"] = [
     "Two checks on timing. Left: each dot is a method; higher scores better, further left decides faster. Every learner decides within one game tick, 50 milliseconds; the slowest, the trees, take 25. The planners are usually fast too, but their slowest decisions take over half a second.",
     "Right: once a plan is picked, pressing buttons only every two ticks loses 27 jumps, all hard shapes like a flat 4-block gap that need the very last takeoff tick.",
@@ -449,7 +449,7 @@ s = new("sl_14", 16)
 s.head("Interpretability · reading the table", "The table's scores reveal hard jumps; courses built from them cut every learner by 46–61%")
 s.chart("tries.png", 0.5, 1.55, 4.4, 3.5)
 s.chart("hard-maps.png", 5.1, 1.55, 4.4, 3.5)
-s.foot("Simulator. The favourite plan lands on 36 of 37 jump types. Spearman 0.69 between table score and working plans (DQN's value: 0.61).")
+s.foot("Simulator. Favourite plan lands on 36 of 37 jump types. Spearman 0.69, table score vs working plans (DQN: 0.61).")
 NOTES["sl_14"] = [
     "Because a table is a lookup, we can read it: every number is one jump type and one plan. Its favourite plan lands on 36 of 37 jump types.",
     "Left: each dot is a jump type, and lower means the table found a working plan sooner. Hard jumps have few working plans. A flat 4-block gap has only 9 of 150, so the table needs about 60 tries to find one.",
