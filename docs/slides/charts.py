@@ -212,7 +212,7 @@ def learning_curve():
     ax.text(2.35e5, 606, "20× more practice", color=MUTED, fontsize=10.5, ha="center", va="bottom")
     look(ax, "look here: DQN passes 640 after 50k\njumps, because one network shares\nwhat it learns across similar jumps",
          (dx[1], dy[1]), (2.2e4, 740), curve=0.0, va="center")
-    look(ax, "look here: the table needs ~1M jumps for the same\nscore, then stalls ~40 below DQN: each row learns alone",
+    look(ax, "look here: the table needs ~1M jumps for the same\nscore, then levels off 30–50 below DQN: each row learns alone",
          (tx[3], ty[3]), (1.2e5, 548), curve=0.25)
     save(f, "learning-curve")
 
@@ -314,7 +314,7 @@ def speed():
     ax.grid(axis="y")
     ax.set_xlabel("time to choose one jump plan (log scale)")
     better(ax, "higher is better: chain score (max 1,199)")
-    look(ax, "look here: every dot sits left of the\ntick line, so speed never limits accuracy", (0.049, 585),
+    look(ax, "look here: every median sits left of the tick line;\nplanners' slowest 5% still take 0.6 s and 1.3 s", (0.049, 585),
          (1.15e-5, 585), ha="left", curve=0.0, va="center")
     save(f, "speed")
 
