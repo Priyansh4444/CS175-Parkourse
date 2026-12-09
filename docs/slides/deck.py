@@ -160,9 +160,9 @@ class Slide:
         """One short source tag where it matters (simulator / live)."""
         self.text(0.5, 5.2, 9.0, 0.28, s, 9, DIM, BODY, valign="MIDDLE")
 
-    def stat(self, x, y, w, num, label, color=TEXT, nsize=30, lsize=12, lh=0.6):
+    def stat(self, x, y, w, num, label, color=TEXT, nsize=30, lsize=12, lh=0.6, gap=0.62):
         self.text(x, y, w, 0.62, num, nsize, color, HEAD, True)
-        self.text(x, y + 0.62, w, lh, label, lsize, MUTED, BODY, spacing=110)
+        self.text(x, y + gap, w, lh, label, lsize, MUTED, BODY, spacing=110)
 
 
 S = []
@@ -269,8 +269,8 @@ NOTES["sl_11"] = [
 # 8. Table fill ---------------------------------------------------------------
 s = new("sl_12")
 s.head("Why the table stalls", "A perfect table would land 98.9%; only 13% got filled")
-s.stat(0.5, 1.5, 3.6, "98.9%", "of landable jumps, if every cell held the right plan", CYAN, 44, 12.5, 0.6)
-s.stat(0.5, 3.05, 3.6, "13%", "of its 611k cells ever tried (80k)", RED, 44, 12.5, 0.6)
+s.stat(0.5, 1.5, 3.6, "98.9%", "of landable jumps, if every cell held the right plan", CYAN, 44, 12.5, 0.6, 0.76)
+s.stat(0.5, 3.05, 3.6, "13%", "of its 611k cells ever tried (80k)", RED, 44, 12.5, 0.6, 0.76)
 s.chart("table-fill.png", 4.35, 1.3, 5.2, 3.75)
 s.tag("Simulator · right: same 60k practice runs, mean of 2 seeds")
 NOTES["sl_12"] = [

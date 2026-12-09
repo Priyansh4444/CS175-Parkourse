@@ -381,7 +381,7 @@ def background():
 def title_frame():
     """Title backdrop: a live gameplay frame with the HUD cropped out, darkened on the left for text."""
     im = Image.open(OUT / "live-final.png").convert("RGB")  # 1280 x 720; HUD at top (y < 110), progress bar and pit edge below y = 645
-    im = im.crop((160, 112, 160 + 939, 112 + 528)).resize((1600, 900), Image.LANCZOS)
+    im = im.crop((60, 112, 60 + 939, 112 + 528)).resize((1600, 900), Image.LANCZOS)
     a = np.asarray(im).astype(float) / 255
     xx = np.linspace(0, 1, 1600)[None, :, None]
     shade = np.clip(1.15 - 1.25 * xx, 0.25, 0.92)  # strong on the left, light on the right
