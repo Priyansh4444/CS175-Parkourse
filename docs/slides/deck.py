@@ -24,7 +24,7 @@ SHA = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else
 IMG = f"https://raw.githubusercontent.com/Priyansh4444/CS175-Parkourse/{SHA}/docs/slides/img/"
 LOCAL = HERE / "img"
 OUT = HERE / "requests"
-VER = "r4"  # element-id generation; bump when rebuilding so new ids never clash with old ones
+VER = "r6"  # element-id generation; bump when rebuilding so new ids never clash with old ones
 
 
 def arg(flag):
@@ -158,7 +158,7 @@ class Slide:
 
     def tag(self, s):
         """One short source tag where it matters (simulator / live)."""
-        self.text(0.5, 5.2, 9.0, 0.28, s, 9, DIM, BODY, valign="MIDDLE")
+        self.text(0.5, 5.2, 9.0, 0.28, s, 9.5, MUTED, BODY, valign="MIDDLE")
 
     def stat(self, x, y, w, num, label, color=TEXT, nsize=30, lsize=12, lh=0.6, gap=0.62):
         self.text(x, y, w, 0.62, num, nsize, color, HEAD, True)
@@ -320,7 +320,7 @@ tiles = c("sl_15", "tiles", [{"number": "~2×", "label": "streaks on maps it nev
                              {"number": "21/24", "label": "Map 2 live, misses as the sim predicted"},
                              {"number": "≤ 80%", "label": "of the best possible, for our learners"},
                              {"number": "13%", "label": "of the table ever filled"}])
-for i, (t, col) in enumerate(zip(tiles, (CYAN, GREEN, TEXT, RED))):
+for i, (t, col) in enumerate(zip(tiles, (CYAN, GREEN, TEXT, TEXT))):
     x = 0.5 + i * 2.29
     s.rect(x, 1.5, 2.13, 2.35)
     s.text(x + 0.2, 1.75, 1.8, 0.8, t["number"], 36, col, HEAD, True)
@@ -343,6 +343,7 @@ right = [
     ("Q-table.", " Step size 1 / visits; score = mean of the last 3 checks, 2 seeds."),
     ("Best possible.", " Search over every plan from every state. Some courses timed out, so it is a lower bound."),
     ("Where.", " Our simulator unless marked live; live runs on a real Minecraft 26.1.2 server. Times on one CPU thread."),
+    ("Live run.", " One counted run per map, restart after a miss. Map 3 re-shot after 4 setup crashes; jumps 1–21 matched in every take."),
 ]
 for col, items in ((0, left), (1, right)):
     body = "\n".join(a + b for a, b in items)
@@ -350,7 +351,7 @@ for col, items in ((0, left), (1, right)):
            runs=[(a, {"color": TEXT, "bold": True}) for a, _ in items])
 NOTES["sl_16"] = ["Appendix, not narrated: how we measured, for questions."]
 
-ORDER = ["sl_01", "sl_02", "sl_w1", "sl_06", "sl_08", "sl_09", "sl_10", "sl_11", "sl_12", "sl_t1", "sl_t2", "sl_13", "sl_14", "sl_rf", "sl_15",
+ORDER = ["sl_01", "sl_02", "sl_w1", "sl_06", "sl_08", "sl_09", "sl_10", "sl_11", "sl_12", "sl_t1", "sl_14", "sl_t2", "sl_13", "sl_rf", "sl_15",
          "sl_16"]
 DROP = ["sl_03", "sl_04", "sl_05", "sl_07"]
 

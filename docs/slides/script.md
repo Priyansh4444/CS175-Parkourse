@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-16 slides, 1109 spoken words, about 7.9 minutes at 140 words per minute. The appendix is not narrated.
+16 slides, 1127 spoken words, about 8.0 minutes at 140 words per minute. The appendix is not narrated.
 
 ## [0:00] Parkourse
 
@@ -32,72 +32,74 @@
 - To show this isn't cherry-picked, we locked in our strongest learner, fitted-Q trees, using validation scores before touching the live Minecraft server.
 - We ran one live pass per map, restarting on the next block after any miss so every jump gets tried once.
 - It lands 26 of 28 on Map 1, 21 of 24 on unseen Map 2, and 23 of 28 on unseen Map 3.
+- Map 1 is our one sim-to-live gap: it missed 19 and 21, which the sim landed.
 - On both unseen test maps it misses exactly the jumps our simulator predicted: 9, 15 and 20 on Map 2, and all five on Map 3.
 
-## [2:40] DQN hits 640 streak with ~20× less practice
+## [2:45] DQN learns ~20× faster and ends ~30 higher
 
-- From here on, we score every learner in sim on 150 held-out validation courses totaling 1,199 jumps that no agent trains on.
+- Next, we score every learner in sim on 150 held-out validation courses, 1,199 jumps that no agent trains on.
 - DQN, a small neural network, crosses a 640 streak after about 50,000 practice jumps, while the Q-table needs about one million—roughly 20 times more.
 - Even after a million jumps, the table levels off around 680, about 30 jumps behind DQN's 711 across two seeds.
 
-## [3:10] Our learners reach at most ~80% of search
+## [3:15] Our learners reach at most ~80% of search
 
 - On the same 150 validation courses, a search over every plan reaches a streak of at least 911 out of 1,199 jumps.
 - Our strongest learner, fitted-Q trees, scores 733, ahead of DQN at 711, the Q-table at 680, and DAgger at 676.
 - That puts our learners at roughly 80% of search, while simulator-backed 1-jump and 2-jump lookahead reach 821 and 907.
 
-## [3:35] About half the trees' misses need new moves
+## [3:40] About half the trees' misses need new moves
 
 - To see why fitted-Q trees stop at 733 out of 1,199 jumps, we broke down all 466 missed jumps.
 - 223 of those misses sit behind a jump that none of our 150 plans can land, across 29 courses. No learner can fix those without new moves.
-- Another 65 sit on courses where our search timed out, so we honestly mark them unknown.
+- Another 65 sit on courses where our search timed out, so we mark them unknown.
 - That leaves 178 to 243 real learner mistakes—meaning roughly half of our entire gap is an action-set limit, not a learning failure.
 
-## [4:10] Only 13% of table cells tried; sharing adds +104
+## [4:15] Only 13% of table cells tried; sharing adds +104
 
 - We first thought the Q-table stalled because its state buckets were too coarse, so we checked the upper bound of those exact rows.
 - If every cell held the right plan, the table's rows would land 98.9% of landable states—1,572 out of 1,590. The buckets aren't the bottleneck.
 - The real bottleneck is coverage: only 13% of its roughly 611,000 cells were ever tried, leaving most of the table blank.
 - On the same 60,000 runs, the table scores 591; trees on the table's own rows score 695, and trees on the raw inputs 733.
 
-## [4:50] Trees and DQN interpolate; the table nears random
+## [4:55] DQN and trees handle new shapes; the table slips
 
-- To test what transfers versus what is memorized, we held out entire jump shapes from practice and tested them from standing.
-- Between practised shapes—3-block gaps and 3-block drops—trees hit 89% and 93%, and DQN hits 100%, while the Q-table drops to 75% and 48%.
-- On 1-block climbs, beyond anything practised, everyone struggles: the table hits 35%, near random's 29%, trees hit 64%, and DQN swings from 97% to 72% across checkpoints.
-- Letting the table borrow from coarser rows hurt climbs, down to 19%, and a fresh 150-course check on seed 5151 shows the same pattern.
+- Live maps were one test of generalising. Next, we hold out whole jump shapes from practice and test them from standing.
+- Between practised shapes, 3-block gaps and drops, trees land 89% and 93% and DQN 100%; the Q-table drops to 75% and 48%.
+- On 1-block climbs, never practised, the table hits 35% against random's 29%. Trees hit 64%; DQN's kept copy 97%, its last copy only 72%.
+- So the table memorises situations, while trees and DQN learn a function. A fresh 150-course check, seed 5151, shows the same pattern.
 
-## [5:30] Learned lookahead adds +22, inside seed noise
-
-- Since simulator lookahead scored so high, we tried learning a lookahead model without the simulator on a new set of 150 courses.
-- It reaches 846 versus 824 for fitted-Q trees, while simulator lookahead hits 920 and 1,014 against a search lower bound of 1,020.
-- That plus-22 gain is inside our seed-to-seed noise: set-up misses fell from 25 to 20, but wrong-choice misses rose from 23 to 28.
-
-## [6:00] Learners decide in under 7 ms; planners' tail: 1.3 s
-
-- In live Minecraft, one game tick is 50 milliseconds, and every learned agent stays way under that on a single CPU thread.
-- Medians run from 80 microseconds for the Q-table to 6.3 milliseconds for learned lookahead, while the simulator planners' slowest 5% take 0.6 and 1.3 seconds.
-- Also, running plans every single tick matters: stepping buttons every two ticks would lose 27 of 1,114 landable jumps.
-
-## [6:25] Hard courses cut every learner's streak 30–47%
+## [5:35] Hard courses cut every learner's streak 30–47%
 
 - Next, we built hard courses from the 15 jump shapes the Q-table scores lowest, about 320 jumps per set.
 - Every learner drops sharply: the Q-table falls 30%, trees fall 37%, and DQN falls 47%, from 67% down to 35%.
-- One surprise benefit: the Q-table's scores correlate at 0.69 Spearman with jump difficulty versus 0.61 for DQN, making it a useful diagnostic tool.
+- The table's scores also rank jump difficulty, 0.69 Spearman versus 0.61 for DQN, so a readable table tells you which jumps are hard.
 
-## [6:55] Action design beat every learner tweak we tried
+## [6:00] Learned lookahead adds +22, inside seed noise
+
+- Since simulator lookahead scored so high, we tried learning a lookahead model without the simulator on a new set of 150 courses.
+- It reaches 846 versus 824 for fitted-Q trees, while simulator lookahead hits 920 and 1,014 against a search lower bound of 1,020.
+- That plus 22 is about the 18-point gap between two training seeds of the trees, so we treat it as noise.
+- Set-up misses fell from 25 to 20, but wrong-choice misses rose from 23 to 28.
+
+## [6:35] Every learner decides within 14 ms; a tick is 50 ms
+
+- In live Minecraft, one game tick is 50 milliseconds, and every learned agent stays well under that, even its slowest 5%.
+- Medians run from 80 microseconds for the Q-table to 6.3 milliseconds for learned lookahead, while the simulator planners' slowest 5% take 0.6 and 1.3 seconds.
+- Running plans every single tick matters: buttons every two ticks would lose 27 landable jumps and gain only 1.
+
+## [7:00] Changing actions beat every table tweak we tried
 
 - Looking back, we spent weeks tuning the button-pressing table before changing what it decides; jump plans beat any of our 14 table tweaks, which gained at most about 50.
 - We also got a hypothesis backwards: we expected finer state bins to help the table, but they hurt even with 10 times more data.
 - Map 1 was too noisy—one table run swung from 368 to 120 in 2,000 runs—so we'd build the 150-course yardstick on day one.
 - If we had another week, we'd expand the move set: aiming at a block's near edge already makes 21 of 85 unlandable jumps landable.
 
-## [7:35] Jump plans ~doubled test streaks; new moves are next
+## [7:45] Jump plans ~doubled test streaks; new moves are next
 
 - To wrap up: jump plans about doubled test streaks, our live runs matched every simulated test miss, and trees decide in under 3 milliseconds.
 - Our clearest next step is adding near-edge moves to the plan library and running repeated live trials. Thanks for watching.
 
-## [7:55] How we measured
+## [8:05] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
 
