@@ -1,7 +1,7 @@
 """Streak from every start: begin standing on each map jump and count jumps
 landed in a row (no resets). Scores saved tables and a hand rule.
 
-    uv run --locked python -m parkour.jumpgym.results.streaks OUT.json TABLE.json...
+    uv run --locked python -m experiments.e01_button_table.streaks OUT.json TABLE.json...
 """
 
 import json
@@ -10,8 +10,8 @@ from collections.abc import Callable
 from pathlib import Path
 from random import Random
 
-from ..env import BUTTONS, Seen, map_env
-from ..qtable import QTable, row
+from parkour.jumpgym.env import BUTTONS, Seen, map_env
+from parkour.jumpgym.qtable import QTable, row
 
 Policy = Callable[[Seen], int]
 

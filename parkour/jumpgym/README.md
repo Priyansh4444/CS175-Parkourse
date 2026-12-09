@@ -137,14 +137,14 @@ scored on all three maps. None of those alternatives was adopted, so the
 final settings are the starting defaults. Still, Maps 2–3 had been looked at
 before these final numbers.
 
-![Training curves](figures/results-curves.svg)
+![Training curves](../../experiments/e01_button_table/results-curves.svg)
 
 - **Practice keeps rising,** partly because exploring drops to its lowest at
   the very end.
 - **Validation is flat at about 24 of 55 after roughly 100,000 runs.** On
   this evidence, more of the same training is unlikely to help much.
 
-![Every map jump tried alone](figures/results-jumps.svg)
+![Every map jump tried alone](../../experiments/e01_button_table/results-jumps.svg)
 
 Each cell lists seeds 17 / 43 / 71:
 
@@ -194,8 +194,8 @@ Next steps:
 Redraw the figures, or recompute the streaks, with:
 
 ```sh
-uv run --locked python -m parkour.jumpgym.results.draw
-uv run --locked python -m parkour.jumpgym.results.streaks parkour/jumpgym/results/streaks.json table-seed17.json ...
+uv run --locked python -m experiments.e01_button_table.draw
+uv run --locked python -m experiments.e01_button_table.streaks experiments/e01_button_table/streaks.json table-seed17.json ...
 ```
 
 ## 7. Jump plans: one choice per jump instead of one every 2 ticks
@@ -222,7 +222,7 @@ table chose between**:
 
 ### The new action: a jump plan
 
-![What one plan does](figures/plans.svg)
+![What one plan does](../../experiments/e02_jump_plans/plans.svg)
 
 `plans.py` turns the seven buttons into 150 **plans**. A plan is a small
 fixed routine that a parkour player would recognise. It looks only at what
@@ -241,7 +241,7 @@ landing length, takeoff length, distance to the edge, speed, moving
 sideways?). Each result also updates a shorter **shape row**, the first
 five numbers: just the jump, not how the bot arrived. When the full row
 has never tried a plan, it borrows the shape row's score. In a pilot sweep
-(seed 17, 60,000 runs, Map 1 only, `results/plans-sweep.json`), the best
+(seed 17, 60,000 runs, Map 1 only, `experiments/e02_jump_plans/plans-sweep.json`), the best
 validation was 166 of 406 without borrowing and 374 with it.
 
 Training is the same idea as before: practice courses only, Map 1 to pick
@@ -251,14 +251,14 @@ random plan 10% of the time.
 ```sh
 uv run --locked python -m parkour.jumpgym.plan_learn --runs 60000 --seed 17 --out plans.json
 uv run --locked python -m parkour.jumpgym.plan_learn --test plans.json   # Maps 1-3
-uv run --locked python -m parkour.jumpgym.results.draw_plans             # figures
+uv run --locked python -m experiments.e02_jump_plans.draw_plans             # figures
 ```
 
 60,000 practice runs take about 7 minutes per seed.
 
 ### Results (simulator only, 3 seeds)
 
-![Old and new tables compared](figures/results-plans.svg)
+![Old and new tables compared](../../experiments/e02_jump_plans/results-plans.svg)
 
 Each cell lists seeds 17 / 43 / 71. Section 6's per-tick table is in
 brackets.
@@ -286,7 +286,7 @@ What this shows:
 4. **Validation is noisy** (below). The kept copy is the best of 30 checks,
    so Map 1's numbers are optimistic. Maps 2–3 are the honest measure.
 
-![Validation while training](figures/results-plans-curve.svg)
+![Validation while training](../../experiments/e02_jump_plans/results-plans-curve.svg)
 
 ### What was tried and dropped
 
@@ -338,7 +338,7 @@ about −100.
 
 ### Which jumps are hard
 
-![The jump encyclopedia](figures/encyclopedia.svg)
+![The jump encyclopedia](../../experiments/e03_encyclopedia/encyclopedia.svg)
 
 For every straight jump from standing on a 1x1 block, the simulator tried
 all 150 plans (big number = how many land). The table's view is the small
@@ -378,7 +378,7 @@ The fewer plans that work, the more tries it takes, roughly as with
 guessing: with 9 good plans out of 150, random guesses need about 17 tries
 on average to hit one, and the table needs a few hits to trust it. Some
 easy types flip back and forth early on: many plans score about the same,
-and scores borrowed from moving arrivals mix in (`results/learn-speed.json`
+and scores borrowed from moving arrivals mix in (`experiments/e03_encyclopedia/learn-speed.json`
 has every check).
 
 ### What this suggests next
@@ -389,8 +389,8 @@ misses. That uses only practice results, not the maps, and would give gap
 4 flat and gap 3 up 1 many more tries.
 
 ```sh
-uv run --locked python -m parkour.jumpgym.results.encyclopedia TABLE.json ...  # survey + figure
-uv run --locked python -m parkour.jumpgym.results.learn_speed --seed 17
+uv run --locked python -m experiments.e03_encyclopedia.encyclopedia TABLE.json ...  # survey + figure
+uv run --locked python -m experiments.e03_encyclopedia.learn_speed --seed 17
 ```
 
 ## 9. How close to the best? Search ceilings and other learners
@@ -406,7 +406,7 @@ on them, so they act as a second validation set, not a test.
 
 The simulator always gives the same result for the same moves, so a search
 can try all 150 plans and find about the best any learner could do with them
-(`results/ceiling.py`). Nearby states are merged at 0.01 blocks, and 20
+(`parkour/jumpgym/ceiling.py`). Nearby states are merged at 0.01 blocks, and 20
 courses hit a 3-minute cap, so the chain ceiling is a lower bound (at most
 65 more).
 
@@ -415,7 +415,7 @@ courses hit a 3-minute cap, so the chain ceiling is a lower bound (at most
 | Search ceiling | 1,114 | ≥ 911 |
 | Plan Q-table, copy picked on Map 1 (3 seeds) | 1,050 / 1,097 / 1,091 | 550 / 568 / 621 |
 | Plan Q-table after all 60,000 runs (2 seeds) | 1,097 / 1,097 | 606 / 576 |
-| Same, with learning tweaks (`results/hill.py`, 1–3 seeds each) | ~1,100 | at most ~50 more on average (60 on one seed) |
+| Same, with learning tweaks (`parkour/jumpgym/hill.py`, 1–3 seeds each) | ~1,100 | at most ~50 more on average (60 on one seed) |
 | DQN over plans, 300k plan steps | 1,110 | 678 |
 | PPO over plans, 300k plan steps (2 seeds) | 1,104 / 1,100 | 714 / 748 |
 | Fitted Q-iteration with Extra-Trees (`fqi.py`), on the table's own 60,000 runs (2 seeds) | **1,114 / 1,114** | **732 / 734** |
@@ -445,14 +445,14 @@ What this says:
    The table keeps every cell separate and borrows only from the coarse
    shape row. The trees share what they learn across nearby rows and
    similar plans (their most-used plan features are takeoff distance and
-   run vs walk, `results/tree-importance.json`). The +105 mixes that sharing
+   run vs walk, `experiments/e04_deep_rl_and_ceiling/tree-importance.json`). The +105 mixes that sharing
    with batch fitting, but batch fitting alone did not help the table, so
    sharing is the likely source. Learning tweaks to the table (visit-count step size,
    epsilon decay, practising missed shapes, own-row bootstrapping, no "keep
    running" air plans, lower-confidence-bound play, finer gap bins, a ladder of borrowing
    levels) gained
    at most about 50, and finer bins made it worse. (Those runs used the
-   scratch scripts that became `results/hill.py`; re-running the baseline
+   scratch scripts that became `parkour/jumpgym/hill.py`; re-running the baseline
    with `hill.py` gives the identical 606 / 1,097 / 233.)
 3. **Buttons alone: the greedy policy never landed a Map 1 jump.** A
    landing takes about 20 well-timed presses. Potential-based shaping
@@ -461,7 +461,7 @@ What this says:
    it does not learn the run-up from standing. Plans work because they turn
    the run-up into one choice.
 4. **With 20 times the practice, the table catches up a little, then
-   stops.** `results/parallel.py` trains the table on 14 processes at once
+   stops.** `experiments/e05_parallel_table/parallel.py` trains the table on 14 processes at once
    and merges their rows by visit-weighted averaging (60k runs in about a
    minute instead of eight). No copy is picked on Map 1; "plateau" is the
    mean chain of the last three checks, because one check can swing by
@@ -472,7 +472,7 @@ What this says:
    | Plan table, plain (2 course setups) | 3.4M | 659 / 659 |
    | Plan table, visit-count step size (2 seeds) | 3.5M | 681 / 678 |
    | Finer rows with the extra data: quarter-block gap / + landing distance / + backoff | 1.6–1.7M | 671 / 630 / 663 |
-   | DQN, no picking, mean of the 200k, 300k and 600k checks (2 seeds, `results/dqn_curve.py`) | 0.6M | 710 / 712 |
+   | DQN, no picking, mean of the 200k, 300k and 600k checks (2 seeds, `experiments/e05_parallel_table/dqn_curve.py`) | 0.6M | 710 / 712 |
 
    DQN reaches 640+ after only 25–50k jumps; the table needs about a
    million to get there. So the table's earlier gap was mostly too little
@@ -484,7 +484,7 @@ What this says:
 
 **A final check on untouched courses.** After all choices were made, the
 main learners were scored once on 150 practice courses from a seed never
-used before (`results/fresh-4242.json`). Chain, seed 17 / 43:
+used before (`experiments/e04_deep_rl_and_ceiling/fresh-4242.json`). Chain, seed 17 / 43:
 - plan table: 645 / 650
 - DQN: 723 (seed 17 only)
 - trees on the table's row: 741 / 748
@@ -493,7 +493,7 @@ used before (`results/fresh-4242.json`). Chain, seed 17 / 43:
 
 The order and the gaps match the main table.
 
-Every number is in `results/optimality.json`. Honesty notes:
+Every number is in `experiments/e04_deep_rl_and_ceiling/optimality.json`. Honesty notes:
 - The tables, DQN and PPO kept their best Map 1 copy, so their Map 1
   numbers are optimistic. That copy can also be an early one (the tables
   were picked at 16k, 34k and 60k runs), which is why both table rows are
@@ -510,10 +510,10 @@ uv run --group deep python -m parkour.jumpgym.deep_train --test runs/ppo-plans-4
 uv run --group deep python -m parkour.jumpgym.fqi --runs 60000 --seed 17 --out runs/fqi-17
 uv run --group deep python -m parkour.jumpgym.fqi --learner trees-row --data runs/fqi-17/data.npz --out runs/trees-row-17
 uv run --group deep python -m parkour.jumpgym.fqi --learner table --iterations 30 --data runs/fqi-17/data.npz --out runs/batch-table-17
-uv run python -m parkour.jumpgym.results.ceiling chain --part 0 --parts 6 --out chain-0.json
-uv run python -m parkour.jumpgym.results.hill --variant lcb --seed 17 --out runs/lcb-17
-uv run python -m parkour.jumpgym.results.parallel --variant count --workers 14 --runs 1200000 --out runs/par-count
-uv run --group deep python -m parkour.jumpgym.results.dqn_curve --seed 17 --out runs/dqn-curve-17
+uv run python -m parkour.jumpgym.ceiling chain --part 0 --parts 6 --out chain-0.json
+uv run python -m parkour.jumpgym.hill --variant lcb --seed 17 --out runs/lcb-17
+uv run python -m experiments.e05_parallel_table.parallel --variant count --workers 14 --runs 1200000 --out runs/par-count
+uv run --group deep python -m experiments.e05_parallel_table.dqn_curve --seed 17 --out runs/dqn-curve-17
 ```
 
 ## 10. A new move: aim at the near part of the landing block
@@ -527,14 +527,14 @@ counts once the bot's centre is just inside the edge. A plan can now aim
 - **Search.** Of the 85 held-out jumps no centre-aimed plan lands, 21
   become landable (gap 3 sideways up 1: 12 of 16; gap 6 sideways down 5: 9
   of 12). Aiming 0.3 blocks inside unlocks only 1
-  (`results/aim-near.json`).
+  (`experiments/e07_aim_near/aim-near.json`).
 - **PPO over the 300 plans** (2 seeds, 300k plan steps): held-out chain 748
   / 759, against 714 / 748 for the 150 plans (+34 / +11, two seeds, copies
   picked on Map 1, so not a clear gain yet). Solo totals are about the same
   (1,102 / 1,104). Per-jump results were not saved, so whether PPO uses the
   newly possible jumps is not known.
 - **Disclosure:** an old default made this test also score Maps 2–3, once
-  (`results/aim.json`): streaks 123 / 109 of 300 on Map 2 and 97 / 91 of
+  (`experiments/e07_aim_near/aim.json`): streaks 123 / 109 of 300 on Map 2 and 97 / 91 of
   406 on Map 3. The #36 plan tables scored 107 / 129 / 123 and 62 / 89 /
   76. Nothing was tuned on these numbers.
 

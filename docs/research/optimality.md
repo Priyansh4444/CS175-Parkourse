@@ -3,7 +3,7 @@
 Research notes for the report, written 2026-12-08.
 - All numbers are from the offline simulator. Nothing here was run live. Maps 2–3 were not scored for this work, except once by accident for the aimed-PPO runs (disclosed below).
 - Code: `gym/5-deep-rl` (DQN, PPO, fitted Q-iteration, search ceilings, hill-climb harness).
-- Every number: `parkour/jumpgym/results/optimality.json` on that branch. Raw runs: `parkour-runs/jumpgym-{plans,hill,deep,ceiling}-20261208/`.
+- Every number: `experiments/e04_deep_rl_and_ceiling/optimality.json`. Raw runs: `parkour-runs/jumpgym-{plans,hill,deep,ceiling}-20261208/`.
 
 ## The yardstick: fresh practice courses
 
@@ -80,7 +80,7 @@ Fitted Q-iteration (Ernst, Geurts & Wehenkel 2005) learns from **exactly the pra
 
 Reading it from the top:
 - **Solving the table's cells as a batch does not help.** The batch table has the same rows, borrowing and tried cells as the online table (80,198 of ~611,000), yet it scores ~150 fewer. Its scores are plain averages updated over 30 sweeps. Why it is worse is not isolated; likely causes are maxing over noisy estimates and fixed tie-breaks.
-- **Sharing across rows and plans is worth about +105.** The trees, seeing the same rounded rows as the table, carry what one cell learned to nearby rows and similar plans. Their most-used plan features are takeoff distance and run vs walk (`results/tree-importance.json`, impurity-based). This +105 mixes sharing with batch fitting, but batch fitting alone did not help the table, so sharing is the likely source.
+- **Sharing across rows and plans is worth about +105.** The trees, seeing the same rounded rows as the table, carry what one cell learned to nearby rows and similar plans. Their most-used plan features are takeoff distance and run vs walk (`experiments/e04_deep_rl_and_ceiling/tree-importance.json`, impurity-based). This +105 mixes sharing with batch fitting, but batch fitting alone did not help the table, so sharing is the likely source.
 - **Finer state detail is worth only about +40.** Raw measurements add little beyond the rows.
 
 So the remaining table gap is mostly **generalisation**, which is the function-approximation lesson of the course. It is not exploration, and only partly the bins.
@@ -106,10 +106,10 @@ All runs used 60,000 practice runs. Chain is given as seed 17 / seed 43, plus se
 | Backoff: borrow from 4 ever coarser rows | Sharing: more levels than just the shape row | 597 / 608 |
 | Backoff + visit-count α | – | 665 / 620 |
 
-- **Learning tweaks:** none gains more than about 50 on average (60 on one seed, count-43). The tweaks were picked by looking at this same held-out set, with 1–3 seeds each. They were run with the scratch scripts that became `results/hill.py` (same training logic).
+- **Learning tweaks:** none gains more than about 50 on average (60 on one seed, count-43). The tweaks were picked by looking at this same held-out set, with 1–3 seeds each. They were run with the scratch scripts that became `parkour/jumpgym/hill.py` (same training logic).
 - **Finer bins:** they make things worse, because they spread the same practice over more cells, so each cell has fewer tries.
 - **Backoff:** a ladder of coarser rows did not add the sharing the trees find. The trees also share across *similar plans* (takeoff distance, run vs walk), which no row ladder can.
-- **Reproducibility:** the committed `results/hill.py` reproduces the scratch baseline exactly (chain 606, solo 1,097, Map 1 233 at 60k runs).
+- **Reproducibility:** the committed `parkour/jumpgym/hill.py` reproduces the scratch baseline exactly (chain 606, solo 1,097, Map 1 233 at 60k runs).
 - **The right fix:** share across cells, not cut them finer. Options are adaptive bins (Munos & Moore 2002), tile coding, or simply a tree or network as above.
 
 ### What PPO learned that the table did not
@@ -129,7 +129,7 @@ DQN over buttons was stopped at 700,000 steps, also at 0. A landing needs about 
 
 ## Final check on untouched courses
 
-After every choice above was made, the main learners were scored **once** on 150 practice courses from a seed never used before (4242; `results/fresh-4242.json`):
+After every choice above was made, the main learners were scored **once** on 150 practice courses from a seed never used before (4242; `experiments/e04_deep_rl_and_ceiling/fresh-4242.json`):
 
 | Learner | Chain (seed 17 / 43) | Solo (of 1,200) |
 |---|---|---|
@@ -147,7 +147,7 @@ These courses are slightly easier, but the order and the gaps match:
 
 Question: is the table just short of practice? Its 60,000 runs are only ~146k jumps, half of DQN's 300k.
 
-- **How:** `results/parallel.py` runs the same Q-learning on 14 processes. Each round, every worker plays 1,000 runs on its own copy, then the copies are merged: each score becomes the average of the workers' scores, weighted by how many new tries each gave it. It is like 14 students practising separately and pooling notes every few minutes.
+- **How:** `experiments/e05_parallel_table/parallel.py` runs the same Q-learning on 14 processes. Each round, every worker plays 1,000 runs on its own copy, then the copies are merged: each score becomes the average of the workers' scores, weighted by how many new tries each gave it. It is like 14 students practising separately and pooling notes every few minutes.
 - **Speed:** 60k runs in about a minute instead of eight; 1.2M runs (3.5M jumps) in about 21 minutes.
 - **No Map 1 picking.** "Plateau" = mean held-out chain of the last three checks, because one check swings by about 40.
 

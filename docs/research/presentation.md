@@ -1,7 +1,7 @@
 # Final presentation: script and likely questions
 
 Deck: the Slides artifact "Parkourse: Teaching a Bot Parkour" (22 slides: 17 main, 5 backup). The speaker notes in the deck are the full script below.
-Numbers are from the offline simulator unless marked live. Sources: [progression.md](progression.md), [optimality.md](optimality.md), `results/optimality.json` and `results/hard_maps.py` on `gym/5-deep-rl`, and the live recordings in `parkour-runs/live-plans-20261208/`.
+Numbers are from the offline simulator unless marked live. Sources: [progression.md](progression.md), [optimality.md](optimality.md), `experiments/e04_deep_rl_and_ceiling/optimality.json` and `experiments/e06_hard_maps/hard_maps.py`, and the live recordings in `parkour-runs/live-plans-20261208/`.
 
 ## How long it runs
 

@@ -3,11 +3,11 @@ from random import Random
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
+from .ceiling import longest_chain, solo
 from .env import ParkourEnv, Seen
+from .hill import Learner, Variant
 from .jumps import write_platforms
 from .plans import PlanEnv
-from .results.ceiling import longest_chain, solo
-from .results.hill import Learner, Variant
 from .test_deep import HOPS
 
 
@@ -57,8 +57,9 @@ class HillVariantTest(TestCase):
 
 class ParallelMergeTest(TestCase):
     def test_scores_average_by_new_tries_and_visits_add(self) -> None:
+        from experiments.e05_parallel_table.parallel import Rows, merge
+
         from .plan_learn import Row
-        from .results.parallel import Rows, merge
 
         learner = Learner(Variant(), Random(0))
         r: Row = (1, 2, 0, 1, 1, 0, 0, 0)

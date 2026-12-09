@@ -1,11 +1,15 @@
 """Draw the jump-plan figures as SVG from the JSON files next to this script.
 
-uv run --locked python -m parkour.jumpgym.results.draw_plans
+uv run --locked python -m experiments.e02_jump_plans.draw_plans
 """
 
 import json
+from pathlib import Path
 
-from .draw import BG, GRID, HERE, INK, MUTED, OUT, SEEDS, svg, text
+from experiments.e01_button_table.draw import BG, GRID, INK, MUTED, SEEDS, svg, text
+from experiments.e01_button_table.draw import HERE as BUTTONS
+
+HERE = OUT = Path(__file__).parent
 
 PER_TICK, PLANS = "#9aa4ae", "#2f6fdb"
 MAPS = {"1": "Map 1 (validation)", "2": "Map 2 (test)", "3": "Map 3 (test)"}
@@ -114,7 +118,7 @@ def shares() -> dict[str, dict[str, list[float]]]:
     plans = {
         s: json.loads((HERE / f"plans-eval-seed{s}.json").read_text()) for s in SEEDS
     }
-    per_tick = json.loads((HERE / "streaks.json").read_text())
+    per_tick = json.loads((BUTTONS / "streaks.json").read_text())
     most = {e["map"]: e["streak_max"] for e in plans["17"]}
     out: dict[str, dict[str, list[float]]] = {"per_tick": {}, "plans": {}}
     for m in MAPS:

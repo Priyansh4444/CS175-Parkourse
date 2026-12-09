@@ -18,9 +18,9 @@ newest tree student drive, asks the planner what it would have done in every
 state the student reaches, and retrains on all the data so far. That is the
 DAgger fix for imitation's compounding errors.
 
-uv run --group deep python -m parkour.jumpgym.results.dagger collect --round 0 --part 0 --parts 12 --table T --dir D
-uv run --group deep python -m parkour.jumpgym.results.dagger train --round 0 --table T --dir D
-uv run --group deep python -m parkour.jumpgym.results.dagger eval --round 0 --part 0 --parts 10 --table T --dir D
+uv run --group deep python -m experiments.e08_decisions.dagger collect --round 0 --part 0 --parts 12 --table T --dir D
+uv run --group deep python -m experiments.e08_decisions.dagger train --round 0 --table T --dir D
+uv run --group deep python -m experiments.e08_decisions.dagger eval --round 0 --part 0 --parts 10 --table T --dir D
 """
 
 import argparse
@@ -35,12 +35,12 @@ from typing import Any
 import numpy as np
 from sklearn.ensemble import ExtraTreesClassifier
 
-from ..env import Observation, Seen, practice_env
-from ..plan_learn import load
-from ..plans import PlanEnv
-from .ceiling import held_out
-from .gap import Act, planner, play
-from .hill import Learner, Variant
+from experiments.e08_decisions.gap import Act, planner, play
+from parkour.jumpgym.ceiling import held_out
+from parkour.jumpgym.env import Observation, Seen, practice_env
+from parkour.jumpgym.hill import Learner, Variant
+from parkour.jumpgym.plan_learn import load
+from parkour.jumpgym.plans import PlanEnv
 
 TRAIN_SEED, COURSES = 31_337, 600
 
@@ -110,7 +110,11 @@ def train(o: argparse.Namespace) -> None:
 
 
 def evaluate(o: argparse.Namespace) -> None:
-    ceilings = json.loads((Path(__file__).parent / "optimality.json").read_text())
+    ceilings = json.loads(
+        (
+            Path(__file__).parents[1] / "e04_deep_rl_and_ceiling" / "optimality.json"
+        ).read_text()
+    )
     per_course = ceilings["ceiling"]["chain_per_course"]
     model = pickle.loads((o.dir / f"trees-{o.round}.pkl").read_bytes())
     copied: dict[str, int] = json.loads((o.dir / f"table-{o.round}.json").read_text())

@@ -19,9 +19,9 @@ Every decision is timed (wall clock, one thread), simulator calls included
 for the planners. "solo2" counts, from standing, how many jumps any plan
 lands when the plan presses a button every 2 ticks instead of every tick.
 
-uv run --group deep python -m parkour.jumpgym.results.gap chain --part 0 --parts 8 \
+uv run --group deep python -m experiments.e08_decisions.gap chain --part 0 --parts 8 \
     --table runs/par/plans.json --out gap-0.json
-uv run --group deep python -m parkour.jumpgym.results.gap solo2 --part 0 --parts 8 --out solo2-0.json
+uv run --group deep python -m experiments.e08_decisions.gap solo2 --part 0 --parts 8 --out solo2-0.json
 """
 
 import argparse
@@ -36,13 +36,13 @@ from typing import Any
 
 import torch
 
-from ...rewards import Frame
-from ..env import Observation, Seen
-from ..plan_learn import load
-from ..plans import PLANS, PlanEnv
-from .ceiling import held_out, restore
-from .hard_maps import learners
-from .hill import Learner, Variant
+from experiments.e06_hard_maps.hard_maps import learners
+from parkour.jumpgym.ceiling import held_out, restore
+from parkour.jumpgym.env import Observation, Seen
+from parkour.jumpgym.hill import Learner, Variant
+from parkour.jumpgym.plan_learn import load
+from parkour.jumpgym.plans import PLANS, PlanEnv
+from parkour.rewards import Frame
 
 Act = Callable[[Observation], int]
 
@@ -122,7 +122,11 @@ def play(
 
 def chain(o: argparse.Namespace) -> dict[str, Any]:
     torch.set_num_threads(1)
-    ceilings = json.loads((Path(__file__).parent / "optimality.json").read_text())
+    ceilings = json.loads(
+        (
+            Path(__file__).parents[1] / "e04_deep_rl_and_ceiling" / "optimality.json"
+        ).read_text()
+    )
     per_course = ceilings["ceiling"]["chain_per_course"]
     table = Learner(Variant.parse(o.variant), Random(0))
     table.table = load(o.table)

@@ -3,7 +3,7 @@
 No copy is picked on Map 1: each point is the model as it is at that step,
 so the curve can be put next to the plan table's (results/parallel.py).
 
-uv run --group deep python -m parkour.jumpgym.results.dqn_curve --seed 17 --out runs/dqn-curve-17
+uv run --group deep python -m experiments.e05_parallel_table.dqn_curve --seed 17 --out runs/dqn-curve-17
 """
 
 import argparse
@@ -17,8 +17,8 @@ from stable_baselines3 import DQN
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.vec_env import SubprocVecEnv, VecNormalize
 
-from ..deep import score_practice
-from ..deep_train import greedy, make_env, settings
+from parkour.jumpgym.deep import score_practice
+from parkour.jumpgym.deep_train import greedy, make_env, settings
 
 AT = (25_000, 50_000, 100_000, 200_000, 300_000, 600_000)
 

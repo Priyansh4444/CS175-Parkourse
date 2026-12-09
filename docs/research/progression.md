@@ -299,7 +299,7 @@ A six-PR stack that "ports the research's best shared Q-table controller into `m
 
 ## Stage 8: How close to optimal? Search ceilings, deep RL and trees (`gym/5-deep-rl`)
 
-Full write-up: [optimality.md](optimality.md). Numbers: `results/optimality.json` on `gym/5-deep-rl`.
+Full write-up: [optimality.md](optimality.md). Numbers: `experiments/e04_deep_rl_and_ceiling/optimality.json`.
 
 **What was tried.**
 - An exhaustive search over the 150 plans in the deterministic simulator gives approximately the best any plan sequence can do. This is the *hierarchical optimum* (Dietterich 2000).

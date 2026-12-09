@@ -1,17 +1,17 @@
 """Draw the results figures as SVG from the JSON files next to this script.
 
-uv run --locked python -m parkour.jumpgym.results.draw
+uv run --locked python -m experiments.e01_button_table.draw
 """
 
 import json
 from itertools import pairwise
 from pathlib import Path
 
-from ...courses import DATA, load_platforms
-from ..jumps import MAX_GAP, shape_of
+from parkour.courses import DATA, load_platforms
+from parkour.jumpgym.jumps import MAX_GAP, shape_of
 
 HERE = Path(__file__).parent
-OUT = HERE.parent / "figures"
+OUT = HERE  # figures sit next to the JSON they draw
 INK, MUTED, GRID, BG = "#1f2328", "#6e7781", "#d8dee4", "#ffffff"
 SEEDS = {"17": "#2f6fdb", "43": "#d9661f", "71": "#3d4450"}
 LANDED, MISSED, WALL = "#2f6fdb", "#eef1f4", "#c9302c"

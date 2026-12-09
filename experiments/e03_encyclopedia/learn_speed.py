@@ -4,7 +4,7 @@ Trains one fresh table on practice courses, counting every try per jump
 shape, and saves a copy at a few points. Then it asks the encyclopedia
 survey whether each copy's favourite plan lands each straight jump type.
 
-uv run --locked python -m parkour.jumpgym.results.learn_speed --seed 17
+uv run --locked python -m experiments.e03_encyclopedia.learn_speed --seed 17
 """
 
 import argparse
@@ -14,10 +14,10 @@ from collections import Counter
 from pathlib import Path
 from random import Random
 
-from .. import plan_learn
-from ..env import practice_env
-from ..plans import PlanEnv
-from .encyclopedia import HERE, survey
+from experiments.e03_encyclopedia.encyclopedia import HERE, survey
+from parkour.jumpgym import plan_learn
+from parkour.jumpgym.env import practice_env
+from parkour.jumpgym.plans import PlanEnv
 
 CHECKS = (250, 500, 1000, 2000, 4000, 8000, 16000, 30000)
 

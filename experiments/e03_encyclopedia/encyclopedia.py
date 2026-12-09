@@ -11,7 +11,7 @@ to -6), standing in the middle of the takeoff block:
   (it believes they land), its favourite plan, and whether that plan
   really lands.
 
-uv run --locked python -m parkour.jumpgym.results.encyclopedia TABLE.json ...
+uv run --locked python -m experiments.e03_encyclopedia.encyclopedia TABLE.json ...
 (with no tables, it redraws the figure from encyclopedia.json)
 """
 
@@ -23,15 +23,21 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
-from ...courses import DATA, load_platforms
-from ...rewards import Platform
-from ..env import ParkourEnv, Seen
-from ..jumps import LONGEST_JUMP, JumpShape, place, shape_of, write_platforms
-from ..plan_learn import load, row, scores_of
-from ..plans import PLANS, PlanEnv
-from .draw import INK, MUTED, OUT, svg, text
+from experiments.e01_button_table.draw import INK, MUTED, svg, text
+from parkour.courses import DATA, load_platforms
+from parkour.jumpgym.env import ParkourEnv, Seen
+from parkour.jumpgym.jumps import (
+    LONGEST_JUMP,
+    JumpShape,
+    place,
+    shape_of,
+    write_platforms,
+)
+from parkour.jumpgym.plan_learn import load, row, scores_of
+from parkour.jumpgym.plans import PLANS, PlanEnv
+from parkour.rewards import Platform
 
-HERE = Path(__file__).parent
+HERE = OUT = Path(__file__).parent
 ENTRIES = HERE / "encyclopedia.json"
 GAPS = range(1, 7)
 RISES = range(1, -7, -1)

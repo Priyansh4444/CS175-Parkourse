@@ -1,5 +1,5 @@
 {
-  "include": ["scripts", "parkour"],
+  "include": ["scripts", "parkour", "experiments"],
   "pythonVersion": "3.11",
   "typeCheckingMode": "strict",
   "venvPath": ".",

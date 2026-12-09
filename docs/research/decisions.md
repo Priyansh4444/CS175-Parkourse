@@ -1,7 +1,7 @@
 # Decision speed, what the missing 40% is, and the 2-tick question
 
-Code and raw numbers: `parkour/jumpgym/results/{gap,dagger,aliasing}.py` and
-`results/decisions.json` on `gym/5-deep-rl` (commit 8020909, PR #38).
+Code and raw numbers: `experiments/e08_decisions/{gap,dagger,aliasing}.py` and
+`experiments/e08_decisions/decisions.json`.
 
 All numbers come from the simulator, not live Minecraft, on the 150 held-out practice
 courses (seed 999, the validation seed). **Chain** = jumps landed in a row from each

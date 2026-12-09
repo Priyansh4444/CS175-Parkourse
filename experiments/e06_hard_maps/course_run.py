@@ -5,7 +5,7 @@ standing on the next jump, so every jump of the map is tried once. Prints
 one line per jump. Use --live on a running Minecraft server (load the map's
 world first, see the main README); without it, the offline simulator.
 
-uv run python -m parkour.jumpgym.results.course_run --map 1 \
+uv run python -m experiments.e06_hard_maps.course_run --map 1 \
     --table runs/par-count/plans.json --variant count [--live]
 """
 
@@ -15,10 +15,10 @@ import time
 from pathlib import Path
 from random import Random
 
-from ..env import Seen, map_env
-from ..plan_learn import load
-from ..plans import PLANS, PlanEnv
-from .hill import Learner, Variant
+from parkour.jumpgym.env import Seen, map_env
+from parkour.jumpgym.hill import Learner, Variant
+from parkour.jumpgym.plan_learn import load
+from parkour.jumpgym.plans import PLANS, PlanEnv
 
 
 def run(

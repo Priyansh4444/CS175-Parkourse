@@ -16,7 +16,7 @@ different jumps.
 
 Judged like hill.py: held-out practice (seed 999) chain and solo, plus Map 1.
 
-uv run python -m parkour.jumpgym.results.parallel --variant count --workers 14 \
+uv run python -m experiments.e05_parallel_table.parallel --variant count --workers 14 \
     --runs 1200000 --out runs/par-count
 """
 
@@ -29,10 +29,10 @@ from pathlib import Path
 from random import Random
 from typing import Any
 
-from ..env import Seen, practice_env
-from ..plan_learn import EPSILON, Row, save
-from ..plans import PLANS, PlanEnv
-from .hill import Learner, Variant, held_out_score, map1_streaks
+from parkour.jumpgym.env import Seen, practice_env
+from parkour.jumpgym.hill import Learner, Variant, held_out_score, map1_streaks
+from parkour.jumpgym.plan_learn import EPSILON, Row, save
+from parkour.jumpgym.plans import PLANS, PlanEnv
 
 Scores = list[float | None]
 Rows = dict[Row, tuple[Scores, list[int]]]

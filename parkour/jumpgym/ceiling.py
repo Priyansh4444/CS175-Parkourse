@@ -13,9 +13,9 @@ The simulator is deterministic, so instead of learning we can try every plan:
 The courses are the 150 held-out practice courses (seed 999) that no learner
 trains on. Split the work into parts to use several cores:
 
-uv run python -m parkour.jumpgym.results.ceiling chain --part 0 --parts 6 --out chain-0.json
-uv run python -m parkour.jumpgym.results.ceiling solo --out solo.json
-uv run python -m parkour.jumpgym.results.ceiling score --table plans-seed17.json
+uv run python -m parkour.jumpgym.ceiling chain --part 0 --parts 6 --out chain-0.json
+uv run python -m parkour.jumpgym.ceiling solo --out solo.json
+uv run python -m parkour.jumpgym.ceiling score --table plans-seed17.json
 """
 
 import argparse
@@ -28,12 +28,12 @@ from typing import Any
 
 from scripts.smoke import decode_frame
 
-from ...courses import facing
-from ...rewards import Frame
-from ..env import Seen, practice_env
-from ..jumps import shape_of
-from ..plan_learn import Table, choose, load, row
-from ..plans import PLANS, PlanEnv
+from ..courses import facing
+from ..rewards import Frame
+from .env import Seen, practice_env
+from .jumps import shape_of
+from .plan_learn import Table, choose, load, row
+from .plans import PLANS, PlanEnv
 
 COURSES, SEED = 150, 999
 CAP = 180.0  # seconds of search per course in "chain"

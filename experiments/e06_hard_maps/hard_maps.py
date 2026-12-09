@@ -13,7 +13,7 @@
    turns. Easy maps: the shapes it rates highest. Score every learner on
    them, plus random practice courses for comparison.
 
-uv run --group deep python -m parkour.jumpgym.results.hard_maps \
+uv run --group deep python -m experiments.e06_hard_maps.hard_maps \
     --table runs/par/plans.json --visits runs/par/visits.json --out hard.json
 """
 
@@ -30,12 +30,12 @@ import torch
 from stable_baselines3 import DQN, PPO
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
-from ...rewards import Platform
-from ..deep_train import greedy as net_greedy
-from ..deep_train import make_env
-from ..env import Observation, ParkourEnv, Seen
-from ..fqi import greedy as tree_greedy
-from ..jumps import (
+from parkour.jumpgym.deep_train import greedy as net_greedy
+from parkour.jumpgym.deep_train import make_env
+from parkour.jumpgym.env import Observation, ParkourEnv, Seen
+from parkour.jumpgym.fqi import greedy as tree_greedy
+from parkour.jumpgym.hill import Learner, Variant
+from parkour.jumpgym.jumps import (
     CATALOG,
     JumpShape,
     place,
@@ -43,9 +43,9 @@ from ..jumps import (
     too_close,
     write_platforms,
 )
-from ..plan_learn import load
-from ..plans import PLANS, PlanEnv
-from .hill import Learner, Variant
+from parkour.jumpgym.plan_learn import load
+from parkour.jumpgym.plans import PLANS, PlanEnv
+from parkour.rewards import Platform
 
 SIZES = ((1, 1), (2, 1), (1, 2))  # landing length x width, as in practice
 Spec = tuple[JumpShape, int, int]

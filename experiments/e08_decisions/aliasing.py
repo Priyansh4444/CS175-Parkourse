@@ -12,8 +12,8 @@ tried in the simulator). Then, for a way of cutting states into rows:
   could reach on these states; the difference is lost to aliasing (different
   states sharing a row).
 
-uv run --group deep python -m parkour.jumpgym.results.aliasing collect --part 0 --parts 12 --table T --out a-0.json
-uv run --group deep python -m parkour.jumpgym.results.aliasing summary --files a-*.json --out aliasing.json
+uv run --group deep python -m experiments.e08_decisions.aliasing collect --part 0 --parts 12 --table T --out a-0.json
+uv run --group deep python -m experiments.e08_decisions.aliasing summary --files a-*.json --out aliasing.json
 """
 
 import argparse
@@ -24,12 +24,12 @@ from pathlib import Path
 from random import Random
 from typing import Any
 
-from ..env import Observation, Seen
-from ..plan_learn import load
-from ..plans import PLANS
-from .ceiling import held_out, restore
-from .gap import Act, planner
-from .hill import Learner, Variant
+from experiments.e08_decisions.gap import Act, planner
+from parkour.jumpgym.ceiling import held_out, restore
+from parkour.jumpgym.env import Observation, Seen
+from parkour.jumpgym.hill import Learner, Variant
+from parkour.jumpgym.plan_learn import load
+from parkour.jumpgym.plans import PLANS
 
 ROWS = ("base", "gap4", "gap10", "gap10-ahead")
 

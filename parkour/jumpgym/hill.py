@@ -17,7 +17,7 @@ changes, joined by "-":
                       ever coarser rows (full, no arrival speed, shape,
                       gap and rise only), not just the shape row
 
-uv run python -m parkour.jumpgym.results.hill --variant lcb --seed 17 --out runs/lcb-17
+uv run python -m parkour.jumpgym.hill --variant lcb --seed 17 --out runs/lcb-17
 """
 
 import argparse
@@ -30,11 +30,11 @@ from pathlib import Path
 from random import Random
 from typing import Any
 
-from ..env import Seen, map_env, practice_env
-from ..jumps import JumpShape, shape_of
-from ..plan_learn import ALPHA, EPSILON, GAMMA, Row, Table, save, scores_of, shape
-from ..plan_learn import row as plain_row
-from ..plans import PLANS, PlanEnv
+from .env import Seen, map_env, practice_env
+from .jumps import JumpShape, shape_of
+from .plan_learn import ALPHA, EPSILON, GAMMA, Row, Table, save, scores_of, shape
+from .plan_learn import row as plain_row
+from .plans import PLANS, PlanEnv
 
 K = 100.0  # lcb: how strongly a little-tried plan is distrusted (score units)
 CHECK_EVERY = 10_000
