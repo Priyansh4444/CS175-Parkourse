@@ -307,7 +307,7 @@ Full write-up: [optimality.md](optimality.md). Numbers: `results/optimality.json
   - **action** errors: no plan works;
   - **generalisation** errors: the learner fails to carry lessons over to similar jumps;
   - **state-detail** errors: its view of the jump leaves something out.
-- Twelve variants of the table were tried: learning rules, banning "go", lower-confidence-bound play, finer bins, and combinations.
+- Fourteen variants of the table were tried: learning rules, banning "go", lower-confidence-bound play, finer bins, a ladder of borrowing levels, and combinations.
 - Four other learners were trained over the same 150 plans and practice courses: DQN, PPO, fitted Q-iteration with Extra-Trees, and a batch table.
 - PPO was trained over the 7 raw buttons, plain, with potential-based shaping, and with Jump-Start guides.
 
