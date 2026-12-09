@@ -143,6 +143,26 @@ These courses are slightly easier, but the order and the gaps match:
 - sharing across situations is worth about +95;
 - raw detail is worth about +60 more.
 
+## Result 4: twenty times more practice, trained in parallel
+
+Question: is the table just short of practice? Its 60,000 runs are only ~146k jumps, half of DQN's 300k.
+
+- **How:** `results/parallel.py` runs the same Q-learning on 14 processes. Each round, every worker plays 1,000 runs on its own copy, then the copies are merged: each score becomes the average of the workers' scores, weighted by how many new tries each gave it. It is like 14 students practising separately and pooling notes every few minutes.
+- **Speed:** 60k runs in about a minute instead of eight; 1.2M runs (3.5M jumps) in about 21 minutes.
+- **No Map 1 picking.** "Plateau" = mean held-out chain of the last three checks, because one check swings by about 40.
+
+| Learner | Jumps of practice | Chain plateau |
+|---|---|---|
+| Table, plain (2 course setups) | 3.4M | 659 / 659 |
+| Table, visit-count step size (2 seeds) | 3.5M | 681 / 678 |
+| Finer rows, now with the data to fill them (quarter gap / + landing distance / + backoff) | 1.6–1.7M | 671 / 630 / 663 |
+| DQN, no picking (2 seeds; mean of the 200k / 300k / 600k checks) | 0.6M | 710 / 712 |
+
+- **DQN is about 20–40× more sample-efficient.** It gets 640+ chain after 25–50k jumps; the table needs about a million.
+- **The table catches up, then stops.** With enough practice it ties the Map-1-picked DQN head to head (solo: both land 1,101 jumps; DQN alone 9, table alone 3; longer chain on 21 vs 22 courses). It levels off 30–50 below DQN trained without picking.
+- **Finer rows still do not help,** even with 10× more practice to fill them. So the ceiling is not "too few tries per row" any more.
+- **Revised reading of Result 2:** at 146k jumps, most of the table's gap was *slow learning*, because it shares nothing between rows; more practice fixes that. What is left (~30–50 to DQN, ~50 to the trees, ~230 to the search) is what a row-by-row learner cannot express.
+
 ## So where are we?
 
 - **From standing:** at the ceiling of our action set with the trees, DQN and PPO. Only new moves will help.
@@ -150,12 +170,13 @@ These courses are slightly easier, but the order and the gaps match:
   - PPO over the 300 plans (#39) reached held-out chain 748 / 759, against 714 / 748 (+34 / +11, two seeds, Map 1 picks: not a clear gain yet). Solo totals are about the same; per-jump results were not saved, so whether it uses the new jumps is not known.
   - Disclosure: those two PPO runs also scored Maps 2–3 once, through an old default (Map 2 streaks 123 / 109 of 300, Map 3 97 / 91 of 406; the #36 tables scored 107–129 and 62–89). Nothing was tuned on them.
 - **Chains:** a learner that shares across situations (trees, PPO) reaches about 80% of the search ceiling, DQN 74%, the table 60–68%.
-  - For the table, the fix is generalisation, not more training or finer rows.
+  - For the table, about half of its gap was slow learning: 20× more practice (Result 4) lifts it from ~600 to ~680. After that it stops, and finer rows do not help. The rest needs sharing between rows (generalisation).
 - **The rest:** the last ~20% is what an all-knowing search finds and no learner does. One way to attack it is to train a learner to imitate the search (DAgger, Ross et al. 2011).
 
 ## Honesty notes
 
 - **Map 1 selection.** The tables, DQN and PPO kept the copy with the best Map 1 score, so their Map 1 numbers, including PPO's 406/406, are optimistic. That copy can also be an early one (the tables were picked at 16k, 34k and 60k runs), so both table rows are shown. Fitted Q-iteration used no Map 1 selection.
-- **Budgets.** DQN and PPO had 300k plan steps. The tables and trees had the ~146k jumps of 60,000 practice runs.
+- **Budgets.** DQN and PPO had 300k plan steps. The tables and trees had the ~146k jumps of 60,000 practice runs. Result 4 gives the table 3.5M jumps and shows DQN's curve without picking.
+- **Interrupted runs.** The DQN curves stopped at 600k jumps (the session ended before 1M); the finer-row tables were rerun at 600k runs on 5 workers each.
 - **Seeds.** Two seeds is thin for the deep learners and the trees. The button variants had one seed each.
 - **Feature importance.** It is impurity-based. Arrival speed matters little partly because most practice decisions are standing starts.
