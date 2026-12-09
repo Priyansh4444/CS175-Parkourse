@@ -1,0 +1,2466 @@
+{
+ "notes": "Simulator only. Held-out groups: see 'groups'. Training seed 17, 2000 practice courses. Seed 999 = validation yardstick (150 courses), seed 5151 = fresh set scored once at the end. landed_of_landable: share of the jumps some plan lands from standing (the search ceiling) that the learner's one greedy plan lands. transfer_gap = control minus held-out-trained, on held-out-shape jumps.",
+ "plans": {
+  "0": "no stop, sprint, jump at once, keep pressing",
+  "1": "no stop, sprint, jump at once, let go",
+  "2": "no stop, sprint, jump at once, brake",
+  "3": "no stop, sprint, jump +0.5 from edge, keep pressing",
+  "4": "no stop, sprint, jump +0.5 from edge, let go",
+  "5": "no stop, sprint, jump +0.5 from edge, brake",
+  "6": "no stop, sprint, jump +0 from edge, keep pressing",
+  "7": "no stop, sprint, jump +0 from edge, let go",
+  "8": "no stop, sprint, jump +0 from edge, brake",
+  "9": "no stop, sprint, jump -0.25 from edge, keep pressing",
+  "10": "no stop, sprint, jump -0.25 from edge, let go",
+  "11": "no stop, sprint, jump -0.25 from edge, brake",
+  "12": "no stop, sprint, jump -0.5 from edge, keep pressing",
+  "13": "no stop, sprint, jump -0.5 from edge, let go",
+  "14": "no stop, sprint, jump -0.5 from edge, brake",
+  "15": "no stop, walk, jump at once, keep pressing",
+  "16": "no stop, walk, jump at once, let go",
+  "17": "no stop, walk, jump at once, brake",
+  "18": "no stop, walk, jump +0.5 from edge, keep pressing",
+  "19": "no stop, walk, jump +0.5 from edge, let go",
+  "20": "no stop, walk, jump +0.5 from edge, brake",
+  "21": "no stop, walk, jump +0 from edge, keep pressing",
+  "22": "no stop, walk, jump +0 from edge, let go",
+  "23": "no stop, walk, jump +0 from edge, brake",
+  "24": "no stop, walk, jump -0.25 from edge, keep pressing",
+  "25": "no stop, walk, jump -0.25 from edge, let go",
+  "26": "no stop, walk, jump -0.25 from edge, brake",
+  "27": "no stop, walk, jump -0.5 from edge, keep pressing",
+  "28": "no stop, walk, jump -0.5 from edge, let go",
+  "29": "no stop, walk, jump -0.5 from edge, brake",
+  "30": "stop, back up to 0 from edge, sprint, jump at once, keep pressing",
+  "31": "stop, back up to 0 from edge, sprint, jump at once, let go",
+  "32": "stop, back up to 0 from edge, sprint, jump at once, brake",
+  "33": "stop, back up to 0 from edge, sprint, jump +0.5 from edge, keep pressing",
+  "34": "stop, back up to 0 from edge, sprint, jump +0.5 from edge, let go",
+  "35": "stop, back up to 0 from edge, sprint, jump +0.5 from edge, brake",
+  "36": "stop, back up to 0 from edge, sprint, jump +0 from edge, keep pressing",
+  "37": "stop, back up to 0 from edge, sprint, jump +0 from edge, let go",
+  "38": "stop, back up to 0 from edge, sprint, jump +0 from edge, brake",
+  "39": "stop, back up to 0 from edge, sprint, jump -0.25 from edge, keep pressing",
+  "40": "stop, back up to 0 from edge, sprint, jump -0.25 from edge, let go",
+  "41": "stop, back up to 0 from edge, sprint, jump -0.25 from edge, brake",
+  "42": "stop, back up to 0 from edge, sprint, jump -0.5 from edge, keep pressing",
+  "43": "stop, back up to 0 from edge, sprint, jump -0.5 from edge, let go",
+  "44": "stop, back up to 0 from edge, sprint, jump -0.5 from edge, brake",
+  "45": "stop, back up to 0 from edge, walk, jump at once, keep pressing",
+  "46": "stop, back up to 0 from edge, walk, jump at once, let go",
+  "47": "stop, back up to 0 from edge, walk, jump at once, brake",
+  "48": "stop, back up to 0 from edge, walk, jump +0.5 from edge, keep pressing",
+  "49": "stop, back up to 0 from edge, walk, jump +0.5 from edge, let go",
+  "50": "stop, back up to 0 from edge, walk, jump +0.5 from edge, brake",
+  "51": "stop, back up to 0 from edge, walk, jump +0 from edge, keep pressing",
+  "52": "stop, back up to 0 from edge, walk, jump +0 from edge, let go",
+  "53": "stop, back up to 0 from edge, walk, jump +0 from edge, brake",
+  "54": "stop, back up to 0 from edge, walk, jump -0.25 from edge, keep pressing",
+  "55": "stop, back up to 0 from edge, walk, jump -0.25 from edge, let go",
+  "56": "stop, back up to 0 from edge, walk, jump -0.25 from edge, brake",
+  "57": "stop, back up to 0 from edge, walk, jump -0.5 from edge, keep pressing",
+  "58": "stop, back up to 0 from edge, walk, jump -0.5 from edge, let go",
+  "59": "stop, back up to 0 from edge, walk, jump -0.5 from edge, brake",
+  "60": "stop, back up to 0.8 from edge, sprint, jump at once, keep pressing",
+  "61": "stop, back up to 0.8 from edge, sprint, jump at once, let go",
+  "62": "stop, back up to 0.8 from edge, sprint, jump at once, brake",
+  "63": "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, keep pressing",
+  "64": "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, let go",
+  "65": "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, brake",
+  "66": "stop, back up to 0.8 from edge, sprint, jump +0 from edge, keep pressing",
+  "67": "stop, back up to 0.8 from edge, sprint, jump +0 from edge, let go",
+  "68": "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake",
+  "69": "stop, back up to 0.8 from edge, sprint, jump -0.25 from edge, keep pressing",
+  "70": "stop, back up to 0.8 from edge, sprint, jump -0.25 from edge, let go",
+  "71": "stop, back up to 0.8 from edge, sprint, jump -0.25 from edge, brake",
+  "72": "stop, back up to 0.8 from edge, sprint, jump -0.5 from edge, keep pressing",
+  "73": "stop, back up to 0.8 from edge, sprint, jump -0.5 from edge, let go",
+  "74": "stop, back up to 0.8 from edge, sprint, jump -0.5 from edge, brake",
+  "75": "stop, back up to 0.8 from edge, walk, jump at once, keep pressing",
+  "76": "stop, back up to 0.8 from edge, walk, jump at once, let go",
+  "77": "stop, back up to 0.8 from edge, walk, jump at once, brake",
+  "78": "stop, back up to 0.8 from edge, walk, jump +0.5 from edge, keep pressing",
+  "79": "stop, back up to 0.8 from edge, walk, jump +0.5 from edge, let go",
+  "80": "stop, back up to 0.8 from edge, walk, jump +0.5 from edge, brake",
+  "81": "stop, back up to 0.8 from edge, walk, jump +0 from edge, keep pressing",
+  "82": "stop, back up to 0.8 from edge, walk, jump +0 from edge, let go",
+  "83": "stop, back up to 0.8 from edge, walk, jump +0 from edge, brake",
+  "84": "stop, back up to 0.8 from edge, walk, jump -0.25 from edge, keep pressing",
+  "85": "stop, back up to 0.8 from edge, walk, jump -0.25 from edge, let go",
+  "86": "stop, back up to 0.8 from edge, walk, jump -0.25 from edge, brake",
+  "87": "stop, back up to 0.8 from edge, walk, jump -0.5 from edge, keep pressing",
+  "88": "stop, back up to 0.8 from edge, walk, jump -0.5 from edge, let go",
+  "89": "stop, back up to 0.8 from edge, walk, jump -0.5 from edge, brake",
+  "90": "stop, back up to 1.6 from edge, sprint, jump at once, keep pressing",
+  "91": "stop, back up to 1.6 from edge, sprint, jump at once, let go",
+  "92": "stop, back up to 1.6 from edge, sprint, jump at once, brake",
+  "93": "stop, back up to 1.6 from edge, sprint, jump +0.5 from edge, keep pressing",
+  "94": "stop, back up to 1.6 from edge, sprint, jump +0.5 from edge, let go",
+  "95": "stop, back up to 1.6 from edge, sprint, jump +0.5 from edge, brake",
+  "96": "stop, back up to 1.6 from edge, sprint, jump +0 from edge, keep pressing",
+  "97": "stop, back up to 1.6 from edge, sprint, jump +0 from edge, let go",
+  "98": "stop, back up to 1.6 from edge, sprint, jump +0 from edge, brake",
+  "99": "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, keep pressing",
+  "100": "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, let go",
+  "101": "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, brake",
+  "102": "stop, back up to 1.6 from edge, sprint, jump -0.5 from edge, keep pressing",
+  "103": "stop, back up to 1.6 from edge, sprint, jump -0.5 from edge, let go",
+  "104": "stop, back up to 1.6 from edge, sprint, jump -0.5 from edge, brake",
+  "105": "stop, back up to 1.6 from edge, walk, jump at once, keep pressing",
+  "106": "stop, back up to 1.6 from edge, walk, jump at once, let go",
+  "107": "stop, back up to 1.6 from edge, walk, jump at once, brake",
+  "108": "stop, back up to 1.6 from edge, walk, jump +0.5 from edge, keep pressing",
+  "109": "stop, back up to 1.6 from edge, walk, jump +0.5 from edge, let go",
+  "110": "stop, back up to 1.6 from edge, walk, jump +0.5 from edge, brake",
+  "111": "stop, back up to 1.6 from edge, walk, jump +0 from edge, keep pressing",
+  "112": "stop, back up to 1.6 from edge, walk, jump +0 from edge, let go",
+  "113": "stop, back up to 1.6 from edge, walk, jump +0 from edge, brake",
+  "114": "stop, back up to 1.6 from edge, walk, jump -0.25 from edge, keep pressing",
+  "115": "stop, back up to 1.6 from edge, walk, jump -0.25 from edge, let go",
+  "116": "stop, back up to 1.6 from edge, walk, jump -0.25 from edge, brake",
+  "117": "stop, back up to 1.6 from edge, walk, jump -0.5 from edge, keep pressing",
+  "118": "stop, back up to 1.6 from edge, walk, jump -0.5 from edge, let go",
+  "119": "stop, back up to 1.6 from edge, walk, jump -0.5 from edge, brake",
+  "120": "stop, back up fully, sprint, jump at once, keep pressing",
+  "121": "stop, back up fully, sprint, jump at once, let go",
+  "122": "stop, back up fully, sprint, jump at once, brake",
+  "123": "stop, back up fully, sprint, jump +0.5 from edge, keep pressing",
+  "124": "stop, back up fully, sprint, jump +0.5 from edge, let go",
+  "125": "stop, back up fully, sprint, jump +0.5 from edge, brake",
+  "126": "stop, back up fully, sprint, jump +0 from edge, keep pressing",
+  "127": "stop, back up fully, sprint, jump +0 from edge, let go",
+  "128": "stop, back up fully, sprint, jump +0 from edge, brake",
+  "129": "stop, back up fully, sprint, jump -0.25 from edge, keep pressing",
+  "130": "stop, back up fully, sprint, jump -0.25 from edge, let go",
+  "131": "stop, back up fully, sprint, jump -0.25 from edge, brake",
+  "132": "stop, back up fully, sprint, jump -0.5 from edge, keep pressing",
+  "133": "stop, back up fully, sprint, jump -0.5 from edge, let go",
+  "134": "stop, back up fully, sprint, jump -0.5 from edge, brake",
+  "135": "stop, back up fully, walk, jump at once, keep pressing",
+  "136": "stop, back up fully, walk, jump at once, let go",
+  "137": "stop, back up fully, walk, jump at once, brake",
+  "138": "stop, back up fully, walk, jump +0.5 from edge, keep pressing",
+  "139": "stop, back up fully, walk, jump +0.5 from edge, let go",
+  "140": "stop, back up fully, walk, jump +0.5 from edge, brake",
+  "141": "stop, back up fully, walk, jump +0 from edge, keep pressing",
+  "142": "stop, back up fully, walk, jump +0 from edge, let go",
+  "143": "stop, back up fully, walk, jump +0 from edge, brake",
+  "144": "stop, back up fully, walk, jump -0.25 from edge, keep pressing",
+  "145": "stop, back up fully, walk, jump -0.25 from edge, let go",
+  "146": "stop, back up fully, walk, jump -0.25 from edge, brake",
+  "147": "stop, back up fully, walk, jump -0.5 from edge, keep pressing",
+  "148": "stop, back up fully, walk, jump -0.5 from edge, let go",
+  "149": "stop, back up fully, walk, jump -0.5 from edge, brake"
+ },
+ "groups": {
+  "gap3": "straight 3-block gaps, any rise (interpolation in gap)",
+  "up1": "every jump landing 1 block up (extrapolation: the highest rise)",
+  "drop3": "every jump landing 3 blocks down (interpolation in rise)"
+ },
+ "training": {
+  "dqn-control": {
+   "learner": "dqn",
+   "group": "control",
+   "seed": 17,
+   "steps": 300000,
+   "envs": 4,
+   "kept_at_steps": 275000,
+   "seconds": 920
+  },
+  "dqn-drop3": {
+   "learner": "dqn",
+   "group": "drop3",
+   "seed": 17,
+   "steps": 300000,
+   "envs": 4,
+   "kept_at_steps": 300000,
+   "seconds": 967
+  },
+  "dqn-gap3": {
+   "learner": "dqn",
+   "group": "gap3",
+   "seed": 17,
+   "steps": 300000,
+   "envs": 4,
+   "kept_at_steps": 300000,
+   "seconds": 1213
+  },
+  "dqn-up1": {
+   "learner": "dqn",
+   "group": "up1",
+   "seed": 17,
+   "steps": 300000,
+   "envs": 4,
+   "kept_at_steps": 275000,
+   "seconds": 911
+  },
+  "fqi-raw-control": {
+   "learner": "fqi-raw",
+   "group": "control",
+   "seed": 17,
+   "data": "/home/pronsh/School/parkour-runs/transfer-20261209/table-base-control/data.npz",
+   "runs": 60000,
+   "jumps": 146432,
+   "workers": 2,
+   "iterations": 12,
+   "seconds": 279
+  },
+  "fqi-raw-drop3": {
+   "learner": "fqi-raw",
+   "group": "drop3",
+   "seed": 17,
+   "data": "/home/pronsh/School/parkour-runs/transfer-20261209/table-base-drop3/data.npz",
+   "runs": 60000,
+   "jumps": 121114,
+   "workers": 2,
+   "iterations": 12,
+   "seconds": 237
+  },
+  "fqi-raw-gap3": {
+   "learner": "fqi-raw",
+   "group": "gap3",
+   "seed": 17,
+   "data": "/home/pronsh/School/parkour-runs/transfer-20261209/table-base-gap3/data.npz",
+   "runs": 60000,
+   "jumps": 121229,
+   "workers": 2,
+   "iterations": 12,
+   "seconds": 182
+  },
+  "fqi-raw-up1": {
+   "learner": "fqi-raw",
+   "group": "up1",
+   "seed": 17,
+   "data": "/home/pronsh/School/parkour-runs/transfer-20261209/table-base-up1/data.npz",
+   "runs": 60000,
+   "jumps": 135409,
+   "workers": 2,
+   "iterations": 12,
+   "seconds": 298
+  },
+  "fqi-row-control": {
+   "learner": "fqi-row",
+   "group": "control",
+   "seed": 17,
+   "data": "/home/pronsh/School/parkour-runs/transfer-20261209/table-base-control/data.npz",
+   "runs": 60000,
+   "jumps": 146432,
+   "workers": 2,
+   "iterations": 12,
+   "seconds": 244
+  },
+  "fqi-row-drop3": {
+   "learner": "fqi-row",
+   "group": "drop3",
+   "seed": 17,
+   "data": "/home/pronsh/School/parkour-runs/transfer-20261209/table-base-drop3/data.npz",
+   "runs": 60000,
+   "jumps": 121114,
+   "workers": 2,
+   "iterations": 12,
+   "seconds": 233
+  },
+  "fqi-row-gap3": {
+   "learner": "fqi-row",
+   "group": "gap3",
+   "seed": 17,
+   "data": "/home/pronsh/School/parkour-runs/transfer-20261209/table-base-gap3/data.npz",
+   "runs": 60000,
+   "jumps": 121229,
+   "workers": 2,
+   "iterations": 12,
+   "seconds": 211
+  },
+  "fqi-row-up1": {
+   "learner": "fqi-row",
+   "group": "up1",
+   "seed": 17,
+   "data": "/home/pronsh/School/parkour-runs/transfer-20261209/table-base-up1/data.npz",
+   "runs": 60000,
+   "jumps": 135409,
+   "workers": 2,
+   "iterations": 12,
+   "seconds": 282
+  },
+  "table-backoff-control": {
+   "learner": "table-backoff",
+   "group": "control",
+   "seed": 17,
+   "runs": 120000,
+   "jumps": 335436,
+   "runs_cut_at_held_out": 0,
+   "logged_runs": 0,
+   "logged_jumps": 0,
+   "rows": 6014,
+   "seconds": 2147
+  },
+  "table-backoff-drop3": {
+   "learner": "table-backoff",
+   "group": "drop3",
+   "seed": 17,
+   "runs": 120000,
+   "jumps": 267515,
+   "runs_cut_at_held_out": 31086,
+   "logged_runs": 0,
+   "logged_jumps": 0,
+   "rows": 4866,
+   "seconds": 1001
+  },
+  "table-backoff-gap3": {
+   "learner": "table-backoff",
+   "group": "gap3",
+   "seed": 17,
+   "runs": 120000,
+   "jumps": 271528,
+   "runs_cut_at_held_out": 28751,
+   "logged_runs": 0,
+   "logged_jumps": 0,
+   "rows": 5546,
+   "seconds": 1902
+  },
+  "table-backoff-up1": {
+   "learner": "table-backoff",
+   "group": "up1",
+   "seed": 17,
+   "runs": 120000,
+   "jumps": 301126,
+   "runs_cut_at_held_out": 20035,
+   "logged_runs": 0,
+   "logged_jumps": 0,
+   "rows": 5293,
+   "seconds": 1162
+  },
+  "table-base-control": {
+   "learner": "table-base",
+   "group": "control",
+   "seed": 17,
+   "runs": 120000,
+   "jumps": 317379,
+   "runs_cut_at_held_out": 0,
+   "logged_runs": 0,
+   "logged_jumps": 0,
+   "rows": 4660,
+   "seconds": 2064
+  },
+  "table-base-drop3": {
+   "learner": "table-base",
+   "group": "drop3",
+   "seed": 17,
+   "runs": 120000,
+   "jumps": 256621,
+   "runs_cut_at_held_out": 28505,
+   "logged_runs": 0,
+   "logged_jumps": 0,
+   "rows": 3816,
+   "seconds": 1754
+  },
+  "table-base-gap3": {
+   "learner": "table-base",
+   "group": "gap3",
+   "seed": 17,
+   "runs": 120000,
+   "jumps": 259173,
+   "runs_cut_at_held_out": 26521,
+   "logged_runs": 0,
+   "logged_jumps": 0,
+   "rows": 4291,
+   "seconds": 1734
+  },
+  "table-base-up1": {
+   "learner": "table-base",
+   "group": "up1",
+   "seed": 17,
+   "runs": 120000,
+   "jumps": 289123,
+   "runs_cut_at_held_out": 18546,
+   "logged_runs": 0,
+   "logged_jumps": 0,
+   "rows": 4169,
+   "seconds": 1974
+  }
+ },
+ "seeds": {
+  "999": {
+   "ceiling_solo": 1114,
+   "jumps": 1199,
+   "overall": {
+    "dqn-control": {
+     "solo": 1113,
+     "chain": 698
+    },
+    "dqn-drop3": {
+     "solo": 1111,
+     "chain": 707
+    },
+    "dqn-final-control": {
+     "solo": 1113,
+     "chain": 679
+    },
+    "dqn-final-drop3": {
+     "solo": 1111,
+     "chain": 707
+    },
+    "dqn-final-gap3": {
+     "solo": 1110,
+     "chain": 680
+    },
+    "dqn-final-up1": {
+     "solo": 1094,
+     "chain": 635
+    },
+    "dqn-gap3": {
+     "solo": 1110,
+     "chain": 680
+    },
+    "dqn-up1": {
+     "solo": 1111,
+     "chain": 680
+    },
+    "fqi-raw-control": {
+     "solo": 1114,
+     "chain": 732
+    },
+    "fqi-raw-drop3": {
+     "solo": 1099,
+     "chain": 683
+    },
+    "fqi-raw-gap3": {
+     "solo": 1098,
+     "chain": 694
+    },
+    "fqi-raw-up1": {
+     "solo": 1088,
+     "chain": 668
+    },
+    "fqi-row-control": {
+     "solo": 1110,
+     "chain": 704
+    },
+    "fqi-row-drop3": {
+     "solo": 1104,
+     "chain": 737
+    },
+    "fqi-row-gap3": {
+     "solo": 1081,
+     "chain": 656
+    },
+    "fqi-row-up1": {
+     "solo": 1082,
+     "chain": 682
+    },
+    "table-backoff-control": {
+     "solo": 1098,
+     "chain": 622
+    },
+    "table-backoff-drop3": {
+     "solo": 1001,
+     "chain": 395
+    },
+    "table-backoff-gap3": {
+     "solo": 1064,
+     "chain": 524
+    },
+    "table-backoff-up1": {
+     "solo": 1013,
+     "chain": 493
+    },
+    "table-base-control": {
+     "solo": 1102,
+     "chain": 603
+    },
+    "table-base-drop3": {
+     "solo": 1005,
+     "chain": 411
+    },
+    "table-base-gap3": {
+     "solo": 1058,
+     "chain": 544
+    },
+    "table-base-up1": {
+     "solo": 1060,
+     "chain": 524
+    }
+   },
+   "gap3": {
+    "jumps": 145,
+    "share_of_jumps": 0.121,
+    "landable": 145,
+    "table-base": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 109,
+       "landed_of_landable": 0.752
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 949,
+       "landed_of_landable": 0.979
+      },
+      "chain": 544,
+      "chain_breaks_on_held_out_shapes": 11
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 144,
+       "landed_of_landable": 0.993
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 958,
+       "landed_of_landable": 0.989
+      },
+      "chain": 603,
+      "chain_breaks_on_held_out_shapes": 3
+     },
+     "transfer_gap": 0.241,
+     "random_plan_expectation": 0.386,
+     "same_plan_as_control": 0.014,
+     "same_runup_pace_takeoff_as_control": 0.014,
+     "plays_like_a_neighbour_shape": 0.028,
+     "table_score_source_on_held_out_shapes": {
+      "row": {
+       "jumps": 144,
+       "landed": 108
+      },
+      "shape row": {
+       "jumps": 1,
+       "landed": 1
+      }
+     },
+     "per_shape": {
+      "gap 3 side 0 rise +0": {
+       "landable": 20,
+       "held_out_trained": 20,
+       "control": 20,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump -0.25 from edge, keep pressing": 14,
+        "stop, back up to 0.8 from edge, sprint, jump -0.25 from edge, keep pressing": 4
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 0,
+       "control": 22,
+       "plans": {
+        "no stop, walk, jump -0.5 from edge, keep pressing": 14,
+        "stop, back up to 0 from edge, sprint, jump -0.5 from edge, keep pressing": 6
+       }
+      },
+      "gap 3 side 0 rise -1": {
+       "landable": 19,
+       "held_out_trained": 19,
+       "control": 19,
+       "plans": {
+        "no stop, sprint, jump +0 from edge, brake": 12,
+        "stop, back up to 0.8 from edge, sprint, jump -0.25 from edge, let go": 5
+       }
+      },
+      "gap 3 side 0 rise -2": {
+       "landable": 14,
+       "held_out_trained": 1,
+       "control": 14,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump +0 from edge, keep pressing": 13,
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 1
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 20,
+       "plans": {
+        "stop, back up fully, walk, jump at once, brake": 18,
+        "no stop, walk, jump -0.25 from edge, let go": 2
+       }
+      },
+      "gap 3 side 0 rise -4": {
+       "landable": 18,
+       "held_out_trained": 17,
+       "control": 18,
+       "plans": {
+        "stop, back up to 1.6 from edge, walk, jump +0 from edge, brake": 15,
+        "stop, back up to 0.8 from edge, sprint, jump at once, brake": 2
+       }
+      },
+      "gap 3 side 0 rise -5": {
+       "landable": 15,
+       "held_out_trained": 15,
+       "control": 15,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake": 7,
+        "stop, back up to 0 from edge, walk, jump -0.25 from edge, brake": 6
+       }
+      },
+      "gap 3 side 0 rise -6": {
+       "landable": 16,
+       "held_out_trained": 16,
+       "control": 16,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.5 from edge, brake": 10,
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, brake": 4
+       }
+      }
+     }
+    },
+    "table-backoff": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 121,
+       "landed_of_landable": 0.834
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 943,
+       "landed_of_landable": 0.973
+      },
+      "chain": 524,
+      "chain_breaks_on_held_out_shapes": 22
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 145,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 953,
+       "landed_of_landable": 0.983
+      },
+      "chain": 622,
+      "chain_breaks_on_held_out_shapes": 4
+     },
+     "transfer_gap": 0.166,
+     "random_plan_expectation": 0.386,
+     "same_plan_as_control": 0.007,
+     "same_runup_pace_takeoff_as_control": 0.055,
+     "plays_like_a_neighbour_shape": 0.014,
+     "table_score_source_on_held_out_shapes": {
+      "row": {
+       "jumps": 141,
+       "landed": 121
+      },
+      "shape row": {
+       "jumps": 4,
+       "landed": 0
+      }
+     },
+     "per_shape": {
+      "gap 3 side 0 rise +0": {
+       "landable": 20,
+       "held_out_trained": 20,
+       "control": 20,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump -0.25 from edge, let go": 14,
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 4
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 21,
+       "control": 22,
+       "plans": {
+        "no stop, sprint, jump -0.25 from edge, let go": 14,
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, keep pressing": 6
+       }
+      },
+      "gap 3 side 0 rise -1": {
+       "landable": 19,
+       "held_out_trained": 19,
+       "control": 19,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake": 12,
+        "stop, back up fully, sprint, jump +0 from edge, let go": 5
+       }
+      },
+      "gap 3 side 0 rise -2": {
+       "landable": 14,
+       "held_out_trained": 13,
+       "control": 14,
+       "plans": {
+        "no stop, sprint, jump +0 from edge, brake": 13,
+        "stop, back up to 1.6 from edge, sprint, jump +0.5 from edge, keep pressing": 1
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 3,
+       "control": 21,
+       "plans": {
+        "no stop, sprint, jump +0 from edge, let go": 18,
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, let go": 2
+       }
+      },
+      "gap 3 side 0 rise -4": {
+       "landable": 18,
+       "held_out_trained": 18,
+       "control": 18,
+       "plans": {
+        "stop, back up to 1.6 from edge, walk, jump -0.25 from edge, brake": 15,
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, brake": 2
+       }
+      },
+      "gap 3 side 0 rise -5": {
+       "landable": 15,
+       "held_out_trained": 15,
+       "control": 15,
+       "plans": {
+        "stop, back up fully, walk, jump at once, keep pressing": 7,
+        "stop, back up fully, walk, jump +0 from edge, brake": 6
+       }
+      },
+      "gap 3 side 0 rise -6": {
+       "landable": 16,
+       "held_out_trained": 12,
+       "control": 16,
+       "plans": {
+        "stop, back up to 1.6 from edge, walk, jump at once, brake": 10,
+        "stop, back up fully, sprint, jump +0.5 from edge, keep pressing": 4
+       }
+      }
+     }
+    },
+    "fqi-raw": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 129,
+       "landed_of_landable": 0.89
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 969,
+       "landed_of_landable": 1.0
+      },
+      "chain": 694,
+      "chain_breaks_on_held_out_shapes": 4
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 145,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 969,
+       "landed_of_landable": 1.0
+      },
+      "chain": 732,
+      "chain_breaks_on_held_out_shapes": 0
+     },
+     "transfer_gap": 0.11,
+     "random_plan_expectation": 0.386,
+     "same_plan_as_control": 0.014,
+     "same_runup_pace_takeoff_as_control": 0.055,
+     "plays_like_a_neighbour_shape": 0.0,
+     "per_shape": {
+      "gap 3 side 0 rise +0": {
+       "landable": 20,
+       "held_out_trained": 20,
+       "control": 20,
+       "plans": {
+        "no stop, sprint, jump -0.25 from edge, let go": 17,
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake": 2
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 6,
+       "control": 22,
+       "plans": {
+        "no stop, sprint, jump +0 from edge, let go": 8,
+        "stop, back up fully, sprint, jump +0 from edge, brake": 7
+       }
+      },
+      "gap 3 side 0 rise -1": {
+       "landable": 19,
+       "held_out_trained": 19,
+       "control": 19,
+       "plans": {
+        "no stop, sprint, jump -0.25 from edge, let go": 12,
+        "stop, back up to 1.6 from edge, sprint, jump +0 from edge, brake": 5
+       }
+      },
+      "gap 3 side 0 rise -2": {
+       "landable": 14,
+       "held_out_trained": 14,
+       "control": 14,
+       "plans": {
+        "stop, back up fully, sprint, jump +0.5 from edge, brake": 13,
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake": 1
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump -0.25 from edge, brake": 18,
+        "no stop, sprint, jump +0.5 from edge, brake": 2
+       }
+      },
+      "gap 3 side 0 rise -4": {
+       "landable": 18,
+       "held_out_trained": 18,
+       "control": 18,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump at once, brake": 10,
+        "stop, back up fully, sprint, jump +0 from edge, brake": 6
+       }
+      },
+      "gap 3 side 0 rise -5": {
+       "landable": 15,
+       "held_out_trained": 15,
+       "control": 15,
+       "plans": {
+        "no stop, sprint, jump -0.25 from edge, brake": 7,
+        "stop, back up fully, sprint, jump +0 from edge, brake": 7
+       }
+      },
+      "gap 3 side 0 rise -6": {
+       "landable": 16,
+       "held_out_trained": 16,
+       "control": 16,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, brake": 16
+       }
+      }
+     }
+    },
+    "fqi-row": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 117,
+       "landed_of_landable": 0.807
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 964,
+       "landed_of_landable": 0.995
+      },
+      "chain": 656,
+      "chain_breaks_on_held_out_shapes": 12
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 145,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 965,
+       "landed_of_landable": 0.996
+      },
+      "chain": 704,
+      "chain_breaks_on_held_out_shapes": 3
+     },
+     "transfer_gap": 0.193,
+     "random_plan_expectation": 0.386,
+     "same_plan_as_control": 0.007,
+     "same_runup_pace_takeoff_as_control": 0.007,
+     "plays_like_a_neighbour_shape": 0.021,
+     "per_shape": {
+      "gap 3 side 0 rise +0": {
+       "landable": 20,
+       "held_out_trained": 16,
+       "control": 20,
+       "plans": {
+        "no stop, sprint, jump -0.25 from edge, let go": 14,
+        "no stop, sprint, jump -0.5 from edge, let go": 4
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 0,
+       "control": 22,
+       "plans": {
+        "no stop, sprint, jump -0.5 from edge, keep pressing": 22
+       }
+      },
+      "gap 3 side 0 rise -1": {
+       "landable": 19,
+       "held_out_trained": 17,
+       "control": 19,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, let go": 12,
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, keep pressing": 5
+       }
+      },
+      "gap 3 side 0 rise -2": {
+       "landable": 14,
+       "held_out_trained": 14,
+       "control": 14,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, brake": 13,
+        "no stop, sprint, jump +0 from edge, brake": 1
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump -0.25 from edge, brake": 18,
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, brake": 2
+       }
+      },
+      "gap 3 side 0 rise -4": {
+       "landable": 18,
+       "held_out_trained": 18,
+       "control": 18,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump at once, brake": 15,
+        "no stop, sprint, jump +0 from edge, brake": 2
+       }
+      },
+      "gap 3 side 0 rise -5": {
+       "landable": 15,
+       "held_out_trained": 15,
+       "control": 15,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump at once, brake": 7,
+        "stop, back up fully, sprint, jump at once, keep pressing": 6
+       }
+      },
+      "gap 3 side 0 rise -6": {
+       "landable": 16,
+       "held_out_trained": 16,
+       "control": 16,
+       "plans": {
+        "no stop, walk, jump -0.25 from edge, let go": 10,
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, brake": 4
+       }
+      }
+     }
+    },
+    "dqn": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 145,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 965,
+       "landed_of_landable": 0.996
+      },
+      "chain": 680,
+      "chain_breaks_on_held_out_shapes": 4
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 145,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 968,
+       "landed_of_landable": 0.999
+      },
+      "chain": 698,
+      "chain_breaks_on_held_out_shapes": 1
+     },
+     "transfer_gap": 0.0,
+     "random_plan_expectation": 0.386,
+     "same_plan_as_control": 0.083,
+     "same_runup_pace_takeoff_as_control": 0.179,
+     "plays_like_a_neighbour_shape": 0.083,
+     "per_shape": {
+      "gap 3 side 0 rise +0": {
+       "landable": 20,
+       "held_out_trained": 20,
+       "control": 20,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 14,
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, let go": 4
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 22,
+       "control": 22,
+       "plans": {
+        "no stop, sprint, jump -0.25 from edge, keep pressing": 15,
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, let go": 7
+       }
+      },
+      "gap 3 side 0 rise -1": {
+       "landable": 19,
+       "held_out_trained": 19,
+       "control": 19,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, let go": 12,
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake": 5
+       }
+      },
+      "gap 3 side 0 rise -2": {
+       "landable": 14,
+       "held_out_trained": 14,
+       "control": 14,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, let go": 13,
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, brake": 1
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "no stop, sprint, jump at once, let go": 18,
+        "no stop, sprint, jump +0.5 from edge, brake": 2
+       }
+      },
+      "gap 3 side 0 rise -4": {
+       "landable": 18,
+       "held_out_trained": 18,
+       "control": 18,
+       "plans": {
+        "no stop, sprint, jump at once, let go": 16,
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, brake": 2
+       }
+      },
+      "gap 3 side 0 rise -5": {
+       "landable": 15,
+       "held_out_trained": 15,
+       "control": 15,
+       "plans": {
+        "stop, back up to 1.6 from edge, walk, jump at once, keep pressing": 7,
+        "stop, back up fully, sprint, jump +0.5 from edge, brake": 6
+       }
+      },
+      "gap 3 side 0 rise -6": {
+       "landable": 16,
+       "held_out_trained": 16,
+       "control": 16,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump at once, keep pressing": 10,
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, brake": 6
+       }
+      }
+     }
+    },
+    "dqn-final": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 145,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 965,
+       "landed_of_landable": 0.996
+      },
+      "chain": 680,
+      "chain_breaks_on_held_out_shapes": 4
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 145,
+       "landable": 145,
+       "landed": 145,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1054,
+       "landable": 969,
+       "landed": 968,
+       "landed_of_landable": 0.999
+      },
+      "chain": 679,
+      "chain_breaks_on_held_out_shapes": 3
+     },
+     "transfer_gap": 0.0,
+     "random_plan_expectation": 0.386,
+     "same_plan_as_control": 0.0,
+     "same_runup_pace_takeoff_as_control": 0.221,
+     "plays_like_a_neighbour_shape": 0.083,
+     "per_shape": {
+      "gap 3 side 0 rise +0": {
+       "landable": 20,
+       "held_out_trained": 20,
+       "control": 20,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 14,
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, let go": 4
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 22,
+       "control": 22,
+       "plans": {
+        "no stop, sprint, jump -0.25 from edge, keep pressing": 15,
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, let go": 7
+       }
+      },
+      "gap 3 side 0 rise -1": {
+       "landable": 19,
+       "held_out_trained": 19,
+       "control": 19,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, let go": 12,
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake": 5
+       }
+      },
+      "gap 3 side 0 rise -2": {
+       "landable": 14,
+       "held_out_trained": 14,
+       "control": 14,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, let go": 13,
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, brake": 1
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "no stop, sprint, jump at once, let go": 18,
+        "no stop, sprint, jump +0.5 from edge, brake": 2
+       }
+      },
+      "gap 3 side 0 rise -4": {
+       "landable": 18,
+       "held_out_trained": 18,
+       "control": 18,
+       "plans": {
+        "no stop, sprint, jump at once, let go": 16,
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, brake": 2
+       }
+      },
+      "gap 3 side 0 rise -5": {
+       "landable": 15,
+       "held_out_trained": 15,
+       "control": 15,
+       "plans": {
+        "stop, back up to 1.6 from edge, walk, jump at once, keep pressing": 7,
+        "stop, back up fully, sprint, jump +0.5 from edge, brake": 6
+       }
+      },
+      "gap 3 side 0 rise -6": {
+       "landable": 16,
+       "held_out_trained": 16,
+       "control": 16,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump at once, keep pressing": 10,
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, brake": 6
+       }
+      }
+     }
+    }
+   },
+   "up1": {
+    "jumps": 88,
+    "share_of_jumps": 0.073,
+    "landable": 72,
+    "table-base": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 25,
+       "landed_of_landable": 0.347
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 1035,
+       "landed_of_landable": 0.993
+      },
+      "chain": 524,
+      "chain_breaks_on_held_out_shapes": 40
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 71,
+       "landed_of_landable": 0.986
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 1031,
+       "landed_of_landable": 0.989
+      },
+      "chain": 603,
+      "chain_breaks_on_held_out_shapes": 13
+     },
+     "transfer_gap": 0.639,
+     "random_plan_expectation": 0.292,
+     "same_plan_as_control": 0.014,
+     "same_runup_pace_takeoff_as_control": 0.028,
+     "plays_like_a_neighbour_shape": 0.014,
+     "table_score_source_on_held_out_shapes": {
+      "nothing (random plan)": {
+       "jumps": 88,
+       "landed": 25
+      }
+     },
+     "per_shape": {
+      "gap 1 side 0 rise +1": {
+       "landable": 13,
+       "held_out_trained": 9,
+       "control": 13,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, keep pressing": 2,
+        "no stop, sprint, jump -0.25 from edge, brake": 1
+       }
+      },
+      "gap 2 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 5,
+       "control": 22,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump -0.5 from edge, keep pressing": 2,
+        "stop, back up fully, walk, jump +0.5 from edge, keep pressing": 1
+       }
+      },
+      "gap 2 side 1 rise +1": {
+       "landable": 13,
+       "held_out_trained": 4,
+       "control": 13,
+       "plans": {
+        "stop, back up to 0 from edge, walk, jump at once, let go": 1,
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, brake": 1
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 7,
+       "control": 22,
+       "plans": {
+        "no stop, sprint, jump -0.25 from edge, keep pressing": 3,
+        "stop, back up fully, sprint, jump -0.5 from edge, let go": 1
+       }
+      },
+      "gap 3 side 1 rise +1": {
+       "landable": 2,
+       "held_out_trained": 0,
+       "control": 1,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump +0.5 from edge, let go": 1,
+        "stop, back up to 0 from edge, walk, jump -0.5 from edge, let go": 1
+       }
+      }
+     }
+    },
+    "table-backoff": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 14,
+       "landed_of_landable": 0.194
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 999,
+       "landed_of_landable": 0.959
+      },
+      "chain": 493,
+      "chain_breaks_on_held_out_shapes": 39
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 71,
+       "landed_of_landable": 0.986
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 1027,
+       "landed_of_landable": 0.986
+      },
+      "chain": 622,
+      "chain_breaks_on_held_out_shapes": 15
+     },
+     "transfer_gap": 0.792,
+     "random_plan_expectation": 0.292,
+     "same_plan_as_control": 0.0,
+     "same_runup_pace_takeoff_as_control": 0.014,
+     "plays_like_a_neighbour_shape": 0.014,
+     "table_score_source_on_held_out_shapes": {
+      "nothing (random plan)": {
+       "jumps": 88,
+       "landed": 14
+      }
+     },
+     "per_shape": {
+      "gap 1 side 0 rise +1": {
+       "landable": 13,
+       "held_out_trained": 4,
+       "control": 13,
+       "plans": {
+        "stop, back up fully, sprint, jump at once, let go": 2,
+        "stop, back up to 0 from edge, walk, jump +0.5 from edge, keep pressing": 1
+       }
+      },
+      "gap 2 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 5,
+       "control": 22,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump at once, brake": 1,
+        "stop, back up fully, walk, jump -0.5 from edge, let go": 1
+       }
+      },
+      "gap 2 side 1 rise +1": {
+       "landable": 13,
+       "held_out_trained": 5,
+       "control": 13,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump -0.25 from edge, let go": 1,
+        "stop, back up fully, walk, jump -0.25 from edge, let go": 1
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 0,
+       "control": 22,
+       "plans": {
+        "stop, back up fully, sprint, jump +0 from edge, keep pressing": 3,
+        "no stop, walk, jump +0 from edge, let go": 2
+       }
+      },
+      "gap 3 side 1 rise +1": {
+       "landable": 2,
+       "held_out_trained": 0,
+       "control": 1,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump at once, keep pressing": 1,
+        "stop, back up fully, sprint, jump -0.25 from edge, let go": 1
+       }
+      }
+     }
+    },
+    "fqi-raw": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 46,
+       "landed_of_landable": 0.639
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 1042,
+       "landed_of_landable": 1.0
+      },
+      "chain": 668,
+      "chain_breaks_on_held_out_shapes": 27
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 72,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 1042,
+       "landed_of_landable": 1.0
+      },
+      "chain": 732,
+      "chain_breaks_on_held_out_shapes": 14
+     },
+     "transfer_gap": 0.361,
+     "random_plan_expectation": 0.292,
+     "same_plan_as_control": 0.0,
+     "same_runup_pace_takeoff_as_control": 0.0,
+     "plays_like_a_neighbour_shape": 0.569,
+     "per_shape": {
+      "gap 1 side 0 rise +1": {
+       "landable": 13,
+       "held_out_trained": 13,
+       "control": 13,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump -0.25 from edge, brake": 5,
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 4
+       }
+      },
+      "gap 2 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 22,
+       "control": 22,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, brake": 10,
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 10
+       }
+      },
+      "gap 2 side 1 rise +1": {
+       "landable": 13,
+       "held_out_trained": 11,
+       "control": 13,
+       "plans": {
+        "no stop, sprint, jump -0.25 from edge, brake": 11,
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, let go": 2
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 0,
+       "control": 22,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, keep pressing": 8,
+        "stop, back up to 1.6 from edge, sprint, jump +0 from edge, brake": 6
+       }
+      },
+      "gap 3 side 1 rise +1": {
+       "landable": 2,
+       "held_out_trained": 0,
+       "control": 2,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, keep pressing": 1,
+        "stop, back up to 0.8 from edge, sprint, jump -0.25 from edge, let go": 1
+       }
+      }
+     }
+    },
+    "fqi-row": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 50,
+       "landed_of_landable": 0.694
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 1032,
+       "landed_of_landable": 0.99
+      },
+      "chain": 682,
+      "chain_breaks_on_held_out_shapes": 20
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 71,
+       "landed_of_landable": 0.986
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 1039,
+       "landed_of_landable": 0.997
+      },
+      "chain": 704,
+      "chain_breaks_on_held_out_shapes": 16
+     },
+     "transfer_gap": 0.292,
+     "random_plan_expectation": 0.292,
+     "same_plan_as_control": 0.0,
+     "same_runup_pace_takeoff_as_control": 0.0,
+     "plays_like_a_neighbour_shape": 0.653,
+     "per_shape": {
+      "gap 1 side 0 rise +1": {
+       "landable": 13,
+       "held_out_trained": 13,
+       "control": 13,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 5,
+        "stop, back up to 1.6 from edge, sprint, jump +0 from edge, brake": 4
+       }
+      },
+      "gap 2 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 22,
+       "control": 22,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump +0 from edge, brake": 20,
+        "no stop, sprint, jump +0 from edge, brake": 2
+       }
+      },
+      "gap 2 side 1 rise +1": {
+       "landable": 13,
+       "held_out_trained": 13,
+       "control": 13,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump +0 from edge, brake": 9,
+        "no stop, sprint, jump -0.25 from edge, brake": 2
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 2,
+       "control": 22,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake": 14,
+        "no stop, sprint, jump +0 from edge, keep pressing": 6
+       }
+      },
+      "gap 3 side 1 rise +1": {
+       "landable": 2,
+       "held_out_trained": 0,
+       "control": 1,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, keep pressing": 1,
+        "no stop, sprint, jump +0 from edge, keep pressing": 1
+       }
+      }
+     }
+    },
+    "dqn": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 70,
+       "landed_of_landable": 0.972
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 1041,
+       "landed_of_landable": 0.999
+      },
+      "chain": 680,
+      "chain_breaks_on_held_out_shapes": 21
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 71,
+       "landed_of_landable": 0.986
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 1042,
+       "landed_of_landable": 1.0
+      },
+      "chain": 698,
+      "chain_breaks_on_held_out_shapes": 15
+     },
+     "transfer_gap": 0.014,
+     "random_plan_expectation": 0.292,
+     "same_plan_as_control": 0.0,
+     "same_runup_pace_takeoff_as_control": 0.0,
+     "plays_like_a_neighbour_shape": 0.208,
+     "per_shape": {
+      "gap 1 side 0 rise +1": {
+       "landable": 13,
+       "held_out_trained": 13,
+       "control": 13,
+       "plans": {
+        "stop, back up to 1.6 from edge, walk, jump at once, brake": 6,
+        "stop, back up to 0.8 from edge, walk, jump +0 from edge, brake": 5
+       }
+      },
+      "gap 2 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 22,
+       "control": 22,
+       "plans": {
+        "stop, back up fully, sprint, jump +0.5 from edge, brake": 22
+       }
+      },
+      "gap 2 side 1 rise +1": {
+       "landable": 13,
+       "held_out_trained": 13,
+       "control": 13,
+       "plans": {
+        "stop, back up fully, sprint, jump +0 from edge, let go": 7,
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, let go": 4
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 22,
+       "control": 22,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, let go": 15,
+        "stop, back up fully, sprint, jump -0.25 from edge, let go": 7
+       }
+      },
+      "gap 3 side 1 rise +1": {
+       "landable": 2,
+       "held_out_trained": 0,
+       "control": 1,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, let go": 2
+       }
+      }
+     }
+    },
+    "dqn-final": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 52,
+       "landed_of_landable": 0.722
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 1042,
+       "landed_of_landable": 1.0
+      },
+      "chain": 635,
+      "chain_breaks_on_held_out_shapes": 27
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 88,
+       "landable": 72,
+       "landed": 71,
+       "landed_of_landable": 0.986
+      },
+      "seen_shapes": {
+       "jumps": 1111,
+       "landable": 1042,
+       "landed": 1042,
+       "landed_of_landable": 1.0
+      },
+      "chain": 679,
+      "chain_breaks_on_held_out_shapes": 16
+     },
+     "transfer_gap": 0.264,
+     "random_plan_expectation": 0.292,
+     "same_plan_as_control": 0.0,
+     "same_runup_pace_takeoff_as_control": 0.111,
+     "plays_like_a_neighbour_shape": 0.111,
+     "per_shape": {
+      "gap 1 side 0 rise +1": {
+       "landable": 13,
+       "held_out_trained": 13,
+       "control": 13,
+       "plans": {
+        "stop, back up fully, walk, jump -0.25 from edge, let go": 7,
+        "stop, back up to 0.8 from edge, walk, jump at once, brake": 6
+       }
+      },
+      "gap 2 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 22,
+       "control": 22,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, let go": 20,
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, keep pressing": 2
+       }
+      },
+      "gap 2 side 1 rise +1": {
+       "landable": 13,
+       "held_out_trained": 9,
+       "control": 13,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump +0.5 from edge, keep pressing": 11,
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, let go": 2
+       }
+      },
+      "gap 3 side 0 rise +1": {
+       "landable": 22,
+       "held_out_trained": 8,
+       "control": 22,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump +0 from edge, keep pressing": 14,
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 6
+       }
+      },
+      "gap 3 side 1 rise +1": {
+       "landable": 2,
+       "held_out_trained": 0,
+       "control": 1,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, let go": 2
+       }
+      }
+     }
+    }
+   },
+   "drop3": {
+    "jumps": 179,
+    "share_of_jumps": 0.149,
+    "landable": 179,
+    "table-base": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 86,
+       "landed_of_landable": 0.48
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 919,
+       "landed_of_landable": 0.983
+      },
+      "chain": 411,
+      "chain_breaks_on_held_out_shapes": 47
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 178,
+       "landed_of_landable": 0.994
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 924,
+       "landed_of_landable": 0.988
+      },
+      "chain": 603,
+      "chain_breaks_on_held_out_shapes": 4
+     },
+     "transfer_gap": 0.514,
+     "random_plan_expectation": 0.436,
+     "same_plan_as_control": 0.011,
+     "same_runup_pace_takeoff_as_control": 0.017,
+     "plays_like_a_neighbour_shape": 0.067,
+     "table_score_source_on_held_out_shapes": {
+      "nothing (random plan)": {
+       "jumps": 179,
+       "landed": 86
+      }
+     },
+     "per_shape": {
+      "gap 1 side 0 rise -3": {
+       "landable": 23,
+       "held_out_trained": 17,
+       "control": 23,
+       "plans": {
+        "stop, back up to 0 from edge, walk, jump +0 from edge, let go": 2,
+        "stop, back up fully, walk, jump -0.5 from edge, keep pressing": 1
+       }
+      },
+      "gap 2 side 0 rise -3": {
+       "landable": 25,
+       "held_out_trained": 18,
+       "control": 25,
+       "plans": {
+        "no stop, sprint, jump -0.25 from edge, let go": 2,
+        "no stop, walk, jump -0.5 from edge, keep pressing": 2
+       }
+      },
+      "gap 2 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 14,
+       "control": 17,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.5 from edge, brake": 1,
+        "stop, back up to 0.8 from edge, walk, jump -0.25 from edge, keep pressing": 1
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 10,
+       "control": 20,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump +0 from edge, brake": 2,
+        "stop, back up fully, sprint, jump +0.5 from edge, keep pressing": 2
+       }
+      },
+      "gap 3 side 1 rise -3": {
+       "landable": 20,
+       "held_out_trained": 7,
+       "control": 20,
+       "plans": {
+        "stop, back up to 0.8 from edge, walk, jump +0 from edge, brake": 2,
+        "stop, back up fully, walk, jump -0.5 from edge, let go": 1
+       }
+      },
+      "gap 4 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 10,
+       "control": 21,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump +0.5 from edge, let go": 1,
+        "stop, back up to 0.8 from edge, walk, jump -0.25 from edge, let go": 1
+       }
+      },
+      "gap 4 side 1 rise -3": {
+       "landable": 21,
+       "held_out_trained": 7,
+       "control": 21,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, let go": 1,
+        "stop, back up fully, walk, jump +0.5 from edge, keep pressing": 1
+       }
+      },
+      "gap 5 side 0 rise -3": {
+       "landable": 14,
+       "held_out_trained": 1,
+       "control": 14,
+       "plans": {
+        "stop, back up to 0 from edge, walk, jump at once, keep pressing": 2,
+        "stop, back up fully, sprint, jump +0.5 from edge, brake": 1
+       }
+      },
+      "gap 5 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 2,
+       "control": 17,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, keep pressing": 1,
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 1
+       }
+      }
+     }
+    },
+    "table-backoff": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 77,
+       "landed_of_landable": 0.43
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 924,
+       "landed_of_landable": 0.988
+      },
+      "chain": 395,
+      "chain_breaks_on_held_out_shapes": 45
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 175,
+       "landed_of_landable": 0.978
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 923,
+       "landed_of_landable": 0.987
+      },
+      "chain": 622,
+      "chain_breaks_on_held_out_shapes": 3
+     },
+     "transfer_gap": 0.548,
+     "random_plan_expectation": 0.436,
+     "same_plan_as_control": 0.011,
+     "same_runup_pace_takeoff_as_control": 0.022,
+     "plays_like_a_neighbour_shape": 0.022,
+     "table_score_source_on_held_out_shapes": {
+      "nothing (random plan)": {
+       "jumps": 179,
+       "landed": 77
+      }
+     },
+     "per_shape": {
+      "gap 1 side 0 rise -3": {
+       "landable": 23,
+       "held_out_trained": 14,
+       "control": 23,
+       "plans": {
+        "stop, back up to 0 from edge, walk, jump +0.5 from edge, keep pressing": 2,
+        "stop, back up fully, sprint, jump at once, brake": 2
+       }
+      },
+      "gap 2 side 0 rise -3": {
+       "landable": 25,
+       "held_out_trained": 16,
+       "control": 25,
+       "plans": {
+        "stop, back up to 1.6 from edge, walk, jump +0.5 from edge, keep pressing": 2,
+        "no stop, walk, jump -0.5 from edge, keep pressing": 2
+       }
+      },
+      "gap 2 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 12,
+       "control": 17,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump at once, brake": 1,
+        "stop, back up to 0.8 from edge, walk, jump at once, brake": 1
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 12,
+       "control": 21,
+       "plans": {
+        "stop, back up fully, walk, jump -0.25 from edge, brake": 2,
+        "stop, back up fully, sprint, jump at once, brake": 1
+       }
+      },
+      "gap 3 side 1 rise -3": {
+       "landable": 20,
+       "held_out_trained": 5,
+       "control": 20,
+       "plans": {
+        "stop, back up to 0 from edge, walk, jump -0.5 from edge, brake": 2,
+        "stop, back up to 0.8 from edge, walk, jump +0 from edge, brake": 1
+       }
+      },
+      "gap 4 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 5,
+       "control": 18,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.5 from edge, keep pressing": 2,
+        "no stop, walk, jump +0.5 from edge, keep pressing": 1
+       }
+      },
+      "gap 4 side 1 rise -3": {
+       "landable": 21,
+       "held_out_trained": 8,
+       "control": 21,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0.5 from edge, brake": 2,
+        "no stop, sprint, jump -0.25 from edge, let go": 2
+       }
+      },
+      "gap 5 side 0 rise -3": {
+       "landable": 14,
+       "held_out_trained": 2,
+       "control": 14,
+       "plans": {
+        "stop, back up fully, walk, jump +0 from edge, keep pressing": 1,
+        "stop, back up to 1.6 from edge, sprint, jump +0.5 from edge, brake": 1
+       }
+      },
+      "gap 5 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 3,
+       "control": 16,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump -0.25 from edge, keep pressing": 2,
+        "stop, back up to 0 from edge, sprint, jump +0.5 from edge, keep pressing": 1
+       }
+      }
+     }
+    },
+    "fqi-raw": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 166,
+       "landed_of_landable": 0.927
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 933,
+       "landed_of_landable": 0.998
+      },
+      "chain": 683,
+      "chain_breaks_on_held_out_shapes": 6
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 179,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 935,
+       "landed_of_landable": 1.0
+      },
+      "chain": 732,
+      "chain_breaks_on_held_out_shapes": 1
+     },
+     "transfer_gap": 0.073,
+     "random_plan_expectation": 0.436,
+     "same_plan_as_control": 0.045,
+     "same_runup_pace_takeoff_as_control": 0.061,
+     "plays_like_a_neighbour_shape": 0.324,
+     "per_shape": {
+      "gap 1 side 0 rise -3": {
+       "landable": 23,
+       "held_out_trained": 23,
+       "control": 23,
+       "plans": {
+        "no stop, sprint, jump +0.5 from edge, brake": 11,
+        "no stop, walk, jump at once, brake": 5
+       }
+      },
+      "gap 2 side 0 rise -3": {
+       "landable": 25,
+       "held_out_trained": 25,
+       "control": 25,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump +0 from edge, brake": 19,
+        "stop, back up to 0 from edge, sprint, jump at once, brake": 3
+       }
+      },
+      "gap 2 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 17,
+       "control": 17,
+       "plans": {
+        "stop, back up to 0.8 from edge, walk, jump +0 from edge, brake": 7,
+        "no stop, walk, jump -0.25 from edge, brake": 4
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake": 11,
+        "stop, back up to 0 from edge, sprint, jump -0.25 from edge, brake": 9
+       }
+      },
+      "gap 3 side 1 rise -3": {
+       "landable": 20,
+       "held_out_trained": 20,
+       "control": 20,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake": 13,
+        "stop, back up fully, sprint, jump +0.5 from edge, brake": 4
+       }
+      },
+      "gap 4 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up fully, sprint, jump +0 from edge, brake": 12,
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 3
+       }
+      },
+      "gap 4 side 1 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, keep pressing": 7,
+        "no stop, sprint, jump -0.25 from edge, brake": 5
+       }
+      },
+      "gap 5 side 0 rise -3": {
+       "landable": 14,
+       "held_out_trained": 14,
+       "control": 14,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, let go": 5,
+        "no stop, sprint, jump -0.25 from edge, let go": 4
+       }
+      },
+      "gap 5 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 4,
+       "control": 17,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump +0 from edge, keep pressing": 8,
+        "stop, back up fully, sprint, jump +0 from edge, keep pressing": 7
+       }
+      }
+     }
+    },
+    "fqi-row": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 179,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 925,
+       "landed_of_landable": 0.989
+      },
+      "chain": 737,
+      "chain_breaks_on_held_out_shapes": 0
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 179,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 931,
+       "landed_of_landable": 0.996
+      },
+      "chain": 704,
+      "chain_breaks_on_held_out_shapes": 0
+     },
+     "transfer_gap": 0.0,
+     "random_plan_expectation": 0.436,
+     "same_plan_as_control": 0.011,
+     "same_runup_pace_takeoff_as_control": 0.168,
+     "plays_like_a_neighbour_shape": 0.341,
+     "per_shape": {
+      "gap 1 side 0 rise -3": {
+       "landable": 23,
+       "held_out_trained": 23,
+       "control": 23,
+       "plans": {
+        "stop, back up to 0 from edge, walk, jump at once, brake": 20,
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 3
+       }
+      },
+      "gap 2 side 0 rise -3": {
+       "landable": 25,
+       "held_out_trained": 25,
+       "control": 25,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, brake": 15,
+        "stop, back up to 1.6 from edge, sprint, jump +0.5 from edge, brake": 6
+       }
+      },
+      "gap 2 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 17,
+       "control": 17,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, brake": 7,
+        "stop, back up to 0 from edge, walk, jump -0.25 from edge, brake": 4
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake": 18,
+        "no stop, sprint, jump +0 from edge, brake": 2
+       }
+      },
+      "gap 3 side 1 rise -3": {
+       "landable": 20,
+       "held_out_trained": 20,
+       "control": 20,
+       "plans": {
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, brake": 10,
+        "stop, back up fully, sprint, jump +0 from edge, brake": 4
+       }
+      },
+      "gap 4 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump -0.25 from edge, brake": 15,
+        "stop, back up fully, sprint, jump +0 from edge, keep pressing": 5
+       }
+      },
+      "gap 4 side 1 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump -0.25 from edge, brake": 15,
+        "stop, back up fully, sprint, jump +0 from edge, keep pressing": 6
+       }
+      },
+      "gap 5 side 0 rise -3": {
+       "landable": 14,
+       "held_out_trained": 14,
+       "control": 14,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, brake": 9,
+        "stop, back up fully, sprint, jump -0.25 from edge, let go": 3
+       }
+      },
+      "gap 5 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 17,
+       "control": 17,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, brake": 13,
+        "stop, back up fully, sprint, jump -0.25 from edge, let go": 3
+       }
+      }
+     }
+    },
+    "dqn": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 179,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 932,
+       "landed_of_landable": 0.997
+      },
+      "chain": 707,
+      "chain_breaks_on_held_out_shapes": 2
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 179,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 934,
+       "landed_of_landable": 0.999
+      },
+      "chain": 698,
+      "chain_breaks_on_held_out_shapes": 1
+     },
+     "transfer_gap": 0.0,
+     "random_plan_expectation": 0.436,
+     "same_plan_as_control": 0.028,
+     "same_runup_pace_takeoff_as_control": 0.045,
+     "plays_like_a_neighbour_shape": 0.737,
+     "per_shape": {
+      "gap 1 side 0 rise -3": {
+       "landable": 23,
+       "held_out_trained": 23,
+       "control": 23,
+       "plans": {
+        "stop, back up fully, walk, jump +0.5 from edge, brake": 12,
+        "stop, back up to 0.8 from edge, walk, jump +0.5 from edge, let go": 6
+       }
+      },
+      "gap 2 side 0 rise -3": {
+       "landable": 25,
+       "held_out_trained": 25,
+       "control": 25,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 15,
+        "stop, back up fully, sprint, jump at once, brake": 6
+       }
+      },
+      "gap 2 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 17,
+       "control": 17,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 11,
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 3
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 18,
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 3
+       }
+      },
+      "gap 3 side 1 rise -3": {
+       "landable": 20,
+       "held_out_trained": 20,
+       "control": 20,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 16,
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 4
+       }
+      },
+      "gap 4 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 12,
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, let go": 8
+       }
+      },
+      "gap 4 side 1 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump -0.25 from edge, let go": 8,
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, let go": 7
+       }
+      },
+      "gap 5 side 0 rise -3": {
+       "landable": 14,
+       "held_out_trained": 14,
+       "control": 14,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, let go": 9,
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, brake": 3
+       }
+      },
+      "gap 5 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 17,
+       "control": 17,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, brake": 16,
+        "stop, back up fully, sprint, jump -0.25 from edge, let go": 1
+       }
+      }
+     }
+    },
+    "dqn-final": {
+     "held_out_trained": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 179,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 932,
+       "landed_of_landable": 0.997
+      },
+      "chain": 707,
+      "chain_breaks_on_held_out_shapes": 2
+     },
+     "control": {
+      "held_out_shapes": {
+       "jumps": 179,
+       "landable": 179,
+       "landed": 179,
+       "landed_of_landable": 1.0
+      },
+      "seen_shapes": {
+       "jumps": 1020,
+       "landable": 935,
+       "landed": 934,
+       "landed_of_landable": 0.999
+      },
+      "chain": 679,
+      "chain_breaks_on_held_out_shapes": 2
+     },
+     "transfer_gap": 0.0,
+     "random_plan_expectation": 0.436,
+     "same_plan_as_control": 0.0,
+     "same_runup_pace_takeoff_as_control": 0.117,
+     "plays_like_a_neighbour_shape": 0.737,
+     "per_shape": {
+      "gap 1 side 0 rise -3": {
+       "landable": 23,
+       "held_out_trained": 23,
+       "control": 23,
+       "plans": {
+        "stop, back up fully, walk, jump +0.5 from edge, brake": 12,
+        "stop, back up to 0.8 from edge, walk, jump +0.5 from edge, let go": 6
+       }
+      },
+      "gap 2 side 0 rise -3": {
+       "landable": 25,
+       "held_out_trained": 25,
+       "control": 25,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 15,
+        "stop, back up fully, sprint, jump at once, brake": 6
+       }
+      },
+      "gap 2 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 17,
+       "control": 17,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 11,
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 3
+       }
+      },
+      "gap 3 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 18,
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 3
+       }
+      },
+      "gap 3 side 1 rise -3": {
+       "landable": 20,
+       "held_out_trained": 20,
+       "control": 20,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 16,
+        "stop, back up to 0 from edge, sprint, jump +0 from edge, brake": 4
+       }
+      },
+      "gap 4 side 0 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up fully, sprint, jump -0.25 from edge, brake": 12,
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, let go": 8
+       }
+      },
+      "gap 4 side 1 rise -3": {
+       "landable": 21,
+       "held_out_trained": 21,
+       "control": 21,
+       "plans": {
+        "stop, back up to 0 from edge, sprint, jump -0.25 from edge, let go": 8,
+        "stop, back up to 0.8 from edge, sprint, jump +0 from edge, let go": 7
+       }
+      },
+      "gap 5 side 0 rise -3": {
+       "landable": 14,
+       "held_out_trained": 14,
+       "control": 14,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, let go": 9,
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, brake": 3
+       }
+      },
+      "gap 5 side 1 rise -3": {
+       "landable": 17,
+       "held_out_trained": 17,
+       "control": 17,
+       "plans": {
+        "stop, back up to 1.6 from edge, sprint, jump -0.25 from edge, brake": 16,
+        "stop, back up fully, sprint, jump -0.25 from edge, let go": 1
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

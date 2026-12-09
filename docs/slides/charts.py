@@ -420,6 +420,42 @@ def why_plans():
     save(f, "why-plans")
 
 
+def transfer():
+    """Slide: share of landable jumps landed on shapes never practised, per learner (transfer.json, seed 999)."""
+    d = json.loads((DATA / "transfer.json").read_text())["seeds"]["999"]
+    groups = [("gap3", "3-block gaps", "between practised gaps"), ("drop3", "3-block drops", "between practised drops"),
+              ("up1", "1-block climbs", "beyond anything practised")]
+    learners = [("table-base", "Q-table", CYAN), ("fqi-raw", "Trees", "#D4D4D8"), ("dqn", "DQN", VIOLET)]
+    f, ax = fig(9.1, 3.55)
+    w = 0.24
+    for gi, (g, name, sub) in enumerate(groups):
+        G = d[g]
+        rnd = next(v["random_plan_expectation"] for v in G.values() if isinstance(v, dict)) * 100
+        ax.plot([gi - 0.42, gi + 0.42], [rnd, rnd], color=TEXT, lw=1.3, ls=(0, (2, 2)), zorder=4)
+        if gi == 0:
+            ax.text(gi - 0.42, rnd + 2.5, "random plan", color=TEXT, fontsize=9.5, va="bottom", zorder=4)
+        for li, (lk, label, col) in enumerate(learners):
+            if lk not in G:
+                continue
+            v = G[lk]["held_out_trained"]["held_out_shapes"]["landed_of_landable"] * 100
+            x = gi + (li - 1) * (w + 0.03)
+            ax.bar(x, v, w, color=col, zorder=2)
+            ax.text(x, v + 2, f"{v:.0f}", ha="center", va="bottom", fontsize=12, color=TEXT, fontweight="bold")
+    ax.axhline(100, color=GOOD, lw=1.2, ls=(0, (4, 3)), zorder=1)
+    ax.text(1.0, 102, "after practising them: 98–100%", color=GOOD, fontsize=10, ha="center", va="bottom")
+    ax.set_xticks(range(len(groups)), [f"{n}\n{s_}" for _, n, s_ in groups], fontsize=11)
+    ax.tick_params(axis="x", length=0, labelcolor=TEXT)
+    ax.set_ylim(0, 112)
+    ax.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax.grid(axis="y")
+    ax.set_axisbelow(True)
+    ax.set_xlim(-0.55, 2.55)
+    caption(ax, "% of landable never-practised jumps landed   ↑ higher is better", y=1.09)
+    key(ax, [(l, c) for _, l, c in learners], y=1.02)
+    look(ax, "the table falls toward random", (2 - (w + 0.03), 38), (1.42, 80), curve=0.25)
+    save(f, "transfer")
+
+
 def background():
     """OLED backdrop: pure black."""
     Image.new("RGB", (1600, 900), (0, 0, 0)).save(OUT / "bg.png")
@@ -466,7 +502,7 @@ def live_gifs():
 
 
 if __name__ == "__main__":
-    for fn in (why_plans, plans_result, learning_curve, ceiling, waterfall, table_fill, lookahead, speed, hard_maps, background,
+    for fn in (why_plans, transfer, plans_result, learning_curve, ceiling, waterfall, table_fill, lookahead, speed, hard_maps, background,
                title_frame, live_gifs):
         fn()
         print("drew", fn.__name__)

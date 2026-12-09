@@ -292,8 +292,8 @@ NOTES["sl_12"] = [
 # 9. Transfer (placeholder) ---------------------------------------------------
 s = new("sl_t1")
 s.head("Transfer", "What carries over to new jump shapes")
-s.rect(0.5, 1.35, 9.0, 3.6, outline="2E3B50", dash="DASH", weight=1.25)
-s.text(0.5, 2.85, 9.0, 0.4, "RESULTS PENDING", 12, AMBER, BODY, True, 700, align="CENTER", valign="MIDDLE")
+s.chart("transfer.png", 0.45, 1.3, 9.1, 3.75)
+s.tag("Simulator · 150 validation courses (seed 999) · one group held out at a time, one seed · DQN climbs: 97% kept copy, 72% last")
 NOTES["sl_t1"] = [
     "This one's still running, so for now it's a placeholder.",
     "The question is transfer: when the table meets a jump shape it never practised, what still works and what doesn't? Think of it as a generalisation test for the table itself.",
