@@ -103,9 +103,13 @@ All runs used 60,000 practice runs. Chain is given as seed 17 / seed 43, plus se
 | nogo + lcb | – | 618 |
 | Finer gap bins (quarter / tenth block) | State: cut the geometry finer | 573 / 558, 553 / 539 |
 | Quarter-block gap + landing distance | State: cut the geometry finer | 494 / 504 |
+| Backoff: borrow from 4 ever coarser rows | Sharing: more levels than just the shape row | 597 / 608 |
+| Backoff + visit-count α | – | 665 / 620 |
 
 - **Learning tweaks:** none gains more than about 50 on average (60 on one seed, count-43). The tweaks were picked by looking at this same held-out set, with 1–3 seeds each. They were run with the scratch scripts that became `results/hill.py` (same training logic).
 - **Finer bins:** they make things worse, because they spread the same practice over more cells, so each cell has fewer tries.
+- **Backoff:** a ladder of coarser rows did not add the sharing the trees find. The trees also share across *similar plans* (takeoff distance, run vs walk), which no row ladder can.
+- **Reproducibility:** the committed `results/hill.py` reproduces the scratch baseline exactly (chain 606, solo 1,097, Map 1 233 at 60k runs).
 - **The right fix:** share across cells, not cut them finer. Options are adaptive bins (Munos & Moore 2002), tile coding, or simply a tree or network as above.
 
 ### What PPO learned that the table did not
