@@ -150,7 +150,7 @@ class Slide:
         self.image(name, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih)
 
     def head(self, kicker, title):
-        assert len(title) <= 55, (self.id, len(title), title)
+        assert len(title) <= 58, (self.id, len(title), title)
         self.headline = title
         if kicker:
             self.text(0.5, 0.3, 9.0, 0.28, kicker.upper(), 9.5, CYAN, BODY, True, 600)
@@ -175,209 +175,178 @@ def new(sid, bg="bg.png", create=False):
     return s
 
 
+# Slide words and speaker notes come from content.json when it exists (written last, after every result is in);
+# the strings below are fallbacks.
+CONTENT = HERE / "content.json"
+C = json.loads(CONTENT.read_text()) if CONTENT.exists() else {}
+
+
+def c(sid, key, default):
+    return C.get(sid, {}).get(key, default)
+
+
+def head(s, kicker, title):
+    s.head(c(s.id, "kicker", kicker), c(s.id, "headline", title))
+
+
+def notes(sid, default):
+    NOTES[sid] = c(sid, "notes", default)
+
+
+def chart_slide(sid, kicker, title, img, tag, y=1.3, h=3.75):
+    s = new(sid)
+    head(s, kicker, title)
+    s.chart(img, 0.45, y, 9.1, h)
+    s.tag(c(sid, "tag", tag))
+    return s
+
+
 # 1. Title -------------------------------------------------------------------
 s = new("sl_01", bg="title.png")
 s.headline = "Parkourse"
 s.text(0.6, 1.45, 6.0, 0.3, "CS 175 · FINAL PROJECT", 11, CYAN, BODY, True, 600)
 s.text(0.6, 1.75, 6.5, 1.0, "Parkourse", 60, TEXT, HEAD, True)
-s.text(0.6, 2.75, 5.4, 0.9, "Teaching a bot Minecraft parkour with a Q-table", 22, TEXT, HEAD, False, 500, spacing=100)
+s.text(0.6, 2.75, 5.4, 0.9, c("sl_01", "subtitle", "Teaching a bot Minecraft parkour with a Q-table"), 22, TEXT, HEAD, False, 500,
+       spacing=100)
 s.text(0.6, 4.6, 6.0, 0.35, "[Team member names]", 13, MUTED, BODY)
-NOTES["sl_01"] = [
-    "Hi, we're Team Parkourse. We taught a bot to do Minecraft parkour: run, jump, land, repeat.",
-    "Its brain is a Q-table, the plain lookup-table kind. We'll skip most of the how and just show you what it can do, and where it falls short.",
-]
+notes("sl_01", ["Hi, we're Team Parkourse. We taught a bot to do Minecraft parkour."])
 
 # 2. Task ---------------------------------------------------------------------
 s = new("sl_02")
-s.head("The task", "Land every jump in a row without falling")
-s.image("live-60k.gif", 0.5, 1.35, 5.8, 3.2625, outline=LINE)
-s.text(0.5, 4.66, 5.8, 0.3, "Live Minecraft server, sped up", 9, DIM, BODY)
-facts = [("80 jumps", "on 3 maps, gaps up to 5 blocks"), ("+100 / −100", "for a landing / for a fall"),
-         ("Score", "= jumps landed in a row")]
-for i, (n, t) in enumerate(facts):
+head(s, "The task", "Land every jump in a row without falling")
+s.image("live-60k-zoom.gif", 0.5, 1.35, 5.8, 3.2625, outline=LINE)
+s.text(0.5, 4.66, 5.8, 0.3, c("sl_02", "caption", "Live Minecraft server, sped up · an early table"), 9, DIM, BODY)
+facts = c("sl_02", "facts", [{"number": "80 jumps", "label": "on 3 maps, gaps up to 5 blocks"},
+                             {"number": "+100 / −100", "label": "for a landing / for a fall"},
+                             {"number": "Streak", "label": "= jumps landed in a row"}])
+for i, f in enumerate(facts):
     y = 1.35 + i * 1.12
-    s.text(6.75, y, 2.8, 0.55, n, 26, CYAN if i == 0 else TEXT, HEAD, True)
-    s.text(6.75, y + 0.55, 2.8, 0.4, t, 12.5, MUTED, BODY)
-NOTES["sl_02"] = [
-    "Here's the task. Three maps, 80 jumps between them, with gaps up to five blocks.",
-    "Landing a jump is plus 100, falling is minus 100. Our score is simple: how many jumps it lands in a row. One fall ends the streak, so one bad jump costs everything after it.",
-    "This clip is an early version, so you'll see it miss.",
-]
+    s.text(6.75, y, 2.8, 0.55, f["number"], 26, CYAN if i == 0 else TEXT, HEAD, True)
+    s.text(6.75, y + 0.55, 2.8, 0.5, f["label"], 12.5, MUTED, BODY)
+notes("sl_02", ["Three maps, 80 jumps, gaps up to five blocks."])
 
-# 2b. Why plans (explainer visual) -------------------------------------------
-s = new("sl_w1", create=True)
-s.head("The idea", "Decide once per jump, not every two ticks")
-s.chart("why-plans.png", 0.45, 1.3, 9.1, 3.75)
-NOTES["sl_w1"] = ["[NEON]"]
+# 3. The idea (explainer visual) ---------------------------------------------
+chart_slide("sl_w1", "The idea", "Decide once per jump, not every two ticks", "why-plans.png",
+            "One plan per jump: the table picks among 150 plans, then the plan presses the buttons every tick")
+notes("sl_w1", ["One decision per jump, so the reward lands on the choice that caused it."])
 
-# 3. Result: plans ------------------------------------------------------------
+# 4. Result: plans ------------------------------------------------------------
 s = new("sl_06")
-s.head("Result", "One choice per jump about doubled our streaks")
+head(s, "Result", "One choice per jump about doubled our streaks")
 s.chart("plans-result.png", 0.4, 1.3, 6.15, 3.75)
 s.rect(6.85, 1.55, 2.65, 2.9)
-s.text(7.05, 1.7, 2.3, 0.28, "BEFORE: A BUTTON EVERY 2 TICKS", 8.5, MUTED, BODY, True, 600)
-s.text(7.05, 2.02, 2.3, 0.55, "40/40 → 3/100", 21, TEXT, HEAD, True)
-s.text(7.05, 2.62, 2.3, 1.7, "It memorised one path: perfect from its fixed start, 3 of 100 on Map 3 once the start moved 0.2 blocks.",
+s.text(7.05, 1.7, 2.3, 0.28, c("sl_06", "box_label", "BEFORE: A BUTTON EVERY 2 TICKS").upper(), 8.5, MUTED, BODY, True, 600)
+s.text(7.05, 2.02, 2.3, 0.55, c("sl_06", "box_stat", "40/40 → 3/100"), 21, TEXT, HEAD, True)
+s.text(7.05, 2.62, 2.3, 1.7, c("sl_06", "box_body", "It memorised one path: perfect from its usual start, 3 of 100 on Map 3 once the start moved 0.2 blocks."),
        11.5, MUTED, BODY, spacing=112)
-s.tag("Simulator · streak = jumps landed in a row, % of the most possible · mean of 3 seeds")
-NOTES["sl_06"] = [
-    "Our first table pressed a button every two ticks. It memorised its path: perfect from its usual start, but move the start a fifth of a block and Map 3 drops to 3 out of 100.",
-    "So we let it pick one whole jump plan per jump instead.",
-    "Streaks roughly doubled, and that holds on Maps 2 and 3, which it never trained on. From standing, it lands 46 to 48 of the 52 test jumps, and no plan can land more than 49.",
-]
+s.tag(c("sl_06", "tag", "Simulator · streak = jumps landed in a row, % of the most possible · mean of 3 seeds"))
+notes("sl_06", ["Streaks roughly doubled on maps it never trained on."])
 
-# 4. Final run, live ----------------------------------------------------------
+# 5. Final run, live ----------------------------------------------------------
 s = new("sl_08")
-s.head("Final run", "Live, the simulator called every test-map miss")
-for i, (m, res, sub) in enumerate((("1", "26 / 28", "validation · sim said 28"), ("2", "21 / 24", "test · same 3 misses as sim"),
-                                   ("3", "23 / 28", "test · same 5 misses as sim"))):
+head(s, "Final run", "Live, the simulator called every test-map miss")
+subs = c("sl_08", "sublabels", ["validation · sim said 28", "test · same 3 misses as sim", "test · same 5 misses as sim"])
+for i, (m, res) in enumerate((("1", "26 / 28"), ("2", "21 / 24"), ("3", "23 / 28"))):
     x = 0.5 + i * 3.05
     s.image(f"trees-live-map{m}.gif", x, 1.35, 2.9, 1.63, outline=LINE)
     s.text(x, 3.08, 2.9, 0.3, f"MAP {m}", 9.5, CYAN, BODY, True, 700)
     s.text(x, 3.36, 2.9, 0.6, res, 30, TEXT, HEAD, True)
-    s.text(x, 3.98, 2.9, 0.5, sub, 11.5, MUTED, BODY)
-s.tag("Live Minecraft server, 2× speed · trees (fitted Q), our strongest learner · after a miss it restarts on the next block")
-NOTES["sl_08"] = [
-    "And here it is live, on a real Minecraft server. It lands all 28 jumps of Map 1 in one run, no retries.",
-    "Every jump is just one table lookup. Map 1 is our validation map, so think of this as a demo.",
-    "The early table from the last clip missed exactly the jumps our simulator predicted, so we trust the simulator numbers.",
-]
+    s.text(x, 3.98, 2.9, 0.5, subs[i], 11.5, MUTED, BODY)
+s.tag(c("sl_08", "tag", "Live Minecraft server, 2× speed · trees (fitted Q), our strongest learner · after a miss it restarts on the next block"))
+notes("sl_08", ["Live on all three maps; on the test maps it missed exactly the jumps the simulator predicted."])
 
-# 5. Learning curve -----------------------------------------------------------
-s = new("sl_09")
-s.head("Learning speed", "DQN learns 20–40× faster; the table stalls ~30 lower")
-s.chart("learning-curve.png", 0.45, 1.3, 9.1, 3.75)
-s.tag("Simulator · score on 150 generated courses never used for training (1,199 jumps) · mean of 2 seeds")
-NOTES["sl_09"] = [
-    "From here on we score on 150 made-up courses the agents never train on, about 1,200 jumps.",
-    "We raced the table against DQN, a neural network. DQN hits 640 after about 50 thousand jumps; the table needs about a million.",
-    "That's 20 to 40 times more practice, and then the table levels off about 30 points below. The network shares what it learns between similar jumps; each table row learns on its own.",
-]
+# 6-9. Chart slides -----------------------------------------------------------
+chart_slide("sl_09", "Learning speed", "DQN needs ~20× less practice; the table stalls ~30 lower", "learning-curve.png",
+            "Simulator · 150 validation courses (1,199 jumps) · mean of 2 seeds")
+notes("sl_09", ["DQN passes 640 after about 50k jumps; the table needs about 1M."])
+chart_slide("sl_10", "How close", "Our learners reach at most ~80% of the best possible", "ceiling.png",
+            "Simulator · best possible = search over every plan (a lower bound) · same 150 courses")
+notes("sl_10", ["Search finds at least 911; the trees reach 733."])
+chart_slide("sl_11", "Where misses go", "About half of what's missing no learner can win back", "waterfall.png",
+            "Simulator · same 150 courses · each miss classified by trying every plan from that state")
+notes("sl_11", ["223 lost behind unlandable jumps, 65 unknown, 178 or more learner mistakes."])
 
-# 6. Ceiling ------------------------------------------------------------------
-s = new("sl_10")
-s.head("How close", "Best learner: at most ~80% of the best possible")
-s.chart("ceiling.png", 0.45, 1.3, 9.1, 3.75)
-s.tag("Simulator · best possible = search over every plan (a lower bound) · same 150 courses")
-NOTES["sl_10"] = [
-    "How good could anything get with our 150 plans? We searched every plan from every state and got at least 911.",
-    "Our best learner is the trees, a fitted Q method, at 733. That's at most about 80 percent.",
-    "Only the planners get close, and they cheat a bit: they test each plan in the simulator before jumping. Even a table trained to copy the planner only gets 676.",
-]
-
-# 7. Waterfall ----------------------------------------------------------------
-s = new("sl_11")
-s.head("Where misses go", "Of 466 misses, 223 can't be landed by any plan")
-s.chart("waterfall.png", 0.45, 1.3, 9.1, 3.75)
-s.tag("Simulator · same 150 courses · each miss classified by trying every plan from that state")
-NOTES["sl_11"] = [
-    "So where do the trees' 466 missed jumps go? 223 can't be landed by any of our plans, so those need new moves.",
-    "For 65, the search ran out of time, so we just don't know.",
-    "That leaves at least 178 that really are the learner's fault, and up to 243 if those unknowns turn out to be landable. So about half of what's missing isn't a learning problem at all.",
-]
-
-# 8. Table fill ---------------------------------------------------------------
 s = new("sl_12")
-s.head("Why the table stalls", "A perfect table would land 98.9%; only 13% got filled")
-s.stat(0.5, 1.5, 3.6, "98.9%", "of landable jumps, if every cell held the right plan", CYAN, 44, 12.5, 0.6, 0.76)
-s.stat(0.5, 3.05, 3.6, "13%", "of its 611k cells ever tried (80k)", RED, 44, 12.5, 0.6, 0.76)
+head(s, "Why the table stalls", "A perfect table would land 98.9%; only 13% got filled")
+st = c("sl_12", "stats", [{"number": "98.9%", "label": "of landable jumps, if every cell held the right plan"},
+                          {"number": "13%", "label": "of its 611k cells ever tried (80k)"}])
+s.stat(0.5, 1.5, 3.6, st[0]["number"], st[0]["label"], CYAN, 44, 12.5, 0.6, 0.76)
+s.stat(0.5, 3.05, 3.6, st[1]["number"], st[1]["label"], RED, 44, 12.5, 0.6, 0.76)
 s.chart("table-fill.png", 4.35, 1.3, 5.2, 3.75)
-s.tag("Simulator · right: same 60k practice runs, mean of 2 seeds")
-NOTES["sl_12"] = [
-    "Why does the table stall? It's not the rows. If every cell held the right plan, it would land 98.9 percent.",
-    "The problem is filling it: only 13 percent of its 611 thousand cells were ever tried.",
-    "On the same practice data, trees that share between rows add 104, and raw inputs add 38 more. So the fix is more sharing, not finer rows.",
-]
+s.tag(c("sl_12", "tag", "Simulator · right: same 60k practice runs, mean of 2 seeds"))
+notes("sl_12", ["Only 13% of the table was ever tried; sharing between rows fixes most of it."])
 
-# 9. Transfer (placeholder) ---------------------------------------------------
-s = new("sl_t1")
-s.head("Transfer", "What carries over to new jump shapes")
-s.chart("transfer.png", 0.45, 1.3, 9.1, 3.75)
-s.tag("Simulator · 150 validation courses (seed 999) · one group held out at a time, one seed · DQN climbs: 97% kept copy, 72% last")
-NOTES["sl_t1"] = [
-    "This one's still running, so for now it's a placeholder.",
-    "The question is transfer: when the table meets a jump shape it never practised, what still works and what doesn't? Think of it as a generalisation test for the table itself.",
-    "We'll show which parts of what it learned carry over to new geometry, and where it breaks down. The chart and numbers go in once the runs finish.",
-]
+chart_slide("sl_t1", "Transfer", "On new shapes the table falls toward random", "transfer.png",
+            "Simulator · 150 validation courses · one shape group held out at a time, one seed · DQN climbs: 97% kept copy, 72% last")
+notes("sl_t1", ["Trees and DQN carry over between practised shapes; the table does not."])
+chart_slide("sl_t2", "Lookahead", "Learned lookahead helps a little; the simulator wins", "lookahead.png",
+            "Simulator · 150 new courses, scored once · gaps under ~25 are within seed noise")
+notes("sl_t2", ["+22 over the trees, inside seed noise."])
 
-# 10. Learned lookahead -------------------------------------------------------
-s = new("sl_t2")
-s.head("Lookahead", "Learned lookahead helps a little; the simulator wins")
-s.chart("lookahead.png", 0.45, 1.3, 9.1, 3.75)
-s.tag("Simulator · 150 fresh courses, scored once · gaps under ~25 are within seed noise")
-NOTES["sl_t2"] = [
-    "Next we tried to learn the lookahead instead of simulating it. One model guesses if a plan lands, another guesses if the next jump is still possible from there.",
-    "On fresh courses it beats the trees by 22, mostly from fewer set-up misses. That's about the size of our seed noise, so call it a little.",
-    "It never calls the simulator while playing. The planners still win, because the simulator checks the exact state.",
-]
-
-# 11. Speed -------------------------------------------------------------------
+# 10. Speed -------------------------------------------------------------------
 s = new("sl_13")
-s.head("Speed", "Every learner decides inside one 50 ms tick")
+head(s, "Speed", "Every learner decides inside one 50 ms tick")
 s.chart("speed.png", 0.4, 1.3, 6.25, 3.75)
 s.rect(6.95, 1.55, 2.55, 2.6)
-s.text(7.15, 1.7, 2.2, 0.55, "27 of 1,114", 22, TEXT, HEAD, True)
-s.text(7.15, 2.3, 2.2, 1.7, "landable jumps lost if buttons were pressed every 2 ticks, so plans act every tick",
+s.text(7.15, 1.7, 2.2, 0.55, c("sl_13", "box_stat", "27 of 1,114"), 22, TEXT, HEAD, True)
+s.text(7.15, 2.3, 2.2, 1.7, c("sl_13", "box_body", "landable jumps lost if buttons were pressed every 2 ticks, so plans act every tick"),
        11.5, MUTED, BODY, spacing=112)
-s.tag("Simulator · wall clock per decision, one CPU thread")
-NOTES["sl_13"] = [
-    "Speed matters too, since a game tick is 50 milliseconds. Every learner decides well inside one tick, so they can play live with no lag.",
-    "The planners usually do too, but their slowest decisions take over half a second.",
-    "And once a plan is picked, it presses buttons every tick. Every two ticks would lose 27 of the 1,114 landable jumps.",
-]
+s.tag(c("sl_13", "tag", "Simulator · wall clock per decision, one CPU thread"))
+notes("sl_13", ["All learners decide far inside one tick."])
 
-# 12. Hard courses ------------------------------------------------------------
-s = new("sl_14")
-s.head("Hard courses", "Courses from the table's worst jumps halve every run")
-s.chart("hard-maps.png", 0.45, 1.45, 9.1, 3.5)
-s.tag("Simulator · about 320 jumps per course set")
-NOTES["sl_14"] = [
-    "Because the table is readable, we can ask it which jumps are hard.",
-    "We built courses out of its lowest-scoring jumps, and every learner's run dropped by about half.",
-    "On those hard courses the table actually beats DQN, 39 to 35 percent. So the table's low scores point at jumps that are hard for everyone, not just for the table.",
-]
+chart_slide("sl_14", "Hard courses", "Every learner loses 30–47% on the table's worst jumps", "hard-maps.png",
+            "Simulator · about 320 jumps per course set, one run", y=1.45, h=3.5)
+notes("sl_14", ["The table's scores point at jumps that are hard for everyone."])
 
-# 12b. Reflection ---------------------------------------------------------------
+# 11. Reflection --------------------------------------------------------------
 s = new("sl_rf", create=True)
-s.head("Reflection", "What we would tell ourselves at the start")
-NOTES["sl_rf"] = ["[NEON]"]
+head(s, "Reflection", "What we would tell ourselves at the start")
+lessons = c("sl_rf", "lessons", [
+    {"title": "Pick the actions before the learner", "body": "One decision per jump did more than any change of learner."},
+    {"title": "Build a steady yardstick early", "body": "Map 1 swung by 100+ between checks; 150 held-out courses made ideas comparable."},
+    {"title": "Finer rows made the table worse", "body": "More cells meant fewer tries per cell, even with 10× more data."}])
+for i, L in enumerate(lessons):
+    x = 0.5 + i * 3.05
+    s.rect(x, 1.45, 2.9, 3.3)
+    s.text(x + 0.22, 1.62, 2.5, 0.4, f"0{i + 1}", 20, CYAN, HEAD, True)
+    s.text(x + 0.22, 2.12, 2.5, 0.9, L["title"], 16, TEXT, HEAD, True, spacing=105)
+    s.text(x + 0.22, 3.05, 2.5, 1.6, L["body"], 12, MUTED, BODY, spacing=115)
+notes("sl_rf", ["What we learned."])
 
-# 13. Wrap-up -----------------------------------------------------------------
+# 12. Wrap-up -----------------------------------------------------------------
 s = new("sl_15")
-s.head("Wrap-up", "One plan per jump made the Q-table work")
-tiles = [("~2×", "streaks on maps it never trained on", CYAN), ("28/28", "jumps of Map 1, live", GREEN),
-         ("≤ 80%", "of the best possible, for our best learner", TEXT), ("13%", "of the table ever filled", RED)]
-for i, (n, t, c) in enumerate(tiles):
+head(s, "Wrap-up", "One plan per jump made the Q-table work")
+tiles = c("sl_15", "tiles", [{"number": "~2×", "label": "streaks on maps it never trained on"},
+                             {"number": "21/24", "label": "Map 2 live, misses as the sim predicted"},
+                             {"number": "≤ 80%", "label": "of the best possible, for our learners"},
+                             {"number": "13%", "label": "of the table ever filled"}])
+for i, (t, col) in enumerate(zip(tiles, (CYAN, GREEN, TEXT, RED))):
     x = 0.5 + i * 2.29
     s.rect(x, 1.5, 2.13, 2.35)
-    s.text(x + 0.2, 1.75, 1.8, 0.8, n, 36, c, HEAD, True)
-    s.text(x + 0.2, 2.65, 1.75, 1.0, t, 12.5, MUTED, BODY, spacing=112)
-s.text(0.5, 4.3, 9.0, 0.4, "Next: share between rows · add moves for the 223 jumps no plan lands · better learned lookahead",
-       12, MUTED, BODY, runs=[("Next:", {"color": TEXT, "bold": True})])
-NOTES["sl_15"] = [
-    "To wrap up: one plan per jump roughly doubled streaks on unseen maps, and live it lands all of Map 1.",
-    "Our best learner gets at most about 80 percent of the best possible, and the table's real problem is that only 13 percent of it ever gets filled.",
-    "Next, we'd share between rows and add moves for the jumps no plan can land. Thanks for watching!",
-]
+    s.text(x + 0.2, 1.75, 1.8, 0.8, t["number"], 36, col, HEAD, True)
+    s.text(x + 0.2, 2.65, 1.75, 1.1, t["label"], 12.5, MUTED, BODY, spacing=112)
+nxt = c("sl_15", "next", "Next: share between rows · add moves for jumps no plan lands · better learned lookahead")
+s.text(0.5, 4.3, 9.0, 0.4, nxt, 12, MUTED, BODY, runs=[("Next:", {"color": TEXT, "bold": True})] if nxt.startswith("Next:") else ())
+notes("sl_15", ["Thanks for watching!"])
 
-# 14. Appendix ----------------------------------------------------------------
+# 13. Appendix ----------------------------------------------------------------
 s = new("sl_16", create=True)
 s.head("Appendix", "How we measured")
 left = [
-    ("Score.", " Jumps landed in a row from each course start, summed over 150 generated courses (1,199 jumps). Agents never train on them."),
-    ("Fresh check.", " 150 new courses (1,200 jumps), scored once at the end. Used on the lookahead slide."),
-    ("Maps.", " Map 1 (28 jumps) for validation; Maps 2 and 3 (24, 28) only for testing."),
+    ("Score.", " Streak = jumps landed in a row from each course start, summed over 150 generated courses (1,199 jumps). No agent trains on them; we compared ideas on them, so they are validation."),
+    ("Fresh check.", " 150 new courses (1,200 jumps), scored once at the end (lookahead slide)."),
+    ("Maps.", " Map 1 (28 jumps) for validation; Maps 2 and 3 (24, 28) only for testing. Map 3 landing 21 is lowered one block (a 5-block gap is past normal reach)."),
     ("Reward.", " +100 landing, −100 fall, −1 per 0.1 s."),
 ]
 right = [
-    ("Plans.", " 150 per jump: 5 run-ups × 2 paces × 5 takeoff points × 3 air moves. Buttons pressed every tick."),
+    ("Plans.", " 150 per jump: 5 run-ups × 2 paces × 5 take-off points × 3 air moves. Buttons pressed every tick."),
     ("Q-table.", " Step size 1 / visits; score = mean of the last 3 checks, 2 seeds."),
     ("Best possible.", " Search over every plan from every state. Some courses timed out, so it is a lower bound."),
-    ("Where.", " Our simulator unless marked live; live runs on a real Minecraft server. Times on one CPU thread."),
+    ("Where.", " Our simulator unless marked live; live runs on a real Minecraft 26.1.2 server. Times on one CPU thread."),
 ]
 for col, items in ((0, left), (1, right)):
     body = "\n".join(a + b for a, b in items)
-    s.text(0.5 + col * 4.6, 1.4, 4.4, 3.6, body, 11.5, MUTED, BODY, spacing=115, space_below=10,
+    s.text(0.5 + col * 4.6, 1.4, 4.4, 3.6, body, 10.5, MUTED, BODY, spacing=112, space_below=8,
            runs=[(a, {"color": TEXT, "bold": True}) for a, _ in items])
 NOTES["sl_16"] = ["Appendix, not narrated: how we measured, for questions."]
 
