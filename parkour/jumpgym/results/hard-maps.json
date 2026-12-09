@@ -1,0 +1,14028 @@
+{
+ "encyclopedia": [
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": 1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 693.2151459859132,
+   "plan": 9,
+   "own_row": true,
+   "tries": 14381,
+   "dqn_value": 1403.9,
+   "working": 96,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": 1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 724.5720642775653,
+   "plan": 126,
+   "own_row": true,
+   "tries": 3462,
+   "dqn_value": 1369.0,
+   "working": 99,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": 1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 693.2151459859132,
+   "plan": 9,
+   "own_row": true,
+   "tries": 14381,
+   "dqn_value": 1413.7,
+   "working": 111,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": 1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 682.6854006149111,
+   "plan": 124,
+   "own_row": true,
+   "tries": 23119,
+   "dqn_value": 1245.2,
+   "working": 42,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": 1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 694.3643868443063,
+   "plan": 8,
+   "own_row": true,
+   "tries": 6007,
+   "dqn_value": 1260.9,
+   "working": 45,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": 1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    4,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 682.6854006149111,
+   "plan": 124,
+   "own_row": true,
+   "tries": 23119,
+   "dqn_value": 1246.0,
+   "working": 42,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": 1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 682.6854006149111,
+   "plan": 124,
+   "own_row": true,
+   "tries": 23119,
+   "dqn_value": 1296.5,
+   "working": 39,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": 1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 694.3643868443063,
+   "plan": 8,
+   "own_row": true,
+   "tries": 6007,
+   "dqn_value": 1275.5,
+   "working": 42,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": 1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    5,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 707.5458421004436,
+   "plan": 71,
+   "own_row": true,
+   "tries": 6855,
+   "dqn_value": 1261.1,
+   "working": 33,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": 1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 486.39182916291907,
+   "plan": 129,
+   "own_row": true,
+   "tries": 23964,
+   "dqn_value": 1243.1,
+   "working": 15,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": 1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 415.2071585987278,
+   "plan": 39,
+   "own_row": true,
+   "tries": 6581,
+   "dqn_value": 859.6,
+   "working": 15,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": 1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    6,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 486.39182916291907,
+   "plan": 129,
+   "own_row": true,
+   "tries": 23964,
+   "dqn_value": 1212.9,
+   "working": 15,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 486.39182916291907,
+   "plan": 129,
+   "own_row": true,
+   "tries": 23964,
+   "dqn_value": 232.2,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 415.2071585987278,
+   "plan": 39,
+   "own_row": true,
+   "tries": 6581,
+   "dqn_value": 68.1,
+   "working": 6,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    7,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": -75.23387227453108,
+   "plan": 12,
+   "own_row": true,
+   "tries": 6964,
+   "dqn_value": -51.3,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": 0,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 673.548906851304,
+   "plan": 22,
+   "own_row": true,
+   "tries": 15236,
+   "dqn_value": 1351.5,
+   "working": 91,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": 0,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 720.7879876578771,
+   "plan": 120,
+   "own_row": true,
+   "tries": 3544,
+   "dqn_value": 1360.3,
+   "working": 116,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": 0,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 673.548906851304,
+   "plan": 22,
+   "own_row": true,
+   "tries": 15236,
+   "dqn_value": 1351.6,
+   "working": 104,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": 0,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 674.4091180950962,
+   "plan": 94,
+   "own_row": true,
+   "tries": 22860,
+   "dqn_value": 1284.7,
+   "working": 69,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": 0,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 685.1080874875008,
+   "plan": 37,
+   "own_row": true,
+   "tries": 6216,
+   "dqn_value": 1309.3,
+   "working": 90,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": 0,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    4,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 674.4091180950962,
+   "plan": 94,
+   "own_row": true,
+   "tries": 22860,
+   "dqn_value": 1283.5,
+   "working": 69,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": 0,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 674.4091180950962,
+   "plan": 94,
+   "own_row": true,
+   "tries": 22860,
+   "dqn_value": 1285.0,
+   "working": 60,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": 0,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 685.1080874875008,
+   "plan": 37,
+   "own_row": true,
+   "tries": 6216,
+   "dqn_value": 1254.1,
+   "working": 75,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": 0,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    5,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 685.7792953462139,
+   "plan": 94,
+   "own_row": true,
+   "tries": 6978,
+   "dqn_value": 1247.1,
+   "working": 74,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": 0,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 665.6829769754313,
+   "plan": 36,
+   "own_row": true,
+   "tries": 23411,
+   "dqn_value": 1259.6,
+   "working": 39,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": 0,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 676.6478452854508,
+   "plan": 39,
+   "own_row": true,
+   "tries": 6240,
+   "dqn_value": 1211.8,
+   "working": 39,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": 0,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    6,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 665.6829769754313,
+   "plan": 36,
+   "own_row": true,
+   "tries": 23411,
+   "dqn_value": 1258.5,
+   "working": 39,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": 0,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 665.6829769754313,
+   "plan": 36,
+   "own_row": true,
+   "tries": 23411,
+   "dqn_value": 1170.9,
+   "working": 36,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": 0,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 676.6478452854508,
+   "plan": 39,
+   "own_row": true,
+   "tries": 6240,
+   "dqn_value": 1241.3,
+   "working": 36,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": 0,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    7,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 704.1913354714133,
+   "plan": 129,
+   "own_row": true,
+   "tries": 6963,
+   "dqn_value": 1200.8,
+   "working": 33,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": 0,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 250.75790977788475,
+   "plan": 99,
+   "own_row": true,
+   "tries": 28808,
+   "dqn_value": 837.0,
+   "working": 9,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": 0,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 327.50490747423316,
+   "plan": 130,
+   "own_row": true,
+   "tries": 7278,
+   "dqn_value": 379.3,
+   "working": 9,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": 0,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 250.75790977788475,
+   "plan": 99,
+   "own_row": true,
+   "tries": 28808,
+   "dqn_value": 778.7,
+   "working": 9,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 250.75790977788475,
+   "plan": 99,
+   "own_row": true,
+   "tries": 28808,
+   "dqn_value": -51.2,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 327.50490747423316,
+   "plan": 130,
+   "own_row": true,
+   "tries": 7278,
+   "dqn_value": -91.8,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 250.75790977788475,
+   "plan": 99,
+   "own_row": true,
+   "tries": 28808,
+   "dqn_value": -86.1,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 677.0083945600883,
+   "plan": 104,
+   "own_row": true,
+   "tries": 14884,
+   "dqn_value": 1351.2,
+   "working": 105,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 723.0374139119832,
+   "plan": 72,
+   "own_row": true,
+   "tries": 3788,
+   "dqn_value": 1320.8,
+   "working": 135,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    2,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 677.0083945600883,
+   "plan": 104,
+   "own_row": true,
+   "tries": 14884,
+   "dqn_value": 1343.6,
+   "working": 98,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 671.5271220182703,
+   "plan": 5,
+   "own_row": true,
+   "tries": 22463,
+   "dqn_value": 1297.2,
+   "working": 80,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 676.4711717472372,
+   "plan": 68,
+   "own_row": true,
+   "tries": 6425,
+   "dqn_value": 1299.3,
+   "working": 100,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    4,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 671.5271220182703,
+   "plan": 5,
+   "own_row": true,
+   "tries": 22463,
+   "dqn_value": 1292.9,
+   "working": 83,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 671.5271220182703,
+   "plan": 5,
+   "own_row": true,
+   "tries": 22463,
+   "dqn_value": 1272.0,
+   "working": 77,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 676.4711717472372,
+   "plan": 68,
+   "own_row": true,
+   "tries": 6425,
+   "dqn_value": 1304.0,
+   "working": 99,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    5,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 677.7915799419884,
+   "plan": 3,
+   "own_row": true,
+   "tries": 6571,
+   "dqn_value": 1307.1,
+   "working": 91,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 676.7506920516482,
+   "plan": 123,
+   "own_row": true,
+   "tries": 23545,
+   "dqn_value": 1291.2,
+   "working": 34,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 695.6740938086107,
+   "plan": 100,
+   "own_row": true,
+   "tries": 6088,
+   "dqn_value": 1280.9,
+   "working": 45,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    6,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 676.7506920516482,
+   "plan": 123,
+   "own_row": true,
+   "tries": 23545,
+   "dqn_value": 1289.6,
+   "working": 37,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 676.7506920516482,
+   "plan": 123,
+   "own_row": true,
+   "tries": 23545,
+   "dqn_value": 1294.8,
+   "working": 49,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 695.6740938086107,
+   "plan": 100,
+   "own_row": true,
+   "tries": 6088,
+   "dqn_value": 1291.3,
+   "working": 51,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    7,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 684.596133411075,
+   "plan": 11,
+   "own_row": true,
+   "tries": 6909,
+   "dqn_value": 1276.0,
+   "working": 42,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 660.438807459897,
+   "plan": 101,
+   "own_row": true,
+   "tries": 28825,
+   "dqn_value": 1261.8,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 661.1134365482868,
+   "plan": 11,
+   "own_row": true,
+   "tries": 7045,
+   "dqn_value": 1273.7,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 660.438807459897,
+   "plan": 101,
+   "own_row": true,
+   "tries": 28825,
+   "dqn_value": 1263.2,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -1,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 660.438807459897,
+   "plan": 101,
+   "own_row": true,
+   "tries": 28825,
+   "dqn_value": 1167.7,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -1,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 661.1134365482868,
+   "plan": 11,
+   "own_row": true,
+   "tries": 7045,
+   "dqn_value": 873.7,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -1,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 660.438807459897,
+   "plan": 101,
+   "own_row": true,
+   "tries": 28825,
+   "dqn_value": 608.5,
+   "working": 15,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -2,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 698.4435455775251,
+   "plan": 27,
+   "own_row": true,
+   "tries": 15644,
+   "dqn_value": 1372.3,
+   "working": 100,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -2,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 729.0776571113481,
+   "plan": 67,
+   "own_row": true,
+   "tries": 3860,
+   "dqn_value": 1346.9,
+   "working": 135,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -2,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    2,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 698.4435455775251,
+   "plan": 27,
+   "own_row": true,
+   "tries": 15644,
+   "dqn_value": 1362.1,
+   "working": 93,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -2,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 668.3014671809832,
+   "plan": 143,
+   "own_row": true,
+   "tries": 23179,
+   "dqn_value": 1301.2,
+   "working": 89,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -2,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 696.0836333555026,
+   "plan": 5,
+   "own_row": true,
+   "tries": 6770,
+   "dqn_value": 1288.3,
+   "working": 107,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -2,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    4,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 668.3014671809832,
+   "plan": 143,
+   "own_row": true,
+   "tries": 23179,
+   "dqn_value": 1302.5,
+   "working": 89,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -2,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 668.3014671809832,
+   "plan": 143,
+   "own_row": true,
+   "tries": 23179,
+   "dqn_value": 1315.3,
+   "working": 72,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -2,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 696.0836333555026,
+   "plan": 5,
+   "own_row": true,
+   "tries": 6770,
+   "dqn_value": 1291.3,
+   "working": 101,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -2,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    5,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 703.2246907427577,
+   "plan": 1,
+   "own_row": true,
+   "tries": 6912,
+   "dqn_value": 1318.4,
+   "working": 94,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -2,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 665.9335415393618,
+   "plan": 5,
+   "own_row": true,
+   "tries": 23774,
+   "dqn_value": 1284.9,
+   "working": 59,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -2,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 684.9916632312078,
+   "plan": 68,
+   "own_row": true,
+   "tries": 6645,
+   "dqn_value": 1300.9,
+   "working": 75,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -2,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    6,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 665.9335415393618,
+   "plan": 5,
+   "own_row": true,
+   "tries": 23774,
+   "dqn_value": 1283.2,
+   "working": 56,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -2,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 665.9335415393618,
+   "plan": 5,
+   "own_row": true,
+   "tries": 23774,
+   "dqn_value": 1278.6,
+   "working": 44,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -2,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 684.9916632312078,
+   "plan": 68,
+   "own_row": true,
+   "tries": 6645,
+   "dqn_value": 1329.9,
+   "working": 51,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -2,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    7,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 683.0273137169847,
+   "plan": 8,
+   "own_row": true,
+   "tries": 6667,
+   "dqn_value": 1315.4,
+   "working": 43,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -2,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 666.1688016441715,
+   "plan": 71,
+   "own_row": true,
+   "tries": 28561,
+   "dqn_value": 1294.5,
+   "working": 39,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -2,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 656.4752735094632,
+   "plan": 8,
+   "own_row": true,
+   "tries": 7185,
+   "dqn_value": 1314.8,
+   "working": 39,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -2,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 666.1688016441715,
+   "plan": 71,
+   "own_row": true,
+   "tries": 28561,
+   "dqn_value": 1292.3,
+   "working": 39,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -2,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 666.1688016441715,
+   "plan": 71,
+   "own_row": true,
+   "tries": 28561,
+   "dqn_value": 1273.9,
+   "working": 36,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -2,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 656.4752735094632,
+   "plan": 8,
+   "own_row": true,
+   "tries": 7185,
+   "dqn_value": 1248.8,
+   "working": 36,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -2,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 666.1688016441715,
+   "plan": 71,
+   "own_row": true,
+   "tries": 28561,
+   "dqn_value": 1218.7,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": -94.24798731126504,
+   "plan": 43,
+   "own_row": true,
+   "tries": 29602,
+   "dqn_value": 263.7,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": -89.74178833783606,
+   "plan": 13,
+   "own_row": true,
+   "tries": 6957,
+   "dqn_value": -74.9,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    10,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": -94.24798731126504,
+   "plan": 43,
+   "own_row": true,
+   "tries": 29602,
+   "dqn_value": 193.1,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": -94.24798731126504,
+   "plan": 43,
+   "own_row": true,
+   "tries": 29602,
+   "dqn_value": -74.6,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": -89.74178833783606,
+   "plan": 13,
+   "own_row": true,
+   "tries": 6957,
+   "dqn_value": -88.1,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    10,
+    -2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": -94.24798731126504,
+   "plan": 43,
+   "own_row": true,
+   "tries": 29602,
+   "dqn_value": -85.2,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -3,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 678.670516769892,
+   "plan": 74,
+   "own_row": true,
+   "tries": 14711,
+   "dqn_value": 1432.3,
+   "working": 91,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -3,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 725.1402765364932,
+   "plan": 45,
+   "own_row": true,
+   "tries": 3330,
+   "dqn_value": 1356.0,
+   "working": 119,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -3,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    2,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 678.670516769892,
+   "plan": 74,
+   "own_row": true,
+   "tries": 14711,
+   "dqn_value": 1418.9,
+   "working": 87,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -3,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 670.6271679557643,
+   "plan": 85,
+   "own_row": true,
+   "tries": 22873,
+   "dqn_value": 1307.1,
+   "working": 89,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -3,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 697.6391960865581,
+   "plan": 25,
+   "own_row": true,
+   "tries": 6046,
+   "dqn_value": 1281.6,
+   "working": 114,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -3,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    4,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 670.6271679557643,
+   "plan": 85,
+   "own_row": true,
+   "tries": 22873,
+   "dqn_value": 1303.8,
+   "working": 94,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -3,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 670.6271679557643,
+   "plan": 85,
+   "own_row": true,
+   "tries": 22873,
+   "dqn_value": 1297.4,
+   "working": 100,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -3,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 697.6391960865581,
+   "plan": 25,
+   "own_row": true,
+   "tries": 6046,
+   "dqn_value": 1324.0,
+   "working": 117,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -3,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    5,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 694.2533656347051,
+   "plan": 61,
+   "own_row": true,
+   "tries": 6547,
+   "dqn_value": 1321.3,
+   "working": 94,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -3,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 668.9411776552023,
+   "plan": 145,
+   "own_row": true,
+   "tries": 23821,
+   "dqn_value": 1271.4,
+   "working": 65,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -3,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 706.2485977471608,
+   "plan": 34,
+   "own_row": true,
+   "tries": 6345,
+   "dqn_value": 1267.6,
+   "working": 82,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -3,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    6,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 668.9411776552023,
+   "plan": 145,
+   "own_row": true,
+   "tries": 23821,
+   "dqn_value": 1271.2,
+   "working": 67,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -3,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 668.9411776552023,
+   "plan": 145,
+   "own_row": true,
+   "tries": 23821,
+   "dqn_value": 1262.9,
+   "working": 65,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -3,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 706.2485977471608,
+   "plan": 34,
+   "own_row": true,
+   "tries": 6345,
+   "dqn_value": 1265.2,
+   "working": 81,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -3,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    7,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 652.2379563747118,
+   "plan": 38,
+   "own_row": true,
+   "tries": 6480,
+   "dqn_value": 1241.6,
+   "working": 61,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -3,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 653.6810986024188,
+   "plan": 124,
+   "own_row": true,
+   "tries": 29476,
+   "dqn_value": 1279.6,
+   "working": 37,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -3,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 675.6188878801715,
+   "plan": 36,
+   "own_row": true,
+   "tries": 7204,
+   "dqn_value": 1318.7,
+   "working": 45,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -3,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 653.6810986024188,
+   "plan": 124,
+   "own_row": true,
+   "tries": 29476,
+   "dqn_value": 1279.3,
+   "working": 37,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -3,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 653.6810986024188,
+   "plan": 124,
+   "own_row": true,
+   "tries": 29476,
+   "dqn_value": 1278.4,
+   "working": 45,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -3,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 675.6188878801715,
+   "plan": 36,
+   "own_row": true,
+   "tries": 7204,
+   "dqn_value": 1302.5,
+   "working": 45,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -3,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 653.6810986024188,
+   "plan": 124,
+   "own_row": true,
+   "tries": 29476,
+   "dqn_value": 1278.5,
+   "working": 45,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -3,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 636.3195588442279,
+   "plan": 101,
+   "own_row": true,
+   "tries": 28706,
+   "dqn_value": 1248.8,
+   "working": 24,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -3,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 658.379947696695,
+   "plan": 131,
+   "own_row": true,
+   "tries": 6720,
+   "dqn_value": 1242.8,
+   "working": 24,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -3,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    10,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 636.3195588442279,
+   "plan": 101,
+   "own_row": true,
+   "tries": 28706,
+   "dqn_value": 1242.6,
+   "working": 24,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -3,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 636.3195588442279,
+   "plan": 101,
+   "own_row": true,
+   "tries": 28706,
+   "dqn_value": 956.8,
+   "working": 21,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -3,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 658.379947696695,
+   "plan": 131,
+   "own_row": true,
+   "tries": 6720,
+   "dqn_value": 490.4,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -3,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    10,
+    -3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 636.3195588442279,
+   "plan": 101,
+   "own_row": true,
+   "tries": 28706,
+   "dqn_value": 349.8,
+   "working": 15,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -4,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 680.6842479164262,
+   "plan": 16,
+   "own_row": true,
+   "tries": 14293,
+   "dqn_value": 1428.5,
+   "working": 87,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -4,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -4,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 717.2985605622347,
+   "plan": 148,
+   "own_row": true,
+   "tries": 3396,
+   "dqn_value": 1373.0,
+   "working": 111,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -4,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    2,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 680.6842479164262,
+   "plan": 16,
+   "own_row": true,
+   "tries": 14293,
+   "dqn_value": 1416.7,
+   "working": 82,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -4,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 680.6715799148187,
+   "plan": 146,
+   "own_row": true,
+   "tries": 22285,
+   "dqn_value": 1309.3,
+   "working": 100,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -4,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -4,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 693.0703977259167,
+   "plan": 130,
+   "own_row": true,
+   "tries": 6125,
+   "dqn_value": 1305.5,
+   "working": 135,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -4,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    4,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 680.6715799148187,
+   "plan": 146,
+   "own_row": true,
+   "tries": 22285,
+   "dqn_value": 1303.6,
+   "working": 110,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -4,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 680.6715799148187,
+   "plan": 146,
+   "own_row": true,
+   "tries": 22285,
+   "dqn_value": 1316.3,
+   "working": 100,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -4,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -4,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 693.0703977259167,
+   "plan": 130,
+   "own_row": true,
+   "tries": 6125,
+   "dqn_value": 1326.9,
+   "working": 115,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -4,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    5,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 690.0871854114704,
+   "plan": 112,
+   "own_row": true,
+   "tries": 6413,
+   "dqn_value": 1337.6,
+   "working": 111,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -4,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 669.4608455844909,
+   "plan": 25,
+   "own_row": true,
+   "tries": 23935,
+   "dqn_value": 1296.3,
+   "working": 71,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -4,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -4,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 692.594743974196,
+   "plan": 54,
+   "own_row": true,
+   "tries": 6217,
+   "dqn_value": 1249.6,
+   "working": 89,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -4,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    6,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 669.4608455844909,
+   "plan": 25,
+   "own_row": true,
+   "tries": 23935,
+   "dqn_value": 1296.1,
+   "working": 71,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -4,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 669.4608455844909,
+   "plan": 25,
+   "own_row": true,
+   "tries": 23935,
+   "dqn_value": 1235.2,
+   "working": 69,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -4,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -4,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 692.594743974196,
+   "plan": 54,
+   "own_row": true,
+   "tries": 6217,
+   "dqn_value": 1266.3,
+   "working": 91,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -4,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    7,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 690.8317353237634,
+   "plan": 114,
+   "own_row": true,
+   "tries": 6484,
+   "dqn_value": 1253.2,
+   "working": 56,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -4,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 662.1805750723,
+   "plan": 63,
+   "own_row": true,
+   "tries": 28227,
+   "dqn_value": 1251.7,
+   "working": 32,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -4,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -4,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 683.5286424259622,
+   "plan": 8,
+   "own_row": true,
+   "tries": 7206,
+   "dqn_value": 1300.7,
+   "working": 45,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -4,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 662.1805750723,
+   "plan": 63,
+   "own_row": true,
+   "tries": 28227,
+   "dqn_value": 1251.8,
+   "working": 32,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -4,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 662.1805750723,
+   "plan": 63,
+   "own_row": true,
+   "tries": 28227,
+   "dqn_value": 1261.9,
+   "working": 46,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -4,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -4,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 683.5286424259622,
+   "plan": 8,
+   "own_row": true,
+   "tries": 7206,
+   "dqn_value": 1316.0,
+   "working": 51,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -4,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 662.1805750723,
+   "plan": 63,
+   "own_row": true,
+   "tries": 28227,
+   "dqn_value": 1275.1,
+   "working": 49,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -4,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 674.6844750950929,
+   "plan": 41,
+   "own_row": true,
+   "tries": 28871,
+   "dqn_value": 1259.6,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -4,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -4,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 650.7378318144106,
+   "plan": 131,
+   "own_row": true,
+   "tries": 6970,
+   "dqn_value": 1312.8,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -4,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    10,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 674.6844750950929,
+   "plan": 41,
+   "own_row": true,
+   "tries": 28871,
+   "dqn_value": 1256.3,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -4,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 674.6844750950929,
+   "plan": 41,
+   "own_row": true,
+   "tries": 28871,
+   "dqn_value": 1310.2,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -4,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -4,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 650.7378318144106,
+   "plan": 131,
+   "own_row": true,
+   "tries": 6970,
+   "dqn_value": 1365.9,
+   "working": 36,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -4,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    10,
+    -4,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 674.6844750950929,
+   "plan": 41,
+   "own_row": true,
+   "tries": 28871,
+   "dqn_value": 1324.8,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 685.8028218137067,
+   "plan": 35,
+   "own_row": true,
+   "tries": 15061,
+   "dqn_value": 1411.1,
+   "working": 82,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 709.8991750609405,
+   "plan": 110,
+   "own_row": true,
+   "tries": 3926,
+   "dqn_value": 1363.0,
+   "working": 108,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    2,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 685.8028218137067,
+   "plan": 35,
+   "own_row": true,
+   "tries": 15061,
+   "dqn_value": 1400.6,
+   "working": 82,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 674.0943641927474,
+   "plan": 71,
+   "own_row": true,
+   "tries": 22985,
+   "dqn_value": 1323.2,
+   "working": 100,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 701.3746012113064,
+   "plan": 38,
+   "own_row": true,
+   "tries": 6397,
+   "dqn_value": 1328.2,
+   "working": 133,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    4,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 674.0943641927474,
+   "plan": 71,
+   "own_row": true,
+   "tries": 22985,
+   "dqn_value": 1326.4,
+   "working": 100,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 674.0943641927474,
+   "plan": 71,
+   "own_row": true,
+   "tries": 22985,
+   "dqn_value": 1317.6,
+   "working": 112,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 701.3746012113064,
+   "plan": 38,
+   "own_row": true,
+   "tries": 6397,
+   "dqn_value": 1366.4,
+   "working": 129,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    5,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 705.6202090868983,
+   "plan": 22,
+   "own_row": true,
+   "tries": 6617,
+   "dqn_value": 1355.9,
+   "working": 114,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 672.0108615381065,
+   "plan": 32,
+   "own_row": true,
+   "tries": 24229,
+   "dqn_value": 1296.1,
+   "working": 87,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 691.5808181787755,
+   "plan": 0,
+   "own_row": true,
+   "tries": 6529,
+   "dqn_value": 1291.9,
+   "working": 104,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    6,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 672.0108615381065,
+   "plan": 32,
+   "own_row": true,
+   "tries": 24229,
+   "dqn_value": 1291.3,
+   "working": 89,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 672.0108615381065,
+   "plan": 32,
+   "own_row": true,
+   "tries": 24229,
+   "dqn_value": 1284.0,
+   "working": 76,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 691.5808181787755,
+   "plan": 0,
+   "own_row": true,
+   "tries": 6529,
+   "dqn_value": 1273.3,
+   "working": 95,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    7,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 699.3284117470149,
+   "plan": 30,
+   "own_row": true,
+   "tries": 6827,
+   "dqn_value": 1247.3,
+   "working": 66,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 666.8101615484348,
+   "plan": 33,
+   "own_row": true,
+   "tries": 28627,
+   "dqn_value": 1258.0,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 672.1434676321848,
+   "plan": 7,
+   "own_row": true,
+   "tries": 7057,
+   "dqn_value": 1296.4,
+   "working": 51,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 666.8101615484348,
+   "plan": 33,
+   "own_row": true,
+   "tries": 28627,
+   "dqn_value": 1258.6,
+   "working": 30,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 666.8101615484348,
+   "plan": 33,
+   "own_row": true,
+   "tries": 28627,
+   "dqn_value": 1254.3,
+   "working": 41,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 672.1434676321848,
+   "plan": 7,
+   "own_row": true,
+   "tries": 7057,
+   "dqn_value": 1305.9,
+   "working": 51,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 666.8101615484348,
+   "plan": 33,
+   "own_row": true,
+   "tries": 28627,
+   "dqn_value": 1252.7,
+   "working": 44,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 670.5994124350461,
+   "plan": 11,
+   "own_row": true,
+   "tries": 28497,
+   "dqn_value": 1248.3,
+   "working": 39,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 658.0845786628865,
+   "plan": 70,
+   "own_row": true,
+   "tries": 7427,
+   "dqn_value": 1344.8,
+   "working": 39,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    10,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 670.5994124350461,
+   "plan": 11,
+   "own_row": true,
+   "tries": 28497,
+   "dqn_value": 1256.4,
+   "working": 39,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 670.5994124350461,
+   "plan": 11,
+   "own_row": true,
+   "tries": 28497,
+   "dqn_value": 1296.1,
+   "working": 36,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 658.0845786628865,
+   "plan": 70,
+   "own_row": true,
+   "tries": 7427,
+   "dqn_value": 1350.2,
+   "working": 36,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    10,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 670.5994124350461,
+   "plan": 11,
+   "own_row": true,
+   "tries": 28497,
+   "dqn_value": 1296.8,
+   "working": 36,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 6,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    12,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 269.01355256365434,
+   "plan": 131,
+   "own_row": true,
+   "tries": 29637,
+   "dqn_value": 1079.0,
+   "working": 9,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 6,
+   "side": 0,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    12,
+    -5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 263.9629843352794,
+   "plan": 99,
+   "own_row": true,
+   "tries": 7412,
+   "dqn_value": 473.4,
+   "working": 9,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 6,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    12,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 269.01355256365434,
+   "plan": 131,
+   "own_row": true,
+   "tries": 29637,
+   "dqn_value": 1015.3,
+   "working": 9,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    12,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 269.01355256365434,
+   "plan": 131,
+   "own_row": true,
+   "tries": 29637,
+   "dqn_value": 64.3,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    12,
+    -5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 263.9629843352794,
+   "plan": 99,
+   "own_row": true,
+   "tries": 7412,
+   "dqn_value": -79.0,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    12,
+    -5,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 269.01355256365434,
+   "plan": 131,
+   "own_row": true,
+   "tries": 29637,
+   "dqn_value": -74.2,
+   "working": 0,
+   "lands": {
+    "Q-table": false,
+    "DQN": false,
+    "PPO": false,
+    "Trees": false
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 663.9871099083994,
+   "plan": 29,
+   "own_row": true,
+   "tries": 14529,
+   "dqn_value": 1408.2,
+   "working": 77,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    2,
+    -6,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 705.2582277921069,
+   "plan": 62,
+   "own_row": true,
+   "tries": 3918,
+   "dqn_value": 1362.4,
+   "working": 103,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 1,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    2,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 663.9871099083994,
+   "plan": 29,
+   "own_row": true,
+   "tries": 14529,
+   "dqn_value": 1398.5,
+   "working": 78,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 667.2271562209463,
+   "plan": 104,
+   "own_row": true,
+   "tries": 23280,
+   "dqn_value": 1320.3,
+   "working": 97,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -6,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 703.9475906960199,
+   "plan": 56,
+   "own_row": true,
+   "tries": 6332,
+   "dqn_value": 1354.0,
+   "working": 133,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    4,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 667.2271562209463,
+   "plan": 104,
+   "own_row": true,
+   "tries": 23280,
+   "dqn_value": 1323.3,
+   "working": 97,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 667.2271562209463,
+   "plan": 104,
+   "own_row": true,
+   "tries": 23280,
+   "dqn_value": 1343.8,
+   "working": 109,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    4,
+    -6,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 703.9475906960199,
+   "plan": 56,
+   "own_row": true,
+   "tries": 6332,
+   "dqn_value": 1355.9,
+   "working": 133,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 2,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    5,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 703.3560244377737,
+   "plan": 71,
+   "own_row": true,
+   "tries": 6367,
+   "dqn_value": 1329.5,
+   "working": 110,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 659.3882698149113,
+   "plan": 137,
+   "own_row": true,
+   "tries": 23471,
+   "dqn_value": 1292.1,
+   "working": 91,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -6,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 686.580891550401,
+   "plan": 55,
+   "own_row": true,
+   "tries": 5934,
+   "dqn_value": 1253.6,
+   "working": 110,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    6,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 659.3882698149113,
+   "plan": 137,
+   "own_row": true,
+   "tries": 23471,
+   "dqn_value": 1288.6,
+   "working": 91,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 659.3882698149113,
+   "plan": 137,
+   "own_row": true,
+   "tries": 23471,
+   "dqn_value": 1251.3,
+   "working": 79,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    6,
+    -6,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 686.580891550401,
+   "plan": 55,
+   "own_row": true,
+   "tries": 5934,
+   "dqn_value": 1261.2,
+   "working": 111,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    7,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 687.8020240156861,
+   "plan": 34,
+   "own_row": true,
+   "tries": 6564,
+   "dqn_value": 1243.3,
+   "working": 75,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 660.0179675024787,
+   "plan": 65,
+   "own_row": true,
+   "tries": 29621,
+   "dqn_value": 1233.0,
+   "working": 52,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -6,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 672.140518062547,
+   "plan": 4,
+   "own_row": true,
+   "tries": 7016,
+   "dqn_value": 1301.7,
+   "working": 72,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 660.0179675024787,
+   "plan": 65,
+   "own_row": true,
+   "tries": 29621,
+   "dqn_value": 1240.6,
+   "working": 46,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 660.0179675024787,
+   "plan": 65,
+   "own_row": true,
+   "tries": 29621,
+   "dqn_value": 1284.3,
+   "working": 40,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    8,
+    -6,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 672.140518062547,
+   "plan": 4,
+   "own_row": true,
+   "tries": 7016,
+   "dqn_value": 1313.7,
+   "working": 57,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    8,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 660.0179675024787,
+   "plan": 65,
+   "own_row": true,
+   "tries": 29621,
+   "dqn_value": 1274.5,
+   "working": 47,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 676.0200234228646,
+   "plan": 68,
+   "own_row": true,
+   "tries": 27861,
+   "dqn_value": 1270.3,
+   "working": 42,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -6,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 681.0390856519768,
+   "plan": 131,
+   "own_row": true,
+   "tries": 7091,
+   "dqn_value": 1327.1,
+   "working": 45,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    10,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 676.0200234228646,
+   "plan": 68,
+   "own_row": true,
+   "tries": 27861,
+   "dqn_value": 1267.3,
+   "working": 42,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 676.0200234228646,
+   "plan": 68,
+   "own_row": true,
+   "tries": 27861,
+   "dqn_value": 1288.8,
+   "working": 45,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    10,
+    -6,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 681.0390856519768,
+   "plan": 131,
+   "own_row": true,
+   "tries": 7091,
+   "dqn_value": 1373.5,
+   "working": 45,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    10,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 676.0200234228646,
+   "plan": 68,
+   "own_row": true,
+   "tries": 27861,
+   "dqn_value": 1306.8,
+   "working": 45,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 6,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    12,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 633.4178596894545,
+   "plan": 131,
+   "own_row": true,
+   "tries": 29672,
+   "dqn_value": 1370.2,
+   "working": 24,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 6,
+   "side": 0,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    12,
+    -6,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 653.4960144751384,
+   "plan": 71,
+   "own_row": true,
+   "tries": 7523,
+   "dqn_value": 1375.1,
+   "working": 24,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 6,
+   "side": 0,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    12,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 633.4178596894545,
+   "plan": 131,
+   "own_row": true,
+   "tries": 29672,
+   "dqn_value": 1366.5,
+   "working": 24,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 6,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "row": [
+    1,
+    12,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 633.4178596894545,
+   "plan": 131,
+   "own_row": true,
+   "tries": 29672,
+   "dqn_value": 1288.0,
+   "working": 15,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 6,
+   "side": 1,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "row": [
+    1,
+    12,
+    -6,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 653.4960144751384,
+   "plan": 71,
+   "own_row": true,
+   "tries": 7523,
+   "dqn_value": 998.8,
+   "working": 15,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  },
+  {
+   "gap": 6,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "row": [
+    1,
+    12,
+    -6,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "value": 633.4178596894545,
+   "plan": 131,
+   "own_row": true,
+   "tries": 29672,
+   "dqn_value": 1026.4,
+   "working": 15,
+   "lands": {
+    "Q-table": true,
+    "DQN": true,
+    "PPO": true,
+    "Trees": true
+   }
+  }
+ ],
+ "pools": {
+  "hard": [
+   {
+    "gap": 4,
+    "side": 0,
+    "rise": 0,
+    "length": 1,
+    "width": 1,
+    "value": 250.75790977788475
+   },
+   {
+    "gap": 4,
+    "side": 0,
+    "rise": 0,
+    "length": 1,
+    "width": 2,
+    "value": 250.75790977788475
+   },
+   {
+    "gap": 6,
+    "side": 0,
+    "rise": -5,
+    "length": 2,
+    "width": 1,
+    "value": 263.9629843352794
+   },
+   {
+    "gap": 6,
+    "side": 0,
+    "rise": -5,
+    "length": 1,
+    "width": 1,
+    "value": 269.01355256365434
+   },
+   {
+    "gap": 6,
+    "side": 0,
+    "rise": -5,
+    "length": 1,
+    "width": 2,
+    "value": 269.01355256365434
+   },
+   {
+    "gap": 4,
+    "side": 0,
+    "rise": 0,
+    "length": 2,
+    "width": 1,
+    "value": 327.50490747423316
+   },
+   {
+    "gap": 3,
+    "side": 0,
+    "rise": 1,
+    "length": 2,
+    "width": 1,
+    "value": 415.2071585987278
+   },
+   {
+    "gap": 3,
+    "side": 1,
+    "rise": 1,
+    "length": 2,
+    "width": 1,
+    "value": 415.2071585987278
+   },
+   {
+    "gap": 3,
+    "side": 0,
+    "rise": 1,
+    "length": 1,
+    "width": 1,
+    "value": 486.39182916291907
+   },
+   {
+    "gap": 3,
+    "side": 0,
+    "rise": 1,
+    "length": 1,
+    "width": 2,
+    "value": 486.39182916291907
+   },
+   {
+    "gap": 6,
+    "side": 0,
+    "rise": -6,
+    "length": 1,
+    "width": 1,
+    "value": 633.4178596894545
+   },
+   {
+    "gap": 6,
+    "side": 0,
+    "rise": -6,
+    "length": 1,
+    "width": 2,
+    "value": 633.4178596894545
+   },
+   {
+    "gap": 6,
+    "side": 1,
+    "rise": -6,
+    "length": 1,
+    "width": 1,
+    "value": 633.4178596894545
+   },
+   {
+    "gap": 6,
+    "side": 1,
+    "rise": -6,
+    "length": 1,
+    "width": 2,
+    "value": 633.4178596894545
+   },
+   {
+    "gap": 5,
+    "side": 0,
+    "rise": -3,
+    "length": 1,
+    "width": 1,
+    "value": 636.3195588442279
+   }
+  ],
+  "easy": [
+   {
+    "gap": 2,
+    "side": 0,
+    "rise": -6,
+    "length": 2,
+    "width": 1,
+    "value": 703.9475906960199
+   },
+   {
+    "gap": 2,
+    "side": 1,
+    "rise": -6,
+    "length": 2,
+    "width": 1,
+    "value": 703.9475906960199
+   },
+   {
+    "gap": 3,
+    "side": 1,
+    "rise": 0,
+    "length": 1,
+    "width": 2,
+    "value": 704.1913354714133
+   },
+   {
+    "gap": 1,
+    "side": 0,
+    "rise": -6,
+    "length": 2,
+    "width": 1,
+    "value": 705.2582277921069
+   },
+   {
+    "gap": 2,
+    "side": 1,
+    "rise": -5,
+    "length": 1,
+    "width": 2,
+    "value": 705.6202090868983
+   },
+   {
+    "gap": 3,
+    "side": 0,
+    "rise": -3,
+    "length": 2,
+    "width": 1,
+    "value": 706.2485977471608
+   },
+   {
+    "gap": 3,
+    "side": 1,
+    "rise": -3,
+    "length": 2,
+    "width": 1,
+    "value": 706.2485977471608
+   },
+   {
+    "gap": 2,
+    "side": 1,
+    "rise": 1,
+    "length": 1,
+    "width": 2,
+    "value": 707.5458421004436
+   },
+   {
+    "gap": 1,
+    "side": 0,
+    "rise": -5,
+    "length": 2,
+    "width": 1,
+    "value": 709.8991750609405
+   },
+   {
+    "gap": 1,
+    "side": 0,
+    "rise": -4,
+    "length": 2,
+    "width": 1,
+    "value": 717.2985605622347
+   },
+   {
+    "gap": 1,
+    "side": 0,
+    "rise": 0,
+    "length": 2,
+    "width": 1,
+    "value": 720.7879876578771
+   },
+   {
+    "gap": 1,
+    "side": 0,
+    "rise": -1,
+    "length": 2,
+    "width": 1,
+    "value": 723.0374139119832
+   },
+   {
+    "gap": 1,
+    "side": 0,
+    "rise": 1,
+    "length": 2,
+    "width": 1,
+    "value": 724.5720642775653
+   },
+   {
+    "gap": 1,
+    "side": 0,
+    "rise": -3,
+    "length": 2,
+    "width": 1,
+    "value": 725.1402765364932
+   },
+   {
+    "gap": 1,
+    "side": 0,
+    "rise": -2,
+    "length": 2,
+    "width": 1,
+    "value": 729.0776571113481
+   }
+  ]
+ },
+ "scores": {
+  "hard": {
+   "Q-table": {
+    "chain": 126,
+    "solo": 272,
+    "jumps": 320
+   },
+   "DQN": {
+    "chain": 113,
+    "solo": 296,
+    "jumps": 320
+   },
+   "PPO": {
+    "chain": 125,
+    "solo": 272,
+    "jumps": 320
+   },
+   "Trees": {
+    "chain": 137,
+    "solo": 304,
+    "jumps": 320
+   }
+  },
+  "easy": {
+   "Q-table": {
+    "chain": 233,
+    "solo": 318,
+    "jumps": 318
+   },
+   "DQN": {
+    "chain": 288,
+    "solo": 318,
+    "jumps": 318
+   },
+   "PPO": {
+    "chain": 278,
+    "solo": 318,
+    "jumps": 318
+   },
+   "Trees": {
+    "chain": 290,
+    "solo": 318,
+    "jumps": 318
+   }
+  },
+  "random": {
+   "Q-table": {
+    "chain": 179,
+    "solo": 299,
+    "jumps": 320
+   },
+   "DQN": {
+    "chain": 214,
+    "solo": 299,
+    "jumps": 320
+   },
+   "PPO": {
+    "chain": 218,
+    "solo": 297,
+    "jumps": 320
+   },
+   "Trees": {
+    "chain": 219,
+    "solo": 301,
+    "jumps": 320
+   }
+  }
+ },
+ "courses": {
+  "hard": [
+   [
+    [
+     0,
+     1,
+     0,
+     1,
+     100
+    ],
+    [
+     5,
+     6,
+     0,
+     2,
+     100
+    ],
+    [
+     5,
+     6,
+     -6,
+     -4,
+     100
+    ],
+    [
+     5,
+     6,
+     -10,
+     -9,
+     101
+    ],
+    [
+     9,
+     10,
+     -10,
+     -9,
+     102
+    ],
+    [
+     16,
+     17,
+     -10,
+     -9,
+     96
+    ],
+    [
+     18,
+     20,
+     -3,
+     -2,
+     90
+    ],
+    [
+     18,
+     20,
+     2,
+     3,
+     90
+    ],
+    [
+     25,
+     26,
+     2,
+     3,
+     87
+    ]
+   ],
+   [
+    [
+     500,
+     501,
+     0,
+     1,
+     100
+    ],
+    [
+     507,
+     508,
+     2,
+     4,
+     94
+    ],
+    [
+     507,
+     509,
+     -5,
+     -4,
+     88
+    ],
+    [
+     513,
+     515,
+     -5,
+     -4,
+     88
+    ],
+    [
+     519,
+     521,
+     -5,
+     -4,
+     88
+    ],
+    [
+     522,
+     523,
+     -10,
+     -8,
+     89
+    ],
+    [
+     526,
+     528,
+     -10,
+     -9,
+     90
+    ],
+    [
+     526,
+     528,
+     -5,
+     -4,
+     90
+    ],
+    [
+     531,
+     533,
+     -5,
+     -4,
+     91
+    ]
+   ],
+   [
+    [
+     1000,
+     1001,
+     0,
+     1,
+     100
+    ],
+    [
+     1002,
+     1003,
+     7,
+     8,
+     94
+    ],
+    [
+     1002,
+     1003,
+     13,
+     14,
+     91
+    ],
+    [
+     997,
+     999,
+     13,
+     14,
+     92
+    ],
+    [
+     997,
+     998,
+     8,
+     10,
+     93
+    ],
+    [
+     990,
+     991,
+     9,
+     10,
+     88
+    ],
+    [
+     983,
+     984,
+     8,
+     10,
+     83
+    ],
+    [
+     980,
+     982,
+     16,
+     17,
+     77
+    ],
+    [
+     980,
+     982,
+     23,
+     24,
+     72
+    ]
+   ],
+   [
+    [
+     1500,
+     1501,
+     0,
+     1,
+     100
+    ],
+    [
+     1498,
+     1499,
+     4,
+     6,
+     101
+    ],
+    [
+     1498,
+     1499,
+     11,
+     12,
+     98
+    ],
+    [
+     1493,
+     1494,
+     11,
+     12,
+     98
+    ],
+    [
+     1493,
+     1495,
+     6,
+     7,
+     98
+    ],
+    [
+     1488,
+     1489,
+     6,
+     7,
+     98
+    ],
+    [
+     1486,
+     1487,
+     10,
+     12,
+     99
+    ],
+    [
+     1485,
+     1487,
+     15,
+     16,
+     100
+    ],
+    [
+     1486,
+     1487,
+     19,
+     20,
+     101
+    ]
+   ],
+   [
+    [
+     2000,
+     2001,
+     0,
+     1,
+     100
+    ],
+    [
+     1995,
+     1996,
+     0,
+     1,
+     100
+    ],
+    [
+     1988,
+     1989,
+     2,
+     4,
+     94
+    ],
+    [
+     1982,
+     1984,
+     3,
+     4,
+     94
+    ],
+    [
+     1982,
+     1983,
+     -4,
+     -3,
+     88
+    ],
+    [
+     1982,
+     1983,
+     -10,
+     -8,
+     88
+    ],
+    [
+     1982,
+     1983,
+     -16,
+     -15,
+     85
+    ],
+    [
+     1975,
+     1976,
+     -14,
+     -13,
+     79
+    ],
+    [
+     1970,
+     1971,
+     -14,
+     -13,
+     79
+    ]
+   ],
+   [
+    [
+     2500,
+     2501,
+     0,
+     1,
+     100
+    ],
+    [
+     2493,
+     2494,
+     2,
+     3,
+     94
+    ],
+    [
+     2493,
+     2494,
+     -4,
+     -3,
+     91
+    ],
+    [
+     2497,
+     2498,
+     -4,
+     -3,
+     92
+    ],
+    [
+     2497,
+     2498,
+     2,
+     3,
+     89
+    ],
+    [
+     2504,
+     2506,
+     2,
+     3,
+     84
+    ],
+    [
+     2504,
+     2505,
+     -6,
+     -4,
+     79
+    ],
+    [
+     2504,
+     2505,
+     -13,
+     -12,
+     73
+    ],
+    [
+     2497,
+     2498,
+     -16,
+     -14,
+     67
+    ]
+   ],
+   [
+    [
+     3000,
+     3001,
+     0,
+     1,
+     100
+    ],
+    [
+     3000,
+     3001,
+     4,
+     5,
+     101
+    ],
+    [
+     3007,
+     3008,
+     2,
+     3,
+     95
+    ],
+    [
+     3009,
+     3011,
+     -5,
+     -4,
+     89
+    ],
+    [
+     3017,
+     3018,
+     -8,
+     -6,
+     83
+    ],
+    [
+     3014,
+     3016,
+     -15,
+     -14,
+     77
+    ],
+    [
+     3014,
+     3015,
+     -22,
+     -21,
+     71
+    ],
+    [
+     3014,
+     3015,
+     -30,
+     -28,
+     66
+    ],
+    [
+     3019,
+     3020,
+     -30,
+     -29,
+     66
+    ]
+   ],
+   [
+    [
+     3500,
+     3501,
+     0,
+     1,
+     100
+    ],
+    [
+     3500,
+     3501,
+     4,
+     6,
+     101
+    ],
+    [
+     3507,
+     3508,
+     1,
+     3,
+     95
+    ],
+    [
+     3507,
+     3508,
+     -5,
+     -4,
+     92
+    ],
+    [
+     3507,
+     3508,
+     -11,
+     -10,
+     89
+    ],
+    [
+     3509,
+     3510,
+     -18,
+     -17,
+     83
+    ],
+    [
+     3516,
+     3517,
+     -18,
+     -16,
+     78
+    ],
+    [
+     3516,
+     3517,
+     -13,
+     -11,
+     79
+    ],
+    [
+     3516,
+     3517,
+     -7,
+     -6,
+     79
+    ]
+   ],
+   [
+    [
+     4000,
+     4001,
+     0,
+     1,
+     100
+    ],
+    [
+     4000,
+     4001,
+     5,
+     7,
+     100
+    ],
+    [
+     3999,
+     4001,
+     10,
+     11,
+     101
+    ],
+    [
+     4006,
+     4007,
+     10,
+     11,
+     98
+    ],
+    [
+     4006,
+     4007,
+     15,
+     16,
+     98
+    ],
+    [
+     4006,
+     4007,
+     19,
+     20,
+     99
+    ],
+    [
+     4011,
+     4013,
+     19,
+     20,
+     99
+    ],
+    [
+     4019,
+     4020,
+     19,
+     20,
+     94
+    ],
+    [
+     4019,
+     4020,
+     23,
+     24,
+     95
+    ]
+   ],
+   [
+    [
+     4500,
+     4501,
+     0,
+     1,
+     100
+    ],
+    [
+     4505,
+     4507,
+     0,
+     1,
+     100
+    ],
+    [
+     4505,
+     4506,
+     -8,
+     -6,
+     95
+    ],
+    [
+     4505,
+     4506,
+     -15,
+     -14,
+     89
+    ],
+    [
+     4505,
+     4507,
+     -19,
+     -18,
+     90
+    ],
+    [
+     4511,
+     4512,
+     -19,
+     -17,
+     90
+    ],
+    [
+     4518,
+     4519,
+     -22,
+     -20,
+     84
+    ],
+    [
+     4518,
+     4519,
+     -14,
+     -12,
+     79
+    ],
+    [
+     4522,
+     4523,
+     -14,
+     -13,
+     80
+    ]
+   ],
+   [
+    [
+     5000,
+     5001,
+     0,
+     1,
+     100
+    ],
+    [
+     5002,
+     5003,
+     4,
+     6,
+     101
+    ],
+    [
+     5008,
+     5009,
+     4,
+     5,
+     98
+    ],
+    [
+     5013,
+     5014,
+     4,
+     5,
+     98
+    ],
+    [
+     5013,
+     5014,
+     -2,
+     0,
+     98
+    ],
+    [
+     5020,
+     5021,
+     1,
+     3,
+     92
+    ],
+    [
+     5017,
+     5019,
+     -6,
+     -5,
+     86
+    ],
+    [
+     5022,
+     5023,
+     -6,
+     -5,
+     87
+    ],
+    [
+     5022,
+     5024,
+     -13,
+     -12,
+     81
+    ]
+   ],
+   [
+    [
+     5500,
+     5501,
+     0,
+     1,
+     100
+    ],
+    [
+     5494,
+     5496,
+     0,
+     1,
+     100
+    ],
+    [
+     5495,
+     5496,
+     7,
+     9,
+     95
+    ],
+    [
+     5499,
+     5501,
+     7,
+     8,
+     96
+    ],
+    [
+     5507,
+     5508,
+     7,
+     8,
+     91
+    ],
+    [
+     5506,
+     5508,
+     14,
+     15,
+     85
+    ],
+    [
+     5507,
+     5508,
+     21,
+     22,
+     79
+    ],
+    [
+     5502,
+     5503,
+     21,
+     22,
+     79
+    ],
+    [
+     5504,
+     5506,
+     28,
+     29,
+     73
+    ]
+   ],
+   [
+    [
+     6000,
+     6001,
+     0,
+     1,
+     100
+    ],
+    [
+     6005,
+     6007,
+     0,
+     1,
+     100
+    ],
+    [
+     6010,
+     6012,
+     -2,
+     -1,
+     101
+    ],
+    [
+     6010,
+     6011,
+     -8,
+     -7,
+     98
+    ],
+    [
+     6005,
+     6007,
+     -6,
+     -5,
+     99
+    ],
+    [
+     6005,
+     6007,
+     -11,
+     -10,
+     99
+    ],
+    [
+     6005,
+     6006,
+     -15,
+     -14,
+     100
+    ],
+    [
+     6009,
+     6010,
+     -15,
+     -14,
+     101
+    ],
+    [
+     6009,
+     6010,
+     -22,
+     -21,
+     96
+    ]
+   ],
+   [
+    [
+     6500,
+     6501,
+     0,
+     1,
+     100
+    ],
+    [
+     6500,
+     6501,
+     7,
+     9,
+     95
+    ],
+    [
+     6495,
+     6497,
+     5,
+     6,
+     96
+    ],
+    [
+     6495,
+     6497,
+     -2,
+     -1,
+     90
+    ],
+    [
+     6491,
+     6492,
+     -3,
+     -1,
+     91
+    ],
+    [
+     6491,
+     6492,
+     -10,
+     -9,
+     85
+    ],
+    [
+     6484,
+     6485,
+     -11,
+     -9,
+     79
+    ],
+    [
+     6484,
+     6485,
+     -3,
+     -1,
+     74
+    ],
+    [
+     6488,
+     6490,
+     -3,
+     -2,
+     75
+    ]
+   ],
+   [
+    [
+     7000,
+     7001,
+     0,
+     1,
+     100
+    ],
+    [
+     6994,
+     6995,
+     0,
+     1,
+     97
+    ],
+    [
+     6994,
+     6995,
+     -5,
+     -3,
+     98
+    ],
+    [
+     6994,
+     6996,
+     -12,
+     -11,
+     92
+    ],
+    [
+     6994,
+     6995,
+     -20,
+     -18,
+     87
+    ],
+    [
+     6999,
+     7000,
+     -20,
+     -19,
+     87
+    ],
+    [
+     7006,
+     7007,
+     -20,
+     -18,
+     82
+    ],
+    [
+     7010,
+     7011,
+     -20,
+     -19,
+     83
+    ],
+    [
+     7017,
+     7018,
+     -20,
+     -18,
+     77
+    ]
+   ],
+   [
+    [
+     7500,
+     7501,
+     0,
+     1,
+     100
+    ],
+    [
+     7496,
+     7497,
+     -1,
+     1,
+     101
+    ],
+    [
+     7496,
+     7497,
+     4,
+     6,
+     102
+    ],
+    [
+     7489,
+     7490,
+     4,
+     6,
+     96
+    ],
+    [
+     7489,
+     7490,
+     0,
+     1,
+     97
+    ],
+    [
+     7489,
+     7490,
+     -7,
+     -6,
+     91
+    ],
+    [
+     7493,
+     7494,
+     -7,
+     -5,
+     92
+    ],
+    [
+     7493,
+     7494,
+     -2,
+     -1,
+     93
+    ],
+    [
+     7500,
+     7502,
+     -2,
+     -1,
+     88
+    ]
+   ],
+   [
+    [
+     8000,
+     8001,
+     0,
+     1,
+     100
+    ],
+    [
+     8007,
+     8008,
+     0,
+     1,
+     95
+    ],
+    [
+     8007,
+     8009,
+     -4,
+     -3,
+     96
+    ],
+    [
+     8013,
+     8014,
+     -4,
+     -3,
+     96
+    ],
+    [
+     8010,
+     8012,
+     -11,
+     -10,
+     90
+    ],
+    [
+     8005,
+     8007,
+     -11,
+     -10,
+     91
+    ],
+    [
+     7998,
+     7999,
+     -14,
+     -12,
+     85
+    ],
+    [
+     7998,
+     8000,
+     -19,
+     -18,
+     85
+    ],
+    [
+     8006,
+     8007,
+     -19,
+     -17,
+     79
+    ]
+   ],
+   [
+    [
+     8500,
+     8501,
+     0,
+     1,
+     100
+    ],
+    [
+     8504,
+     8505,
+     0,
+     1,
+     101
+    ],
+    [
+     8504,
+     8505,
+     -7,
+     -6,
+     95
+    ],
+    [
+     8497,
+     8498,
+     -5,
+     -3,
+     89
+    ],
+    [
+     8494,
+     8496,
+     -12,
+     -11,
+     83
+    ],
+    [
+     8488,
+     8490,
+     -12,
+     -11,
+     83
+    ],
+    [
+     8482,
+     8484,
+     -12,
+     -11,
+     83
+    ],
+    [
+     8482,
+     8483,
+     -19,
+     -18,
+     77
+    ],
+    [
+     8477,
+     8479,
+     -19,
+     -18,
+     78
+    ]
+   ],
+   [
+    [
+     9000,
+     9001,
+     0,
+     1,
+     100
+    ],
+    [
+     8998,
+     8999,
+     4,
+     6,
+     101
+    ],
+    [
+     8991,
+     8992,
+     5,
+     6,
+     95
+    ],
+    [
+     8984,
+     8985,
+     4,
+     6,
+     89
+    ],
+    [
+     8984,
+     8985,
+     -1,
+     1,
+     90
+    ],
+    [
+     8976,
+     8978,
+     0,
+     1,
+     85
+    ],
+    [
+     8977,
+     8978,
+     6,
+     7,
+     82
+    ],
+    [
+     8971,
+     8973,
+     6,
+     7,
+     82
+    ],
+    [
+     8971,
+     8972,
+     -2,
+     0,
+     77
+    ]
+   ],
+   [
+    [
+     9500,
+     9501,
+     0,
+     1,
+     100
+    ],
+    [
+     9506,
+     9507,
+     0,
+     1,
+     97
+    ],
+    [
+     9506,
+     9507,
+     -6,
+     -5,
+     94
+    ],
+    [
+     9513,
+     9514,
+     -6,
+     -5,
+     89
+    ],
+    [
+     9513,
+     9515,
+     -13,
+     -12,
+     83
+    ],
+    [
+     9521,
+     9522,
+     -13,
+     -12,
+     78
+    ],
+    [
+     9520,
+     9522,
+     -8,
+     -7,
+     78
+    ],
+    [
+     9518,
+     9519,
+     -1,
+     0,
+     72
+    ],
+    [
+     9513,
+     9514,
+     -2,
+     0,
+     72
+    ]
+   ],
+   [
+    [
+     10000,
+     10001,
+     0,
+     1,
+     100
+    ],
+    [
+     9994,
+     9995,
+     0,
+     1,
+     97
+    ],
+    [
+     9994,
+     9996,
+     -7,
+     -6,
+     91
+    ],
+    [
+     9994,
+     9995,
+     -14,
+     -13,
+     85
+    ],
+    [
+     9990,
+     9991,
+     -14,
+     -13,
+     86
+    ],
+    [
+     9984,
+     9986,
+     -14,
+     -13,
+     86
+    ],
+    [
+     9982,
+     9983,
+     -21,
+     -20,
+     80
+    ],
+    [
+     9989,
+     9990,
+     -21,
+     -19,
+     75
+    ],
+    [
+     9996,
+     9997,
+     -21,
+     -20,
+     69
+    ]
+   ],
+   [
+    [
+     10500,
+     10501,
+     0,
+     1,
+     100
+    ],
+    [
+     10499,
+     10501,
+     7,
+     8,
+     94
+    ],
+    [
+     10491,
+     10493,
+     7,
+     8,
+     89
+    ],
+    [
+     10491,
+     10493,
+     14,
+     15,
+     84
+    ],
+    [
+     10494,
+     10495,
+     18,
+     20,
+     85
+    ],
+    [
+     10494,
+     10495,
+     26,
+     27,
+     80
+    ],
+    [
+     10494,
+     10495,
+     31,
+     33,
+     80
+    ],
+    [
+     10501,
+     10502,
+     31,
+     33,
+     74
+    ],
+    [
+     10501,
+     10502,
+     25,
+     26,
+     71
+    ]
+   ],
+   [
+    [
+     11000,
+     11001,
+     0,
+     1,
+     100
+    ],
+    [
+     11004,
+     11005,
+     0,
+     2,
+     101
+    ],
+    [
+     11011,
+     11012,
+     -3,
+     -1,
+     95
+    ],
+    [
+     11015,
+     11016,
+     -3,
+     -2,
+     96
+    ],
+    [
+     11022,
+     11024,
+     -3,
+     -2,
+     91
+    ],
+    [
+     11027,
+     11028,
+     -3,
+     -2,
+     92
+    ],
+    [
+     11027,
+     11029,
+     -8,
+     -7,
+     92
+    ],
+    [
+     11027,
+     11029,
+     -12,
+     -11,
+     93
+    ],
+    [
+     11021,
+     11023,
+     -12,
+     -11,
+     93
+    ]
+   ],
+   [
+    [
+     11500,
+     11501,
+     0,
+     1,
+     100
+    ],
+    [
+     11500,
+     11501,
+     7,
+     8,
+     94
+    ],
+    [
+     11500,
+     11501,
+     14,
+     15,
+     88
+    ],
+    [
+     11504,
+     11506,
+     12,
+     13,
+     89
+    ],
+    [
+     11510,
+     11511,
+     12,
+     13,
+     89
+    ],
+    [
+     11509,
+     11511,
+     19,
+     20,
+     84
+    ],
+    [
+     11504,
+     11505,
+     18,
+     20,
+     84
+    ],
+    [
+     11504,
+     11505,
+     26,
+     28,
+     79
+    ],
+    [
+     11511,
+     11512,
+     26,
+     27,
+     73
+    ]
+   ],
+   [
+    [
+     12000,
+     12001,
+     0,
+     1,
+     100
+    ],
+    [
+     12004,
+     12006,
+     0,
+     1,
+     101
+    ],
+    [
+     12004,
+     12006,
+     7,
+     8,
+     96
+    ],
+    [
+     12012,
+     12013,
+     7,
+     8,
+     90
+    ],
+    [
+     12012,
+     12013,
+     14,
+     15,
+     84
+    ],
+    [
+     12019,
+     12021,
+     14,
+     15,
+     79
+    ],
+    [
+     12017,
+     12018,
+     9,
+     11,
+     80
+    ],
+    [
+     12022,
+     12023,
+     9,
+     11,
+     80
+    ],
+    [
+     12022,
+     12023,
+     4,
+     5,
+     80
+    ]
+   ],
+   [
+    [
+     12500,
+     12501,
+     0,
+     1,
+     100
+    ],
+    [
+     12507,
+     12508,
+     0,
+     2,
+     94
+    ],
+    [
+     12511,
+     12512,
+     0,
+     1,
+     95
+    ],
+    [
+     12516,
+     12517,
+     0,
+     1,
+     95
+    ],
+    [
+     12516,
+     12517,
+     5,
+     6,
+     95
+    ],
+    [
+     12516,
+     12517,
+     10,
+     12,
+     95
+    ],
+    [
+     12516,
+     12517,
+     17,
+     18,
+     92
+    ],
+    [
+     12509,
+     12510,
+     16,
+     18,
+     86
+    ],
+    [
+     12509,
+     12510,
+     8,
+     10,
+     81
+    ]
+   ],
+   [
+    [
+     13000,
+     13001,
+     0,
+     1,
+     100
+    ],
+    [
+     12999,
+     13001,
+     7,
+     8,
+     95
+    ],
+    [
+     13004,
+     13006,
+     5,
+     6,
+     96
+    ],
+    [
+     13004,
+     13006,
+     -2,
+     -1,
+     90
+    ],
+    [
+     13004,
+     13006,
+     -6,
+     -5,
+     91
+    ],
+    [
+     12999,
+     13001,
+     -6,
+     -5,
+     92
+    ],
+    [
+     13002,
+     13003,
+     -11,
+     -9,
+     93
+    ],
+    [
+     13009,
+     13010,
+     -11,
+     -9,
+     88
+    ],
+    [
+     13016,
+     13017,
+     -8,
+     -6,
+     82
+    ]
+   ],
+   [
+    [
+     13500,
+     13501,
+     0,
+     1,
+     100
+    ],
+    [
+     13507,
+     13509,
+     0,
+     1,
+     95
+    ],
+    [
+     13510,
+     13512,
+     -7,
+     -6,
+     89
+    ],
+    [
+     13510,
+     13511,
+     -12,
+     -10,
+     90
+    ],
+    [
+     13517,
+     13518,
+     -12,
+     -11,
+     84
+    ],
+    [
+     13517,
+     13519,
+     -16,
+     -15,
+     85
+    ],
+    [
+     13525,
+     13527,
+     -16,
+     -15,
+     80
+    ],
+    [
+     13523,
+     13524,
+     -21,
+     -19,
+     81
+    ],
+    [
+     13523,
+     13524,
+     -26,
+     -24,
+     82
+    ]
+   ],
+   [
+    [
+     14000,
+     14001,
+     0,
+     1,
+     100
+    ],
+    [
+     13998,
+     13999,
+     4,
+     6,
+     101
+    ],
+    [
+     13991,
+     13992,
+     7,
+     9,
+     95
+    ],
+    [
+     13991,
+     13992,
+     -1,
+     1,
+     90
+    ],
+    [
+     13991,
+     13992,
+     -6,
+     -4,
+     91
+    ],
+    [
+     13995,
+     13996,
+     -6,
+     -5,
+     92
+    ],
+    [
+     14002,
+     14003,
+     -6,
+     -5,
+     87
+    ],
+    [
+     14007,
+     14009,
+     -6,
+     -5,
+     87
+    ],
+    [
+     14008,
+     14009,
+     -1,
+     0,
+     87
+    ]
+   ],
+   [
+    [
+     14500,
+     14501,
+     0,
+     1,
+     100
+    ],
+    [
+     14494,
+     14495,
+     0,
+     1,
+     97
+    ],
+    [
+     14494,
+     14495,
+     -4,
+     -3,
+     98
+    ],
+    [
+     14496,
+     14497,
+     -11,
+     -10,
+     92
+    ],
+    [
+     14496,
+     14497,
+     -16,
+     -14,
+     93
+    ],
+    [
+     14503,
+     14504,
+     -18,
+     -17,
+     87
+    ],
+    [
+     14503,
+     14504,
+     -26,
+     -24,
+     82
+    ],
+    [
+     14508,
+     14509,
+     -26,
+     -24,
+     82
+    ],
+    [
+     14513,
+     14514,
+     -26,
+     -25,
+     82
+    ]
+   ],
+   [
+    [
+     15000,
+     15001,
+     0,
+     1,
+     100
+    ],
+    [
+     14996,
+     14997,
+     -1,
+     1,
+     101
+    ],
+    [
+     14998,
+     14999,
+     -8,
+     -7,
+     95
+    ],
+    [
+     15002,
+     15003,
+     -8,
+     -6,
+     96
+    ],
+    [
+     15002,
+     15004,
+     -15,
+     -14,
+     91
+    ],
+    [
+     14996,
+     14998,
+     -15,
+     -14,
+     91
+    ],
+    [
+     14997,
+     14998,
+     -11,
+     -9,
+     92
+    ],
+    [
+     15004,
+     15005,
+     -8,
+     -6,
+     86
+    ],
+    [
+     15004,
+     15006,
+     -12,
+     -11,
+     87
+    ]
+   ],
+   [
+    [
+     15500,
+     15501,
+     0,
+     1,
+     100
+    ],
+    [
+     15495,
+     15497,
+     0,
+     1,
+     101
+    ],
+    [
+     15496,
+     15497,
+     7,
+     8,
+     95
+    ],
+    [
+     15491,
+     15493,
+     7,
+     8,
+     96
+    ],
+    [
+     15491,
+     15493,
+     3,
+     4,
+     97
+    ],
+    [
+     15489,
+     15490,
+     -2,
+     0,
+     98
+    ],
+    [
+     15485,
+     15486,
+     -2,
+     0,
+     99
+    ],
+    [
+     15485,
+     15486,
+     -7,
+     -5,
+     100
+    ],
+    [
+     15478,
+     15479,
+     -6,
+     -5,
+     94
+    ]
+   ],
+   [
+    [
+     16000,
+     16001,
+     0,
+     1,
+     100
+    ],
+    [
+     16007,
+     16008,
+     0,
+     1,
+     95
+    ],
+    [
+     16007,
+     16008,
+     -7,
+     -6,
+     90
+    ],
+    [
+     16012,
+     16013,
+     -7,
+     -6,
+     90
+    ],
+    [
+     16017,
+     16018,
+     -7,
+     -5,
+     90
+    ],
+    [
+     16017,
+     16018,
+     -14,
+     -13,
+     85
+    ],
+    [
+     16009,
+     16011,
+     -14,
+     -13,
+     80
+    ],
+    [
+     16009,
+     16010,
+     -19,
+     -18,
+     80
+    ],
+    [
+     16016,
+     16017,
+     -19,
+     -17,
+     74
+    ]
+   ],
+   [
+    [
+     16500,
+     16501,
+     0,
+     1,
+     100
+    ],
+    [
+     16493,
+     16494,
+     -1,
+     1,
+     95
+    ],
+    [
+     16493,
+     16494,
+     7,
+     8,
+     89
+    ],
+    [
+     16493,
+     16494,
+     13,
+     14,
+     86
+    ],
+    [
+     16497,
+     16498,
+     13,
+     14,
+     87
+    ],
+    [
+     16504,
+     16506,
+     13,
+     14,
+     82
+    ],
+    [
+     16509,
+     16510,
+     13,
+     15,
+     83
+    ],
+    [
+     16509,
+     16510,
+     18,
+     20,
+     84
+    ],
+    [
+     16516,
+     16517,
+     18,
+     20,
+     78
+    ]
+   ],
+   [
+    [
+     17000,
+     17001,
+     0,
+     1,
+     100
+    ],
+    [
+     17004,
+     17005,
+     0,
+     1,
+     101
+    ],
+    [
+     17004,
+     17005,
+     7,
+     8,
+     96
+    ],
+    [
+     17011,
+     17012,
+     7,
+     8,
+     91
+    ],
+    [
+     17011,
+     17012,
+     1,
+     3,
+     91
+    ],
+    [
+     17011,
+     17013,
+     -6,
+     -5,
+     86
+    ],
+    [
+     17006,
+     17007,
+     -7,
+     -5,
+     86
+    ],
+    [
+     16999,
+     17000,
+     -7,
+     -5,
+     81
+    ],
+    [
+     16995,
+     16996,
+     -6,
+     -5,
+     82
+    ]
+   ],
+   [
+    [
+     17500,
+     17501,
+     0,
+     1,
+     100
+    ],
+    [
+     17507,
+     17508,
+     0,
+     1,
+     94
+    ],
+    [
+     17507,
+     17508,
+     6,
+     7,
+     91
+    ],
+    [
+     17502,
+     17503,
+     6,
+     7,
+     91
+    ],
+    [
+     17502,
+     17503,
+     12,
+     13,
+     88
+    ],
+    [
+     17495,
+     17496,
+     11,
+     13,
+     83
+    ],
+    [
+     17495,
+     17496,
+     19,
+     21,
+     78
+    ],
+    [
+     17494,
+     17496,
+     27,
+     28,
+     73
+    ],
+    [
+     17489,
+     17491,
+     29,
+     30,
+     74
+    ]
+   ],
+   [
+    [
+     18000,
+     18001,
+     0,
+     1,
+     100
+    ],
+    [
+     17996,
+     17997,
+     0,
+     1,
+     101
+    ],
+    [
+     17995,
+     17997,
+     7,
+     8,
+     95
+    ],
+    [
+     17991,
+     17992,
+     6,
+     8,
+     96
+    ],
+    [
+     17984,
+     17985,
+     7,
+     8,
+     91
+    ],
+    [
+     17984,
+     17985,
+     12,
+     13,
+     91
+    ],
+    [
+     17989,
+     17991,
+     12,
+     13,
+     91
+    ],
+    [
+     17986,
+     17988,
+     5,
+     6,
+     85
+    ],
+    [
+     17986,
+     17987,
+     -2,
+     -1,
+     79
+    ]
+   ],
+   [
+    [
+     18500,
+     18501,
+     0,
+     1,
+     100
+    ],
+    [
+     18507,
+     18508,
+     0,
+     1,
+     94
+    ],
+    [
+     18507,
+     18508,
+     -7,
+     -6,
+     89
+    ],
+    [
+     18514,
+     18515,
+     -7,
+     -5,
+     84
+    ],
+    [
+     18514,
+     18515,
+     1,
+     2,
+     79
+    ],
+    [
+     18512,
+     18513,
+     5,
+     7,
+     80
+    ],
+    [
+     18505,
+     18506,
+     6,
+     7,
+     74
+    ],
+    [
+     18505,
+     18506,
+     1,
+     2,
+     74
+    ],
+    [
+     18505,
+     18507,
+     -4,
+     -3,
+     74
+    ]
+   ],
+   [
+    [
+     19000,
+     19001,
+     0,
+     1,
+     100
+    ],
+    [
+     18995,
+     18996,
+     -1,
+     1,
+     100
+    ],
+    [
+     18993,
+     18994,
+     -6,
+     -4,
+     101
+    ],
+    [
+     19000,
+     19002,
+     -6,
+     -5,
+     96
+    ],
+    [
+     19008,
+     19009,
+     -6,
+     -5,
+     91
+    ],
+    [
+     19007,
+     19009,
+     1,
+     2,
+     85
+    ],
+    [
+     19005,
+     19006,
+     8,
+     9,
+     79
+    ],
+    [
+     19005,
+     19006,
+     15,
+     16,
+     74
+    ],
+    [
+     18999,
+     19000,
+     15,
+     16,
+     71
+    ]
+   ],
+   [
+    [
+     19500,
+     19501,
+     0,
+     1,
+     100
+    ],
+    [
+     19496,
+     19497,
+     -1,
+     1,
+     101
+    ],
+    [
+     19496,
+     19497,
+     7,
+     8,
+     95
+    ],
+    [
+     19489,
+     19490,
+     6,
+     8,
+     90
+    ],
+    [
+     19484,
+     19485,
+     7,
+     8,
+     90
+    ],
+    [
+     19484,
+     19485,
+     14,
+     15,
+     84
+    ],
+    [
+     19483,
+     19485,
+     21,
+     22,
+     79
+    ],
+    [
+     19484,
+     19485,
+     27,
+     28,
+     76
+    ],
+    [
+     19484,
+     19485,
+     34,
+     36,
+     71
+    ]
+   ]
+  ],
+  "easy": [
+   [
+    [
+     0,
+     1,
+     0,
+     1,
+     100
+    ],
+    [
+     0,
+     1,
+     2,
+     4,
+     101
+    ],
+    [
+     0,
+     1,
+     6,
+     8,
+     95
+    ],
+    [
+     2,
+     4,
+     6,
+     7,
+     89
+    ],
+    [
+     2,
+     3,
+     3,
+     5,
+     90
+    ],
+    [
+     4,
+     6,
+     3,
+     4,
+     91
+    ],
+    [
+     7,
+     9,
+     3,
+     4,
+     87
+    ],
+    [
+     12,
+     13,
+     0,
+     2,
+     87
+    ],
+    [
+     15,
+     16,
+     3,
+     5,
+     88
+    ]
+   ],
+   [
+    [
+     500,
+     501,
+     0,
+     1,
+     100
+    ],
+    [
+     496,
+     498,
+     0,
+     1,
+     94
+    ],
+    [
+     496,
+     497,
+     -3,
+     -1,
+     94
+    ],
+    [
+     496,
+     497,
+     -6,
+     -4,
+     88
+    ],
+    [
+     496,
+     497,
+     -10,
+     -8,
+     82
+    ],
+    [
+     492,
+     494,
+     -9,
+     -8,
+     76
+    ],
+    [
+     495,
+     497,
+     -12,
+     -11,
+     71
+    ],
+    [
+     500,
+     501,
+     -10,
+     -8,
+     71
+    ],
+    [
+     498,
+     499,
+     -15,
+     -13,
+     68
+    ]
+   ],
+   [
+    [
+     1000,
+     1001,
+     0,
+     1,
+     100
+    ],
+    [
+     997,
+     999,
+     0,
+     1,
+     94
+    ],
+    [
+     994,
+     995,
+     -3,
+     -1,
+     95
+    ],
+    [
+     994,
+     995,
+     -7,
+     -5,
+     89
+    ],
+    [
+     996,
+     998,
+     -7,
+     -6,
+     86
+    ],
+    [
+     1001,
+     1002,
+     -5,
+     -3,
+     86
+    ],
+    [
+     1004,
+     1005,
+     -8,
+     -6,
+     87
+    ],
+    [
+     1004,
+     1005,
+     -5,
+     -3,
+     87
+    ],
+    [
+     1004,
+     1005,
+     -2,
+     0,
+     84
+    ]
+   ],
+   [
+    [
+     1500,
+     1501,
+     0,
+     1,
+     100
+    ],
+    [
+     1496,
+     1497,
+     -3,
+     -1,
+     100
+    ],
+    [
+     1493,
+     1495,
+     1,
+     2,
+     95
+    ],
+    [
+     1497,
+     1499,
+     3,
+     4,
+     89
+    ],
+    [
+     1501,
+     1502,
+     5,
+     7,
+     90
+    ],
+    [
+     1501,
+     1502,
+     2,
+     4,
+     88
+    ],
+    [
+     1503,
+     1505,
+     2,
+     3,
+     86
+    ],
+    [
+     1506,
+     1508,
+     2,
+     3,
+     86
+    ],
+    [
+     1509,
+     1511,
+     2,
+     3,
+     86
+    ]
+   ],
+   [
+    [
+     2000,
+     2001,
+     0,
+     1,
+     100
+    ],
+    [
+     1995,
+     1997,
+     -2,
+     -1,
+     97
+    ],
+    [
+     1991,
+     1993,
+     -2,
+     -1,
+     91
+    ],
+    [
+     1988,
+     1990,
+     -2,
+     -1,
+     89
+    ],
+    [
+     1985,
+     1987,
+     -2,
+     -1,
+     89
+    ],
+    [
+     1988,
+     1989,
+     -6,
+     -4,
+     83
+    ],
+    [
+     1988,
+     1989,
+     -9,
+     -7,
+     78
+    ],
+    [
+     1985,
+     1987,
+     -8,
+     -7,
+     73
+    ],
+    [
+     1986,
+     1987,
+     -6,
+     -4,
+     69
+    ]
+   ],
+   [
+    [
+     2500,
+     2501,
+     0,
+     1,
+     100
+    ],
+    [
+     2502,
+     2504,
+     4,
+     5,
+     100
+    ],
+    [
+     2506,
+     2508,
+     6,
+     7,
+     94
+    ],
+    [
+     2509,
+     2511,
+     6,
+     7,
+     88
+    ],
+    [
+     2510,
+     2511,
+     8,
+     10,
+     83
+    ],
+    [
+     2510,
+     2511,
+     13,
+     15,
+     80
+    ],
+    [
+     2514,
+     2516,
+     11,
+     12,
+     77
+    ],
+    [
+     2514,
+     2515,
+     7,
+     9,
+     71
+    ],
+    [
+     2517,
+     2518,
+     10,
+     12,
+     72
+    ]
+   ],
+   [
+    [
+     3000,
+     3001,
+     0,
+     1,
+     100
+    ],
+    [
+     2996,
+     2997,
+     2,
+     4,
+     100
+    ],
+    [
+     2996,
+     2997,
+     5,
+     7,
+     101
+    ],
+    [
+     2993,
+     2995,
+     6,
+     7,
+     99
+    ],
+    [
+     2990,
+     2992,
+     6,
+     7,
+     96
+    ],
+    [
+     2987,
+     2988,
+     3,
+     5,
+     91
+    ],
+    [
+     2984,
+     2986,
+     4,
+     5,
+     85
+    ],
+    [
+     2981,
+     2983,
+     4,
+     5,
+     79
+    ],
+    [
+     2982,
+     2983,
+     6,
+     8,
+     79
+    ]
+   ],
+   [
+    [
+     3500,
+     3501,
+     0,
+     1,
+     100
+    ],
+    [
+     3502,
+     3504,
+     0,
+     1,
+     97
+    ],
+    [
+     3500,
+     3501,
+     3,
+     5,
+     91
+    ],
+    [
+     3500,
+     3501,
+     6,
+     8,
+     92
+    ],
+    [
+     3500,
+     3501,
+     9,
+     11,
+     87
+    ],
+    [
+     3502,
+     3504,
+     9,
+     10,
+     81
+    ],
+    [
+     3505,
+     3507,
+     12,
+     13,
+     76
+    ],
+    [
+     3508,
+     3509,
+     15,
+     17,
+     70
+    ],
+    [
+     3505,
+     3507,
+     16,
+     17,
+     66
+    ]
+   ],
+   [
+    [
+     4000,
+     4001,
+     0,
+     1,
+     100
+    ],
+    [
+     4003,
+     4004,
+     -3,
+     -1,
+     95
+    ],
+    [
+     4000,
+     4002,
+     -7,
+     -6,
+     95
+    ],
+    [
+     4003,
+     4005,
+     -7,
+     -6,
+     96
+    ],
+    [
+     4007,
+     4008,
+     -10,
+     -8,
+     97
+    ],
+    [
+     4005,
+     4006,
+     -5,
+     -3,
+     94
+    ],
+    [
+     4008,
+     4009,
+     -2,
+     0,
+     89
+    ],
+    [
+     4010,
+     4012,
+     -2,
+     -1,
+     86
+    ],
+    [
+     4013,
+     4015,
+     -2,
+     -1,
+     84
+    ]
+   ],
+   [
+    [
+     4500,
+     4501,
+     0,
+     1,
+     100
+    ],
+    [
+     4497,
+     4499,
+     0,
+     1,
+     95
+    ],
+    [
+     4500,
+     4502,
+     3,
+     4,
+     96
+    ],
+    [
+     4497,
+     4499,
+     3,
+     4,
+     94
+    ],
+    [
+     4494,
+     4496,
+     3,
+     4,
+     95
+    ],
+    [
+     4495,
+     4496,
+     5,
+     7,
+     92
+    ],
+    [
+     4492,
+     4494,
+     6,
+     7,
+     92
+    ],
+    [
+     4493,
+     4494,
+     8,
+     10,
+     88
+    ],
+    [
+     4497,
+     4498,
+     5,
+     7,
+     88
+    ]
+   ],
+   [
+    [
+     5000,
+     5001,
+     0,
+     1,
+     100
+    ],
+    [
+     4997,
+     4999,
+     3,
+     4,
+     101
+    ],
+    [
+     5000,
+     5002,
+     3,
+     4,
+     96
+    ],
+    [
+     5003,
+     5005,
+     3,
+     4,
+     91
+    ],
+    [
+     5008,
+     5009,
+     0,
+     2,
+     91
+    ],
+    [
+     5011,
+     5013,
+     0,
+     1,
+     85
+    ],
+    [
+     5014,
+     5016,
+     0,
+     1,
+     85
+    ],
+    [
+     5014,
+     5015,
+     -3,
+     -1,
+     83
+    ],
+    [
+     5011,
+     5013,
+     -2,
+     -1,
+     77
+    ]
+   ],
+   [
+    [
+     5500,
+     5501,
+     0,
+     1,
+     100
+    ],
+    [
+     5497,
+     5499,
+     4,
+     5,
+     100
+    ],
+    [
+     5494,
+     5495,
+     6,
+     8,
+     101
+    ],
+    [
+     5494,
+     5495,
+     3,
+     5,
+     96
+    ],
+    [
+     5491,
+     5493,
+     -1,
+     0,
+     96
+    ],
+    [
+     5495,
+     5497,
+     -1,
+     0,
+     90
+    ],
+    [
+     5496,
+     5497,
+     1,
+     3,
+     89
+    ],
+    [
+     5500,
+     5502,
+     4,
+     5,
+     86
+    ],
+    [
+     5501,
+     5502,
+     6,
+     8,
+     85
+    ]
+   ],
+   [
+    [
+     6000,
+     6001,
+     0,
+     1,
+     100
+    ],
+    [
+     5997,
+     5999,
+     4,
+     5,
+     100
+    ],
+    [
+     5998,
+     5999,
+     6,
+     8,
+     100
+    ],
+    [
+     6002,
+     6004,
+     6,
+     7,
+     97
+    ],
+    [
+     6005,
+     6007,
+     6,
+     7,
+     94
+    ],
+    [
+     6010,
+     6011,
+     8,
+     10,
+     94
+    ],
+    [
+     6008,
+     6009,
+     12,
+     14,
+     88
+    ],
+    [
+     6010,
+     6012,
+     12,
+     13,
+     83
+    ],
+    [
+     6013,
+     6015,
+     12,
+     13,
+     81
+    ]
+   ],
+   [
+    [
+     6500,
+     6501,
+     0,
+     1,
+     100
+    ],
+    [
+     6502,
+     6504,
+     3,
+     4,
+     95
+    ],
+    [
+     6498,
+     6499,
+     5,
+     7,
+     95
+    ],
+    [
+     6493,
+     6495,
+     6,
+     7,
+     92
+    ],
+    [
+     6488,
+     6490,
+     8,
+     9,
+     89
+    ],
+    [
+     6488,
+     6489,
+     3,
+     5,
+     86
+    ],
+    [
+     6485,
+     6486,
+     0,
+     2,
+     87
+    ],
+    [
+     6485,
+     6486,
+     3,
+     5,
+     83
+    ],
+    [
+     6485,
+     6486,
+     6,
+     8,
+     78
+    ]
+   ],
+   [
+    [
+     7000,
+     7001,
+     0,
+     1,
+     100
+    ],
+    [
+     7000,
+     7001,
+     2,
+     4,
+     100
+    ],
+    [
+     6997,
+     6999,
+     6,
+     7,
+     95
+    ],
+    [
+     7000,
+     7002,
+     6,
+     7,
+     94
+    ],
+    [
+     7003,
+     7005,
+     6,
+     7,
+     89
+    ],
+    [
+     7003,
+     7004,
+     1,
+     3,
+     86
+    ],
+    [
+     7005,
+     7006,
+     -3,
+     -1,
+     80
+    ],
+    [
+     7002,
+     7004,
+     -2,
+     -1,
+     78
+    ],
+    [
+     7005,
+     7007,
+     -5,
+     -4,
+     73
+    ]
+   ],
+   [
+    [
+     7500,
+     7501,
+     0,
+     1,
+     100
+    ],
+    [
+     7504,
+     7506,
+     0,
+     1,
+     97
+    ],
+    [
+     7508,
+     7510,
+     -2,
+     -1,
+     91
+    ],
+    [
+     7508,
+     7509,
+     -7,
+     -5,
+     88
+    ],
+    [
+     7508,
+     7509,
+     -10,
+     -8,
+     86
+    ],
+    [
+     7511,
+     7512,
+     -7,
+     -5,
+     87
+    ],
+    [
+     7515,
+     7517,
+     -7,
+     -6,
+     84
+    ],
+    [
+     7518,
+     7520,
+     -7,
+     -6,
+     83
+    ],
+    [
+     7521,
+     7523,
+     -7,
+     -6,
+     83
+    ]
+   ],
+   [
+    [
+     8000,
+     8001,
+     0,
+     1,
+     100
+    ],
+    [
+     8000,
+     8001,
+     2,
+     4,
+     98
+    ],
+    [
+     8003,
+     8004,
+     5,
+     7,
+     93
+    ],
+    [
+     8005,
+     8007,
+     10,
+     11,
+     93
+    ],
+    [
+     8002,
+     8004,
+     13,
+     14,
+     88
+    ],
+    [
+     7999,
+     8000,
+     10,
+     12,
+     89
+    ],
+    [
+     7996,
+     7997,
+     7,
+     9,
+     84
+    ],
+    [
+     7993,
+     7995,
+     4,
+     5,
+     79
+    ],
+    [
+     7996,
+     7998,
+     4,
+     5,
+     77
+    ]
+   ],
+   [
+    [
+     8500,
+     8501,
+     0,
+     1,
+     100
+    ],
+    [
+     8504,
+     8506,
+     2,
+     3,
+     97
+    ],
+    [
+     8507,
+     8509,
+     2,
+     3,
+     93
+    ],
+    [
+     8510,
+     8512,
+     2,
+     3,
+     92
+    ],
+    [
+     8507,
+     8509,
+     5,
+     6,
+     87
+    ],
+    [
+     8503,
+     8504,
+     7,
+     9,
+     87
+    ],
+    [
+     8498,
+     8500,
+     5,
+     6,
+     84
+    ],
+    [
+     8499,
+     8500,
+     7,
+     9,
+     84
+    ],
+    [
+     8497,
+     8498,
+     12,
+     14,
+     81
+    ]
+   ],
+   [
+    [
+     9000,
+     9001,
+     0,
+     1,
+     100
+    ],
+    [
+     9000,
+     9001,
+     3,
+     5,
+     94
+    ],
+    [
+     9002,
+     9004,
+     3,
+     4,
+     92
+    ],
+    [
+     9005,
+     9007,
+     3,
+     4,
+     89
+    ],
+    [
+     9003,
+     9004,
+     7,
+     9,
+     86
+    ],
+    [
+     9000,
+     9002,
+     8,
+     9,
+     82
+    ],
+    [
+     9001,
+     9002,
+     10,
+     12,
+     82
+    ],
+    [
+     9001,
+     9002,
+     15,
+     17,
+     79
+    ],
+    [
+     8996,
+     8998,
+     13,
+     14,
+     76
+    ]
+   ],
+   [
+    [
+     9500,
+     9501,
+     0,
+     1,
+     100
+    ],
+    [
+     9502,
+     9504,
+     0,
+     1,
+     100
+    ],
+    [
+     9503,
+     9504,
+     4,
+     6,
+     97
+    ],
+    [
+     9505,
+     9507,
+     4,
+     5,
+     94
+    ],
+    [
+     9506,
+     9507,
+     6,
+     8,
+     89
+    ],
+    [
+     9502,
+     9504,
+     7,
+     8,
+     83
+    ],
+    [
+     9503,
+     9504,
+     9,
+     11,
+     84
+    ],
+    [
+     9507,
+     9508,
+     12,
+     14,
+     84
+    ],
+    [
+     9507,
+     9508,
+     9,
+     11,
+     84
+    ]
+   ],
+   [
+    [
+     10000,
+     10001,
+     0,
+     1,
+     100
+    ],
+    [
+     9997,
+     9999,
+     0,
+     1,
+     94
+    ],
+    [
+     10000,
+     10001,
+     3,
+     5,
+     88
+    ],
+    [
+     9998,
+     9999,
+     8,
+     10,
+     85
+    ],
+    [
+     10000,
+     10002,
+     8,
+     9,
+     83
+    ],
+    [
+     10005,
+     10006,
+     5,
+     7,
+     83
+    ],
+    [
+     10007,
+     10009,
+     2,
+     3,
+     78
+    ],
+    [
+     10007,
+     10008,
+     -1,
+     1,
+     79
+    ],
+    [
+     10010,
+     10011,
+     -4,
+     -2,
+     74
+    ]
+   ],
+   [
+    [
+     10500,
+     10501,
+     0,
+     1,
+     100
+    ],
+    [
+     10497,
+     10499,
+     3,
+     4,
+     101
+    ],
+    [
+     10498,
+     10499,
+     5,
+     7,
+     97
+    ],
+    [
+     10500,
+     10501,
+     9,
+     11,
+     91
+    ],
+    [
+     10500,
+     10501,
+     13,
+     15,
+     85
+    ],
+    [
+     10496,
+     10498,
+     11,
+     12,
+     79
+    ],
+    [
+     10496,
+     10497,
+     8,
+     10,
+     76
+    ],
+    [
+     10500,
+     10502,
+     6,
+     7,
+     73
+    ],
+    [
+     10503,
+     10505,
+     6,
+     7,
+     69
+    ]
+   ],
+   [
+    [
+     11000,
+     11001,
+     0,
+     1,
+     100
+    ],
+    [
+     11002,
+     11004,
+     4,
+     5,
+     100
+    ],
+    [
+     11003,
+     11004,
+     6,
+     8,
+     101
+    ],
+    [
+     11005,
+     11007,
+     6,
+     7,
+     99
+    ],
+    [
+     11008,
+     11010,
+     6,
+     7,
+     94
+    ],
+    [
+     11009,
+     11010,
+     8,
+     10,
+     92
+    ],
+    [
+     11009,
+     11010,
+     11,
+     13,
+     90
+    ],
+    [
+     11012,
+     11013,
+     14,
+     16,
+     91
+    ],
+    [
+     11014,
+     11016,
+     18,
+     19,
+     92
+    ]
+   ],
+   [
+    [
+     11500,
+     11501,
+     0,
+     1,
+     100
+    ],
+    [
+     11497,
+     11499,
+     0,
+     1,
+     95
+    ],
+    [
+     11495,
+     11496,
+     4,
+     6,
+     92
+    ],
+    [
+     11497,
+     11498,
+     9,
+     11,
+     89
+    ],
+    [
+     11501,
+     11502,
+     6,
+     8,
+     89
+    ],
+    [
+     11501,
+     11502,
+     3,
+     5,
+     86
+    ],
+    [
+     11498,
+     11500,
+     4,
+     5,
+     86
+    ]
+   ],
+   [
+    [
+     12000,
+     12001,
+     0,
+     1,
+     100
+    ],
+    [
+     12000,
+     12001,
+     2,
+     4,
+     97
+    ],
+    [
+     11997,
+     11999,
+     3,
+     4,
+     97
+    ],
+    [
+     11998,
+     11999,
+     5,
+     7,
+     92
+    ],
+    [
+     12000,
+     12002,
+     5,
+     6,
+     86
+    ],
+    [
+     12004,
+     12006,
+     5,
+     6,
+     80
+    ],
+    [
+     12005,
+     12006,
+     8,
+     10,
+     74
+    ],
+    [
+     12007,
+     12009,
+     8,
+     9,
+     71
+    ],
+    [
+     12008,
+     12009,
+     10,
+     12,
+     71
+    ]
+   ],
+   [
+    [
+     12500,
+     12501,
+     0,
+     1,
+     100
+    ],
+    [
+     12496,
+     12498,
+     2,
+     3,
+     94
+    ],
+    [
+     12496,
+     12497,
+     -1,
+     1,
+     92
+    ],
+    [
+     12496,
+     12497,
+     -4,
+     -2,
+     88
+    ],
+    [
+     12492,
+     12493,
+     -7,
+     -5,
+     88
+    ],
+    [
+     12488,
+     12489,
+     -10,
+     -8,
+     88
+    ],
+    [
+     12488,
+     12489,
+     -7,
+     -5,
+     89
+    ],
+    [
+     12490,
+     12492,
+     -3,
+     -2,
+     90
+    ],
+    [
+     12491,
+     12492,
+     1,
+     3,
+     87
+    ]
+   ],
+   [
+    [
+     13000,
+     13001,
+     0,
+     1,
+     100
+    ],
+    [
+     12996,
+     12997,
+     -3,
+     -1,
+     100
+    ],
+    [
+     12993,
+     12995,
+     -2,
+     -1,
+     97
+    ],
+    [
+     12990,
+     12992,
+     -2,
+     -1,
+     95
+    ],
+    [
+     12988,
+     12989,
+     2,
+     4,
+     92
+    ],
+    [
+     12990,
+     12992,
+     2,
+     3,
+     87
+    ],
+    [
+     12991,
+     12992,
+     5,
+     7,
+     81
+    ],
+    [
+     12991,
+     12992,
+     10,
+     12,
+     78
+    ],
+    [
+     12988,
+     12989,
+     7,
+     9,
+     79
+    ]
+   ],
+   [
+    [
+     13500,
+     13501,
+     0,
+     1,
+     100
+    ],
+    [
+     13502,
+     13504,
+     4,
+     5,
+     100
+    ],
+    [
+     13505,
+     13506,
+     8,
+     10,
+     97
+    ],
+    [
+     13502,
+     13504,
+     12,
+     13,
+     92
+    ],
+    [
+     13499,
+     13501,
+     12,
+     13,
+     89
+    ],
+    [
+     13496,
+     13497,
+     14,
+     16,
+     84
+    ],
+    [
+     13496,
+     13497,
+     9,
+     11,
+     81
+    ],
+    [
+     13492,
+     13493,
+     12,
+     14,
+     81
+    ],
+    [
+     13489,
+     13490,
+     9,
+     11,
+     82
+    ]
+   ],
+   [
+    [
+     14000,
+     14001,
+     0,
+     1,
+     100
+    ],
+    [
+     14002,
+     14004,
+     0,
+     1,
+     95
+    ],
+    [
+     14002,
+     14003,
+     -3,
+     -1,
+     93
+    ],
+    [
+     13999,
+     14001,
+     -2,
+     -1,
+     88
+    ],
+    [
+     13999,
+     14000,
+     -5,
+     -3,
+     87
+    ],
+    [
+     14003,
+     14005,
+     -5,
+     -4,
+     84
+    ],
+    [
+     14004,
+     14005,
+     -3,
+     -1,
+     79
+    ],
+    [
+     14006,
+     14008,
+     -3,
+     -2,
+     80
+    ],
+    [
+     14009,
+     14011,
+     -3,
+     -2,
+     76
+    ]
+   ],
+   [
+    [
+     14500,
+     14501,
+     0,
+     1,
+     100
+    ],
+    [
+     14497,
+     14499,
+     0,
+     1,
+     95
+    ],
+    [
+     14494,
+     14496,
+     0,
+     1,
+     91
+    ],
+    [
+     14495,
+     14496,
+     2,
+     4,
+     91
+    ],
+    [
+     14492,
+     14494,
+     3,
+     4,
+     92
+    ],
+    [
+     14493,
+     14494,
+     5,
+     7,
+     90
+    ],
+    [
+     14489,
+     14491,
+     8,
+     9,
+     84
+    ],
+    [
+     14486,
+     14487,
+     5,
+     7,
+     85
+    ],
+    [
+     14486,
+     14487,
+     8,
+     10,
+     84
+    ]
+   ],
+   [
+    [
+     15000,
+     15001,
+     0,
+     1,
+     100
+    ],
+    [
+     14997,
+     14999,
+     0,
+     1,
+     100
+    ],
+    [
+     15000,
+     15001,
+     4,
+     6,
+     97
+    ],
+    [
+     15002,
+     15004,
+     4,
+     5,
+     97
+    ],
+    [
+     15005,
+     15007,
+     4,
+     5,
+     94
+    ],
+    [
+     15008,
+     15010,
+     4,
+     5,
+     88
+    ],
+    [
+     15009,
+     15010,
+     7,
+     9,
+     82
+    ],
+    [
+     15006,
+     15008,
+     8,
+     9,
+     79
+    ],
+    [
+     15007,
+     15008,
+     10,
+     12,
+     80
+    ]
+   ],
+   [
+    [
+     15500,
+     15501,
+     0,
+     1,
+     100
+    ],
+    [
+     15497,
+     15499,
+     0,
+     1,
+     94
+    ],
+    [
+     15495,
+     15496,
+     -5,
+     -3,
+     91
+    ],
+    [
+     15497,
+     15499,
+     -5,
+     -4,
+     92
+    ],
+    [
+     15501,
+     15502,
+     -3,
+     -1,
+     93
+    ],
+    [
+     15501,
+     15502,
+     -8,
+     -6,
+     90
+    ],
+    [
+     15499,
+     15500,
+     -12,
+     -10,
+     84
+    ],
+    [
+     15501,
+     15503,
+     -12,
+     -11,
+     85
+    ],
+    [
+     15504,
+     15506,
+     -16,
+     -15,
+     85
+    ]
+   ],
+   [
+    [
+     16000,
+     16001,
+     0,
+     1,
+     100
+    ],
+    [
+     16004,
+     16006,
+     -2,
+     -1,
+     97
+    ],
+    [
+     16007,
+     16009,
+     -2,
+     -1,
+     93
+    ],
+    [
+     16008,
+     16009,
+     0,
+     2,
+     93
+    ],
+    [
+     16005,
+     16007,
+     4,
+     5,
+     94
+    ],
+    [
+     16008,
+     16010,
+     4,
+     5,
+     95
+    ],
+    [
+     16011,
+     16013,
+     4,
+     5,
+     89
+    ],
+    [
+     16015,
+     16017,
+     2,
+     3,
+     83
+    ],
+    [
+     16018,
+     16019,
+     -3,
+     -1,
+     80
+    ]
+   ],
+   [
+    [
+     16500,
+     16501,
+     0,
+     1,
+     100
+    ],
+    [
+     16496,
+     16498,
+     0,
+     1,
+     94
+    ],
+    [
+     16493,
+     16494,
+     2,
+     4,
+     89
+    ],
+    [
+     16490,
+     16492,
+     3,
+     4,
+     83
+    ],
+    [
+     16487,
+     16489,
+     3,
+     4,
+     79
+    ],
+    [
+     16488,
+     16489,
+     5,
+     7,
+     80
+    ],
+    [
+     16490,
+     16492,
+     5,
+     6,
+     78
+    ],
+    [
+     16493,
+     16495,
+     8,
+     9,
+     79
+    ],
+    [
+     16496,
+     16498,
+     8,
+     9,
+     77
+    ]
+   ],
+   [
+    [
+     17000,
+     17001,
+     0,
+     1,
+     100
+    ],
+    [
+     17000,
+     17001,
+     2,
+     4,
+     99
+    ],
+    [
+     17004,
+     17005,
+     -1,
+     1,
+     99
+    ],
+    [
+     17006,
+     17008,
+     -4,
+     -3,
+     94
+    ],
+    [
+     17006,
+     17007,
+     -7,
+     -5,
+     90
+    ],
+    [
+     17008,
+     17010,
+     -11,
+     -10,
+     90
+    ],
+    [
+     17004,
+     17006,
+     -13,
+     -12,
+     84
+    ],
+    [
+     17004,
+     17005,
+     -16,
+     -14,
+     84
+    ],
+    [
+     17001,
+     17003,
+     -19,
+     -18,
+     85
+    ]
+   ],
+   [
+    [
+     17500,
+     17501,
+     0,
+     1,
+     100
+    ],
+    [
+     17497,
+     17499,
+     0,
+     1,
+     101
+    ],
+    [
+     17493,
+     17495,
+     -2,
+     -1,
+     95
+    ],
+    [
+     17488,
+     17490,
+     -4,
+     -3,
+     92
+    ],
+    [
+     17488,
+     17489,
+     -7,
+     -5,
+     90
+    ],
+    [
+     17488,
+     17489,
+     -10,
+     -8,
+     85
+    ],
+    [
+     17485,
+     17487,
+     -9,
+     -8,
+     79
+    ],
+    [
+     17485,
+     17486,
+     -12,
+     -10,
+     75
+    ],
+    [
+     17487,
+     17489,
+     -12,
+     -11,
+     71
+    ]
+   ],
+   [
+    [
+     18000,
+     18001,
+     0,
+     1,
+     100
+    ],
+    [
+     18002,
+     18004,
+     0,
+     1,
+     99
+    ],
+    [
+     18005,
+     18006,
+     3,
+     5,
+     93
+    ],
+    [
+     18005,
+     18006,
+     7,
+     9,
+     87
+    ],
+    [
+     18007,
+     18009,
+     7,
+     8,
+     82
+    ],
+    [
+     18010,
+     18011,
+     10,
+     12,
+     76
+    ],
+    [
+     18010,
+     18011,
+     14,
+     16,
+     70
+    ],
+    [
+     18007,
+     18009,
+     19,
+     20,
+     70
+    ],
+    [
+     18008,
+     18009,
+     21,
+     23,
+     64
+    ]
+   ],
+   [
+    [
+     18500,
+     18501,
+     0,
+     1,
+     100
+    ],
+    [
+     18502,
+     18504,
+     0,
+     1,
+     101
+    ],
+    [
+     18503,
+     18504,
+     2,
+     4,
+     98
+    ],
+    [
+     18506,
+     18508,
+     2,
+     3,
+     92
+    ],
+    [
+     18506,
+     18507,
+     -2,
+     0,
+     86
+    ],
+    [
+     18509,
+     18511,
+     1,
+     2,
+     80
+    ],
+    [
+     18512,
+     18514,
+     1,
+     2,
+     78
+    ],
+    [
+     18515,
+     18517,
+     5,
+     6,
+     78
+    ],
+    [
+     18511,
+     18513,
+     7,
+     8,
+     72
+    ]
+   ],
+   [
+    [
+     19000,
+     19001,
+     0,
+     1,
+     100
+    ],
+    [
+     19003,
+     19004,
+     -3,
+     -1,
+     95
+    ],
+    [
+     19005,
+     19007,
+     -3,
+     -2,
+     91
+    ],
+    [
+     19003,
+     19004,
+     0,
+     2,
+     85
+    ],
+    [
+     19005,
+     19007,
+     0,
+     1,
+     79
+    ],
+    [
+     19008,
+     19010,
+     0,
+     1,
+     79
+    ],
+    [
+     19011,
+     19013,
+     0,
+     1,
+     79
+    ],
+    [
+     19014,
+     19016,
+     0,
+     1,
+     74
+    ],
+    [
+     19018,
+     19020,
+     -2,
+     -1,
+     68
+    ]
+   ],
+   [
+    [
+     19500,
+     19501,
+     0,
+     1,
+     100
+    ],
+    [
+     19503,
+     19505,
+     -2,
+     -1,
+     94
+    ],
+    [
+     19503,
+     19504,
+     -5,
+     -3,
+     95
+    ],
+    [
+     19500,
+     19502,
+     -4,
+     -3,
+     89
+    ],
+    [
+     19500,
+     19501,
+     -9,
+     -7,
+     86
+    ],
+    [
+     19497,
+     19498,
+     -12,
+     -10,
+     87
+    ],
+    [
+     19497,
+     19498,
+     -15,
+     -13,
+     86
+    ],
+    [
+     19500,
+     19501,
+     -12,
+     -10,
+     87
+    ],
+    [
+     19502,
+     19504,
+     -7,
+     -6,
+     87
+    ]
+   ]
+  ],
+  "random": [
+   [
+    [
+     0,
+     1,
+     0,
+     1,
+     100
+    ],
+    [
+     2,
+     4,
+     4,
+     5,
+     96
+    ],
+    [
+     -2,
+     -1,
+     2,
+     3,
+     95
+    ],
+    [
+     -6,
+     -5,
+     4,
+     5,
+     95
+    ],
+    [
+     -6,
+     -5,
+     7,
+     9,
+     91
+    ],
+    [
+     -6,
+     -5,
+     12,
+     13,
+     92
+    ],
+    [
+     -6,
+     -5,
+     15,
+     16,
+     90
+    ],
+    [
+     1,
+     2,
+     15,
+     16,
+     85
+    ],
+    [
+     -1,
+     0,
+     18,
+     19,
+     86
+    ]
+   ],
+   [
+    [
+     500,
+     501,
+     0,
+     1,
+     100
+    ],
+    [
+     504,
+     505,
+     0,
+     1,
+     99
+    ],
+    [
+     508,
+     510,
+     0,
+     1,
+     98
+    ],
+    [
+     506,
+     507,
+     -3,
+     -2,
+     95
+    ],
+    [
+     510,
+     511,
+     -6,
+     -4,
+     95
+    ],
+    [
+     510,
+     511,
+     -14,
+     -12,
+     89
+    ],
+    [
+     503,
+     504,
+     -11,
+     -10,
+     84
+    ],
+    [
+     505,
+     507,
+     -18,
+     -17,
+     78
+    ],
+    [
+     512,
+     513,
+     -21,
+     -19,
+     75
+    ]
+   ],
+   [
+    [
+     1000,
+     1001,
+     0,
+     1,
+     100
+    ],
+    [
+     1007,
+     1008,
+     0,
+     1,
+     94
+    ],
+    [
+     1012,
+     1013,
+     0,
+     1,
+     94
+    ],
+    [
+     1012,
+     1013,
+     4,
+     5,
+     89
+    ],
+    [
+     1017,
+     1019,
+     4,
+     5,
+     89
+    ],
+    [
+     1017,
+     1018,
+     -3,
+     -2,
+     84
+    ],
+    [
+     1020,
+     1021,
+     -3,
+     -2,
+     79
+    ],
+    [
+     1022,
+     1023,
+     2,
+     3,
+     77
+    ],
+    [
+     1016,
+     1017,
+     1,
+     3,
+     75
+    ]
+   ],
+   [
+    [
+     1500,
+     1501,
+     0,
+     1,
+     100
+    ],
+    [
+     1500,
+     1501,
+     4,
+     6,
+     99
+    ],
+    [
+     1499,
+     1501,
+     7,
+     8,
+     95
+    ],
+    [
+     1504,
+     1505,
+     9,
+     10,
+     92
+    ],
+    [
+     1506,
+     1507,
+     5,
+     6,
+     86
+    ],
+    [
+     1506,
+     1507,
+     1,
+     2,
+     80
+    ],
+    [
+     1506,
+     1507,
+     -2,
+     -1,
+     79
+    ],
+    [
+     1510,
+     1511,
+     -2,
+     -1,
+     79
+    ],
+    [
+     1510,
+     1511,
+     3,
+     4,
+     74
+    ]
+   ],
+   [
+    [
+     2000,
+     2001,
+     0,
+     1,
+     100
+    ],
+    [
+     2000,
+     2001,
+     2,
+     3,
+     98
+    ],
+    [
+     1998,
+     1999,
+     6,
+     7,
+     98
+    ],
+    [
+     2000,
+     2001,
+     13,
+     14,
+     93
+    ],
+    [
+     1995,
+     1996,
+     13,
+     14,
+     92
+    ],
+    [
+     1991,
+     1992,
+     13,
+     14,
+     86
+    ],
+    [
+     1988,
+     1989,
+     15,
+     16,
+     80
+    ],
+    [
+     1981,
+     1982,
+     12,
+     14,
+     74
+    ],
+    [
+     1981,
+     1982,
+     10,
+     11,
+     72
+    ]
+   ],
+   [
+    [
+     2500,
+     2501,
+     0,
+     1,
+     100
+    ],
+    [
+     2497,
+     2499,
+     5,
+     6,
+     95
+    ],
+    [
+     2492,
+     2493,
+     3,
+     4,
+     92
+    ],
+    [
+     2492,
+     2493,
+     7,
+     8,
+     89
+    ],
+    [
+     2492,
+     2493,
+     13,
+     15,
+     87
+    ],
+    [
+     2492,
+     2493,
+     20,
+     21,
+     82
+    ],
+    [
+     2489,
+     2490,
+     22,
+     23,
+     80
+    ],
+    [
+     2489,
+     2490,
+     16,
+     18,
+     76
+    ],
+    [
+     2484,
+     2485,
+     16,
+     18,
+     70
+    ]
+   ],
+   [
+    [
+     3000,
+     3001,
+     0,
+     1,
+     100
+    ],
+    [
+     2998,
+     2999,
+     6,
+     8,
+     96
+    ],
+    [
+     2995,
+     2996,
+     7,
+     8,
+     93
+    ],
+    [
+     2991,
+     2993,
+     7,
+     8,
+     89
+    ],
+    [
+     2991,
+     2992,
+     1,
+     2,
+     86
+    ],
+    [
+     2993,
+     2994,
+     -6,
+     -5,
+     80
+    ],
+    [
+     2989,
+     2990,
+     -6,
+     -5,
+     80
+    ],
+    [
+     2988,
+     2990,
+     -4,
+     -3,
+     78
+    ],
+    [
+     2989,
+     2990,
+     -1,
+     0,
+     73
+    ]
+   ],
+   [
+    [
+     3500,
+     3501,
+     0,
+     1,
+     100
+    ],
+    [
+     3497,
+     3498,
+     0,
+     1,
+     95
+    ],
+    [
+     3499,
+     3500,
+     -6,
+     -5,
+     90
+    ],
+    [
+     3502,
+     3503,
+     -9,
+     -7,
+     84
+    ],
+    [
+     3502,
+     3503,
+     -15,
+     -14,
+     81
+    ],
+    [
+     3508,
+     3509,
+     -13,
+     -11,
+     78
+    ],
+    [
+     3506,
+     3507,
+     -5,
+     -4,
+     73
+    ],
+    [
+     3508,
+     3509,
+     -5,
+     -4,
+     71
+    ],
+    [
+     3514,
+     3515,
+     -3,
+     -2,
+     67
+    ]
+   ],
+   [
+    [
+     4000,
+     4001,
+     0,
+     1,
+     100
+    ],
+    [
+     3995,
+     3996,
+     -3,
+     -1,
+     97
+    ],
+    [
+     3993,
+     3994,
+     -2,
+     -1,
+     95
+    ],
+    [
+     3995,
+     3996,
+     3,
+     5,
+     94
+    ],
+    [
+     3995,
+     3996,
+     6,
+     7,
+     92
+    ],
+    [
+     3995,
+     3996,
+     13,
+     15,
+     86
+    ],
+    [
+     3991,
+     3992,
+     16,
+     17,
+     87
+    ],
+    [
+     3987,
+     3988,
+     15,
+     17,
+     81
+    ],
+    [
+     3981,
+     3982,
+     16,
+     17,
+     75
+    ]
+   ],
+   [
+    [
+     4500,
+     4501,
+     0,
+     1,
+     100
+    ],
+    [
+     4504,
+     4506,
+     0,
+     1,
+     96
+    ],
+    [
+     4510,
+     4511,
+     2,
+     3,
+     91
+    ],
+    [
+     4512,
+     4513,
+     8,
+     9,
+     87
+    ],
+    [
+     4514,
+     4515,
+     15,
+     16,
+     81
+    ],
+    [
+     4510,
+     4512,
+     15,
+     16,
+     82
+    ],
+    [
+     4508,
+     4509,
+     21,
+     22,
+     77
+    ],
+    [
+     4508,
+     4509,
+     25,
+     26,
+     78
+    ],
+    [
+     4512,
+     4514,
+     25,
+     26,
+     72
+    ]
+   ],
+   [
+    [
+     5000,
+     5001,
+     0,
+     1,
+     100
+    ],
+    [
+     4998,
+     4999,
+     0,
+     1,
+     99
+    ],
+    [
+     4996,
+     4997,
+     3,
+     4,
+     98
+    ],
+    [
+     4995,
+     4997,
+     8,
+     9,
+     95
+    ],
+    [
+     4990,
+     4991,
+     7,
+     9,
+     90
+    ],
+    [
+     4986,
+     4988,
+     5,
+     6,
+     84
+    ],
+    [
+     4984,
+     4985,
+     -1,
+     0,
+     79
+    ],
+    [
+     4982,
+     4983,
+     -1,
+     0,
+     76
+    ],
+    [
+     4979,
+     4980,
+     -1,
+     0,
+     74
+    ]
+   ],
+   [
+    [
+     5500,
+     5501,
+     0,
+     1,
+     100
+    ],
+    [
+     5506,
+     5507,
+     2,
+     3,
+     96
+    ],
+    [
+     5513,
+     5514,
+     2,
+     4,
+     90
+    ],
+    [
+     5511,
+     5512,
+     6,
+     7,
+     89
+    ],
+    [
+     5514,
+     5515,
+     8,
+     9,
+     88
+    ],
+    [
+     5516,
+     5517,
+     8,
+     9,
+     89
+    ],
+    [
+     5516,
+     5518,
+     6,
+     7,
+     84
+    ],
+    [
+     5521,
+     5523,
+     8,
+     9,
+     82
+    ],
+    [
+     5526,
+     5527,
+     10,
+     12,
+     82
+    ]
+   ],
+   [
+    [
+     6000,
+     6001,
+     0,
+     1,
+     100
+    ],
+    [
+     6003,
+     6004,
+     -3,
+     -1,
+     94
+    ],
+    [
+     6003,
+     6004,
+     -5,
+     -4,
+     93
+    ],
+    [
+     6000,
+     6002,
+     -10,
+     -9,
+     88
+    ],
+    [
+     5998,
+     5999,
+     -17,
+     -16,
+     83
+    ],
+    [
+     5998,
+     6000,
+     -20,
+     -19,
+     79
+    ],
+    [
+     5993,
+     5994,
+     -20,
+     -19,
+     73
+    ],
+    [
+     5993,
+     5994,
+     -16,
+     -15,
+     68
+    ],
+    [
+     5989,
+     5990,
+     -16,
+     -15,
+     62
+    ]
+   ],
+   [
+    [
+     6500,
+     6501,
+     0,
+     1,
+     100
+    ],
+    [
+     6504,
+     6506,
+     2,
+     3,
+     101
+    ],
+    [
+     6504,
+     6505,
+     -1,
+     0,
+     102
+    ],
+    [
+     6504,
+     6505,
+     -5,
+     -4,
+     99
+    ],
+    [
+     6504,
+     6505,
+     -9,
+     -8,
+     99
+    ],
+    [
+     6497,
+     6498,
+     -7,
+     -6,
+     93
+    ],
+    [
+     6497,
+     6498,
+     -13,
+     -12,
+     90
+    ],
+    [
+     6492,
+     6494,
+     -13,
+     -12,
+     89
+    ],
+    [
+     6495,
+     6496,
+     -19,
+     -18,
+     85
+    ]
+   ],
+   [
+    [
+     7000,
+     7001,
+     0,
+     1,
+     100
+    ],
+    [
+     7003,
+     7004,
+     -2,
+     -1,
+     100
+    ],
+    [
+     7001,
+     7002,
+     -6,
+     -4,
+     100
+    ],
+    [
+     7001,
+     7002,
+     -10,
+     -9,
+     96
+    ],
+    [
+     7001,
+     7002,
+     -18,
+     -16,
+     91
+    ],
+    [
+     7003,
+     7005,
+     -22,
+     -21,
+     92
+    ],
+    [
+     7001,
+     7002,
+     -29,
+     -27,
+     89
+    ],
+    [
+     6999,
+     7000,
+     -33,
+     -32,
+     86
+    ],
+    [
+     6997,
+     6998,
+     -33,
+     -32,
+     87
+    ]
+   ],
+   [
+    [
+     7500,
+     7501,
+     0,
+     1,
+     100
+    ],
+    [
+     7504,
+     7505,
+     0,
+     1,
+     97
+    ],
+    [
+     7506,
+     7508,
+     4,
+     5,
+     97
+    ],
+    [
+     7502,
+     7503,
+     4,
+     5,
+     96
+    ],
+    [
+     7498,
+     7499,
+     6,
+     8,
+     93
+    ],
+    [
+     7493,
+     7494,
+     6,
+     8,
+     93
+    ],
+    [
+     7493,
+     7494,
+     1,
+     2,
+     88
+    ],
+    [
+     7488,
+     7489,
+     -2,
+     0,
+     86
+    ],
+    [
+     7484,
+     7485,
+     1,
+     2,
+     80
+    ]
+   ],
+   [
+    [
+     8000,
+     8001,
+     0,
+     1,
+     100
+    ],
+    [
+     7996,
+     7998,
+     2,
+     3,
+     99
+    ],
+    [
+     7996,
+     7997,
+     -4,
+     -3,
+     96
+    ],
+    [
+     7998,
+     7999,
+     -8,
+     -7,
+     96
+    ],
+    [
+     7998,
+     7999,
+     -10,
+     -9,
+     96
+    ],
+    [
+     8002,
+     8003,
+     -12,
+     -11,
+     94
+    ],
+    [
+     8004,
+     8005,
+     -8,
+     -6,
+     92
+    ],
+    [
+     8004,
+     8005,
+     -2,
+     0,
+     89
+    ],
+    [
+     8009,
+     8011,
+     -2,
+     -1,
+     85
+    ]
+   ],
+   [
+    [
+     8500,
+     8501,
+     0,
+     1,
+     100
+    ],
+    [
+     8504,
+     8506,
+     0,
+     1,
+     94
+    ],
+    [
+     8507,
+     8508,
+     4,
+     5,
+     89
+    ],
+    [
+     8502,
+     8503,
+     3,
+     5,
+     84
+    ],
+    [
+     8499,
+     8501,
+     8,
+     9,
+     78
+    ],
+    [
+     8497,
+     8498,
+     14,
+     15,
+     74
+    ],
+    [
+     8501,
+     8502,
+     14,
+     15,
+     73
+    ],
+    [
+     8501,
+     8502,
+     12,
+     13,
+     72
+    ],
+    [
+     8504,
+     8506,
+     12,
+     13,
+     66
+    ]
+   ],
+   [
+    [
+     9000,
+     9001,
+     0,
+     1,
+     100
+    ],
+    [
+     9005,
+     9006,
+     2,
+     3,
+     96
+    ],
+    [
+     9003,
+     9004,
+     5,
+     6,
+     97
+    ],
+    [
+     9007,
+     9008,
+     5,
+     6,
+     96
+    ],
+    [
+     9013,
+     9014,
+     7,
+     8,
+     90
+    ],
+    [
+     9015,
+     9016,
+     7,
+     8,
+     86
+    ],
+    [
+     9013,
+     9014,
+     2,
+     4,
+     80
+    ],
+    [
+     9018,
+     9019,
+     2,
+     3,
+     76
+    ],
+    [
+     9022,
+     9023,
+     4,
+     5,
+     70
+    ]
+   ],
+   [
+    [
+     9500,
+     9501,
+     0,
+     1,
+     100
+    ],
+    [
+     9497,
+     9498,
+     2,
+     4,
+     99
+    ],
+    [
+     9497,
+     9498,
+     5,
+     6,
+     93
+    ],
+    [
+     9502,
+     9503,
+     2,
+     4,
+     93
+    ],
+    [
+     9508,
+     9510,
+     2,
+     3,
+     89
+    ],
+    [
+     9511,
+     9513,
+     2,
+     3,
+     85
+    ],
+    [
+     9511,
+     9512,
+     0,
+     1,
+     82
+    ],
+    [
+     9517,
+     9518,
+     2,
+     4,
+     76
+    ],
+    [
+     9517,
+     9518,
+     -1,
+     1,
+     70
+    ]
+   ],
+   [
+    [
+     10000,
+     10001,
+     0,
+     1,
+     100
+    ],
+    [
+     9996,
+     9997,
+     0,
+     1,
+     100
+    ],
+    [
+     9993,
+     9995,
+     -3,
+     -2,
+     94
+    ],
+    [
+     9993,
+     9994,
+     -8,
+     -6,
+     91
+    ],
+    [
+     9997,
+     9998,
+     -10,
+     -9,
+     86
+    ],
+    [
+     9997,
+     9998,
+     -8,
+     -7,
+     86
+    ],
+    [
+     9999,
+     10000,
+     -4,
+     -3,
+     83
+    ],
+    [
+     9995,
+     9997,
+     -6,
+     -5,
+     81
+    ],
+    [
+     9993,
+     9994,
+     -1,
+     0,
+     75
+    ]
+   ],
+   [
+    [
+     10500,
+     10501,
+     0,
+     1,
+     100
+    ],
+    [
+     10507,
+     10508,
+     -2,
+     -1,
+     95
+    ],
+    [
+     10509,
+     10511,
+     2,
+     3,
+     94
+    ],
+    [
+     10505,
+     10506,
+     2,
+     3,
+     93
+    ],
+    [
+     10505,
+     10506,
+     7,
+     9,
+     89
+    ],
+    [
+     10509,
+     10510,
+     7,
+     9,
+     90
+    ],
+    [
+     10507,
+     10508,
+     11,
+     12,
+     91
+    ],
+    [
+     10510,
+     10512,
+     11,
+     12,
+     92
+    ],
+    [
+     10515,
+     10516,
+     11,
+     12,
+     91
+    ]
+   ],
+   [
+    [
+     11000,
+     11001,
+     0,
+     1,
+     100
+    ],
+    [
+     11002,
+     11003,
+     3,
+     4,
+     100
+    ],
+    [
+     11001,
+     11003,
+     5,
+     6,
+     98
+    ],
+    [
+     10998,
+     11000,
+     10,
+     11,
+     92
+    ],
+    [
+     10995,
+     10996,
+     9,
+     11,
+     87
+    ],
+    [
+     10997,
+     10998,
+     14,
+     15,
+     83
+    ],
+    [
+     10995,
+     10996,
+     19,
+     20,
+     79
+    ],
+    [
+     10992,
+     10993,
+     18,
+     20,
+     80
+    ],
+    [
+     10991,
+     10993,
+     24,
+     25,
+     74
+    ]
+   ],
+   [
+    [
+     11500,
+     11501,
+     0,
+     1,
+     100
+    ],
+    [
+     11497,
+     11499,
+     6,
+     7,
+     97
+    ],
+    [
+     11494,
+     11495,
+     3,
+     5,
+     93
+    ],
+    [
+     11491,
+     11492,
+     6,
+     7,
+     91
+    ],
+    [
+     11491,
+     11493,
+     3,
+     4,
+     89
+    ],
+    [
+     11489,
+     11490,
+     -2,
+     -1,
+     89
+    ],
+    [
+     11496,
+     11497,
+     -2,
+     -1,
+     84
+    ],
+    [
+     11498,
+     11500,
+     -6,
+     -5,
+     81
+    ],
+    [
+     11501,
+     11503,
+     -11,
+     -10,
+     79
+    ]
+   ],
+   [
+    [
+     12000,
+     12001,
+     0,
+     1,
+     100
+    ],
+    [
+     12003,
+     12004,
+     -2,
+     -1,
+     95
+    ],
+    [
+     12005,
+     12006,
+     3,
+     4,
+     92
+    ],
+    [
+     12010,
+     12011,
+     5,
+     6,
+     89
+    ],
+    [
+     12010,
+     12011,
+     7,
+     9,
+     83
+    ],
+    [
+     12014,
+     12015,
+     7,
+     8,
+     81
+    ],
+    [
+     12017,
+     12018,
+     7,
+     8,
+     81
+    ],
+    [
+     12017,
+     12018,
+     10,
+     11,
+     80
+    ],
+    [
+     12019,
+     12020,
+     10,
+     11,
+     75
+    ]
+   ],
+   [
+    [
+     12500,
+     12501,
+     0,
+     1,
+     100
+    ],
+    [
+     12500,
+     12501,
+     5,
+     6,
+     99
+    ],
+    [
+     12500,
+     12501,
+     10,
+     11,
+     97
+    ],
+    [
+     12500,
+     12501,
+     14,
+     15,
+     93
+    ],
+    [
+     12500,
+     12501,
+     16,
+     17,
+     94
+    ],
+    [
+     12506,
+     12507,
+     16,
+     17,
+     89
+    ],
+    [
+     12506,
+     12507,
+     11,
+     12,
+     88
+    ],
+    [
+     12504,
+     12505,
+     6,
+     7,
+     84
+    ],
+    [
+     12498,
+     12499,
+     6,
+     7,
+     82
+    ]
+   ],
+   [
+    [
+     13000,
+     13001,
+     0,
+     1,
+     100
+    ],
+    [
+     12995,
+     12996,
+     0,
+     1,
+     96
+    ],
+    [
+     12994,
+     12996,
+     3,
+     4,
+     91
+    ],
+    [
+     13000,
+     13001,
+     3,
+     5,
+     85
+    ],
+    [
+     12997,
+     12999,
+     -2,
+     -1,
+     82
+    ],
+    [
+     12993,
+     12994,
+     -3,
+     -1,
+     78
+    ],
+    [
+     12990,
+     12992,
+     1,
+     2,
+     77
+    ],
+    [
+     12986,
+     12987,
+     3,
+     4,
+     72
+    ],
+    [
+     12979,
+     12981,
+     1,
+     2,
+     70
+    ]
+   ],
+   [
+    [
+     13500,
+     13501,
+     0,
+     1,
+     100
+    ],
+    [
+     13497,
+     13499,
+     4,
+     5,
+     95
+    ],
+    [
+     13492,
+     13493,
+     4,
+     5,
+     94
+    ],
+    [
+     13489,
+     13490,
+     2,
+     3,
+     95
+    ],
+    [
+     13484,
+     13485,
+     -1,
+     1,
+     94
+    ],
+    [
+     13479,
+     13481,
+     2,
+     3,
+     95
+    ],
+    [
+     13474,
+     13475,
+     2,
+     3,
+     91
+    ],
+    [
+     13474,
+     13475,
+     6,
+     7,
+     86
+    ],
+    [
+     13468,
+     13469,
+     8,
+     10,
+     80
+    ]
+   ],
+   [
+    [
+     14000,
+     14001,
+     0,
+     1,
+     100
+    ],
+    [
+     14006,
+     14007,
+     -2,
+     -1,
+     95
+    ],
+    [
+     14008,
+     14010,
+     1,
+     2,
+     90
+    ],
+    [
+     14011,
+     14013,
+     7,
+     8,
+     84
+    ],
+    [
+     14009,
+     14010,
+     7,
+     8,
+     78
+    ],
+    [
+     14011,
+     14013,
+     13,
+     14,
+     72
+    ],
+    [
+     14004,
+     14005,
+     11,
+     12,
+     66
+    ],
+    [
+     13998,
+     14000,
+     9,
+     10,
+     61
+    ],
+    [
+     13993,
+     13994,
+     9,
+     10,
+     55
+    ]
+   ],
+   [
+    [
+     14500,
+     14501,
+     0,
+     1,
+     100
+    ],
+    [
+     14502,
+     14504,
+     6,
+     7,
+     97
+    ],
+    [
+     14500,
+     14501,
+     12,
+     13,
+     95
+    ],
+    [
+     14500,
+     14501,
+     16,
+     17,
+     90
+    ],
+    [
+     14496,
+     14498,
+     18,
+     19,
+     87
+    ],
+    [
+     14494,
+     14495,
+     13,
+     15,
+     85
+    ],
+    [
+     14488,
+     14489,
+     14,
+     15,
+     81
+    ],
+    [
+     14486,
+     14487,
+     11,
+     12,
+     81
+    ],
+    [
+     14486,
+     14487,
+     8,
+     9,
+     81
+    ]
+   ],
+   [
+    [
+     15000,
+     15001,
+     0,
+     1,
+     100
+    ],
+    [
+     15002,
+     15003,
+     3,
+     4,
+     97
+    ],
+    [
+     15001,
+     15003,
+     5,
+     6,
+     92
+    ],
+    [
+     15005,
+     15007,
+     3,
+     4,
+     88
+    ],
+    [
+     15009,
+     15011,
+     3,
+     4,
+     89
+    ],
+    [
+     15012,
+     15014,
+     -4,
+     -3,
+     84
+    ],
+    [
+     15009,
+     15011,
+     -8,
+     -7,
+     80
+    ],
+    [
+     15014,
+     15015,
+     -8,
+     -7,
+     79
+    ],
+    [
+     15016,
+     15017,
+     -4,
+     -3,
+     78
+    ]
+   ],
+   [
+    [
+     15500,
+     15501,
+     0,
+     1,
+     100
+    ],
+    [
+     15500,
+     15501,
+     4,
+     5,
+     96
+    ],
+    [
+     15504,
+     15505,
+     6,
+     8,
+     91
+    ],
+    [
+     15504,
+     15505,
+     10,
+     12,
+     92
+    ],
+    [
+     15502,
+     15503,
+     11,
+     12,
+     93
+    ],
+    [
+     15500,
+     15501,
+     7,
+     8,
+     87
+    ],
+    [
+     15507,
+     15508,
+     9,
+     10,
+     82
+    ],
+    [
+     15509,
+     15510,
+     9,
+     10,
+     78
+    ],
+    [
+     15506,
+     15508,
+     14,
+     15,
+     76
+    ]
+   ],
+   [
+    [
+     16000,
+     16001,
+     0,
+     1,
+     100
+    ],
+    [
+     15998,
+     15999,
+     4,
+     5,
+     97
+    ],
+    [
+     15996,
+     15997,
+     8,
+     10,
+     94
+    ],
+    [
+     15998,
+     15999,
+     12,
+     13,
+     93
+    ],
+    [
+     15996,
+     15997,
+     17,
+     18,
+     88
+    ],
+    [
+     15993,
+     15994,
+     19,
+     20,
+     82
+    ],
+    [
+     15993,
+     15994,
+     25,
+     27,
+     77
+    ],
+    [
+     15988,
+     15990,
+     28,
+     29,
+     75
+    ],
+    [
+     15986,
+     15987,
+     34,
+     36,
+     71
+    ]
+   ],
+   [
+    [
+     16500,
+     16501,
+     0,
+     1,
+     100
+    ],
+    [
+     16504,
+     16505,
+     -2,
+     -1,
+     99
+    ],
+    [
+     16501,
+     16503,
+     3,
+     4,
+     96
+    ],
+    [
+     16506,
+     16507,
+     5,
+     6,
+     95
+    ],
+    [
+     16509,
+     16510,
+     7,
+     9,
+     92
+    ],
+    [
+     16508,
+     16510,
+     10,
+     11,
+     86
+    ],
+    [
+     16503,
+     16505,
+     12,
+     13,
+     82
+    ],
+    [
+     16504,
+     16505,
+     17,
+     18,
+     81
+    ],
+    [
+     16507,
+     16509,
+     15,
+     16,
+     80
+    ]
+   ],
+   [
+    [
+     17000,
+     17001,
+     0,
+     1,
+     100
+    ],
+    [
+     17006,
+     17007,
+     0,
+     1,
+     95
+    ],
+    [
+     17013,
+     17014,
+     0,
+     2,
+     90
+    ],
+    [
+     17017,
+     17018,
+     -2,
+     -1,
+     87
+    ],
+    [
+     17020,
+     17021,
+     -4,
+     -3,
+     82
+    ],
+    [
+     17022,
+     17024,
+     -1,
+     0,
+     79
+    ],
+    [
+     17027,
+     17028,
+     1,
+     2,
+     76
+    ],
+    [
+     17032,
+     17033,
+     1,
+     2,
+     71
+    ],
+    [
+     17037,
+     17039,
+     1,
+     2,
+     68
+    ]
+   ],
+   [
+    [
+     17500,
+     17501,
+     0,
+     1,
+     100
+    ],
+    [
+     17504,
+     17505,
+     -2,
+     -1,
+     97
+    ],
+    [
+     17504,
+     17505,
+     -6,
+     -5,
+     93
+    ],
+    [
+     17500,
+     17501,
+     -7,
+     -5,
+     92
+    ],
+    [
+     17497,
+     17498,
+     -4,
+     -3,
+     92
+    ],
+    [
+     17493,
+     17495,
+     -6,
+     -5,
+     89
+    ],
+    [
+     17496,
+     17498,
+     -12,
+     -11,
+     84
+    ],
+    [
+     17489,
+     17491,
+     -12,
+     -11,
+     78
+    ],
+    [
+     17485,
+     17487,
+     -12,
+     -11,
+     72
+    ]
+   ],
+   [
+    [
+     18000,
+     18001,
+     0,
+     1,
+     100
+    ],
+    [
+     17996,
+     17998,
+     2,
+     3,
+     94
+    ],
+    [
+     17996,
+     17997,
+     0,
+     1,
+     89
+    ],
+    [
+     17989,
+     17991,
+     0,
+     1,
+     83
+    ],
+    [
+     17983,
+     17984,
+     0,
+     1,
+     80
+    ],
+    [
+     17983,
+     17984,
+     -7,
+     -5,
+     78
+    ],
+    [
+     17981,
+     17982,
+     -13,
+     -12,
+     76
+    ],
+    [
+     17983,
+     17984,
+     -13,
+     -12,
+     74
+    ],
+    [
+     17985,
+     17986,
+     -19,
+     -18,
+     71
+    ]
+   ],
+   [
+    [
+     18500,
+     18501,
+     0,
+     1,
+     100
+    ],
+    [
+     18504,
+     18505,
+     2,
+     4,
+     101
+    ],
+    [
+     18504,
+     18505,
+     -3,
+     -2,
+     95
+    ],
+    [
+     18508,
+     18509,
+     -3,
+     -2,
+     93
+    ],
+    [
+     18506,
+     18507,
+     -7,
+     -6,
+     87
+    ],
+    [
+     18511,
+     18512,
+     -7,
+     -6,
+     84
+    ],
+    [
+     18509,
+     18510,
+     -10,
+     -9,
+     84
+    ],
+    [
+     18505,
+     18506,
+     -12,
+     -11,
+     80
+    ],
+    [
+     18503,
+     18504,
+     -12,
+     -11,
+     80
+    ]
+   ],
+   [
+    [
+     19000,
+     19001,
+     0,
+     1,
+     100
+    ],
+    [
+     18994,
+     18995,
+     -1,
+     1,
+     97
+    ],
+    [
+     18996,
+     18997,
+     4,
+     5,
+     97
+    ],
+    [
+     18996,
+     18997,
+     6,
+     7,
+     95
+    ],
+    [
+     18989,
+     18991,
+     6,
+     7,
+     89
+    ],
+    [
+     18989,
+     18990,
+     3,
+     4,
+     89
+    ],
+    [
+     18991,
+     18993,
+     -4,
+     -3,
+     84
+    ],
+    [
+     18985,
+     18986,
+     -7,
+     -5,
+     79
+    ],
+    [
+     18987,
+     18988,
+     0,
+     1,
+     76
+    ]
+   ],
+   [
+    [
+     19500,
+     19501,
+     0,
+     1,
+     100
+    ],
+    [
+     19498,
+     19499,
+     3,
+     4,
+     100
+    ],
+    [
+     19501,
+     19503,
+     3,
+     4,
+     99
+    ],
+    [
+     19501,
+     19503,
+     8,
+     9,
+     98
+    ],
+    [
+     19497,
+     19498,
+     10,
+     12,
+     93
+    ],
+    [
+     19494,
+     19495,
+     8,
+     9,
+     88
+    ],
+    [
+     19494,
+     19495,
+     4,
+     5,
+     87
+    ],
+    [
+     19489,
+     19491,
+     6,
+     7,
+     81
+    ],
+    [
+     19490,
+     19491,
+     9,
+     10,
+     82
+    ]
+   ]
+  ]
+ }
+}
