@@ -53,3 +53,22 @@ class HillVariantTest(TestCase):
             learner.learn(r, 1, 90.0, None)  # tried once, looks better
             picks.append(learner.choose(r, explore=False))
         self.assertEqual(picks, [0, 1])
+
+
+class ParallelMergeTest(TestCase):
+    def test_scores_average_by_new_tries_and_visits_add(self) -> None:
+        from .plan_learn import Row
+        from .results.parallel import Rows, merge
+
+        learner = Learner(Variant(), Random(0))
+        r: Row = (1, 2, 0, 1, 1, 0, 0, 0)
+        learner.table[r] = [10.0] + [None] * 149
+        learner.visits[r] = [4] + [0] * 149
+        one: Rows = {r: ([20.0, 5.0] + [None] * 148, [1, 2] + [0] * 148)}
+        two: Rows = {r: ([40.0, None] + [None] * 148, [3, 0] + [0] * 148)}
+        merged = merge(learner, [one, two])
+        self.assertEqual(learner.table[r][0], (20 * 1 + 40 * 3) / 4)
+        self.assertEqual(learner.table[r][1], 5.0)
+        self.assertIsNone(learner.table[r][2])
+        self.assertEqual(learner.visits[r][:3], [8, 2, 0])
+        self.assertEqual(set(merged), {r})

@@ -460,6 +460,27 @@ What this says:
    million steps. With guides the learner does see landings in practice;
    it does not learn the run-up from standing. Plans work because they turn
    the run-up into one choice.
+4. **With 20 times the practice, the table catches up a little, then
+   stops.** `results/parallel.py` trains the table on 14 processes at once
+   and merges their rows by visit-weighted averaging (60k runs in about a
+   minute instead of eight). No copy is picked on Map 1; "plateau" is the
+   mean chain of the last three checks, because one check can swing by
+   about 40.
+
+   | | Jumps of practice | Chain plateau |
+   |---|---|---|
+   | Plan table, plain (2 course setups) | 3.4M | 659 / 659 |
+   | Plan table, visit-count step size (2 seeds) | 3.5M | 681 / 678 |
+   | Finer rows with the extra data: quarter-block gap / + landing distance / + backoff | 1.6–1.7M | 671 / 630 / 663 |
+   | DQN, no picking, mean of the 200k, 300k and 600k checks (2 seeds, `results/dqn_curve.py`) | 0.6M | 710 / 712 |
+
+   DQN reaches 640+ after only 25–50k jumps; the table needs about a
+   million to get there. So the table's earlier gap was mostly too little
+   practice for a learner that shares nothing between rows. With enough
+   practice the table ties the Map-1-picked DQN head to head (solo: both
+   land 1,101 jumps, DQN alone 9, the table alone 3). But it levels off
+   about 30–50 below DQN trained without picking, and finer rows do not
+   lift it, even with the data to fill them.
 
 **A final check on untouched courses.** After all choices were made, the
 main learners were scored once on 150 practice courses from a seed never
@@ -491,4 +512,6 @@ uv run --group deep python -m parkour.jumpgym.fqi --learner trees-row --data run
 uv run --group deep python -m parkour.jumpgym.fqi --learner table --iterations 30 --data runs/fqi-17/data.npz --out runs/batch-table-17
 uv run python -m parkour.jumpgym.results.ceiling chain --part 0 --parts 6 --out chain-0.json
 uv run python -m parkour.jumpgym.results.hill --variant lcb --seed 17 --out runs/lcb-17
+uv run python -m parkour.jumpgym.results.parallel --variant count --workers 14 --runs 1200000 --out runs/par-count
+uv run --group deep python -m parkour.jumpgym.results.dqn_curve --seed 17 --out runs/dqn-curve-17
 ```
