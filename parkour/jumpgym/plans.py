@@ -9,9 +9,10 @@ A plan is four choices a parkour player makes before a jump:
 - takeoff: how close to the edge to jump (blocks), or jump at once
 - air: once over the landing block, keep going, let go, or press back
 
-The plan then presses the same seven buttons as before, every two ticks,
-looking at the landing block. Nothing in a plan knows which map, jump or
-direction it is on; the Q-table learns which plan suits which situation.
+The plan then presses the same seven buttons as before, but every tick
+(PlanEnv sets step_ticks = 1), looking at the landing block. Nothing in a
+plan knows which map, jump or direction it is on; the Q-table learns which
+plan suits which situation.
 
 PlanEnv is a Gymnasium wrapper where one step plays one whole plan, from
 standing (or landing) on one block until the bot lands on the next, falls,
