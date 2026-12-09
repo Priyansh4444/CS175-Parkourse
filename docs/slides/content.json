@@ -1,0 +1,221 @@
+{
+  "sl_01": {
+    "kicker": "CS 175 · UC IRVINE",
+    "subtitle": "Teaching a Minecraft parkour bot to choose jump plans",
+    "notes": [
+      "Hi everyone, we're presenting Parkourse, our Minecraft parkour bot for CS 175.",
+      "Today we'll focus on what worked, what failed, and how far our learners generalize on real and simulated courses."
+    ]
+  },
+  "sl_02": {
+    "kicker": "THE TASK",
+    "headline": "Three parkour maps, gaps up to 5 blocks",
+    "facts": [
+      {
+        "number": "28 / 24 / 28",
+        "label": "Jumps on Map 1 (val) & Maps 2–3 (test)"
+      },
+      {
+        "number": "+100 / −100",
+        "label": "Reward per landing or fall"
+      },
+      {
+        "number": "Streak",
+        "label": "Jumps in a row; one fall ends the run"
+      }
+    ],
+    "caption": "Early live run, sped up · one fall ends the streak",
+    "notes": [
+      "Our bot jumps block to block across three Minecraft parkour maps, with gaps up to five blocks wide.",
+      "Map 1 has 28 jumps and serves as validation, while Maps 2 and 3 are unseen test maps with 24 and 28 jumps.",
+      "It gets plus 100 for a landing, minus 100 for a fall, and our main score is streak: jumps landed in a row."
+    ]
+  },
+  "sl_w1": {
+    "kicker": "THE CORE IDEA",
+    "headline": "150 jump plans replace ~20 button presses",
+    "tag": "150 plans = 5 run-ups × 2 paces × 5 take-off points × 3 air moves; each plan presses buttons every tick.",
+    "notes": [
+      "Our biggest breakthrough wasn't a fancier model; it was changing what the agent decides.",
+      "At first, a Q-table pressed one of seven buttons every two game ticks, so roughly twenty presses shared a single plus or minus 100 reward.",
+      "When the bot fell, it couldn't tell which press broke the jump. So we switched to one decision per jump: pick one of 150 jump plans.",
+      "Each plan combines run-up, pace, take-off point, and air move, then presses buttons every tick. Now the reward lands directly on the choice that caused it."
+    ]
+  },
+  "sl_06": {
+    "kicker": "PLANS VS BUTTONS",
+    "headline": "Jump plans about double streaks on unseen maps",
+    "box_label": "WHY BUTTON PRESSING FAILED",
+    "box_stat": "40/40 → 3/100",
+    "box_body": "Shifted up to 0.2 blocks from its 40/40 start, the button table hit 40/5/3 of 100 on Maps 1–3. It memorised one path.",
+    "tag": "Simulator · streak as % of the most possible · mean of 3 seeds · Map 1 validation, Maps 2–3 test",
+    "notes": [
+      "Jump plans about double streaks on the unseen test maps: Map 2 rises from 17% to 40%, and Map 3 from 10% to 19%.",
+      "On validation Map 1, streak jumps from 39% to 82%, and training drops from 55 minutes per seed down to just 7 minutes.",
+      "Before plans, our button-pressing table looked great at 40 out of 40 from its usual start, both live and in sim.",
+      "Shift the start by 0.2 blocks and it fell to 40, 5, and 3 of 100. With plans, standing jumps hit 46 to 48 of 52."
+    ]
+  },
+  "sl_08": {
+    "kicker": "LIVE SERVER RUN",
+    "headline": "Live runs match every simulated test miss",
+    "sublabels": [
+      "validation · sim said 28 / 28",
+      "test · same 3 misses as sim",
+      "test · same 5 misses as sim"
+    ],
+    "tag": "Live server, 2× speed · trees picked on validation before any live run · one run per map · restart after a miss",
+    "notes": [
+      "To show this isn't cherry-picked, we locked in our strongest learner, fitted-Q trees, using validation scores before touching the live Minecraft server.",
+      "We ran one live pass per map, restarting on the next block after any miss so every jump gets tried once.",
+      "It lands 26 of 28 on Map 1, 21 of 24 on unseen Map 2, and 23 of 28 on unseen Map 3.",
+      "On both unseen test maps it misses exactly the jumps our simulator predicted: 9, 15 and 20 on Map 2, and all five on Map 3."
+    ]
+  },
+  "sl_09": {
+    "kicker": "LEARNING SPEED",
+    "headline": "DQN hits 640 streak with ~20× less practice",
+    "tag": "Sim, mean of 2 seeds on 150 held-out validation courses (1,199 jumps). DQN plateaus ~711 vs Q-table ~680.",
+    "notes": [
+      "From here on, we score every learner in sim on 150 held-out validation courses totaling 1,199 jumps that no agent trains on.",
+      "DQN, a small neural network, crosses a 640 streak after about 50,000 practice jumps, while the Q-table needs about one million—roughly 20 times more.",
+      "Even after a million jumps, the table levels off around 680, about 30 jumps behind DQN's 711 across two seeds."
+    ]
+  },
+  "sl_10": {
+    "kicker": "THE CEILING",
+    "headline": "Our learners reach at most ~80% of search",
+    "tag": "Sim, 150 validation courses (1,199 jumps). Search ≥ 911; pink bars query the simulator during play.",
+    "notes": [
+      "On the same 150 validation courses, a search over every plan reaches a streak of at least 911 out of 1,199 jumps.",
+      "Our strongest learner, fitted-Q trees, scores 733, ahead of DQN at 711, the Q-table at 680, and DAgger at 676.",
+      "That puts our learners at roughly 80% of search, while simulator-backed 1-jump and 2-jump lookahead reach 821 and 907."
+    ]
+  },
+  "sl_11": {
+    "kicker": "ERROR BREAKDOWN",
+    "headline": "About half the trees' misses need new moves",
+    "tag": "Sim, 150 validation courses. 223 behind unlandable jumps (29 courses); 65 search timeouts; 178–243 mistakes.",
+    "notes": [
+      "To see why fitted-Q trees stop at 733 out of 1,199 jumps, we broke down all 466 missed jumps.",
+      "223 of those misses sit behind a jump that none of our 150 plans can land, across 29 courses. No learner can fix those without new moves.",
+      "Another 65 sit on courses where our search timed out, so we honestly mark them unknown.",
+      "That leaves 178 to 243 real learner mistakes—meaning roughly half of our entire gap is an action-set limit, not a learning failure."
+    ]
+  },
+  "sl_12": {
+    "kicker": "WHY TABLES STALL",
+    "headline": "Only 13% of table cells tried; sharing adds +104",
+    "stats": [
+      {
+        "number": "98.9%",
+        "label": "Landable states table rows could solve (1,572 / 1,590)"
+      },
+      {
+        "number": "13%",
+        "label": "Of ~611,000 table cells ever tried (80,198 visited)"
+      }
+    ],
+    "tag": "Sim, 150 val courses, same 60k runs: table 591 → trees on table rows 695 (+104) → raw inputs 733 (+38).",
+    "notes": [
+      "We first thought the Q-table stalled because its state buckets were too coarse, so we checked the upper bound of those exact rows.",
+      "If every cell held the right plan, the table's rows would land 98.9% of landable states—1,572 out of 1,590. The buckets aren't the bottleneck.",
+      "The real bottleneck is coverage: only 13% of its roughly 611,000 cells were ever tried, leaving most of the table blank.",
+      "On the same 60,000 runs, the table scores 591; trees on the table's own rows score 695, and trees on the raw inputs 733."
+    ]
+  },
+  "sl_t1": {
+    "kicker": "ZERO-SHOT TRANSFER",
+    "headline": "Trees and DQN interpolate; the table nears random",
+    "tag": "Simulator · 150 validation courses, 1 seed · DQN climbs: 97% kept copy vs 72% last · fresh seed 5151 agrees",
+    "notes": [
+      "To test what transfers versus what is memorized, we held out entire jump shapes from practice and tested them from standing.",
+      "Between practised shapes—3-block gaps and 3-block drops—trees hit 89% and 93%, and DQN hits 100%, while the Q-table drops to 75% and 48%.",
+      "On 1-block climbs, beyond anything practised, everyone struggles: the table hits 35%, near random's 29%, trees hit 64%, and DQN swings from 97% to 72% across checkpoints.",
+      "Letting the table borrow from coarser rows hurt climbs, down to 19%, and a fresh 150-course check on seed 5151 shows the same pattern."
+    ]
+  },
+  "sl_t2": {
+    "kicker": "LEARNED LOOKAHEAD",
+    "headline": "Learned lookahead adds +22, inside seed noise",
+    "tag": "Sim, 150 new courses, 1 run. Search ≥ 1,020. Set-up misses 25→20, but wrong-choice misses 23→28.",
+    "notes": [
+      "Since simulator lookahead scored so high, we tried learning a lookahead model without the simulator on a new set of 150 courses.",
+      "It reaches 846 versus 824 for fitted-Q trees, while simulator lookahead hits 920 and 1,014 against a search lower bound of 1,020.",
+      "That plus-22 gain is inside our seed-to-seed noise: set-up misses fell from 25 to 20, but wrong-choice misses rose from 23 to 28."
+    ]
+  },
+  "sl_13": {
+    "kicker": "RUNTIME SPEED",
+    "headline": "Learners decide in under 7 ms; planners' tail: 1.3 s",
+    "box_stat": "−27 jumps",
+    "box_body": "Pressing buttons every 2 ticks instead of every tick inside a plan loses 27 of 1,114 landable jumps.",
+    "tag": "Simulator · one CPU thread · one game tick = 50 ms · dot = median, line = slowest 5%",
+    "notes": [
+      "In live Minecraft, one game tick is 50 milliseconds, and every learned agent stays way under that on a single CPU thread.",
+      "Medians run from 80 microseconds for the Q-table to 6.3 milliseconds for learned lookahead, while the simulator planners' slowest 5% take 0.6 and 1.3 seconds.",
+      "Also, running plans every single tick matters: stepping buttons every two ticks would lose 27 of 1,114 landable jumps."
+    ]
+  },
+  "sl_14": {
+    "kicker": "HARD COURSES",
+    "headline": "Hard courses cut every learner's streak 30–47%",
+    "tag": "Sim, ~320 jumps/set, 1 run; 15 hardest table shapes. Difficulty Spearman: table 0.69 vs DQN 0.61.",
+    "notes": [
+      "Next, we built hard courses from the 15 jump shapes the Q-table scores lowest, about 320 jumps per set.",
+      "Every learner drops sharply: the Q-table falls 30%, trees fall 37%, and DQN falls 47%, from 67% down to 35%.",
+      "One surprise benefit: the Q-table's scores correlate at 0.69 Spearman with jump difficulty versus 0.61 for DQN, making it a useful diagnostic tool."
+    ]
+  },
+  "sl_rf": {
+    "kicker": "REFLECTION",
+    "headline": "Action design beat every learner tweak we tried",
+    "lessons": [
+      {
+        "title": "Redesign actions before models",
+        "body": "We spent weeks on button pressing; switching to jump plans beat 14 table tweaks (at most +50) and every learner swap."
+      },
+      {
+        "title": "Finer bins hurt, even with 10× data",
+        "body": "We expected finer state bins to help the table, but more cells meant fewer tries per cell—sharing beat finer buckets."
+      },
+      {
+        "title": "Build a quiet yardstick early",
+        "body": "Map 1 was too noisy to rank ideas (368, then 120, 2k runs later), so we built the 150-course set."
+      }
+    ],
+    "notes": [
+      "Looking back, we spent weeks tuning the button-pressing table before changing what it decides; jump plans beat any of our 14 table tweaks, which gained at most about 50.",
+      "We also got a hypothesis backwards: we expected finer state bins to help the table, but they hurt even with 10 times more data.",
+      "Map 1 was too noisy—one table run swung from 368 to 120 in 2,000 runs—so we'd build the 150-course yardstick on day one.",
+      "If we had another week, we'd expand the move set: aiming at a block's near edge already makes 21 of 85 unlandable jumps landable."
+    ]
+  },
+  "sl_15": {
+    "kicker": "TAKEAWAYS",
+    "headline": "Jump plans ~doubled test streaks; new moves are next",
+    "tiles": [
+      {
+        "number": "~2×",
+        "label": "Streak gain on unseen test maps via plans"
+      },
+      {
+        "number": "44 / 52",
+        "label": "live test jumps; misses as sim predicted"
+      },
+      {
+        "number": "733",
+        "label": "trees' streak, ~80% of best possible"
+      },
+      {
+        "number": "2.9 ms",
+        "label": "median tree decision (one tick = 50 ms)"
+      }
+    ],
+    "next": "Next: add near-edge jump plans (recovering 21 of 85 unlandable jumps) and run repeated live trials.",
+    "notes": [
+      "To wrap up: jump plans about doubled test streaks, our live runs matched every simulated test miss, and trees decide in under 3 milliseconds.",
+      "Our clearest next step is adding near-edge moves to the plan library and running repeated live trials. Thanks for watching."
+    ]
+  }
+}
