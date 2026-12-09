@@ -1,0 +1,57 @@
+{
+ "map1": {
+  "jumps": 28,
+  "landed": 26,
+  "misses": [
+   19,
+   21
+  ]
+ },
+ "map2": {
+  "jumps": 24,
+  "landed": 21,
+  "misses": [
+   9,
+   15,
+   20
+  ]
+ },
+ "map3": {
+  "jumps": 28,
+  "landed": 23,
+  "misses": [
+   7,
+   12,
+   15,
+   21,
+   28
+  ]
+ },
+ "simulator_prediction": {
+  "map1": {
+   "landed": 28,
+   "misses": []
+  },
+  "map2": {
+   "landed": 21,
+   "misses": [
+    9,
+    15,
+    20
+   ]
+  },
+  "map3": {
+   "landed": 23,
+   "misses": [
+    7,
+    12,
+    15,
+    21,
+    28
+   ]
+  }
+ },
+ "agent": "fitted-Q trees on raw measurements, seed 43 (jumpgym-deep-20261208/fqi-43/model.pkl); picked for its validation score (734 on seed 999), before any live run",
+ "protocol": "live Minecraft 26.1.2 server; start standing on jump 1, greedy plans; after a miss restart standing on the next block, so every jump is tried once. Map 3 landing 21 lowered one block, as in parkour/full_course.py. Recorded 2026-12-09.",
+ "notes": "Map 3 needed 5 takes: takes 1-4 crashed at the jump-22 reset because the recorder had not lowered landing 21 (setup error, not an agent attempt); jumps 1-21 matched in every take."
+}

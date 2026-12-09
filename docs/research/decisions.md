@@ -90,8 +90,12 @@ plans land, then asking how many a **perfectly filled** table could land.
 
 ## 5. Not yet tried
 
+Miss-weighted practice is not on this list: the `prio` hill variant already tried it
+(60k runs, seeds 17/43). Alone it scored 592/605 on the held-out chain against
+606/576 for the base table; with count-based step sizes it scored 650/628 against
+621/636, so within seed noise (`experiments/e04_deep_rl_and_ceiling/optimality.json`).
+
 - A learned 1-jump lookahead: a small model that predicts where a plan lands, then
   scores the next jump from there. This is the one thing the planner has and the learners lack.
-- Miss-weighted practice: sample courses where the learner failed more often.
 - More plans for the 85 jumps no plan can land (near-edge aim first).
 - More DAgger data with the tree student driving for more rounds.

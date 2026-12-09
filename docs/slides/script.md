@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-14 slides, 860 spoken words, about 6.1 minutes at 140 words per minute. The appendix is not narrated.
+16 slides, 862 spoken words, about 6.2 minutes at 140 words per minute. The appendix is not narrated.
 
 ## [0:00] Parkourse
 
@@ -13,13 +13,17 @@
 - Landing a jump is plus 100, falling is minus 100. Our score is simple: how many jumps it lands in a row. One fall ends the streak, so one bad jump costs everything after it.
 - This clip is an early version, so you'll see it miss.
 
+## [0:45] Decide once per jump, not every two ticks
+
+- [NEON]
+
 ## [0:45] One choice per jump about doubled our streaks
 
 - Our first table pressed a button every two ticks. It memorised its path: perfect from its usual start, but move the start a fifth of a block and Map 3 drops to 3 out of 100.
 - So we let it pick one whole jump plan per jump instead.
 - Streaks roughly doubled, and that holds on Maps 2 and 3, which it never trained on. From standing, it lands 46 to 48 of the 52 test jumps, and no plan can land more than 49.
 
-## [1:20] Live, it lands all 28 jumps of Map 1
+## [1:20] Live, the simulator called every test-map miss
 
 - And here it is live, on a real Minecraft server. It lands all 28 jumps of Map 1 in one run, no retries.
 - Every jump is just one table lookup. Map 1 is our validation map, so think of this as a demo.
@@ -72,6 +76,10 @@
 - Because the table is readable, we can ask it which jumps are hard.
 - We built courses out of its lowest-scoring jumps, and every learner's run dropped by about half.
 - On those hard courses the table actually beats DQN, 39 to 35 percent. So the table's low scores point at jumps that are hard for everyone, not just for the table.
+
+## [5:40] What we would tell ourselves at the start
+
+- [NEON]
 
 ## [5:40] One plan per jump made the Q-table work
 

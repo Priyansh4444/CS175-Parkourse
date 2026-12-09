@@ -1,4 +1,4 @@
-"""Build Google Slides batchUpdate requests for the Parkourse deck (dark theme, results only).
+"""Build Google Slides batchUpdate requests for the Parkourse deck (OLED black, Google Sans, results first).
 
     python docs/slides/deck.py <commit-sha> [--live live.json] [--notes ids.json]
 
@@ -24,7 +24,7 @@ SHA = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else
 IMG = f"https://raw.githubusercontent.com/Priyansh4444/CS175-Parkourse/{SHA}/docs/slides/img/"
 LOCAL = HERE / "img"
 OUT = HERE / "requests"
-VER = "r3"  # element-id generation; bump when rebuilding so new ids never clash with old ones
+VER = "r4"  # element-id generation; bump when rebuilding so new ids never clash with old ones
 
 
 def arg(flag):
@@ -32,10 +32,10 @@ def arg(flag):
 
 
 # Theme tokens
-BG, CARD, LINE = "0B0F17", "121826", "1F2A3A"
-TEXT, MUTED, DIM = "E6EDF3", "8B98A9", "5C6878"
+BG, CARD, LINE = "000000", "0D0D0F", "26262C"
+TEXT, MUTED, DIM = "F5F5F7", "A1A1AA", "6B6B73"
 CYAN, VIOLET, GREEN, RED, AMBER = "22D3EE", "A78BFA", "34D399", "F87171", "FBBF24"
-HEAD, BODY = "Space Grotesk", "Inter"
+HEAD, BODY = "Google Sans", "Google Sans"
 
 
 def rgb(h):
@@ -204,6 +204,12 @@ NOTES["sl_02"] = [
     "This clip is an early version, so you'll see it miss.",
 ]
 
+# 2b. Why plans (explainer visual) -------------------------------------------
+s = new("sl_w1", create=True)
+s.head("The idea", "Decide once per jump, not every two ticks")
+s.chart("why-plans.png", 0.45, 1.3, 9.1, 3.75)
+NOTES["sl_w1"] = ["[NEON]"]
+
 # 3. Result: plans ------------------------------------------------------------
 s = new("sl_06")
 s.head("Result", "One choice per jump about doubled our streaks")
@@ -220,13 +226,17 @@ NOTES["sl_06"] = [
     "Streaks roughly doubled, and that holds on Maps 2 and 3, which it never trained on. From standing, it lands 46 to 48 of the 52 test jumps, and no plan can land more than 49.",
 ]
 
-# 4. Live ---------------------------------------------------------------------
+# 4. Final run, live ----------------------------------------------------------
 s = new("sl_08")
-s.head("Live", "Live, it lands all 28 jumps of Map 1")
-s.image("live-final.gif", 0.5, 1.3, 6.4, 3.6, outline=LINE)
-s.text(7.25, 1.75, 2.3, 0.8, "28/28", 44, GREEN, HEAD, True)
-s.text(7.25, 2.6, 2.2, 1.0, "jumps in one run, no retries. Each jump is one table lookup.", 12.5, MUTED, BODY, spacing=112)
-s.tag("Live Minecraft server, sped up · Map 1 is our validation map")
+s.head("Final run", "Live, the simulator called every test-map miss")
+for i, (m, res, sub) in enumerate((("1", "26 / 28", "validation · sim said 28"), ("2", "21 / 24", "test · same 3 misses as sim"),
+                                   ("3", "23 / 28", "test · same 5 misses as sim"))):
+    x = 0.5 + i * 3.05
+    s.image(f"trees-live-map{m}.gif", x, 1.35, 2.9, 1.63, outline=LINE)
+    s.text(x, 3.08, 2.9, 0.3, f"MAP {m}", 9.5, CYAN, BODY, True, 700)
+    s.text(x, 3.36, 2.9, 0.6, res, 30, TEXT, HEAD, True)
+    s.text(x, 3.98, 2.9, 0.5, sub, 11.5, MUTED, BODY)
+s.tag("Live Minecraft server, 2× speed · trees (fitted Q), our strongest learner · after a miss it restarts on the next block")
 NOTES["sl_08"] = [
     "And here it is live, on a real Minecraft server. It lands all 28 jumps of Map 1 in one run, no retries.",
     "Every jump is just one table lookup. Map 1 is our validation map, so think of this as a demo.",
@@ -327,6 +337,11 @@ NOTES["sl_14"] = [
     "On those hard courses the table actually beats DQN, 39 to 35 percent. So the table's low scores point at jumps that are hard for everyone, not just for the table.",
 ]
 
+# 12b. Reflection ---------------------------------------------------------------
+s = new("sl_rf", create=True)
+s.head("Reflection", "What we would tell ourselves at the start")
+NOTES["sl_rf"] = ["[NEON]"]
+
 # 13. Wrap-up -----------------------------------------------------------------
 s = new("sl_15")
 s.head("Wrap-up", "One plan per jump made the Q-table work")
@@ -366,7 +381,8 @@ for col, items in ((0, left), (1, right)):
            runs=[(a, {"color": TEXT, "bold": True}) for a, _ in items])
 NOTES["sl_16"] = ["Appendix, not narrated: how we measured, for questions."]
 
-ORDER = ["sl_01", "sl_02", "sl_06", "sl_08", "sl_09", "sl_10", "sl_11", "sl_12", "sl_t1", "sl_t2", "sl_13", "sl_14", "sl_15", "sl_16"]
+ORDER = ["sl_01", "sl_02", "sl_w1", "sl_06", "sl_08", "sl_09", "sl_10", "sl_11", "sl_12", "sl_t1", "sl_t2", "sl_13", "sl_14", "sl_rf", "sl_15",
+         "sl_16"]
 DROP = ["sl_03", "sl_04", "sl_05", "sl_07"]
 
 

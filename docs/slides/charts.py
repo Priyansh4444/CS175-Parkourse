@@ -1,8 +1,8 @@
-"""Slide charts for the Parkourse deck: dark theme, transparent PNGs, results only.
+"""Slide charts for the Parkourse deck: OLED black theme, Google Sans, transparent PNGs, results only.
 
 Run from anywhere:  python docs/slides/charts.py
 Reads results from experiments/ and docs/slides/data/, writes docs/slides/img/.
-Fonts (Inter, Space Grotesk; SIL OFL) live in docs/slides/fonts/.
+Font: Google Sans from ~/.local/share/fonts/google (not redistributed here); falls back to Inter in docs/slides/fonts/.
 Each chart is drawn at the size it takes on a 10 x 5.625 in slide, so font sizes match the slide.
 """
 
@@ -24,12 +24,12 @@ EXP = ROOT / "experiments"
 DATA = HERE / "data"
 OUT = HERE / "img"
 OUT.mkdir(exist_ok=True)
-for f in (HERE / "fonts").glob("*.ttf"):
+for f in [*(HERE / "fonts").glob("*.ttf"), *(Path.home() / ".local/share/fonts/google").glob("GoogleSans-*.ttf")]:
     font_manager.fontManager.addfont(str(f))
 
 # Deck tokens. Text inks for all words; series hues only on marks.
-BG, CARD, LINE = "#0B0F17", "#121826", "#1F2A3A"
-TEXT, MUTED, AXIS = "#E6EDF3", "#8B98A9", "#3A475A"
+BG, CARD, LINE = "#000000", "#0D0D0F", "#1C1C21"
+TEXT, MUTED, AXIS = "#F5F5F7", "#9A9AA3", "#3A3A42"
 # Categorical series, validated on the dark surface (validate_palette.js --mode dark --pairs all):
 CYAN, VIOLET, PINK = "#08AFCB", "#8B5CF6", "#F06292"  # learners / DQN or learned lookahead / simulator planners
 BASE = "#4A5568"  # neutral baseline ("before", out of reach)
@@ -37,7 +37,7 @@ GOOD, BAD, LOOK = "#34D399", "#F87171", "#FBBF24"  # status inks; amber marks th
 
 plt.rcParams.update(
     {
-        "font.family": ["Inter", "DejaVu Sans"],
+        "font.family": ["Google Sans", "Inter", "DejaVu Sans"],
         "font.size": 11,
         "text.color": TEXT,
         "axes.labelcolor": MUTED,
@@ -334,8 +334,8 @@ def speed():
     ax.grid(axis="x")
     ax.set_axisbelow(True)
     ax.set_xlabel("time to choose one jump: dot = median, line = slowest 5%   ← faster is better")
-    look(ax, "planners' slow tail", (0.6, 1.2), (0.3, 3.0), ha="center", curve=0.15)
-    ax.annotate("", xy=(1.25, 0.2), xytext=(0.3, 3.0), arrowprops={"arrowstyle": "-|>", "color": LOOK, "lw": 1.4,
+    look(ax, "planners'\nslow tail", (0.6, 1.2), (0.42, 3.0), ha="center", curve=0.15)
+    ax.annotate("", xy=(1.25, 0.2), xytext=(0.6, 2.75), arrowprops={"arrowstyle": "-|>", "color": LOOK, "lw": 1.4,
                 "shrinkA": 8, "shrinkB": 4, "connectionstyle": "arc3,rad=-0.15", "mutation_scale": 13})
     save(f, "speed")
 
@@ -370,20 +370,59 @@ def hard_maps():
     save(f, "hard-maps")
 
 
+def why_plans():
+    """Explainer: why one plan per jump helps. Same jump, two ways of deciding; where the reward lands."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+    f, ax = fig(9.1, 3.45)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 4.3)
+    ax.axis("off")
+
+    def block(x, y, w=0.9):
+        ax.add_patch(FancyBboxPatch((x, y - 0.34), w, 0.34, boxstyle="square,pad=0", fc="#2A2A31", ec="none"))
+
+    def arc(x0, x1, y, col):
+        t = np.linspace(0, 1, 40)
+        ax.plot(x0 + (x1 - x0) * t, y + 0.55 * np.sin(np.pi * t), color=col, lw=1.6, ls=(0, (2, 2)))
+
+    # Row 1: buttons every 2 ticks
+    y1 = 3.0
+    ax.text(0.0, y1 + 1.0, "BEFORE  ·  a button every 2 ticks", color=MUTED, fontsize=10.5, fontweight="bold")
+    block(0.0, y1, 4.3)
+    block(6.6, y1 - 0.2)
+    for i in range(18):
+        x = 0.15 + i * 0.29
+        ax.add_patch(FancyBboxPatch((x, y1 + 0.08), 0.2, 0.2, boxstyle="round,pad=0,rounding_size=0.04", fc=BASE, ec="none"))
+    arc(5.35, 6.95, y1 + 0.05, MUTED)
+    ax.text(7.7, y1 + 0.12, "±100", color=TEXT, fontsize=15, fontweight="bold", va="center")
+    ax.add_patch(FancyArrowPatch((7.6, y1 + 0.42), (2.7, y1 + 0.42), connectionstyle="arc3,rad=0.28",
+                                 arrowstyle="-|>", mutation_scale=12, color=BAD, lw=1.4))
+    ax.text(8.45, y1 + 0.12, "~20 presses share it:\nwhich one was wrong?", color=BAD, fontsize=10.5, va="center",
+            fontweight="semibold", linespacing=1.25)
+
+    # Row 2: one plan per jump
+    y2 = 0.95
+    ax.text(0.0, y2 + 1.0, "AFTER  ·  one plan per jump", color=MUTED, fontsize=10.5, fontweight="bold")
+    block(0.0, y2, 4.3)
+    block(6.6, y2 - 0.2)
+    ax.add_patch(FancyBboxPatch((0.15, y2 + 0.06), 5.1, 0.3, boxstyle="round,pad=0,rounding_size=0.06", fc=CYAN, ec="none"))
+    ax.text(2.7, y2 + 0.21, "run-up 1.6  ·  sprint  ·  jump at the edge  ·  brake", color="#001014", fontsize=10,
+            ha="center", va="center", fontweight="bold")
+    arc(5.35, 6.95, y2 + 0.05, CYAN)
+    ax.text(7.7, y2 + 0.12, "±100", color=TEXT, fontsize=15, fontweight="bold", va="center")
+    ax.add_patch(FancyArrowPatch((7.6, y2 + 0.42), (4.6, y2 + 0.42), connectionstyle="arc3,rad=0.25",
+                                 arrowstyle="-|>", mutation_scale=12, color=GOOD, lw=1.4))
+    ax.text(8.45, y2 + 0.12, "lands on the one\nchoice that caused it", color=GOOD, fontsize=10.5, va="center",
+            fontweight="semibold", linespacing=1.25)
+    ax.text(0.0, 0.05, "150 plans = 5 run-ups × 2 paces × 5 take-off points × 3 air moves; the plan then presses the buttons every tick",
+            color=MUTED, fontsize=9.5)
+    save(f, "why-plans")
+
+
 def background():
-    """Subtle backdrop: near-black with two faint glows."""
-    w, h = 1600, 900
-    yy, xx = np.mgrid[0:h, 0:w]
-    xx, yy = xx / w, yy / h * 0.5625
-
-    def glow(cx, cy, r, col, a):
-        d = np.exp(-(((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * r * r)))
-        return d[..., None] * np.array(col)[None, None, :] * a
-
-    base = np.array([0x0B, 0x0F, 0x17], float)[None, None, :] / 255
-    img = base + glow(1.0, 0.0, 0.32, (0x22 / 255, 0xD3 / 255, 0xEE / 255), 0.05)
-    img = img + glow(0.0, 0.5625, 0.35, (0xA7 / 255, 0x8B / 255, 0xFA / 255), 0.04)
-    plt.imsave(OUT / "bg.png", np.clip(img, 0, 1))
+    """OLED backdrop: pure black."""
+    Image.new("RGB", (1600, 900), (0, 0, 0)).save(OUT / "bg.png")
 
 
 def title_frame():
@@ -393,7 +432,7 @@ def title_frame():
     a = np.asarray(im).astype(float) / 255
     xx = np.linspace(0, 1, 1600)[None, :, None]
     shade = np.clip(1.15 - 1.25 * xx, 0.25, 0.92)  # strong on the left, light on the right
-    bg = np.array([0x0B, 0x0F, 0x17], float)[None, None, :] / 255
+    bg = np.zeros(3)[None, None, :]
     out = a * (1 - shade) + bg * shade
     Image.fromarray((out * 255).astype(np.uint8)).save(OUT / "title.png")
 
@@ -427,7 +466,7 @@ def live_gifs():
 
 
 if __name__ == "__main__":
-    for fn in (plans_result, learning_curve, ceiling, waterfall, table_fill, lookahead, speed, hard_maps, background,
+    for fn in (why_plans, plans_result, learning_curve, ceiling, waterfall, table_fill, lookahead, speed, hard_maps, background,
                title_frame, live_gifs):
         fn()
         print("drew", fn.__name__)
