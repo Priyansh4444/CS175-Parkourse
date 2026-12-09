@@ -125,8 +125,10 @@ def plans_result():
     before, after = [39, 17, 10], [82, 40, 19]
     xs = np.arange(3)
     w = 0.34
-    ax.bar(xs - w / 2 - 0.02, before, w, color=BASE)
-    ax.bar(xs + w / 2 + 0.02, after, w, color=CYAN)
+    alpha = [0.45, 1, 1]  # Map 1 picked the kept copy, so it is dimmed
+    for x, b, a, al in zip(xs, before, after, alpha):
+        ax.bar(x - w / 2 - 0.02, b, w, color=BASE, alpha=al)
+        ax.bar(x + w / 2 + 0.02, a, w, color=CYAN, alpha=al)
     for x, b, a in zip(xs, before, after):
         ax.text(x - w / 2 - 0.02, b + 2, f"{b}%", ha="center", color=MUTED, fontsize=11)
         ax.text(x + w / 2 + 0.02, a + 2, f"{a}%", ha="center", color=TEXT, fontsize=13, fontweight="bold")
@@ -135,6 +137,7 @@ def plans_result():
     bare(ax, y=False)
     ax.set_ylim(0, 100)
     key(ax, [("buttons every 2 ticks", BASE), ("one plan per jump", CYAN)], y=1.0)
+    caption(ax, "streak: % of the most possible   ↑ higher is better", y=1.09)
     look(ax, "unseen maps: about 2×", (1 + w / 2 + 0.02, 44), (1.25, 72), curve=0.25)
     ax.annotate("", xy=(2 + w / 2 + 0.02, 23), xytext=(1.6, 68),
                 arrowprops={"arrowstyle": "-|>", "color": LOOK, "lw": 1.4, "shrinkA": 4, "shrinkB": 4,
@@ -158,7 +161,7 @@ def learning_curve():
     dx, dy = line(["dqn-curve-17", "dqn-curve-43"], VIOLET, "DQN")
     tx, ty = line(["count-own-1.2m", "count-own-1.2m-43"], CYAN, "Q-table")
     ax.set_xscale("log")
-    ax.set_xlim(2e4, 1.25e7)
+    ax.set_xlim(2e4, 8e6)
     ax.text(dx[-1] * 1.18, dy[-1], "DQN", color=TEXT, fontsize=12.5, fontweight="semibold", va="center")
     ax.text(2.2e6, 637, "Q-table", color=TEXT, fontsize=12.5, fontweight="semibold", va="center")
     ax.set_ylim(560, 760)
@@ -167,15 +170,15 @@ def learning_curve():
     ax.set_yticks([600, 650, 700, 750])
     ax.grid(axis="y")
     ax.set_xlabel("jumps of practice (log scale)")
-    caption(ax, "chain score: jumps landed in a row, 150 held-out courses (max 1,199)")
+    caption(ax, "streak on 150 held-out courses (max 1,199)   ↑ higher is better")
     # plateaus: mean of the last 3 checks, 2 seeds each (710/712 and 681/678)
     ax.hlines(711, 1.5e5, 7e5, color=VIOLET, lw=1, ls=(0, (3, 3)))
     ax.hlines(680, 1.0e6, 3.6e6, color=CYAN, lw=1, ls=(0, (3, 3)))
-    ax.annotate("", xy=(4.3e6, 680), xytext=(4.3e6, 711), arrowprops={"arrowstyle": "<->", "color": LOOK, "lw": 1.3})
-    ax.hlines(711, 7e5, 4.3e6, color=VIOLET, lw=0.8, ls=(0, (1, 3)))
-    ax.text(4.9e6, 695.5, "~30 lower", color=LOOK, fontsize=11, fontweight="semibold", va="center")
+    ax.annotate("", xy=(3.9e6, 680), xytext=(3.9e6, 711), arrowprops={"arrowstyle": "<->", "color": LOOK, "lw": 1.3})
+    ax.hlines(711, 7e5, 3.9e6, color=VIOLET, lw=0.8, ls=(0, (1, 3)))
+    ax.text(4.3e6, 695.5, "~30\nlower", color=LOOK, fontsize=11, fontweight="semibold", va="center")
     ax.annotate("", xy=(1.0e6, 640), xytext=(5.2e4, 640), arrowprops={"arrowstyle": "<->", "color": LOOK, "lw": 1.3})
-    ax.text(2.3e5, 634, "20–40× less practice to reach 640", color=LOOK, fontsize=11, fontweight="semibold",
+    ax.text(2.3e5, 616, "~20× less practice to reach 640", color=LOOK, fontsize=11, fontweight="semibold",
             ha="center", va="top")
     save(f, "learning-curve")
 
@@ -184,7 +187,7 @@ def ceiling():
     """Slide: every agent vs the search ceiling, held-out seed 999."""
     f, ax = fig(9.0, 3.55)
     rows = [  # (label, score, colour)
-        ("Q-table copying the planner (DAgger)", 676, CYAN),  # decisions.json dagger, table student, final round
+        ("Q-table imitating the planner (DAgger)", 676, CYAN),  # decisions.json dagger, table student, final round
         ("Q-table", 680, CYAN),  # parallel 1.2M, step 1/visits, last 3 checks, seeds 17/43: 681/678
         ("DQN", 711, CYAN),  # 710/712
         ("Trees (fitted Q)", 733, CYAN),  # 732/734
@@ -205,8 +208,9 @@ def ceiling():
     ax.grid(axis="x")
     ax.set_axisbelow(True)
     ax.spines["left"].set_visible(False)
-    ax.set_xlabel("chain score on 150 held-out courses")
-    look(ax, "best learner:\nat most ~80%", (745, 3), (960, 2.0), curve=0.25)
+    ax.set_xlabel("streak on 150 held-out courses   ↑ higher is better")
+    key(ax, [("learned (no simulator)", CYAN), ("plans with the simulator", PINK)], y=1.02)
+    look(ax, "learners: at most\n~80% of search", (745, 3), (960, 2.0), curve=0.25)
     save(f, "ceiling")
 
 
@@ -217,10 +221,10 @@ def waterfall():
     trees = 733
     steps = [
         ("All jumps", 1199, None, BASE, None),
-        ("No plan\ncan land", -223, "need new moves", BASE, None),
+        ("Behind an\nunlandable jump", -223, "need new moves", "#64748B", None),
         ("Search\ntimed out", -65, "unknown", BASE, "//"),
-        ("Learner\nmistakes", -(911 - trees), "≥ 178", BAD, None),
-        ("Trees, our\nbest learner", trees, None, CYAN, None),
+        ("Learner\nmistakes", -(911 - trees), "−178 or more", BAD, None),
+        ("Trees\n(fitted Q)", trees, None, CYAN, None),
     ]
     top = 1199
     for i, (name, v, tag, col, hatch) in enumerate(steps):
@@ -230,9 +234,9 @@ def waterfall():
         else:
             ax.bar(i, -v, 0.6, bottom=top + v, color="none" if hatch else col, edgecolor=col if hatch else None,
                    hatch=hatch, lw=1.2)
-            lab = tag if tag.startswith("≥") else f"−{-v}"
+            lab = tag if tag.startswith("−1") else f"−{-v}"
             ax.text(i, top + 25, lab, ha="center", fontsize=13, fontweight="bold", color=TEXT)
-            if not tag.startswith("≥"):
+            if not tag.startswith("−1"):
                 ax.text(i, top + v - 30, tag, ha="center", fontsize=10, color=MUTED, va="top")
             top += v
         if i < len(steps) - 1:
@@ -243,7 +247,7 @@ def waterfall():
     ax.set_ylim(0, 1330)
     ax.set_xlim(-0.5, 4.5)
     ax.spines["bottom"].set_bounds(-0.45, 4.45)
-    caption(ax, "jumps landed in a row, 150 held-out courses (max 1,199)")
+    caption(ax, "streak on 150 held-out courses (max 1,199)   ↑ higher is better   red = what better learning can win back")
     look(ax, "up to 243 if the\nunknowns are landable", (2.68, 760), (1.9, 420), ha="center", curve=-0.2)
     save(f, "waterfall")
 
@@ -251,7 +255,7 @@ def waterfall():
 def table_fill():
     """Slide: same 60k practice runs, three learners (README section 9, mean of seeds 17/43)."""
     f, ax = fig(5.0, 3.5)
-    rows = [("Q-table", 591, BASE), ("Trees on the\ntable's rows", 695, CYAN), ("Trees on\nraw inputs", 733, CYAN)]
+    rows = [("Q-table\n(60k runs)", 591, BASE), ("Trees on the\ntable's rows", 695, CYAN), ("Trees on\nraw inputs", 733, CYAN)]
     xs = np.arange(3)
     ax.bar(xs, [r[1] for r in rows], 0.58, color=[r[2] for r in rows])
     for x, (_, v, _) in zip(xs, rows):
@@ -262,7 +266,7 @@ def table_fill():
     ax.tick_params(axis="x", length=0, labelcolor=TEXT, pad=6)
     bare(ax, y=False)
     ax.set_ylim(0, 860)
-    caption(ax, "chain score, same 60k practice runs (max 1,199)")
+    caption(ax, "streak, same 60k practice runs   ↑ higher is better")
     look(ax, "sharing between rows", (0.69, 600), (-0.35, 800), curve=-0.25)
     save(f, "table-fill")
 
@@ -287,8 +291,9 @@ def lookahead():
     ax.set_yticks([0, 300, 600, 900, 1200], ["0", "300", "600", "900", "1,200"])
     ax.grid(axis="y")
     ax.set_axisbelow(True)
-    key(ax, [("learned, no simulator", CYAN), ("learned lookahead", VIOLET), ("plans with the simulator", PINK)], y=1.02)
-    look(ax, "+22: fewer set-up misses", (3, 860), (-0.4, 1110), curve=-0.15)
+    key(ax, [("learned", CYAN), ("learned lookahead (no simulator)", VIOLET), ("planners (use the simulator)", PINK)], y=1.09)
+    caption(ax, "streak on a NEW set of 150 courses (max 1,200)   ↑ higher is better", y=1.02)
+    look(ax, "+22: inside seed noise", (2.9, 900), (0.55, 975), ha="center", curve=-0.2)
     ax.plot([2, 3], [824, 846], color=LOOK, lw=1.4, ls=(0, (2, 2)))
     save(f, "lookahead")
 
@@ -309,7 +314,8 @@ def speed():
     ]
     f, ax = fig(6.1, 3.55)
     ys = np.arange(len(rows))[::-1]
-    ax.axvspan(0.05, 3, color=BAD, alpha=0.07, lw=0)
+    ax.axvspan(0.05, 3, color=BAD, alpha=0.15, lw=0)
+    ax.text(0.45, -0.45, "too slow", color=BAD, fontsize=10.5, fontweight="semibold", ha="center", va="center")
     for y, (name, m, p, col) in zip(ys, rows):
         if p:
             ax.plot([m, p], [y, y], color=col, lw=2.2, solid_capstyle="round", alpha=0.75)
@@ -327,38 +333,40 @@ def speed():
     ax.minorticks_off()
     ax.grid(axis="x")
     ax.set_axisbelow(True)
-    ax.set_xlabel("time to choose one jump (dot = median, line to slowest 5%)")
-    look(ax, "planners' slow tail", (0.5, 1), (4e-4, 0.15), curve=0.15)
+    ax.set_xlabel("time to choose one jump: dot = median, line = slowest 5%   ← faster is better")
+    look(ax, "planners' slow tail", (0.6, 1.2), (0.3, 3.0), ha="center", curve=0.15)
+    ax.annotate("", xy=(1.25, 0.2), xytext=(0.3, 3.0), arrowprops={"arrowstyle": "-|>", "color": LOOK, "lw": 1.4,
+                "shrinkA": 8, "shrinkB": 4, "connectionstyle": "arc3,rad=-0.15", "mutation_scale": 13})
     save(f, "speed")
 
 
 def hard_maps():
-    """Slide: easy vs hard courses (built from the table's lowest scores), hard-maps.json."""
+    """Slide: random vs hard courses (hard = built from the 15 jump shapes the table rates lowest), hard-maps.json."""
     f, ax = fig(9.0, 3.1)
     d = json.loads((EXP / "e06_hard_maps/hard-maps.json").read_text())["scores"]
     names = ["Q-table", "DQN", "Trees"]
-    pct = {g: {n: d[g][n]["chain"] / d[g][n]["jumps"] * 100 for n in names} for g in ("easy", "hard")}
+    pct = {g: {n: d[g][n]["chain"] / d[g][n]["jumps"] * 100 for n in names} for g in ("random", "hard")}
     for y, n in enumerate(names):
-        e, h = pct["easy"][n], pct["hard"][n]
+        e, h = pct["random"][n], pct["hard"][n]
         ax.annotate("", xy=(h + 1.0, y), xytext=(e - 1.0, y),
                     arrowprops={"arrowstyle": "-|>", "color": AXIS, "lw": 1.8, "mutation_scale": 12})
         ax.scatter([e], [y], s=80, color=BASE, zorder=3, edgecolor=CARD, lw=1.2)
         ax.scatter([h], [y], s=80, color=CYAN, zorder=3, edgecolor=CARD, lw=1.2)
         ax.text(e + 1.8, y, f"{e:.0f}%", va="center", fontsize=11, color=MUTED)
         ax.text(h - 1.8, y, f"{h:.0f}%", va="center", ha="right", fontsize=12, color=TEXT, fontweight="bold")
-        ax.text(101, y, f"−{1 - h / e:.0%}", va="center", ha="left", fontsize=11.5, color=BAD, fontweight="semibold")
+        ax.text(81, y, f"−{1 - h / e:.0%}", va="center", ha="left", fontsize=11.5, color=BAD, fontweight="semibold")
     ax.set_yticks(range(len(names)), names, fontsize=11.5)
     ax.tick_params(axis="y", length=0, labelcolor=TEXT)
-    ax.set_ylim(-0.6, len(names) - 0.2)
+    ax.set_ylim(-0.6, len(names) + 0.05)
     ax.invert_yaxis()
-    ax.set_xlim(25, 108)
-    ax.set_xticks([25, 50, 75, 100], ["25%", "50%", "75%", "100%"])
+    ax.set_xlim(25, 88)
+    ax.set_xticks([25, 50, 75], ["25%", "50%", "75%"])
     ax.grid(axis="x")
     ax.set_axisbelow(True)
     ax.spines["left"].set_visible(False)
-    ax.set_xlabel("jumps landed in a row, % of all jumps on the courses")
-    key(ax, [("easy courses", BASE), ("hard courses (from the table's lowest scores)", CYAN)], y=1.03)
-    look(ax, "table beats DQN here", (pct["hard"]["Q-table"] + 0.5, 0.12), (49, 0.75), curve=0.2)
+    ax.set_xlabel("streak, % of all jumps on the courses   → higher is better")
+    key(ax, [("random courses", BASE), ("hard courses (shapes the table scores lowest)", CYAN)], y=1.03)
+    look(ax, "every learner loses 30–47%", (80.5, 2.2), (55, 2.6), curve=0.2)
     save(f, "hard-maps")
 
 
@@ -390,8 +398,36 @@ def title_frame():
     Image.fromarray((out * 255).astype(np.uint8)).save(OUT / "title.png")
 
 
+def gif_frames(name, start):
+    im = Image.open(OUT / name)
+    for i in range(start, im.n_frames):
+        im.seek(i)
+        yield im.convert("RGB"), im.info.get("duration", 100)
+
+
+def save_gif(frames, name):
+    imgs, durs = zip(*frames)
+    pal = [f.quantize(colors=255, method=Image.Quantize.MEDIANCUT) for f in imgs]
+    pal[0].save(OUT / name, save_all=True, append_images=pal[1:], duration=list(durs), loop=0, disposal=1)
+
+
+def live_gifs():
+    """Drop the first frames, which show Minecraft's 'Chat messages can't be verified' box.
+    live-60k (task slide) is also zoomed on the course, with the Jump n/28 counter pasted back."""
+    COUNTER = (594, 13, 705, 46)  # 'Jump n / 28' box in the 720 x 405 recording
+    save_gif(gif_frames("live-final.gif", 3), "live-final-clean.gif")
+    out = []
+    for f, d in gif_frames("live-60k.gif", 10):
+        z = f.crop((68, 71, 608, 375))  # 540 x 304, left at native resolution to keep the GIF small
+        c = f.crop(COUNTER)
+        c = c.resize((c.width * 4 // 5, c.height * 4 // 5), Image.LANCZOS)
+        z.paste(c, (540 - c.width - 10, 10))
+        out.append((z, d))
+    save_gif(out, "live-60k-zoom.gif")
+
+
 if __name__ == "__main__":
     for fn in (plans_result, learning_curve, ceiling, waterfall, table_fill, lookahead, speed, hard_maps, background,
-               title_frame):
+               title_frame, live_gifs):
         fn()
         print("drew", fn.__name__)
