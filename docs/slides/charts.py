@@ -32,9 +32,9 @@ BG, CARD, LINE = "#000000", "#0D0D0F", "#1C1C21"
 TEXT, MUTED, AXIS = "#F5F5F7", "#9A9AA3", "#3A3A42"
 # Categorical series, validated on the dark surface (validate_palette.js --mode dark --pairs all):
 CYAN, VIOLET, PINK = "#08AFCB", "#8B5CF6", "#F06292"
-# One colour per agent across every chart: Q-table cyan, trees light grey, DQN violet,
-# learned lookahead orange, simulator planners pink. Every mark also carries a text label.
-TABLE, TREES, DQN, LLA, PLAN = CYAN, "#D4D4D8", VIOLET, "#FB923C", PINK
+# One colour per agent across every chart: Q-table cyan, DQN violet, 2-jump lookahead pink.
+# Every mark also carries a text label.
+TABLE, DQN, LA = CYAN, VIOLET, PINK
 BASE = "#4A5568"  # neutral baseline ("before", out of reach)
 GOOD, BAD, LOOK = "#34D399", "#F87171", "#FBBF24"  # status inks; amber marks the one thing to look at
 
@@ -187,189 +187,198 @@ def learning_curve():
 
 
 def ceiling():
-    """Slide: every agent vs the search ceiling, held-out seed 999."""
-    f, ax = fig(9.0, 3.55)
+    """Slide: the three agents vs the search ceiling, held-out seed 999."""
+    f, ax = fig(9.0, 2.75)
     rows = [  # (label, score, colour)
-        ("Q-table imitating the planner (DAgger)", 676, TABLE),  # decisions.json dagger, table student, final round
         ("Q-table", 680, TABLE),  # parallel 1.2M, step 1/visits, last 3 checks, seeds 17/43: 681/678
         ("DQN", 711, DQN),  # 710/712
-        ("Trees (fitted Q)", 733, TREES),  # 732/734
-        ("1-jump lookahead (uses simulator)", 821, PINK),
-        ("2-jump lookahead (uses simulator)", 907, PINK),
+        ("2-jump lookahead", 907, LA),  # e08 decisions.json
     ]
-    ys = np.arange(len(rows))
-    ax.barh(ys, [r[1] for r in rows], color=[r[2] for r in rows], height=0.62)
+    ys = np.arange(len(rows))[::-1]
+    ax.barh(ys, [r[1] for r in rows], color=[r[2] for r in rows], height=0.6)
     for y, (name, v, col) in zip(ys, rows):
-        ax.text(v - 14, y, f"{v}", va="center", ha="right", color=BG, fontsize=11.5, fontweight="bold")
-    ax.set_yticks(ys, [r[0] for r in rows], fontsize=11)
+        ax.text(v - 14, y, f"{v}", va="center", ha="right", color=BG, fontsize=13, fontweight="bold")
+        ax.text(v + 14, y, {680: "75% of search", 711: "78% of search", 907: "within 4 of search"}[v], va="center", ha="left",
+                color=MUTED, fontsize=10.5)
+    ax.set_yticks(ys, [r[0] for r in rows], fontsize=12)
     ax.tick_params(axis="y", length=0, labelcolor=TEXT)
     ax.axvline(911, color=TEXT, ls=(0, (4, 3)), lw=1.2)
-    ax.text(928, len(rows) - 0.45, "best possible\n≥ 911 (search)", ha="left", va="center", fontsize=10.5, color=TEXT)
+    ax.text(1150, 2.0, "best possible\n≥ 911 (search)", ha="right", va="center", fontsize=10.5, color=TEXT)
     ax.set_xlim(0, 1199)
-    ax.set_ylim(-0.55, len(rows) - 0.4)
+    ax.set_ylim(-0.5, len(rows) - 0.5)
     ax.set_xticks([0, 300, 600, 900, 1199], ["0", "300", "600", "900", "1,199"])
     ax.grid(axis="x")
     ax.set_axisbelow(True)
     ax.spines["left"].set_visible(False)
-    ax.set_xlabel("streak on 150 held-out courses   ↑ higher is better")
-    key(ax, [("Q-table", TABLE), ("DQN", DQN), ("trees", TREES), ("planners (use the simulator)", PLAN)], y=1.02)
-    look(ax, "learners: at most\n~80% of search", (745, 3), (960, 2.0), curve=0.25)
+    ax.set_xlabel("streak on 150 held-out courses (max 1,199)   → higher is better")
+    ax.annotate("", xy=(907, 0.5), xytext=(680, 0.5), arrowprops={"arrowstyle": "-|>", "color": LOOK, "lw": 1.5, "mutation_scale": 13})
+    ax.text(668, 0.5, "+227 over the best Q-table", color=LOOK, fontsize=11, fontweight="semibold", ha="right", va="center")
     save(f, "ceiling")
 
 
-def waterfall():
-    """Slide: where the trees' missed jumps go. Search ceiling is a lower bound, so learner
-    mistakes are >= 911 - 733 = 178, and up to 178 + 65 if every timed-out jump is landable."""
-    f, ax = fig(9.0, 3.4)
-    trees = 733
-    steps = [
-        ("All jumps", 1199, None, BASE, None),
-        ("Behind an\nunlandable jump", -223, "need new moves", "#64748B", None),
-        ("Search\ntimed out", -65, "unknown", BASE, "//"),
-        ("Learner\nmistakes", -(911 - trees), "−178 or more", BAD, None),
-        ("Trees\n(fitted Q)", trees, None, CYAN, None),
-    ]
-    top = 1199
-    for i, (name, v, tag, col, hatch) in enumerate(steps):
-        if v > 0:
-            ax.bar(i, v, 0.6, color=col)
-            ax.text(i, v + 25, f"{v:,}", ha="center", fontsize=13, fontweight="bold", color=TEXT)
-        else:
-            ax.bar(i, -v, 0.6, bottom=top + v, color="none" if hatch else col, edgecolor=col if hatch else None,
-                   hatch=hatch, lw=1.2)
-            lab = tag if tag.startswith("−1") else f"−{-v}"
-            ax.text(i, top + 25, lab, ha="center", fontsize=13, fontweight="bold", color=TEXT)
-            if not tag.startswith("−1"):
-                ax.text(i, top + v - 30, tag, ha="center", fontsize=10, color=MUTED, va="top")
-            top += v
-        if i < len(steps) - 1:
-            ax.plot([i + 0.3, i + 0.7], [top, top], color=AXIS, lw=1, ls=(0, (2, 2)))
-    ax.set_xticks(range(5), [s[0] for s in steps], fontsize=10.5)
-    ax.tick_params(axis="x", length=0, labelcolor=TEXT, pad=6)
-    bare(ax, y=False)
-    ax.set_ylim(0, 1330)
-    ax.set_xlim(-0.5, 4.5)
-    ax.spines["bottom"].set_bounds(-0.45, 4.45)
-    caption(ax, "streak on 150 held-out courses (max 1,199)   ↑ higher is better   red = what better learning can win back")
-    look(ax, "up to 243 if the\nunknowns are landable", (2.68, 760), (1.9, 420), ha="center", curve=-0.2)
-    save(f, "waterfall")
-
-
-def table_fill():
-    """Slide: same 60k practice runs, three learners (README section 9, mean of seeds 17/43)."""
-    f, ax = fig(5.0, 3.5)
-    rows = [("Q-table\n(60k runs)", 591, TABLE), ("Trees on the\ntable's rows", 695, TREES), ("Trees on\nraw inputs", 733, TREES)]
-    xs = np.arange(3)
-    ax.bar(xs, [r[1] for r in rows], 0.58, color=[r[2] for r in rows])
-    for x, (_, v, _) in zip(xs, rows):
-        ax.text(x, v + 18, f"{v}", ha="center", fontsize=13, fontweight="bold", color=TEXT)
-    for x, d in ((1, 695 - 591), (2, 733 - 695)):
-        ax.text(x, 470, f"+{d}", ha="center", fontsize=12, fontweight="bold", color=BG)
-    ax.set_xticks(xs, [r[0] for r in rows], fontsize=10.5)
-    ax.tick_params(axis="x", length=0, labelcolor=TEXT, pad=6)
-    bare(ax, y=False)
-    ax.set_ylim(0, 860)
-    caption(ax, "streak, same 60k practice runs   ↑ higher is better")
-    look(ax, "sharing between rows", (0.69, 600), (-0.35, 800), curve=-0.25)
-    save(f, "table-fill")
-
-
-def lookahead():
-    """Slide sl_t2: fresh courses (seed 5151, scored once), lookahead_learned.json."""
-    f, ax = fig(9.0, 3.5)
-    a = json.loads((DATA / "lookahead-learned.json").read_text())["seed_5151"]["agents"]
-    rows = [("Q-table", a["Q-table"]["chain"], TABLE), ("DQN", a["DQN"]["chain"], DQN), ("Trees", a["Trees"]["chain"], TREES),
-            ("Learned\nlookahead", a["Hindsight: split"]["chain"], LLA), ("1-jump\nlookahead", a["Lookahead-1"]["chain"], PINK),
-            ("2-jump\nlookahead", a["Lookahead-2"]["chain"], PINK)]
-    assert [r[1] for r in rows] == [734, 754, 824, 846, 920, 1014]
-    xs = np.arange(len(rows))
-    ax.bar(xs, [r[1] for r in rows], 0.6, color=[r[2] for r in rows])
-    for x, (_, v, _) in zip(xs, rows):
-        ax.text(x, v - 22, f"{v:,}", ha="center", va="top", fontsize=12, fontweight="bold", color=BG)
-    ax.axhline(1020, color=TEXT, ls=(0, (4, 3)), lw=1.2)
-    ax.text(5.45, 1045, "best possible ≥ 1,020 (search)", fontsize=10.5, color=TEXT, va="bottom", ha="right")
-    ax.set_xticks(xs, [r[0] for r in rows], fontsize=10.5)
-    ax.tick_params(axis="x", length=0, labelcolor=TEXT, pad=6)
-    ax.set_ylim(0, 1200)
-    ax.set_yticks([0, 300, 600, 900, 1200], ["0", "300", "600", "900", "1,200"])
-    ax.grid(axis="y")
+def choices():
+    """Slide sl_11: share of right choices on decisions where some plan lands (landable-choices.json).
+    Impossible jumps and bad set-ups are skipped. The lookahead checks every plan, so it is right by construction."""
+    d = json.loads((DATA / "landable-choices.json").read_text())
+    pct = lambda k: d[k]["counts"]["right"] / d[k]["counts"]["landable decisions"] * 100
+    rows = [("Q-table", pct("Q-table (step 1/visits)"), d["Q-table (step 1/visits)"]["counts"]["wrong"], TABLE),
+            ("DQN", pct("DQN"), d["DQN"]["counts"]["wrong"], DQN),
+            ("2-jump lookahead", 100.0, 0, LA)]
+    f, ax = fig(6.1, 2.9)
+    ys = np.arange(len(rows))[::-1]
+    ax.axvline(98.9, color=TEXT, ls=(0, (4, 3)), lw=1.2)
+    ax.text(98.75, 2.55, "a table with the best\nplan in every row: 98.9%", ha="right", va="center", fontsize=10, color=TEXT)
+    for y, (name, v, wrong, col) in zip(ys, rows):
+        ax.scatter([v], [y], s=110, color=col, zorder=3, edgecolor=CARD, lw=1.2)
+        ax.text(v - 0.25, y + 0.3, (f"{v:.1f}%" if v < 100 else "100%"), ha="center" if v > 99 else "right", va="bottom", fontsize=12, color=TEXT, fontweight="bold")
+        ax.text(90.15, y + 0.3, f"{wrong} wrong" if wrong else "0 wrong: it checks every plan", fontsize=10, color=MUTED, va="bottom")
+    ax.set_yticks(ys, [r[0] for r in rows], fontsize=11.5)
+    ax.tick_params(axis="y", length=0, labelcolor=TEXT)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlim(90, 100.6)
+    ax.set_ylim(-0.45, 2.85)
+    ax.set_xticks([90, 92, 94, 96, 98, 100], ["90%", "92%", "94%", "96%", "98%", "100%"])
+    ax.grid(axis="x")
     ax.set_axisbelow(True)
-    key(ax, [("learned lookahead (no simulator)", LLA), ("planners (use the simulator)", PLAN)], y=1.09)
-    caption(ax, "streak on a NEW set of 150 courses (max 1,200)   ↑ higher is better", y=1.02)
-    look(ax, "+22 ≈ the 18-point gap between\ntwo tree training seeds", (2.5, 860), (1.0, 905), ha="center", curve=-0.25)
-    ax.plot([2, 3], [824, 846], color=LOOK, lw=1.4, ls=(0, (2, 2)))
-    save(f, "lookahead")
+    ax.set_xlabel("right plan picked, on ~1,110 jumps some plan can land   → higher is better")
+    save(f, "choices")
+
+
+def table_cells():
+    """Slide sl_12: 611k (row, plan) cells, 80,198 ever tried (decisions.json aliasing), as a 10 x 10 waffle."""
+    f, ax = fig(4.6, 3.6)
+    n = 13  # 80,198 / 611k = 13.1%
+    for i in range(100):
+        r, c_ = divmod(i, 10)
+        ax.add_patch(plt.Rectangle((c_ * 1.12, (9 - r) * 1.12), 1, 1, color=CYAN if i < n else "#1F1F25", lw=0))
+    ax.set_xlim(-0.1, 11.3)
+    ax.set_ylim(-0.1, 11.3)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.text(0, 11.45, "■", color=CYAN, fontsize=12, va="bottom")
+    ax.text(0.75, 11.45, "tried at least once (80k)", color=TEXT, fontsize=10.5, va="bottom")
+    ax.text(0, 12.25, "■", color="#3A3A44", fontsize=12, va="bottom")
+    ax.text(0.75, 12.25, "never tried (531k)", color=TEXT, fontsize=10.5, va="bottom")
+    ax.set_ylim(-0.1, 13.2)
+    save(f, "table-cells")
+
+
+def lookahead_how():
+    """Explainer: how the 2-jump lookahead picks a plan. Three candidate plans from block A, checked in the simulator."""
+    from matplotlib.patches import FancyBboxPatch
+
+    f, ax = fig(9.1, 2.55)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(-0.15, 2.9)
+    ax.axis("off")
+
+    def block(x, y, w, lab):
+        ax.add_patch(FancyBboxPatch((x, y - 0.28), w, 0.28, boxstyle="square,pad=0", fc="#2A2A31", ec="none"))
+        ax.text(x + w / 2, y - 0.5, lab, color=MUTED, fontsize=10, ha="center", va="center")
+
+    def arc(x0, x1, y0, y1, h, col, ls="-"):
+        t = np.linspace(0, 1, 50)
+        ax.plot(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + h * np.sin(np.pi * t), color=col, lw=2, ls=ls)
+
+    block(0.0, 0.9, 1.5, "now")
+    block(3.0, 0.9, 0.7, "next block")
+    block(5.6, 1.5, 0.5, "the one after")
+    # plan 1: falls short
+    arc(1.4, 2.6, 0.95, 0.15, 0.6, BAD, (0, (3, 2)))
+    ax.text(2.62, 0.05, "✗ A", color=BAD, fontsize=15, fontweight="bold", ha="center", va="center")
+    # plan 2: lands at the far edge, but nothing reaches the next block
+    arc(1.45, 3.62, 0.95, 0.95, 0.95, LOOK)
+    arc(3.62, 5.1, 0.95, 0.3, 0.5, LOOK, (0, (1.5, 2)))
+    ax.text(5.15, 0.15, "✗ B", color=LOOK, fontsize=15, fontweight="bold", ha="center", va="center")
+    # plan 3: lands near and the next jump is still possible
+    arc(1.5, 3.2, 0.95, 0.95, 0.75, GOOD)
+    arc(3.2, 5.85, 0.95, 1.55, 0.7, GOOD, (0, (1.5, 2)))
+    ax.text(5.85, 2.05, "✓ C", color=GOOD, fontsize=15, fontweight="bold", ha="center", va="center")
+    # the rule, right side
+    steps = [("1", "Rank the 150 plans by the Q-table's score", TEXT),
+             ("2", "Simulate the top plan: does it land?", TEXT),
+             ("3", "From there, can any plan land the next jump?", TEXT),
+             ("4", "Take the first plan that passes both", GOOD)]
+    for i, (n_, t, col) in enumerate(steps):
+        y = 2.55 - i * 0.62
+        ax.text(6.75, y, n_, color=LA, fontsize=13, fontweight="bold", va="center", ha="center")
+        ax.text(7.05, y, t, color=col, fontsize=10.5, va="center", wrap=True)
+    ax.text(0.0, 2.75, "plan A falls short · plan B lands, but leaves no way on · plan C lands and keeps a way on",
+            color=MUTED, fontsize=9.5, va="center")
+    save(f, "lookahead-how")
 
 
 def speed():
     """Slide: time per decision, median dot and slowest-5% line, one CPU thread (seed 999)."""
     d = decisions()["chain_and_decision_time"]
-    new = json.loads((DATA / "lookahead-learned.json").read_text())["seed_999"]["new"]
-    rows = [  # (label, median s, p95 s or None, colour)
+    rows = [  # (label, median s, p95 s, colour)
         ("Q-table", d["Q-table"]["decision_us_median"] / 1e6, d["Q-table"]["decision_us_p95"] / 1e6, TABLE),
-        ("Q-table copying the planner", 23.4e-6, None, TABLE),  # dagger final round median
         ("DQN", d["DQN"]["decision_us_median"] / 1e6, d["DQN"]["decision_us_p95"] / 1e6, DQN),
-        # trees timed single-threaded (decisions.json used n_jobs=4, which adds overhead)
-        ("Trees", new["Trees (same data)"]["decision_us_median"] / 1e6, new["Trees (same data)"]["decision_us_p95"] / 1e6, TREES),
-        ("Learned lookahead", new["Hindsight: split"]["decision_us_median"] / 1e6, new["Hindsight: split"]["decision_us_p95"] / 1e6, LLA),
-        ("1-jump lookahead", d["Lookahead-1"]["decision_us_median"] / 1e6, d["Lookahead-1"]["decision_us_p95"] / 1e6, PINK),
-        ("2-jump lookahead", d["Lookahead-2"]["decision_us_median"] / 1e6, d["Lookahead-2"]["decision_us_p95"] / 1e6, PINK),
+        ("2-jump lookahead", d["Lookahead-2"]["decision_us_median"] / 1e6, d["Lookahead-2"]["decision_us_p95"] / 1e6, LA),
     ]
-    f, ax = fig(6.1, 3.55)
+    f, ax = fig(6.1, 2.9)
     ys = np.arange(len(rows))[::-1]
     ax.axvspan(0.05, 3, color=BAD, alpha=0.15, lw=0)
-    ax.text(0.45, -0.45, "too slow", color=BAD, fontsize=10.5, fontweight="semibold", ha="center", va="center")
+    ax.text(0.4, 2.25, "slower than\none tick", color=BAD, fontsize=10.5, fontweight="semibold", ha="center", va="center")
     for y, (name, m, p, col) in zip(ys, rows):
-        if p:
-            ax.plot([m, p], [y, y], color=col, lw=2.2, solid_capstyle="round", alpha=0.75)
-            ax.plot([p], [y], marker="|", ms=9, mew=2, color=col)
-        ax.scatter([m], [y], s=60, color=col, zorder=3, edgecolor=CARD, lw=1.2)
-    ax.set_yticks(ys, [r[0] for r in rows], fontsize=10.5)
+        ax.plot([m, p], [y, y], color=col, lw=2.4, solid_capstyle="round", alpha=0.75)
+        ax.plot([p], [y], marker="|", ms=10, mew=2, color=col)
+        ax.scatter([m], [y], s=70, color=col, zorder=3, edgecolor=CARD, lw=1.2)
+        lab = (lambda t: f"{t * 1e6:.0f} µs" if t < 1e-3 else (f"{t * 1e3:.1f} ms" if t < 1 else f"{t:.1f} s"))
+        if p < 0.01:
+            ax.text(p * 1.5, y, lab(m), color=TEXT, fontsize=11, ha="left", va="center", fontweight="semibold")
+        else:
+            ax.text(m, y + 0.28, lab(m), color=TEXT, fontsize=11, ha="center", va="bottom", fontweight="semibold")
+            ax.text(p, y + 0.28, lab(p), color=MUTED, fontsize=10.5, ha="center", va="bottom")
+    ax.set_yticks(ys, [r[0] for r in rows], fontsize=11.5)
     ax.tick_params(axis="y", length=0, labelcolor=TEXT)
     ax.spines["left"].set_visible(False)
     ax.set_xscale("log")
-    ax.set_xlim(1e-5, 3)
-    ax.set_ylim(-0.6, len(rows) - 0.3)
+    ax.set_xlim(2e-5, 3)
+    ax.set_ylim(-0.5, len(rows) - 0.25)
     ax.axvline(0.05, color=TEXT, lw=1.3)
-    ax.text(0.058, len(rows) - 0.55, "one game tick\n(50 ms)", fontsize=10, color=TEXT, va="top")
-    ax.set_xticks([1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1], ["10 µs", "100 µs", "1 ms", "10 ms", "100 ms", "1 s"])
+    ax.set_xticks([1e-4, 1e-3, 1e-2, 1e-1, 1], ["100 µs", "1 ms", "10 ms", "100 ms", "1 s"])
     ax.minorticks_off()
     ax.grid(axis="x")
     ax.set_axisbelow(True)
-    ax.set_xlabel("time to choose one jump: dot = median, line = slowest 5%   ← faster is better")
-    look(ax, "planners'\nslow tail", (0.6, 1.2), (0.42, 3.0), ha="center", curve=0.15)
-    ax.annotate("", xy=(1.25, 0.2), xytext=(0.6, 2.75), arrowprops={"arrowstyle": "-|>", "color": LOOK, "lw": 1.4,
-                "shrinkA": 8, "shrinkB": 4, "connectionstyle": "arc3,rad=-0.15", "mutation_scale": 13})
+    ax.set_xlabel("time to choose one jump: dot = median, bar end = slowest 5%   ← faster is better")
     save(f, "speed")
 
 
 def hard_maps():
-    """Slide: random vs hard courses (hard = built from the 15 jump shapes the table rates lowest), hard-maps.json."""
-    f, ax = fig(9.0, 3.1)
+    """Slide: random vs hard courses (hard = built from the 15 jump shapes the table rates lowest).
+    Learners from hard-maps.json; the lookahead re-run on the same saved courses (hard-maps-lookahead.json)."""
+    f, ax = fig(9.0, 2.9)
     d = json.loads((EXP / "e06_hard_maps/hard-maps.json").read_text())["scores"]
-    names = ["Q-table", "DQN", "Trees"]
+    la = json.loads((DATA / "hard-maps-lookahead.json").read_text())
+    for g in ("random", "hard"):
+        d[g]["2-jump lookahead"] = la[g]
+    names = ["Q-table", "DQN", "2-jump lookahead"]
+    cols = [TABLE, DQN, LA]
     pct = {g: {n: d[g][n]["chain"] / d[g][n]["jumps"] * 100 for n in names} for g in ("random", "hard")}
-    for y, n in enumerate(names):
+    for y, (n, col) in enumerate(zip(names, cols)):
         e, h = pct["random"][n], pct["hard"][n]
-        ax.annotate("", xy=(h + 1.0, y), xytext=(e - 1.0, y),
-                    arrowprops={"arrowstyle": "-|>", "color": AXIS, "lw": 1.8, "mutation_scale": 12})
+        lo, hi = sorted((e, h))
+        if abs(e - h) > 2.5:
+            ax.annotate("", xy=(h + (1.0 if h < e else -1.0), y), xytext=(e - (1.0 if h < e else -1.0), y),
+                        arrowprops={"arrowstyle": "-|>", "color": AXIS, "lw": 1.8, "mutation_scale": 12})
         ax.scatter([e], [y], s=80, color=BASE, zorder=3, edgecolor=CARD, lw=1.2)
-        ax.scatter([h], [y], s=80, color=TEXT, zorder=3, edgecolor=CARD, lw=1.2)
-        ax.text(e + 1.8, y, f"{e:.0f}%", va="center", fontsize=11, color=MUTED)
-        ax.text(h - 1.8, y, f"{h:.0f}%", va="center", ha="right", fontsize=12, color=TEXT, fontweight="bold")
-        ax.text(81, y, f"−{1 - h / e:.0%}", va="center", ha="left", fontsize=11.5, color=BAD, fontweight="semibold")
+        ax.scatter([h], [y], s=90, color=col, zorder=3, edgecolor=CARD, lw=1.2)
+        ax.text(e + (1.8 if h < e else -1.8), y - 0.3, f"{e:.0f}%", va="center", ha="left" if h < e else "right", fontsize=10.5, color=MUTED)
+        ax.text(h, y - 0.33, f"{h:.0f}%", va="center", ha="center", fontsize=12, color=TEXT, fontweight="bold")
+        ch = h / e - 1
+        ax.text(101, y, f"{ch:+.0%}", va="center", ha="left", fontsize=11.5, color=BAD if ch < -0.05 else GOOD, fontweight="semibold")
     ax.set_yticks(range(len(names)), names, fontsize=11.5)
     ax.tick_params(axis="y", length=0, labelcolor=TEXT)
-    ax.set_ylim(-0.6, len(names) + 0.05)
+    ax.set_ylim(-0.7, len(names) - 0.4)
     ax.invert_yaxis()
-    ax.set_xlim(25, 88)
-    ax.set_xticks([25, 50, 75], ["25%", "50%", "75%"])
+    ax.set_xlim(25, 108)
+    ax.set_xticks([25, 50, 75, 100], ["25%", "50%", "75%", "100%"])
     ax.grid(axis="x")
     ax.set_axisbelow(True)
     ax.spines["left"].set_visible(False)
-    ax.set_xlabel("streak, % of all jumps on the courses   → higher is better")
-    key(ax, [("random courses", BASE), ("hard courses (shapes the table scores lowest)", TEXT)], y=1.03)
-    look(ax, "every learner loses 30–47%", (80.5, 2.2), (55, 2.6), curve=0.2)
+    ax.set_xlabel("streak, % of all jumps on the course set   → higher is better")
+    key(ax, [("random courses", BASE), ("hard courses (agent colour)", TEXT)], y=1.03)
     save(f, "hard-maps")
 
 
@@ -428,7 +437,7 @@ def transfer():
     d = json.loads((DATA / "transfer.json").read_text())["seeds"]["999"]
     groups = [("gap3", "3-block gaps", "between practised gaps"), ("drop3", "3-block drops", "between practised drops"),
               ("up1", "1-block climbs", "beyond anything practised")]
-    learners = [("table-base", "Q-table", TABLE), ("fqi-raw", "Trees", TREES), ("dqn", "DQN", DQN)]
+    learners = [("table-base", "Q-table", TABLE), ("dqn", "DQN", DQN)]
     f, ax = fig(9.1, 3.55)
     w = 0.24
     for gi, (g, name, sub) in enumerate(groups):
@@ -441,7 +450,7 @@ def transfer():
             if lk not in G:
                 continue
             v = G[lk]["held_out_trained"]["held_out_shapes"]["landed_of_landable"] * 100
-            x = gi + (li - 1) * (w + 0.03)
+            x = gi + (li - 0.5) * (w + 0.03)
             ax.bar(x, v, w, color=col, zorder=2)
             ax.text(x, v + 2, f"{v:.0f}", ha="center", va="bottom", fontsize=12, color=TEXT, fontweight="bold")
             if lk == "dqn" and g == "up1":  # the copy DQN's selection check kept vs its last copy
@@ -458,7 +467,7 @@ def transfer():
     ax.set_xlim(-0.55, 2.95)
     caption(ax, "% of landable never-practised jumps landed   ↑ higher is better      green line: after practising them, 98–100%", y=1.09)
     key(ax, [(l, c) for _, l, c in learners], y=1.02)
-    look(ax, "the table falls\ntoward random", (2 - (w + 0.03) - w / 2 - 0.02, 26), (1.45, 87), curve=0.3)
+    look(ax, "the table falls\ntoward random", (2 - (w + 0.03) / 2 - w / 2 - 0.02, 30), (1.45, 87), curve=0.3)
     save(f, "transfer")
 
 
@@ -508,7 +517,7 @@ def live_gifs():
 
 
 if __name__ == "__main__":
-    for fn in (why_plans, transfer, plans_result, learning_curve, ceiling, waterfall, table_fill, lookahead, speed, hard_maps, background,
+    for fn in (why_plans, transfer, plans_result, learning_curve, ceiling, choices, table_cells, lookahead_how, speed, hard_maps, background,
                title_frame, live_gifs):
         fn()
         print("drew", fn.__name__)

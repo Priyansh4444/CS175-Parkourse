@@ -1,0 +1,18 @@
+{
+ "random": {
+  "chain": 252,
+  "solo": 301,
+  "jumps": 320
+ },
+ "hard": {
+  "chain": 288,
+  "solo": 304,
+  "jumps": 320
+ },
+ "easy": {
+  "chain": 318,
+  "solo": 318,
+  "jumps": 318
+ },
+ "notes": "2-jump lookahead (1.2M-run table, step 0.1) on the exact course sets saved in experiments/e06_hard_maps/hard-maps.json, simulator. chain = jumps in a row from each course start, summed over 40 courses; solo = each jump once from standing."
+}

@@ -40,6 +40,27 @@ Agent: fitted-Q trees, seed 43. Picked for its validation score (734 on seed 999
 
 Earlier live run: the Q-table after 1.2M practice runs landed 28/28 on Map 1 in one run, with no resets. A 60k-run table missed jumps 4 and 19, as the sim predicted. Map 3 took five recordings: the first four crashed at the reset to jump 22 because the recorder had not lowered landing 21. That was a setup error, not an agent attempt; jumps 1–21 came out the same in every take.
 
+## Final run, live, 2-jump lookahead (new, 2026-12-09, used on the slides)
+Lookahead-2: the 1.2M-run table (step 0.1) ranks the 150 plans; each is checked in the simulator from the live bot's state; it takes the first that lands and leaves some plan that lands the next jump. One take per map, restart on the next block after a miss; video paused while it plans.
+
+| Map | Live | Sim (same protocol) |
+|---|---|---|
+| Map 1 (validation) | 28/28 | 28/28 |
+| Map 2 (test) | 23/24, missed 15 | same |
+| Map 3 (test) | 25/28, missed 12, 15, 21 | same |
+
+- Every miss: 0 of 150 plans land it from standing in the sim (Map 3 sim already has landing 21 lowered).
+- Planning time live: median 15 ms, longest 31 s. Source: `docs/slides/data/live-lookahead.json`.
+- Same protocol in sim, other agents: Q-table 28 / 21 / 22, DQN 28 / 22 / 22 (of 28 / 24 / 28).
+- Idea: limited lookahead / rollout (Bertsekas, Tsitsiklis & Wu, 1997).
+
+## How 150 validation courses end (e08, sim)
+| Agent | Finished | Wrong choice | Bad set-up | No plan lands | Unknown |
+|---|---|---|---|---|---|
+| Q-table (1.2M, step 0.1, the lookahead's table) | 39 | 45 | 21 | 29 | 16 |
+| DQN | 48 | 36 | 23 | 29 | 14 |
+| 2-jump lookahead | 100 | 0 | 2 | 29 | 19 |
+
 ## Learners on seed 999 (sim)
 | Agent | Streak | Source |
 |---|---|---|

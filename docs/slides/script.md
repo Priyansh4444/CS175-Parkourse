@@ -1,105 +1,99 @@
 # Parkourse: talk script
 
-16 slides, 1127 spoken words, about 8.0 minutes at 140 words per minute. The appendix is not narrated.
+16 slides, 1163 spoken words, about 8.3 minutes at 140 words per minute. The appendix is not narrated.
 
 ## [0:00] Parkourse
 
 - Hi everyone, we're presenting Parkourse, our Minecraft parkour bot for CS 175.
-- Today we'll focus on what worked, what failed, and how far our learners generalize on real and simulated courses.
+- We'll compare three agents, a Q-table, a DQN and a lookahead planner, and end with a live run of the best one.
 
 ## [0:15] Three parkour maps, gaps up to 5 blocks
 
 - Our bot jumps block to block across three Minecraft parkour maps, with gaps up to five blocks wide.
-- Map 1 has 28 jumps and serves as validation, while Maps 2 and 3 are unseen test maps with 24 and 28 jumps.
-- It gets plus 100 for a landing, minus 100 for a fall, and our main score is streak: jumps landed in a row.
+- Map 1 has 28 jumps and is our validation map. Maps 2 and 3 are test maps the agents never train on.
+- It gets plus 100 for a landing and minus 100 for a fall. Our score is the streak: jumps landed in a row.
 
 ## [0:40] 150 jump plans replace ~20 button presses
 
-- Our biggest breakthrough wasn't a fancier model; it was changing what the agent decides.
-- At first, a Q-table pressed one of seven buttons every two game ticks, so roughly twenty presses shared a single plus or minus 100 reward.
-- When the bot fell, it couldn't tell which press broke the jump. So we switched to one decision per jump: pick one of 150 jump plans.
-- Each plan combines run-up, pace, take-off point, and air move, then presses buttons every tick. Now the reward lands directly on the choice that caused it.
+- Our biggest change wasn't a fancier model; it was what the agent decides.
+- At first a Q-table pressed a button every two ticks, so about twenty presses shared one reward, and after a fall it couldn't tell which press was wrong.
+- Now it makes one decision per jump: one of 150 plans, a run-up, pace, take-off point and air move. The reward lands on the choice that caused it.
 
-## [1:20] Jump plans about double streaks on unseen maps
+## [1:10] Jump plans about double streaks on unseen maps
 
-- Jump plans about double streaks on the unseen test maps: Map 2 rises from 17% to 40%, and Map 3 from 10% to 19%.
-- On validation Map 1, streak jumps from 39% to 82%, and training drops from 55 minutes per seed down to just 7 minutes.
-- Before plans, our button-pressing table looked great at 40 out of 40 from its usual start, both live and in sim.
-- Shift the start by 0.2 blocks and it fell to 40, 5, and 3 of 100. With plans, standing jumps hit 46 to 48 of 52.
+- With the same Q-table, jump plans about double streaks on the unseen maps: Map 2 goes from 17% to 40%, Map 3 from 10% to 19%.
+- The button table looked perfect from its usual start, 40 of 40. Move the start by 0.2 blocks and it lands 3 of 100 on Map 3. It had memorised one path.
 
-## [2:00] Live runs match every simulated test miss
+## [1:35] DQN learns ~20× faster and ends ~30 higher
 
-- To show this isn't cherry-picked, we locked in our strongest learner, fitted-Q trees, using validation scores before touching the live Minecraft server.
-- We ran one live pass per map, restarting on the next block after any miss so every jump gets tried once.
-- It lands 26 of 28 on Map 1, 21 of 24 on unseen Map 2, and 23 of 28 on unseen Map 3.
-- Map 1 is our one sim-to-live gap: it missed 19 and 21, which the sim landed.
-- On both unseen test maps it misses exactly the jumps our simulator predicted: 9, 15 and 20 on Map 2, and all five on Map 3.
+- To compare agents fairly we score them on 150 generated courses, 1,199 jumps, that no agent trains on.
+- DQN, a small neural network over the same 150 plans, passes a streak of 640 after about 50 thousand practice jumps. The Q-table needs about a million, 20 times more.
+- And the table levels off around 680, about 30 below DQN's 711.
 
-## [2:45] DQN learns ~20× faster and ends ~30 higher
+## [2:00] The table tried only 13% of its cells
 
-- Next, we score every learner in sim on 150 held-out validation courses, 1,199 jumps that no agent trains on.
-- DQN, a small neural network, crosses a 640 streak after about 50,000 practice jumps, while the Q-table needs about one million—roughly 20 times more.
-- Even after a million jumps, the table levels off around 680, about 30 jumps behind DQN's 711 across two seeds.
+- Why does the table learn slowly? Not because its rows are too coarse: a table with the best plan in every row would be right 98.9% of the time.
+- It's coverage. Even after 1.2 million practice runs, only 13% of its 611 thousand cells were ever tried.
+- A table learns every cell separately; a network shares what it learns across similar jumps, which fits DQN needing 20 times less practice.
 
-## [3:15] Our learners reach at most ~80% of search
+## [2:30] A lookahead nearly reaches the best possible streak
 
-- On the same 150 validation courses, a search over every plan reaches a streak of at least 911 out of 1,199 jumps.
-- Our strongest learner, fitted-Q trees, scores 733, ahead of DQN at 711, the Q-table at 680, and DAgger at 676.
-- That puts our learners at roughly 80% of search, while simulator-backed 1-jump and 2-jump lookahead reach 821 and 907.
+- How good could any agent be with these 150 plans? A search over every plan reaches a streak of at least 911.
+- The Q-table gets 75% of that and DQN 78%. Our third agent, a 2-jump lookahead, gets 907, within 4 of the search.
+- On a fresh set of 150 courses, scored once, the order is the same: 734, 754 and 1,014.
 
-## [3:40] About half the trees' misses need new moves
+## [3:00] Try each plan in the simulator before jumping
 
-- To see why fitted-Q trees stop at 733 out of 1,199 jumps, we broke down all 466 missed jumps.
-- 223 of those misses sit behind a jump that none of our 150 plans can land, across 29 courses. No learner can fix those without new moves.
-- Another 65 sit on courses where our search timed out, so we mark them unknown.
-- That leaves 178 to 243 real learner mistakes—meaning roughly half of our entire gap is an action-set limit, not a learning failure.
+- Before each jump, the lookahead takes the Q-table's ranking of the 150 plans and tries them, best first, in our simulator.
+- It keeps the first plan that lands and leaves some plan that can land the next jump. Plan A falls short, plan B lands but leaves no way on, plan C passes.
+- This is the classic limited-lookahead, or rollout, idea from Bertsekas and colleagues. It works because our simulator is accurate: in the final live run it matched the game on every jump.
 
-## [4:15] Only 13% of table cells tried; sharing adds +104
+## [3:35] On landable jumps, both learners pick right ~95%
 
-- We first thought the Q-table stalled because its state buckets were too coarse, so we checked the upper bound of those exact rows.
-- If every cell held the right plan, the table's rows would land 98.9% of landable states—1,572 out of 1,590. The buckets aren't the bottleneck.
-- The real bottleneck is coverage: only 13% of its roughly 611,000 cells were ever tried, leaving most of the table blank.
-- On the same 60,000 runs, the table scores 591; trees on the table's own rows score 695, and trees on the raw inputs 733.
+- Here we drop every jump no plan can land, impossible jumps and bad set-ups, and count only wrong choices.
+- On jumps some plan can land, the Q-table picks a landing plan 95.2% of the time and DQN 95.1%. The lookahead is always right, because it checks.
+- Could the table learn the right choice? Yes: a table with the best plan in each row would be right 98.9% of the time. In all 53 of its mistakes, the right plan had already been tried in that row; it just scored lower, often by under 10 points.
+- Why: one row lumps slightly different positions together, and each score also counts the jumps after this one, so it's a noisy average.
 
-## [4:55] DQN and trees handle new shapes; the table slips
+## [4:25] Live: 76 of 80 jumps; no plan can land the other 4
 
-- Live maps were one test of generalising. Next, we hold out whole jump shapes from practice and test them from standing.
-- Between practised shapes, 3-block gaps and drops, trees land 89% and 93% and DQN 100%; the Q-table drops to 75% and 48%.
-- On 1-block climbs, never practised, the table hits 35% against random's 29%. Trees hit 64%; DQN's kept copy 97%, its last copy only 72%.
-- So the table memorises situations, while trees and DQN learn a function. A fresh 150-course check, seed 5151, shows the same pattern.
+- Here's our final run: the 2-jump lookahead on a real Minecraft server, one take per map, restarting on the next block after a miss.
+- It lands all 28 jumps on Map 1, 23 of 24 on test Map 2 and 25 of 28 on test Map 3: 76 of 80. In the simulator, the same protocol gives the Q-table 71 and DQN 72.
+- Every miss was predicted by the simulator, and none of our 150 plans can land those four jumps. So the next gain needs new moves, not a better learner.
 
-## [5:35] Hard courses cut every learner's streak 30–47%
+## [5:05] DQN handles new jump shapes; the table slips
 
-- Next, we built hard courses from the 15 jump shapes the Q-table scores lowest, about 320 jumps per set.
-- Every learner drops sharply: the Q-table falls 30%, trees fall 37%, and DQN falls 47%, from 67% down to 35%.
-- The table's scores also rank jump difficulty, 0.69 Spearman versus 0.61 for DQN, so a readable table tells you which jumps are hard.
+- Next we held whole jump shapes out of practice and tested them.
+- On 3-block gaps and drops, which sit between practised shapes, DQN lands 100%. The table lands 75% and 48%.
+- On 1-block climbs, beyond anything practised, the table lands 35%, close to a random plan's 29%. DQN's best copy lands 97%.
+- The table memorises situations; the network learns a function. The lookahead lands any jump some plan can land, because it checks first.
 
-## [6:00] Learned lookahead adds +22, inside seed noise
+## [5:35] Hard courses cut the learners 30–47%; lookahead gains
 
-- Since simulator lookahead scored so high, we tried learning a lookahead model without the simulator on a new set of 150 courses.
-- It reaches 846 versus 824 for fitted-Q trees, while simulator lookahead hits 920 and 1,014 against a search lower bound of 1,020.
-- That plus 22 is about the 18-point gap between two training seeds of the trees, so we treat it as noise.
-- Set-up misses fell from 25 to 20, but wrong-choice misses rose from 23 to 28.
+- We built hard courses from the 15 jump shapes the Q-table scores lowest. We could read those straight out of the table.
+- The Q-table drops 30% and DQN 47%. The lookahead goes up, 79% to 90%: it only uses the table to order its tries and then checks each plan, so a low table score doesn't hurt it. Random courses also contain impossible jumps; these don't.
+- To stress the lookahead, we also built courses from the shapes the fewest plans land, 6 to 15 of 150. The learners fall to 30% and 23%; the lookahead still gets 83%.
+- On interpretability: each table row is a named situation, gap, rise and side, and each cell is one plan's expected reward with a visit count. So you can read which jumps it finds hard and how much evidence it has; its best score ranks difficulty with a Spearman of 0.69.
+- DQN spreads that knowledge over thousands of shared weights. We can query its Q-values, which rank difficulty a bit worse at 0.61, but there is no cell or visit count to point to. Explaining one of its choices needs probing or attribution tools, which we didn't get to.
 
-## [6:35] Every learner decides within 14 ms; a tick is 50 ms
+## [7:00] Learners decide in under 1 ms; lookahead can take 1 s
 
-- In live Minecraft, one game tick is 50 milliseconds, and every learned agent stays well under that, even its slowest 5%.
-- Medians run from 80 microseconds for the Q-table to 6.3 milliseconds for learned lookahead, while the simulator planners' slowest 5% take 0.6 and 1.3 seconds.
-- Running plans every single tick matters: buttons every two ticks would lose 27 landable jumps and gain only 1.
+- A game tick is 50 milliseconds. The Q-table decides in 80 microseconds and DQN in half a millisecond.
+- The lookahead's median is 11 milliseconds, but its slowest 5% take over a second. That's fine when the bot can stand still between jumps, as in our live run, but not mid-run.
+- And plans must act every tick: pressing buttons every second tick would lose 26 jumps.
 
-## [7:00] Changing actions beat every table tweak we tried
+## [7:30] Our biggest gains came from actions and the simulator
 
-- Looking back, we spent weeks tuning the button-pressing table before changing what it decides; jump plans beat any of our 14 table tweaks, which gained at most about 50.
-- We also got a hypothesis backwards: we expected finer state bins to help the table, but they hurt even with 10 times more data.
-- Map 1 was too noisy—one table run swung from 368 to 120 in 2,000 runs—so we'd build the 150-course yardstick on day one.
-- If we had another week, we'd expand the move set: aiming at a block's near edge already makes 21 of 85 unlandable jumps landable.
+- Looking back: we spent weeks tuning a button-pressing table before changing what it decides. Jump plans beat all 14 of our table tweaks.
+- We had a simulator from the start. Using it at decision time took the same table from 638 to 907; switching to DQN added 31.
+- And Map 1 was too noisy to rank ideas, so we'd build the 150-course yardstick on day one.
 
-## [7:45] Jump plans ~doubled test streaks; new moves are next
+## [7:55] Jump plans plus a lookahead: 76 of 80 jumps live
 
-- To wrap up: jump plans about doubled test streaks, our live runs matched every simulated test miss, and trees decide in under 3 milliseconds.
-- Our clearest next step is adding near-edge moves to the plan library and running repeated live trials. Thanks for watching.
+- To wrap up: jump plans doubled our streaks, DQN learns 20 times faster than the table, and checking plans in the simulator gets within 4 of the best possible.
+- Live, that lookahead landed 76 of 80 jumps. The 4 it missed need new moves, which is our next step. Thanks for watching.
 
-## [8:05] How we measured
+## [8:20] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
 
