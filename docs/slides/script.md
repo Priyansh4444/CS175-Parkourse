@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-16 slides, 1163 spoken words, about 8.3 minutes at 140 words per minute. The appendix is not narrated.
+16 slides, 1174 spoken words, about 8.4 minutes at 140 words per minute. The appendix is not narrated.
 
 ## [0:00] Parkourse
 
@@ -42,33 +42,33 @@
 - The Q-table gets 75% of that and DQN 78%. Our third agent, a 2-jump lookahead, gets 907, within 4 of the search.
 - On a fresh set of 150 courses, scored once, the order is the same: 734, 754 and 1,014.
 
-## [3:00] Try each plan in the simulator before jumping
+## [3:00] The Q-table ranks plans; the simulator checks them
 
-- Before each jump, the lookahead takes the Q-table's ranking of the 150 plans and tries them, best first, in our simulator.
-- It keeps the first plan that lands and leaves some plan that can land the next jump. Plan A falls short, plan B lands but leaves no way on, plan C passes.
-- This is the classic limited-lookahead, or rollout, idea from Bertsekas and colleagues. It works because our simulator is accurate: in the final live run it matched the game on every jump.
+- Our best agent only plans. Before each jump it tries the Q-table's top plans in our simulator and keeps the first that lands without a dead end.
+- It still needs a representation, two in fact: the Q-table's row for this jump sets which plans to try first, and the player's exact position and speed start each test.
+- In course terms it's model-based planning: a 2-step search in a known model, ordered by Q-values, called rollout (Bertsekas, 1997). The Dyna-Q lecture warns that a wrong model misleads planning; ours matched the live game on every jump.
 
-## [3:35] On landable jumps, both learners pick right ~95%
+## [3:40] On landable jumps, both learners pick right ~95%
 
 - Here we drop every jump no plan can land, impossible jumps and bad set-ups, and count only wrong choices.
 - On jumps some plan can land, the Q-table picks a landing plan 95.2% of the time and DQN 95.1%. The lookahead is always right, because it checks.
 - Could the table learn the right choice? Yes: a table with the best plan in each row would be right 98.9% of the time. In all 53 of its mistakes, the right plan had already been tried in that row; it just scored lower, often by under 10 points.
 - Why: one row lumps slightly different positions together, and each score also counts the jumps after this one, so it's a noisy average.
 
-## [4:25] Live: 76 of 80 jumps; no plan can land the other 4
+## [4:30] Live: 76 of 80 jumps; no plan can land the other 4
 
 - Here's our final run: the 2-jump lookahead on a real Minecraft server, one take per map, restarting on the next block after a miss.
 - It lands all 28 jumps on Map 1, 23 of 24 on test Map 2 and 25 of 28 on test Map 3: 76 of 80. In the simulator, the same protocol gives the Q-table 71 and DQN 72.
 - Every miss was predicted by the simulator, and none of our 150 plans can land those four jumps. So the next gain needs new moves, not a better learner.
 
-## [5:05] DQN handles new jump shapes; the table slips
+## [5:10] DQN handles new jump shapes; the table slips
 
 - Next we held whole jump shapes out of practice and tested them.
 - On 3-block gaps and drops, which sit between practised shapes, DQN lands 100%. The table lands 75% and 48%.
 - On 1-block climbs, beyond anything practised, the table lands 35%, close to a random plan's 29%. DQN's best copy lands 97%.
 - The table memorises situations; the network learns a function. The lookahead lands any jump some plan can land, because it checks first.
 
-## [5:35] Hard courses cut the learners 30–47%; lookahead gains
+## [5:40] Hard courses cut the learners 30–47%; lookahead gains
 
 - We built hard courses from the 15 jump shapes the Q-table scores lowest. We could read those straight out of the table.
 - The Q-table drops 30% and DQN 47%. The lookahead goes up, 79% to 90%: it only uses the table to order its tries and then checks each plan, so a low table score doesn't hurt it. Random courses also contain impossible jumps; these don't.
@@ -76,24 +76,24 @@
 - On interpretability: each table row is a named situation, gap, rise and side, and each cell is one plan's expected reward with a visit count. So you can read which jumps it finds hard and how much evidence it has; its best score ranks difficulty with a Spearman of 0.69.
 - DQN spreads that knowledge over thousands of shared weights. We can query its Q-values, which rank difficulty a bit worse at 0.61, but there is no cell or visit count to point to. Explaining one of its choices needs probing or attribution tools, which we didn't get to.
 
-## [7:00] Learners decide in under 1 ms; lookahead can take 1 s
+## [7:05] Learners decide in under 1 ms; lookahead can take 1 s
 
 - A game tick is 50 milliseconds. The Q-table decides in 80 microseconds and DQN in half a millisecond.
 - The lookahead's median is 11 milliseconds, but its slowest 5% take over a second. That's fine when the bot can stand still between jumps, as in our live run, but not mid-run.
 - And plans must act every tick: pressing buttons every second tick would lose 26 jumps.
 
-## [7:30] Our biggest gains came from actions and the simulator
+## [7:35] Our biggest gains came from actions and the simulator
 
 - Looking back: we spent weeks tuning a button-pressing table before changing what it decides. Jump plans beat all 14 of our table tweaks.
 - We had a simulator from the start. Using it at decision time took the same table from 638 to 907; switching to DQN added 31.
 - And Map 1 was too noisy to rank ideas, so we'd build the 150-course yardstick on day one.
 
-## [7:55] Jump plans plus a lookahead: 76 of 80 jumps live
+## [8:00] Jump plans plus a lookahead: 76 of 80 jumps live
 
 - To wrap up: jump plans doubled our streaks, DQN learns 20 times faster than the table, and checking plans in the simulator gets within 4 of the best possible.
 - Live, that lookahead landed 76 of 80 jumps. The 4 it missed need new moves, which is our next step. Thanks for watching.
 
-## [8:20] How we measured
+## [8:25] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
 
