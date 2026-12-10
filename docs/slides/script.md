@@ -82,8 +82,9 @@
 
 - Backup, not narrated. A table with the best plan in every row would be right 99.1% of the time, so its rows are fine; the problem is coverage: after 1.2 million practice runs only 21% of its 804 thousand cells were ever tried.
 
-## [backup] The Q-table names the hard jumps; both learners land fewer
+## [backup] The Q-table names the hard jumps; both streaks halve
 
-- Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses: only about 14 of 150 plans land them, versus 63 on a typical jump. The Q-table drops 25%, DQN 6%; an earlier DQN copy dropped 24%, so DQN's drop depends on the copy.
+- Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses for both learners: only about 14 of 150 plans land them, versus 63 on a typical jump.
+- Against random courses of landable jumps (200 courses each), the Q-table's streak falls from 76% to 37% of jumps and DQN's from 86% to 40%; DQN's other seed from 83% to 42%. From standing, DQN misses 4 to 12% of hard jumps against under 1% of random ones.
 - Each low score rests on 1,700 to 98,000 tries, so it means hard, not untried. DQN has no visit counts, so a low value could mean hard or never seen (Bellemare et al., 2016; Atrey et al., 2020).
 

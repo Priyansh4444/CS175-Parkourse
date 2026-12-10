@@ -154,7 +154,7 @@
   },
   "sl_14": {
     "kicker": "BACKUP · READING THE TABLE",
-    "headline": "The Q-table names the hard jumps; both learners' streaks halve",
+    "headline": "The Q-table names the hard jumps; both streaks halve",
     "tag": "Simulator · 200 courses (1,600 jumps) per set · baseline: random landable jumps · hard = the Q-table's 15 lowest shapes",
     "notes": [
       "Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses for both learners: only about 14 of 150 plans land them, versus 63 on a typical jump.",
