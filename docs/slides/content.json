@@ -86,7 +86,7 @@
   "sl_10": {
     "kicker": "HOW CLOSE TO THE BEST",
     "headline": "A lookahead nearly reaches the best possible streak",
-    "tag": "Simulator · 150 validation courses · best possible = every plan sequence tried in the simulator (≥ 911; 20 courses timed out) · a fresh set keeps the order",
+    "tag": "Simulator · 150 validation courses · best possible = every plan sequence tried (≥ 911; 20 courses timed out) · a fresh set keeps the order",
     "notes": [
       "How good could any agent be with these 150 plans? We tried every sequence of plans in the simulator, an exhaustive search, and the best streak is at least 911.",
       "The Q-table gets 75% of that and DQN 78%. The lookahead's 907 isn't a fair race: it checks in the simulator, so it's a two-jump version of that same search.",
