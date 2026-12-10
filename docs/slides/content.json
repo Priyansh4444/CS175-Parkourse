@@ -86,7 +86,7 @@
   "sl_10": {
     "kicker": "HOW CLOSE TO THE BEST",
     "headline": "A lookahead nearly reaches the best possible streak",
-    "tag": "Simulator · 150 validation courses · best possible = every plan sequence tried in the simulator (≥ 911: 20 courses timed out) · a fresh set of 150 courses keeps the order",
+    "tag": "Simulator · 150 validation courses · best possible = every plan sequence tried in the simulator (≥ 911; 20 courses timed out) · a fresh set keeps the order",
     "notes": [
       "How good could any agent be with these 150 plans? We tried every sequence of plans in the simulator, an exhaustive search, and the best streak is at least 911.",
       "The Q-table gets 75% of that and DQN 78%. The lookahead's 907 isn't a fair race: it checks in the simulator, so it's a two-jump version of that same search.",
@@ -99,7 +99,7 @@
     "cols": [
       {
         "label": "WHAT IT IS",
-        "body": "Before each jump it plays plans in our copy of the game's physics, from the player's exact position and speed, and keeps one that lands and leaves a way on."
+        "body": "Before each jump it tries plans in our copy of the game's physics, starting from the player's exact position and speed. It keeps one that lands."
       },
       {
         "label": "WHY IT'S NEAR-PERFECT",
@@ -110,7 +110,7 @@
         "body": "Planning, not learning (Lectures 1, 4): it needs the model. Search = trying moves in the model before acting; here 2 jumps deep."
       }
     ],
-    "tag": "Simulator = our offline copy of the game's jump physics; it matched the live game on every jump of the final run · random-order test: 150 validation courses",
+    "tag": "Simulator = our offline copy of the game's jump physics; it matched every live jump in the final run · random-order test: 150 validation courses",
     "notes": [
       "Our third agent doesn't learn; it plans. Before each jump it plays plans in our copy of the game's physics, starting from the player's exact position and speed, and keeps one that lands and leaves a way on.",
       "So it's close to an answer key. In random order it still scores 904 against 907; the Q-table only makes it faster.",
