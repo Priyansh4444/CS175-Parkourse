@@ -677,9 +677,136 @@ s.text(
     12,
     MUTED,
     BODY,
-    runs=[(k, {"color": TEXT, "bold": True}) for k in ("Upgrade:", "Next:") if k in nxt],
+    runs=[
+        (k, {"color": TEXT, "bold": True}) for k in ("Upgrade:", "Next:") if k in nxt
+    ],
 )
 notes("sl_15", ["Thanks for watching!"])
+
+# 2b. The Q-table, a real row from the trained table ---------------------------
+s = new("sl_qt", create=True)
+head(s, "The Q-table", "One row per jump situation, one score per plan")
+s.rect(0.5, 1.35, 5.55, 3.7)
+s.text(
+    0.72,
+    1.5,
+    5.1,
+    0.3,
+    c("sl_qt", "row_label", "A REAL ROW"),
+    9.5,
+    CYAN,
+    BODY,
+    True,
+    700,
+)
+s.text(0.72, 1.8, 5.1, 0.55, c("sl_qt", "situation", ""), 11.5, TEXT, BODY, spacing=110)
+s.text(0.72, 2.42, 3.6, 0.25, "PLAN", 8.5, DIM, BODY, True, 700)
+s.text(4.3, 2.42, 0.75, 0.25, "SCORE", 8.5, DIM, BODY, True, 700, align="END")
+s.text(5.05, 2.42, 0.8, 0.25, "TRIES", 8.5, DIM, BODY, True, 700, align="END")
+y = 2.7
+for plan, score, tries, col in c("sl_qt", "plans", []):
+    s.text(
+        0.72,
+        y,
+        3.6,
+        0.36,
+        plan,
+        10.5,
+        MUTED if col == "dim" else TEXT,
+        BODY,
+        valign="MIDDLE",
+    )
+    if score:
+        s.text(
+            4.3,
+            y,
+            0.75,
+            0.36,
+            score,
+            12,
+            PINK if col == "pink" else CYAN,
+            HEAD,
+            True,
+            align="END",
+            valign="MIDDLE",
+        )
+        s.text(
+            5.05, y, 0.8, 0.36, tries, 10.5, MUTED, BODY, align="END", valign="MIDDLE"
+        )
+    y += 0.4
+s.rect(6.25, 1.35, 3.25, 3.7)
+s.text(
+    6.45,
+    1.5,
+    2.9,
+    0.3,
+    c("sl_qt", "rule_label", "HOW IT LEARNS"),
+    9.5,
+    CYAN,
+    BODY,
+    True,
+    700,
+)
+s.text(6.45, 1.85, 2.95, 0.4, c("sl_qt", "rule", ""), 12, TEXT, HEAD, True)
+s.text(
+    6.45,
+    2.38,
+    2.9,
+    2.6,
+    "\n".join(c("sl_qt", "rule_lines", [])),
+    10.5,
+    MUTED,
+    BODY,
+    spacing=112,
+    space_below=5,
+)
+s.tag(c("sl_qt", "tag", "Our trained Q-table"))
+notes("sl_qt", ["Each row is one jump situation, with one score per plan."])
+
+# 12b. Hidden: the DQN upgrade -------------------------------------------------
+s = new("sl_up", create=True)
+head(
+    s,
+    "Hidden slide · DQN upgrade",
+    "Double DQN + 3-step returns: 754 → 809 on fresh courses",
+)
+for col_x, label_key, rows_key in (
+    (0.5, "val_label", "val_rows"),
+    (5.1, "fresh_label", "fresh_rows"),
+):
+    s.rect(col_x, 1.35, 4.4, 2.75)
+    s.text(
+        col_x + 0.22,
+        1.5,
+        4.0,
+        0.3,
+        c("sl_up", label_key, ""),
+        9.5,
+        CYAN,
+        BODY,
+        True,
+        700,
+    )
+    y = 1.88
+    for name, val, col in c("sl_up", rows_key, []):
+        s.text(col_x + 0.22, y, 2.5, 0.5, name, 12, TEXT, BODY, valign="MIDDLE")
+        s.text(
+            col_x + 2.55,
+            y,
+            1.7,
+            0.5,
+            val,
+            18,
+            col,
+            HEAD,
+            True,
+            align="END",
+            valign="MIDDLE",
+        )
+        y += 0.52
+s.text(0.5, 4.3, 9.0, 0.7, c("sl_up", "note", ""), 11.5, MUTED, BODY, spacing=112)
+s.tag(c("sl_up", "tag", "Simulator"))
+notes("sl_up", ["Hidden slide, not narrated."])
 
 # 13. Appendix ----------------------------------------------------------------
 s = new("sl_16", create=True)
@@ -738,6 +865,7 @@ ORDER = [
     "sl_01",
     "sl_02",
     "sl_w1",
+    "sl_qt",
     "sl_06",
     "sl_09",
     "sl_11",
@@ -746,8 +874,11 @@ ORDER = [
     "sl_qa",
     "sl_rf",
     "sl_15",
+    "sl_up",
     "sl_16",
 ]
+# Hidden slides are skipped when presenting and not narrated.
+HIDDEN = ["sl_up"]
 # Backup slides after the appendix: in the deck for questions, not narrated (5-minute talk).
 BACKUP = ["sl_12", "sl_14"]
 DROP = ["sl_03", "sl_04", "sl_05", "sl_07", "sl_t2", "sl_la", "sl_13", "sl_10"]
@@ -793,16 +924,22 @@ def main():
         sl, bl = by_id[sid], NOTES[sid]
         words = sum(len(b.split()) for b in bl)
         sec = int(round(t / 5) * 5)
-        cue = "[backup]" if sid in BACKUP else f"[{sec // 60}:{sec % 60:02d}]"
+        cue = (
+            "[backup]"
+            if sid in BACKUP
+            else "[hidden]"
+            if sid in HIDDEN
+            else f"[{sec // 60}:{sec % 60:02d}]"
+        )
         notes[sid] = {"cue": cue, "lines": bl, "words": words, "title": sl.headline}
         md += [f"## {cue} {sl.headline}", ""] + [f"- {b}" for b in bl] + [""]
-        if sid != "sl_16" and sid not in BACKUP:
+        if sid != "sl_16" and sid not in BACKUP + HIDDEN:
             t += words / wpm * 60
             total += words
     md[1:1] = [
         "",
-        f"{len(ORDER) - 1} narrated slides, {total} spoken words, about {t / 60:.1f} minutes at {wpm} words per minute. "
-        f"The appendix and {len(BACKUP)} backup slides after it are not narrated.",
+        f"{len(ORDER) - 1 - len(HIDDEN)} narrated slides, {total} spoken words, about {t / 60:.1f} minutes at {wpm} words per minute. "
+        f"The appendix, {len(HIDDEN)} hidden slide and {len(BACKUP)} backup slides after it are not narrated.",
     ]
     (OUT / "notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1))
     (HERE / "script.md").write_text("\n".join(md) + "\n")

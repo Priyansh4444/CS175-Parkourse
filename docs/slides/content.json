@@ -191,10 +191,9 @@
         "label": "Map 1 jumps landed live, by each learner"
       }
     ],
-    "next": "Upgrade: Double DQN with 3-step returns lifts DQN from 754 to 809 on fresh courses (sim). Next: new moves for the jumps no plan can land.",
+    "next": "Next: new moves for the jumps no plan can land (near-edge aiming already recovers 21 of 85).",
     "notes": [
       "To wrap up: jump plans doubled our streaks, DQN learned 20 times faster, and both landed every jump of Map 1 live.",
-      "We also upgraded DQN with Double DQN and 3-step returns. Picked on validation and scored once on fresh courses, it goes from 754 to 809.",
       "Next: new moves for the jumps no plan can land. Thanks!"
     ]
   },
@@ -223,6 +222,113 @@
       "Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses DQN still beats the table, 754 to 734.",
       "Is the live run cherry-picked? No: one take per map, every jump shown.",
       "Why does it still miss? 29 of 150 courses have a jump none of our plans can land. That needs new moves, not a better learner."
+    ]
+  },
+  "sl_qt": {
+    "kicker": "THE Q-TABLE",
+    "headline": "One row per jump situation, one score per plan",
+    "row_label": "A REAL ROW FROM OUR TRAINED TABLE",
+    "situation": "On the ground · 3-block gap · same height · 1-block landing · 0.5–1 block from the edge · standing still",
+    "plans": [
+      [
+        "Back up to the edge, sprint, jump ¼ block early",
+        "654",
+        "628",
+        "cyan"
+      ],
+      [
+        "Back up 0.8 blocks, sprint, jump at the edge",
+        "653",
+        "189",
+        "cyan"
+      ],
+      [
+        "Back up to the edge, sprint, jump at the edge, brake",
+        "645",
+        "2,593",
+        "cyan"
+      ],
+      [
+        "… 146 more plans …",
+        "",
+        "",
+        "dim"
+      ],
+      [
+        "Back up 1.6 blocks, walk, jump at once, let go",
+        "−116",
+        "15",
+        "pink"
+      ]
+    ],
+    "rule_label": "HOW IT LEARNS",
+    "rule": "Q ← Q + α(r + 0.9·max Q′ − Q)",
+    "rule_lines": [
+      "r: +100 landing, −100 fall, −1 per 0.1 s",
+      "max Q′: best score in the next jump's row",
+      "α = 1 / tries: each score is an average",
+      "Practice: try every plan once, then 10% random",
+      "Play: the highest score in the row"
+    ],
+    "tag": "Simulator · our Q-table after 1.2M practice runs · a row = 8 numbers measured at take-off · score ≈ reward from this jump on",
+    "notes": [
+      "Here's what the Q-table really holds. Each row is one jump situation, eight numbers measured at take-off, with a score for each of the 150 plans.",
+      "After each jump, the score moves toward the reward plus 0.9 times the next row's best score. Playing, it takes the top plan."
+    ]
+  },
+  "sl_up": {
+    "kicker": "HIDDEN SLIDE · DQN UPGRADE",
+    "headline": "Double DQN + 3-step returns: 754 → 809 on fresh courses",
+    "val_label": "VALIDATION · 150 COURSES · MEAN OF 2 SEEDS",
+    "val_rows": [
+      [
+        "Base DQN (re-run)",
+        "714",
+        "A1A1AA"
+      ],
+      [
+        "Double DQN",
+        "697",
+        "A1A1AA"
+      ],
+      [
+        "3-step returns",
+        "727",
+        "A1A1AA"
+      ],
+      [
+        "Double + 3-step",
+        "734",
+        "A78BFA"
+      ]
+    ],
+    "fresh_label": "PICKED COPY · SCORED ONCE",
+    "fresh_rows": [
+      [
+        "Fresh courses, new DQN",
+        "809",
+        "A78BFA"
+      ],
+      [
+        "Fresh courses, slides' DQN",
+        "754",
+        "A1A1AA"
+      ],
+      [
+        "Maps 1–3, new DQN",
+        "72 / 80",
+        "A78BFA"
+      ],
+      [
+        "Maps 1–3, slides' DQN",
+        "72 / 80",
+        "A1A1AA"
+      ]
+    ],
+    "note": "From standing it lands the same jumps; the gain is in chains, because a set-up that ruins the next jump now counts against the plan that caused it. The other seed's copy scores 776. On the real maps it ties, so the live slide keeps the original DQN.",
+    "tag": "Simulator · picked on validation (seed 999), scored once on fresh courses (seed 5151) · Double DQN: van Hasselt et al., 2016",
+    "notes": [
+      "Hidden slide, not narrated: our DQN upgrade, for questions."
     ]
   }
 }

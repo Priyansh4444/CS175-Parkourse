@@ -16,6 +16,11 @@ Groups (shapes from jumps.shape_of, folded to 0-45 degrees):
 - drop3: every jump that lands 3 blocks lower. Interpolation in rise: drops
   of 2 and 4 are still practised. Unlike gap3, no table row ever sees it
   (every row keeps the rounded rise), so it tests the tables' fallback.
+- gap4: straight jumps over exactly 4 blocks of air, any rise (like gap3).
+- flat4: 4-block gaps landing at the same height, straight or sideways. The
+  longest flat gap; flat 3-gaps and 4-gaps one block up or down are practised.
+- flat: every jump landing at the same height. Rises of -1 and +1 are
+  practised; like drop3, no table row sees it.
 
 Learners:
 - table-base: the plan Q-table (parkour/jumpgym/hill.py, variant base)
@@ -80,17 +85,30 @@ GROUPS: dict[str, Callable[[JumpShape], bool]] = {
     "gap3": lambda s: s.gap == 3 and s.side == 0,
     "up1": lambda s: s.rise == 1,
     "drop3": lambda s: s.rise == -3,
+    "gap4": lambda s: s.gap == 4 and s.side == 0,
+    "flat4": lambda s: s.gap == 4 and s.rise == 0,
+    "flat": lambda s: s.rise == 0,
 }
 NEIGHBOURS: dict[str, Callable[[JumpShape], list[JumpShape]]] = {
     "gap3": lambda s: [JumpShape(2, 0, s.rise), JumpShape(4, 0, s.rise)],
     "up1": lambda s: [JumpShape(s.gap, s.side, 0)],
     "drop3": lambda s: [JumpShape(s.gap, s.side, -2), JumpShape(s.gap, s.side, -4)],
+    "gap4": lambda s: [JumpShape(3, 0, s.rise), JumpShape(5, 0, s.rise)],
+    "flat4": lambda s: [
+        JumpShape(3, min(s.side, 3), 0),
+        JumpShape(4, s.side, -1),
+        JumpShape(4, s.side, 1),
+    ],
+    "flat": lambda s: [JumpShape(s.gap, s.side, -1), JumpShape(s.gap, s.side, 1)],
 }
 """The practised shapes closest to a held-out one."""
 DESCRIPTIONS = {
     "gap3": "straight 3-block gaps, any rise (interpolation in gap)",
     "up1": "every jump landing 1 block up (extrapolation: the highest rise)",
     "drop3": "every jump landing 3 blocks down (interpolation in rise)",
+    "gap4": "straight 4-block gaps, any rise (interpolation in gap)",
+    "flat4": "4-block gaps at the same height, any angle (the longest flat gap)",
+    "flat": "every jump landing at the same height (interpolation in rise)",
 }
 TRAIN_COURSES, TRAIN_SEED = 2000, 17
 SELECT_COURSES, SELECT_SEED = 60, 31

@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-11 narrated slides, 563 spoken words, about 4.0 minutes at 140 words per minute. The appendix and 2 backup slides after it are not narrated.
+12 narrated slides, 587 spoken words, about 4.2 minutes at 140 words per minute. The appendix, 1 hidden slide and 2 backup slides after it are not narrated.
 
 ## [0:00] Parkourse
 
@@ -17,52 +17,60 @@
 - At first a Q-table pressed a button every two ticks, so twenty presses shared one reward and it couldn't tell which one failed.
 - Now it picks one of 150 jump plans per jump: run-up, pace, take-off point and air move. The reward lands on the choice that caused it.
 
-## [1:00] Jump plans about double streaks on unseen maps
+## [1:00] One row per jump situation, one score per plan
+
+- Here's what the Q-table really holds. Each row is one jump situation, eight numbers measured at take-off, with a score for each of the 150 plans.
+- After each jump, the score moves toward the reward plus 0.9 times the next row's best score. Playing, it takes the top plan.
+
+## [1:20] Jump plans about double streaks on unseen maps
 
 - Same Q-table, now with plans: streaks about double on the unseen maps, Map 2 from 17 to 40 percent, Map 3 from 10 to 19.
 - The button table had memorised one path: move its start by a fifth of a block and it lands 3 of 100.
 
-## [1:20] DQN learns ~20× faster and ends ~30 higher
+## [1:40] DQN learns ~20× faster and ends ~30 higher
 
 - To compare learners fairly we score them on 150 generated courses no agent trains on.
 - DQN, a small neural network over the same plans, needs about 20 times less practice than the table and levels off about 30 higher.
 - Why: the table learns each cell alone and tried only 13% of them; the network shares what it learns across similar jumps.
 
-## [1:45] On landable jumps, both learners pick right ~95%
+## [2:05] On landable jumps, both learners pick right ~95%
 
 - Now only the choices: we skip jumps no plan can land.
 - On landable jumps both learners pick a landing plan about 95% of the time.
 - In all 53 of the table's mistakes, the right plan had been tried in that row but scored a little lower.
 
-## [2:05] Live on Map 1, both learners land all 28 jumps
+## [2:25] Live on Map 1, both learners land all 28 jumps
 
 - Here's the Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. DQN also landed all 28 live, as the simulator predicted.
 - On the test maps, in the simulator, DQN lands 22 of 24 and 22 of 28; the table 21 and 22.
 
-## [2:25] DQN handles new jump shapes; the table slips
+## [2:45] DQN handles new jump shapes; the table slips
 
 - Does it generalize to new kinds of jumps? We held whole jump shapes out of practice.
 - On gaps and drops between practised shapes, DQN lands all of them; the table 75 and 48 percent. On climbs it never practised, DQN lands 97 percent, the table 35.
 - The table memorises situations; the network learns a function.
 
-## [2:50] The results hold on unseen maps, live and fresh courses
+## [3:10] The results hold on unseen maps, live and fresh courses
 
 - Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses DQN still beats the table, 754 to 734.
 - Is the live run cherry-picked? No: one take per map, every jump shown.
 - Why does it still miss? 29 of 150 courses have a jump none of our plans can land. That needs new moves, not a better learner.
 
-## [3:15] What worked: better actions, then a network that shares
+## [3:35] What worked: better actions, then a network that shares
 
 - What worked: changing what the agent decides beat all 14 of our table tweaks, and DQN's sharing cut practice 20 times.
 - What didn't: weeks of tuning the button table. And we'd build the 150-course yardstick on day one, because Map 1 alone was too noisy to rank ideas.
 
-## [3:35] Jump plans made both learners work, live
+## [3:55] Jump plans made both learners work, live
 
 - To wrap up: jump plans doubled our streaks, DQN learned 20 times faster, and both landed every jump of Map 1 live.
-- We also upgraded DQN with Double DQN and 3-step returns. Picked on validation and scored once on fresh courses, it goes from 754 to 809.
 - Next: new moves for the jumps no plan can land. Thanks!
 
-## [4:00] How we measured
+## [hidden] Double DQN + 3-step returns: 754 → 809 on fresh courses
+
+- Hidden slide, not narrated: our DQN upgrade, for questions.
+
+## [4:10] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
 
