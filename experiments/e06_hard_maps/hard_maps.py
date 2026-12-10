@@ -75,8 +75,14 @@ def course_of(specs: list[Spec], rng: Random, x: float) -> list[Platform]:
     return course
 
 
-def learners(table: Learner) -> tuple[dict[str, Act], Callable[[Observation], float]]:
-    """Greedy policies of the saved learners, and DQN's best Q-value."""
+def learners(
+    table: Learner, dqn_copy: Path | None = None
+) -> tuple[dict[str, Act], Callable[[Observation], float]]:
+    """Greedy policies of the saved learners, and DQN's best Q-value.
+
+    With `dqn_copy` (a folder holding model.zip and normalize.pkl), only the
+    Q-table and that DQN copy; otherwise the e04 DQN, PPO and trees.
+    """
     folder = tempfile.mkdtemp()
     deep = RUNS / "jumpgym-deep-20261208"
     acts: dict[str, Act] = {}
@@ -85,17 +91,26 @@ def learners(table: Learner) -> tuple[dict[str, Act], Callable[[Observation], fl
         table.variant.row(Seen(*map(float, o))), False, rng
     )
     norms = {}
-    for name, algo, run in (("DQN", DQN, "dqn-plans-17"), ("PPO", PPO, "ppo-plans-43")):
+    nets = (
+        (("DQN", DQN, dqn_copy),)
+        if dqn_copy is not None
+        else (
+            ("DQN", DQN, deep / "dqn-plans-17"),
+            ("PPO", PPO, deep / "ppo-plans-43"),
+        )
+    )
+    for name, algo, run in nets:
         norm = VecNormalize.load(
-            str(deep / run / "normalize.pkl"),
+            str(run / "normalize.pkl"),
             DummyVecEnv([lambda: make_env("plans", 0, folder)]),
         )
         norm.training = False
-        model = algo.load(deep / run / "model.zip")  # pyright: ignore[reportUnknownMemberType]
+        model = algo.load(run / "model.zip")  # pyright: ignore[reportUnknownMemberType]
         acts[name] = net_greedy(model, norm)
         norms[name] = (model, norm)
-    trees = pickle.loads((deep / "fqi-17" / "model.pkl").read_bytes())
-    acts["Trees"] = tree_greedy(trees, "raw")
+    if dqn_copy is None:
+        trees = pickle.loads((deep / "fqi-17" / "model.pkl").read_bytes())
+        acts["Trees"] = tree_greedy(trees, "raw")
     dqn, dqn_norm = norms["DQN"]
 
     def dqn_value(obs: Observation) -> float:
@@ -176,13 +191,16 @@ def main() -> None:
     parser.add_argument("--variant", default="base")
     parser.add_argument("--pick", type=int, default=15, help="shapes per pool")
     parser.add_argument("--courses", type=int, default=40)
+    parser.add_argument(
+        "--dqn", type=Path, help="score this DQN copy, without PPO and the trees"
+    )
     parser.add_argument("--out", type=Path, required=True)
     o = parser.parse_args()
     torch.set_num_threads(2)
     table = Learner(Variant.parse(o.variant), Random(0))
     table.table = load(o.table)
     visits = json.loads(o.visits.read_text())
-    acts, dqn_value = learners(table)
+    acts, dqn_value = learners(table, o.dqn)
     with tempfile.TemporaryDirectory() as d:
         folder = Path(d)
         book = encyclopedia(table, visits, acts, dqn_value, folder)

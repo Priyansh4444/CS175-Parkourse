@@ -1,0 +1,6 @@
+{
+ "notes": "Balanced mix, Q-table seed 17 after 1.2M runs: (row, plan) cells in the rows it reached; tried = at least one visit.",
+ "rows": 5361,
+ "cells": 804150,
+ "cells_tried": 166947
+}

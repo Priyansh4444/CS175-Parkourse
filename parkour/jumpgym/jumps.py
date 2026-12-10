@@ -62,6 +62,24 @@ CATALOG = tuple(
 )
 """Every practice jump. Side 1 adds diagonal jumps the maps never use."""
 
+RISE_SHARE = {1: 0.2, 0: 0.4, -1: 0.2, -2: 0.04, -3: 0.04, -4: 0.04, -5: 0.04, -6: 0.04}
+"""How often practice picks each height change ("balanced" mix). Parkour is
+mostly jumps on one level or one block up or down, so those get 80%. Then
+every gap from 1 to MAX_GAP is equally likely, so 1 jump in 10 is a 4-block
+gap at the same height. The older "uniform" mix picked each CATALOG shape
+equally: 49 of its 68 shapes are drops of 2-6 blocks, so same-height jumps
+were 10% of practice and same-height 4-gaps 3%."""
+
+
+def practice_shape(rng: Random, mix: str = "balanced") -> JumpShape:
+    """One practice jump: a height change by RISE_SHARE, then any gap, straight or not."""
+    if mix == "uniform":
+        return rng.choice(CATALOG)
+    rise = rng.choices(list(RISE_SHARE), weights=list(RISE_SHARE.values()))[0]
+    gap = rng.randint(1, MAX_GAP[rise])
+    return JumpShape(gap=gap, side=0 if gap == 1 else rng.randint(0, 1), rise=rise)
+
+
 HEADINGS = ((0, 1), (-1, 0), (0, -1), (1, 0))
 """Unit steps for yaw 0, 90, 180 and -90 (+z, -x, -z, +x)."""
 
@@ -114,9 +132,10 @@ def too_close(a: Platform, b: Platform, margin: float = 1) -> bool:
 
 
 def practice_course(
-    rng: Random, jumps: int, x: float = 0, y: float = 100
+    rng: Random, jumps: int, x: float = 0, y: float = 100, mix: str = "balanced"
 ) -> list[Platform]:
-    """A random course: a 1x1 start block, then up to `jumps` catalog jumps.
+    """A random course: a 1x1 start block, then up to `jumps` catalog jumps
+    drawn by `practice_shape`.
 
     Each jump goes straight or turns 90 degrees, like the maps do. The course
     stops early when every turn would land next to an earlier block.
@@ -124,7 +143,7 @@ def practice_course(
     course = [Platform(x, x + 1, 0, 1, y)]
     heading = 0
     for _ in range(jumps):
-        shape = rng.choice(CATALOG)
+        shape = practice_shape(rng, mix)
         if rng.random() < 0.5:  # mirror the diagonal to the left
             shape = JumpShape(gap=shape.gap, side=-shape.side, rise=shape.rise)
         length, width = rng.choice(((1, 1), (1, 1), (1, 1), (2, 1), (1, 2)))

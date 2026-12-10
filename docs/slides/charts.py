@@ -171,10 +171,11 @@ def decisions():
 
 
 def plans_result():
-    """Slide: one plan per jump vs buttons every 2 ticks, streaks per map (README section 7)."""
+    """Slide: one plan per jump vs buttons every 2 ticks, streaks per map (plans-vs-buttons.json)."""
     f, ax = fig(6.0, 3.55)
     maps = ["Map 1\n(validation)", "Map 2\n(test, unseen)", "Map 3\n(test, unseen)"]
-    before, after = [39, 17, 10], [82, 40, 19]
+    d = json.loads((DATA / "plans-vs-buttons.json").read_text())
+    before, after = d["buttons_pct"], d["plans_pct"]
     xs = np.arange(3)
     w = 0.34
     alpha = [0.45, 1, 1]  # Map 1 picked the kept copy, so it is dimmed
@@ -238,8 +239,13 @@ def learning_curve():
         )
         return xs, ys
 
-    dx, dy = line(["dqn-curve-17", "dqn-curve-43"], VIOLET, "DQN")
-    _tx, _ty = line(["count-own-1.2m", "count-own-1.2m-43"], CYAN, "Q-table")
+    dx, dy = line(["dqn-17", "dqn-43"], VIOLET, "DQN")
+    tx, ty = line(["table-17", "table-43"], CYAN, "Q-table")
+    # plateaus: mean of the last 3 checks of the 2-seed mean
+    dq, tb = statistics.mean(dy[-3:]), statistics.mean(ty[-3:])
+    target = 640
+    first = lambda xs, ys: next(x for x, y in zip(xs, ys, strict=True) if y >= target)  # noqa: E731
+    ratio = round(first(tx, ty) / first(dx, dy) / 10) * 10
     ax.set_xscale("log")
     ax.set_xlim(2e4, 8e6)
     ax.text(
@@ -252,35 +258,34 @@ def learning_curve():
         va="center",
     )
     ax.text(
-        2.2e6,
-        637,
+        tx[-1] * 1.12,
+        ty[-1] - 14,
         "Q-table",
         color=TEXT,
         fontsize=12.5,
         fontweight="semibold",
         va="center",
     )
-    ax.set_ylim(560, 760)
-    ax.set_xticks([25e3, 1e5, 1e6, 3.5e6], ["25k", "100k", "1M", "3.5M"])
+    ax.set_ylim(520, 760)
+    ax.set_xticks([25e3, 1e5, 1e6, 3.4e6], ["25k", "100k", "1M", "3.4M"])
     ax.minorticks_off()
-    ax.set_yticks([600, 650, 700, 750])
+    ax.set_yticks([550, 600, 650, 700, 750])
     ax.grid(axis="y")
     ax.set_xlabel("jumps of practice (log scale)")
-    caption(ax, "streak on 150 held-out courses (max 1,199)   ↑ higher is better")
-    # plateaus: mean of the last 3 checks, 2 seeds each (710/712 and 681/678)
-    ax.hlines(711, 1.5e5, 7e5, color=VIOLET, lw=1, ls=(0, (3, 3)))
-    ax.hlines(680, 1.0e6, 3.6e6, color=CYAN, lw=1, ls=(0, (3, 3)))
+    caption(ax, "streak on 150 held-out courses (max 1,198)   ↑ higher is better")
+    ax.hlines(dq, 2.5e5, 7e5, color=VIOLET, lw=1, ls=(0, (3, 3)))
+    ax.hlines(tb, 2.2e6, 3.6e6, color=CYAN, lw=1, ls=(0, (3, 3)))
+    ax.hlines(dq, 7e5, 3.9e6, color=VIOLET, lw=0.8, ls=(0, (1, 3)))
     ax.annotate(
         "",
-        xy=(3.9e6, 680),
-        xytext=(3.9e6, 711),
+        xy=(3.9e6, tb),
+        xytext=(3.9e6, dq),
         arrowprops={"arrowstyle": "<->", "color": LOOK, "lw": 1.3},
     )
-    ax.hlines(711, 7e5, 3.9e6, color=VIOLET, lw=0.8, ls=(0, (1, 3)))
     ax.text(
         4.3e6,
-        695.5,
-        "~30\nlower",
+        (dq + tb) / 2,
+        f"~{round(dq - tb, -1):.0f}\nlower",
         color=LOOK,
         fontsize=11,
         fontweight="semibold",
@@ -288,14 +293,14 @@ def learning_curve():
     )
     ax.annotate(
         "",
-        xy=(1.0e6, 640),
-        xytext=(5.2e4, 640),
+        xy=(first(tx, ty), target),
+        xytext=(first(dx, dy), target),
         arrowprops={"arrowstyle": "<->", "color": LOOK, "lw": 1.3},
     )
     ax.text(
-        2.3e5,
-        616,
-        "~20× less practice to reach 640",
+        1.05e5,
+        target - 9,
+        f"~{ratio}× less practice to reach {target}",
         color=LOOK,
         fontsize=11,
         fontweight="semibold",
@@ -309,6 +314,8 @@ def choices():
     """Slide sl_11: share of right choices on decisions where some plan lands (landable-choices.json).
     Impossible jumps and bad set-ups are skipped."""
     d = json.loads((DATA / "landable-choices.json").read_text())
+    ceiling = d["row_ceiling_pct"]
+    decisions = d["DQN"]["counts"]["landable decisions"]
 
     def pct(k):
         return d[k]["counts"]["right"] / d[k]["counts"]["landable decisions"] * 100
@@ -324,11 +331,11 @@ def choices():
     ]
     f, ax = fig(6.1, 2.9)
     ys = np.arange(len(rows))[::-1]
-    ax.axvline(98.9, color=TEXT, ls=(0, (4, 3)), lw=1.2)
+    ax.axvline(ceiling, color=TEXT, ls=(0, (4, 3)), lw=1.2)
     ax.text(
-        98.75,
+        ceiling - 0.15,
         1.6,
-        "a table with the best\nplan in every row: 98.9%",
+        f"a table with the best\nplan in every row: {ceiling:.1f}%",
         ha="right",
         va="center",
         fontsize=10,
@@ -365,15 +372,16 @@ def choices():
     ax.grid(axis="x")
     ax.set_axisbelow(True)
     ax.set_xlabel(
-        "right plan picked, on ~1,110 jumps some plan can land   → higher is better"
+        f"right plan picked, on ~{round(decisions, -1):,} jumps some plan can land   → higher is better"
     )
     save(f, "choices")
 
 
 def table_cells():
-    """Slide sl_12: 611k (row, plan) cells, 80,198 ever tried (decisions.json aliasing), as a 10 x 10 waffle."""
+    """Slide sl_12: (row, plan) cells in the rows the table reached, and how many were ever tried, as a 10 x 10 waffle."""
+    d = json.loads((DATA / "table-cells.json").read_text())
     f, ax = fig(4.6, 3.6)
-    n = 13  # 80,198 / 611k = 13.1%
+    n = round(d["cells_tried"] / d["cells"] * 100)
     for i in range(100):
         r, c_ = divmod(i, 10)
         ax.add_patch(
@@ -391,10 +399,22 @@ def table_cells():
     ax.axis("off")
     ax.text(0, 11.45, "■", color=CYAN, fontsize=12, va="bottom")
     ax.text(
-        0.75, 11.45, "tried at least once (80k)", color=TEXT, fontsize=10.5, va="bottom"
+        0.75,
+        11.45,
+        f"tried at least once ({d['cells_tried'] / 1000:.0f}k)",
+        color=TEXT,
+        fontsize=10.5,
+        va="bottom",
     )
     ax.text(0, 12.25, "■", color="#3A3A44", fontsize=12, va="bottom")
-    ax.text(0.75, 12.25, "never tried (531k)", color=TEXT, fontsize=10.5, va="bottom")
+    ax.text(
+        0.75,
+        12.25,
+        f"never tried ({(d['cells'] - d['cells_tried']) / 1000:.0f}k)",
+        color=TEXT,
+        fontsize=10.5,
+        va="bottom",
+    )
     ax.set_ylim(-0.1, 13.2)
     save(f, "table-cells")
 
@@ -403,7 +423,7 @@ def hard_maps():
     """Slide: courses built from the 15 jump shapes the Q-table scores lowest are harder in general.
     Left: how many of the 150 plans land each jump (the jump encyclopedia; agent-independent).
     Right: the two learners' streaks on random vs hard courses (hard-maps.json)."""
-    d = json.loads((EXP / "e06_hard_maps/hard-maps.json").read_text())
+    d = json.loads((DATA / "hard-maps.json").read_text())
     shape = lambda e: (e["gap"], e["side"], e["rise"], e["length"], e["width"])  # noqa: E731
     book = {shape(e): e for e in d["encyclopedia"]}
     landable = [e["working"] for e in d["encyclopedia"] if e["working"] > 0]
@@ -654,104 +674,127 @@ def transfer():
     """Slide: share of landable jumps landed on shapes never practised, per learner (transfer.json, seed 999)."""
     d = json.loads((DATA / "transfer.json").read_text())["seeds"]["999"]
     groups = [
-        ("gap3", "3-block gaps", "between practised gaps"),
-        ("drop3", "3-block drops", "between practised drops"),
-        ("up1", "1-block climbs", "beyond anything practised"),
+        ("flat", "same height,\nany gap", "between ±1 block"),
+        ("flat4", "4-block gaps,\nsame height", "longest flat gap"),
+        ("gap3", "3-block gaps", "between 2 and 4"),
+        ("gap4", "4-block gaps", "between 3 and 5"),
+        ("drop3", "3-block drops", "between 2 and 4"),
+        ("up1", "1-block climbs", "beyond practice"),
     ]
     learners = [("table-base", "Q-table", TABLE), ("dqn", "DQN", DQN)]
-    f, ax = fig(9.1, 3.55)
-    w = 0.24
+    f, ax = fig(9.1, 3.6)
+    w = 0.33
+    ticks = 0
     for gi, (g, _name, _sub) in enumerate(groups):
         G = d[g]
-        rnd = (
-            next(
-                v["random_plan_expectation"] for v in G.values() if isinstance(v, dict)
-            )
-            * 100
-        )
+        rnd = G["dqn"]["random_plan_expectation"] * 100
         ax.plot(
-            [gi - 0.42, gi + 0.42],
+            [gi - 0.4, gi + 0.4],
             [rnd, rnd],
             color=TEXT,
-            lw=1.3,
+            lw=1.2,
             ls=(0, (2, 2)),
             zorder=4,
         )
-        if gi == 2:
-            ax.text(
-                gi + 0.46,
-                rnd,
-                "random\nplan",
-                color=TEXT,
-                fontsize=9.5,
-                va="center",
-                ha="left",
-                zorder=4,
-            )
         for li, (lk, _label, col) in enumerate(learners):
-            if lk not in G:
-                continue
             v = G[lk]["held_out_trained"]["held_out_shapes"]["landed_of_landable"] * 100
             x = gi + (li - 0.5) * (w + 0.03)
             ax.bar(x, v, w, color=col, zorder=2)
+            if lk == "table-base":  # the same table when it did practise these jumps
+                ctrl = G[lk]["control"]["held_out_shapes"]["landed_of_landable"] * 100
+                ax.bar(
+                    x,
+                    ctrl,
+                    w,
+                    fill=False,
+                    edgecolor=col,
+                    lw=1.3,
+                    ls=(0, (3, 2)),
+                    zorder=3,
+                )
+            inside = 85 <= v < 99.5  # keep the label off the 100% line
             ax.text(
                 x,
-                v + 2,
+                v - 3 if inside else max(v, rnd + 1 if abs(v - rnd) < 6 else v) + 2,
                 f"{v:.0f}",
                 ha="center",
-                va="bottom",
-                fontsize=12,
+                va="top" if inside else "bottom",
+                zorder=5,
+                fontsize=11.5,
                 color=TEXT,
                 fontweight="bold",
             )
-            if (
-                lk == "dqn" and g == "up1"
-            ):  # the copy DQN's selection check kept vs its last copy
+            if lk == "dqn":  # DQN's last copy, where it differs from the kept one
                 last = (
-                    d[g]["dqn-final"]["held_out_trained"]["held_out_shapes"][
+                    G["dqn-final"]["held_out_trained"]["held_out_shapes"][
                         "landed_of_landable"
                     ]
                     * 100
                 )
-                ax.plot(
-                    [x - w / 2, x + w / 2],
-                    [last, last],
-                    color=BG,
-                    lw=2,
-                    ls=(0, (2, 1.5)),
-                    zorder=3,
-                )
-                ax.text(
-                    x + w / 2 + 0.03,
-                    last,
-                    f"last copy\n{last:.0f}",
-                    color=MUTED,
-                    fontsize=9,
-                    va="center",
-                    ha="left",
-                )
+                if abs(last - v) >= 5:
+                    ticks += 1
+                    ax.plot(
+                        [x + w / 2 + 0.03, x + w / 2 + 0.13],
+                        [last, last],
+                        color=LOOK,
+                        lw=2.5,
+                        zorder=3,
+                    )
+                    ax.text(
+                        x + w / 2 + 0.15,
+                        last,
+                        f"{last:.0f}",
+                        color=LOOK,
+                        fontsize=9,
+                        va="center",
+                        ha="left",
+                    )
+    ax.axvline(1.5, color=MUTED, lw=0.8, zorder=1)
+    ax.text(
+        0.5,
+        121,
+        "SAME HEIGHT",
+        ha="center",
+        color=MUTED,
+        fontsize=9.5,
+        fontweight="bold",
+    )
+    ax.text(
+        3.5,
+        121,
+        "OTHER HEIGHTS",
+        ha="center",
+        color=MUTED,
+        fontsize=9.5,
+        fontweight="bold",
+    )
     ax.axhline(100, color=GOOD, lw=1.2, ls=(0, (4, 3)), zorder=1)
     ax.set_xticks(
-        range(len(groups)), [f"{n}\n{s_}" for _, n, s_ in groups], fontsize=11
+        range(len(groups)), [f"{n}\n{s_}" for _, n, s_ in groups], fontsize=9.5
     )
     ax.tick_params(axis="x", length=0, labelcolor=TEXT)
-    ax.set_ylim(0, 112)
+    ax.set_ylim(0, 128)
     ax.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
     ax.grid(axis="y")
     ax.set_axisbelow(True)
-    ax.set_xlim(-0.55, 2.95)
+    ax.set_xlim(-0.55, 5.95)
     caption(
         ax,
-        "% of landable never-practised jumps landed   ↑ higher is better      green line: after practising them, 98–100%",
+        "% of landable never-practised jumps landed   ↑ higher is better"
+        + ("      amber tick: DQN's last copy" if ticks else ""),
         y=1.09,
     )
     key(ax, [(lab, c) for _, lab, c in learners], y=1.02)
-    look(
-        ax,
-        "the table falls\ntoward random",
-        (2 - (w + 0.03) / 2 - w / 2 - 0.02, 30),
-        (1.45, 87),
-        curve=0.3,
+    ax.text(
+        1.0,
+        1.035,
+        "dashed outline: the Q-table when it did practise them\nwhite dots: a random plan",
+        transform=ax.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=9.5,
+        color=MUTED,
+        linespacing=1.4,
     )
     save(f, "transfer")
 

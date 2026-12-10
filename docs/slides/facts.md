@@ -2,7 +2,7 @@
 
 Every number the slides or speaker notes may use, with where it comes from.
 **Sim** = our offline simulator. **Live** = a real Minecraft 26.1.2 server.
-**Seed 999** = 150 generated courses (1,199 jumps), never trained on, but used to compare ideas, so it acts as validation.
+**Seed 999** = 150 generated courses (1,198 jumps on the balanced mix), never trained on, but used to compare ideas, so it acts as validation.
 **Seed 5151** = 150 new courses (1,200 jumps), scored once after all choices.
 "Streak" = jumps landed in a row from each course start, summed over courses (higher is better).
 
@@ -21,98 +21,102 @@ The slides compare two learners from the course: the Q-table and DQN. Both decid
 | First jump from a fixed start | 40/40 (live and sim) | report §5 |
 | Start moved by up to 0.2 blocks | 40 / 5 / 3 of 100 on Maps 1 / 2 / 3 | report §5 |
 
+## Practice mix (e12)
+Every learner on the slides was retrained after the practice courses were rebalanced (`parkour/jumpgym/jumps.py`, `RISE_SHARE`).
+The first mix picked each of the 68 catalogue shapes equally; 49 of them are drops of 2–6 blocks, so same-height jumps were 11% of the 150 validation courses' jumps (133 of 1,199) and same-height 4-gaps 4% (48).
+The balanced mix gives same height 40%, ±1 block 20% each, drops of 2–6 blocks 4% each, then any gap; validation now has 474 same-height jumps and 128 same-height 4-gaps (1,198 jumps).
+The shares were set as a general picture of parkour, not fitted to any map. Seeds 999 and 5151 now draw balanced courses, so their numbers are not comparable with the first mix. Maps 1–3 did not change.
+Source: `experiments/e12_balanced_mix/results.json`; runs in `parkour-runs/balanced-20261209/`.
+
 ## Plans (one decision per jump)
 | Fact | Value | Source |
 |---|---|---|
 | Plans | 150 = 5 run-ups × 2 paces × 5 take-off points × 3 air moves; the plan presses the buttons every tick | `parkour/jumpgym/plans.py` |
-| Streak, % of max, mean of 3 seeds, sim | Map 1: 39 → 82% (validation); Map 2: 17 → 40%; Map 3: 10 → 19% | report Table 4 |
-| Test jumps landed from standing | 46–48 of 52 (no plan can land more than 49) | report §6.2 |
-| Training time per seed | 7 min (60k plan runs) vs 55 min (600k button runs) | report §6.2 |
+| Streak, % of max, mean of 3 seeds, sim | Map 1: 41 → 63% (validation); Map 2: 12 → 28%; Map 3: 9 → 16% | `docs/slides/data/plans-vs-buttons.json` |
+| Training | buttons: 600k runs per seed; plans: 60k runs; kept copy = best Map 1 check (so Map 1 is optimistic) | same |
 
 ## Q-table vs DQN (seed 999, sim)
-| Agent | Streak | Source |
-|---|---|---|
-| DQN (plateau) | ≈ 711 (710 / 712) | `docs/slides/data/parallel-curves.json` |
-| Q-table, step 1/visits (plateau, mean of last 3 checks) | ≈ 680 (681 / 678) | same |
+| Agent | Plateau, mean of last 3 checks | Seed 17 / 43 | Source |
+|---|---|---|---|
+| DQN | 685 | 676 / 694 | `docs/slides/data/parallel-curves.json` |
+| Q-table, step 1/visits, 1.2M runs | 647 | 646 / 647 | same |
 
-- Sample efficiency: DQN passes 640 after about 50k jumps; the table needs about 1M, about 20× more. The table then plateaus about 30 below DQN.
-- Fresh check (seed 5151, scored once): Q-table 734, DQN 754.
+- Sample efficiency: the 2-seed mean passes 640 after 50k jumps for DQN and 1.67M for the table, about 30× more. The table then plateaus about 40 below DQN.
+- Both play greedily: the table takes the highest score in its row (a random plan only if the row is empty), DQN the highest Q-value. Neither searches or simulates while playing.
+- From standing they are close: on fresh courses the table lands 1,106–1,112 of 1,200 jumps, DQN 1,122–1,123. The gap is in chains.
+- Fresh check (seed 5151, scored once, mean of 2 seeds): Q-table 657 (623 / 691), DQN 729 (736 / 722). Slides' DQN: seed 17, step 300k (best validation check).
 
 ## Why the table stalls (sim)
 | Fact | Value | Source |
 |---|---|---|
-| Perfectly filled table, current rows | lands 1,572 of 1,590 landable states (98.9%) | `decisions.json` → aliasing |
-| Cells | about 611k (row, plan) cells, 80,198 ever tried (13%); 87% never tried | same |
+| Perfectly filled table, current rows | lands 686 of 692 landable states along its own chains (99.1%) | `experiments/e12_balanced_mix/results.json` → aliasing |
+| Cells | 5,361 rows × 150 plans = 804k cells; 167k ever tried (21%) | `docs/slides/data/table-cells.json` |
 
 ## Wrong choices only (seed 999, sim)
 Jumps no plan can land (impossible, or after a bad set-up) are skipped.
 
 | Agent | Right plan picked | Wrong |
 |---|---|---|
-| Q-table | 95.2% | 53 |
-| DQN | 95.1% | 54 |
+| Q-table | 94.4% (1,052 / 1,114) | 62 |
+| DQN | 95.9% (1,065 / 1,110) | 45 |
 
-- In all 53 table mistakes the right plan had already been tried in that row but scored lower; 26 lost by under 10 points.
-- 29 of the 150 courses hit a jump that none of the 150 plans can land.
+- In all 62 table mistakes the right plan had already been tried in that row but scored lower.
+- 85 of 1,198 validation jumps (65 of 150 courses) have no plan that lands from standing; 49 of them are same-height 4-gaps.
 
 ## Live and test maps
-| Map | Q-table | DQN | Where |
+| Map | Q-table (seed 17) | DQN (seed 17) | Where |
 |---|---|---|---|
-| Map 1 (validation) | 28/28 | 28/28 | live, one take each; sim agrees |
-| Map 2 (test) | 21/24, missed 13, 15, 20 | 22/24, missed 15, 20 | sim, restart on the next block after a miss |
-| Map 3 (test) | 22/28, missed 7, 12, 13, 15, 21, 28 | 22/28, missed 9, 12, 15, 21, 26, 28 | same |
+| Map 1 (validation) | 27/28, missed 19 | 27/28, missed 21 | sim, restart on the next block after a miss |
+| Map 2 (test) | 21/24, missed 15, 20, 24 | 21/24, missed 13, 15, 24 | same |
+| Map 3 (test) | 22/28, missed 7, 11, 12, 13, 15, 21 | 21/28, missed 7, 11, 12, 15, 19, 21, 26 | same |
 
-- Jumps no plan can land from standing: Map 2 jump 15; Map 3 jumps 12, 15, 21.
-- Q-table live: the table after 1.2M practice runs, one take, no resets, video `docs/slides/img/live-final.gif`. A 60k-run table missed jumps 4 and 19, as the sim predicted.
-- DQN live: `dqn-plans-17` (validation chain 678), one take, all 28 landed. Not filmed: the recording captured the wrong screen and was deleted.
+- Seed 43: Q-table 27 / 21 / 24, DQN 26 / 19 / 24.
+- Live (first mix, earlier models): the Q-table after 1.2M practice runs landed all 28 Map 1 jumps in one take, video `docs/slides/img/live-final.gif`; DQN `dqn-plans-17` also landed 28/28 (not filmed). The retrained models have not been run live.
+- First-mix sim for comparison: Q-table 28 / 21 / 22, DQN 28 / 22 / 22.
 
-## Hard courses (sim, one run, about 320 jumps per set)
-Built from the 15 jump shapes the table rates lowest (6.5k–30k tries each).
+## Hard courses (sim, one run, 320 jumps per set)
+Built from the 15 jump shapes the table rates lowest (1.7k–98k tries each).
 
 | Agent | Random courses | Hard courses | Drop |
 |---|---|---|---|
-| Q-table | 55.9% | 39.4% | −30% |
-| DQN | 66.9% | 35.3% | −47% |
+| Q-table | 54.1% | 40.3% | −25% |
+| DQN | 57.8% | 44.1% | −24% |
 
-- The table and DQN are about even on hard courses (126 vs 113 jumps).
-- The table's scores rank jump difficulty with Spearman ρ = 0.69, against 0.61 for DQN's.
+- About 14 of 150 plans land a hard-course shape, against 63 for a typical shape.
+- The table's best score per shape ranks shapes by how many plans land them with Spearman ρ = 0.76; DQN's best Q-value with 0.03 (computed on the encyclopedia in `docs/slides/data/hard-maps.json`).
 
-## New jump shapes (e09, sim, train seed 17)
-One shape group held out of practice at a time, tested from standing.
+## New jump shapes (e09 on the balanced mix, sim, train seed 17)
+One shape group held out of practice at a time, tested from standing. Landed of landable held-out jumps; random = expected share for a random plan; control = trained with nothing held out.
 
-| Held-out shapes | Q-table | DQN |
-|---|---|---|
-| 3-block gaps | 75% | 100% |
-| Drops | 48% | 100% |
-| 1-block climbs | 35% (random plan 29%) | 97% (best copy) |
+| Held-out group | Landable (999) | Q-table | DQN kept / last | Random | Q-table control | 5151: Q-table / DQN |
+|---|---|---|---|---|---|---|
+| Same height, any gap | 425 | 40% | 95 / 96% | 39% | 97% | 36 / 96% |
+| Same height, 4-gaps | 79 | 0% | 73 / 73% | 5% | 86% | 0 / 73% |
+| Straight 3-gaps | 147 | 48% | 100 / 95% | 24% | 100% | 58 / 100% |
+| Straight 4-gaps | 121 | 33% | 89 / 92% | 12% | 100% | 35 / 91% |
+| 3-block drops | 45 | 42% | 100 / 100% | 42% | 91% | 35 / 98% |
+| 1-block climbs | 222 | 44% | 94 / 93% | 41% | 98% | 39 / 94% |
 
-Source: `parkour/jumpgym/results/transfer.json`.
+- DQN controls: 100% on every group. The table here is the 120k-run base variant, as in the first e09.
+- The table plays its own row's best plan for 146 of 147 held-out 3-gaps: it reuses rows other jumps filled. It lands held-out same-height 3-gaps 100%, but 1-block climbs 0% and one-block-down 3-gaps 21%.
+- First mix, same group: table 75%. The drop is mostly which 3-gaps are tested: on the first mix 58% of them were drops of 2–6 blocks, which a random plan lands 38–65% of the time; now 88% are at −1, 0 or +1.
+- Same-height 4-gaps are DQN's weakest group (73% of 79). They sit at the edge of the plans' reach: 49 of 128 cannot be landed by any plan.
 
-## DQN upgrades (e11, sim)
-Same DQN settings plus Double DQN (van Hasselt et al., 2016) and/or 3-step returns. 2 seeds each, 600k steps, checked every 100k on seed 999. Source: `experiments/e11_dqn_plus/results.json`.
+Source: `experiments/e12_balanced_mix/transfer.json`.
 
-| Variant | Validation, mean of last 3 checks (seed 17 / 43) |
-|---|---|
-| Base (re-run) | 714 (716 / 712) |
-| Double DQN | 697 (697 / 697) |
-| 3-step returns | 727 (728 / 727) |
-| Double + 3-step | **734** (731 / 737) |
+## DQN upgrades (e11 on the balanced mix, sim)
+Same DQN settings plus Double DQN (van Hasselt et al., 2016) and 3-step returns, 2 seeds each, 600k steps, checked at 25k, 50k and every 100k on seed 999.
 
-Picked on validation: Double + 3-step, each seed's best checkpoint, scored once.
+| Variant | Validation, mean of last 3 checks (seed 17 / 43) | Fresh 5151, best copy per seed | Maps 1–3 total |
+|---|---|---|---|
+| Base | 685 (676 / 694) | 729 (736 / 722) | 69 / 69 of 80 |
+| Double + 3-step | **721** (717 / 726) | **752** (736 / 767) | 73 / 68 of 80 |
 
-| Copy | Fresh 5151 | Maps 1 / 2 / 3 (sim, restart after a miss) |
-|---|---|---|
-| Double + 3-step, seed 17 (742 val) | **809** | 27/28 (missed 21) · 22/24 · 23/28 |
-| Double + 3-step, seed 43 (738 val) | 776 | 27/28 (missed 24) · 21/24 · 23/28 |
-| Base re-run, seed 17 (734 val) | 738 | 25/28 · 20/24 · 22/28 |
-| Slides' DQN (dqn-plans-17) | 754 | 28/28 · 22/24 · 22/28 |
-
-- From standing, every copy lands about the same (1,128–1,130 of 1,200 fresh jumps). The gain is in chains: 3-step returns let a set-up that ruins the next jump cost the plan that caused it.
-- Double DQN alone did not help (697 vs 714).
-- On the three real maps the upgrade is even with the slides' DQN (72 of 80 either way); the live slide keeps the original DQN.
+- From standing every copy lands 1,119–1,123 of 1,200 fresh jumps; the gain is in chains.
+- First mix: base 714, Double alone 697, 3-step alone 727, both 734 (validation); Double alone did not help, so it was not re-run.
 
 ## Not on the slides (kept for the record)
-These agents use the simulator while playing or are outside the course comparison.
+These agents use the simulator while playing or are outside the course comparison. All numbers here are from the first practice mix.
 
 | Agent (seed 999, sim) | Streak | Source |
 |---|---|---|

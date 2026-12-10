@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-12 narrated slides, 587 spoken words, about 4.2 minutes at 140 words per minute. The appendix, 1 hidden slide and 2 backup slides after it are not narrated.
+12 narrated slides, 614 spoken words, about 4.4 minutes at 140 words per minute. The appendix, 1 hidden slide and 2 backup slides after it are not narrated.
 
 ## [0:00] Parkourse
 
@@ -44,24 +44,24 @@
 - Here's the Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. DQN also landed all 28 live, as the simulator predicted.
 - On the test maps, in the simulator, DQN lands 22 of 24 and 22 of 28; the table 21 and 22.
 
-## [2:45] DQN handles new jump shapes; the table slips
+## [2:45] DQN fills in jumps it never practised; the table guesses
 
-- Does it generalize to new kinds of jumps? We held whole jump shapes out of practice.
-- On gaps and drops between practised shapes, DQN lands all of them; the table 75 and 48 percent. On climbs it never practised, DQN lands 97 percent, the table 35.
-- The table memorises situations; the network learns a function.
+- Does it generalize? We held one kind of jump out of practice at a time, then tested it.
+- Same height first: DQN never practised a flat jump, yet lands 98% of them, filling in from jumps one block up or down. The table lands 39%, close to a random plan, and on same-height 4-block gaps it is at random, 4%; DQN 75.
+- On new gaps, drops and climbs, DQN stays at 91 to 100%. The table memorises situations; the network fills in.
 
-## [3:10] The results hold on unseen maps, live and fresh courses
+## [3:20] The results hold on unseen maps, live and fresh courses
 
 - Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses DQN still beats the table, 754 to 734.
 - Is the live run cherry-picked? No: one take per map, every jump shown.
 - Why does it still miss? 29 of 150 courses have a jump none of our plans can land. That needs new moves, not a better learner.
 
-## [3:35] What worked: better actions, then a network that shares
+## [3:50] What worked: better actions, then a network that shares
 
 - What worked: changing what the agent decides beat all 14 of our table tweaks, and DQN's sharing cut practice 20 times.
 - What didn't: weeks of tuning the button table. And we'd build the 150-course yardstick on day one, because Map 1 alone was too noisy to rank ideas.
 
-## [3:55] Jump plans made both learners work, live
+## [4:10] Jump plans made both learners work, live
 
 - To wrap up: jump plans doubled our streaks, DQN learned 20 times faster, and both landed every jump of Map 1 live.
 - Next: new moves for the jumps no plan can land. Thanks!
@@ -70,7 +70,7 @@
 
 - Hidden slide, not narrated: our DQN upgrade, for questions.
 
-## [4:10] How we measured
+## [4:25] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
 

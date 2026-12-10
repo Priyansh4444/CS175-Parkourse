@@ -9,7 +9,7 @@ Variants (each from the same settings as e04's DQN, simulator only):
 - nstep: 3-step returns, so a set-up that ruins the next jump is felt sooner.
 - double-nstep: both.
 
-Every 100k steps the greedy policy is scored on the 150 validation courses
+At 25k and 50k steps, then every 100k, the greedy policy is scored on the 150 validation courses
 (seed 999) and the model is saved, so a copy can be picked on validation and
 then scored once on fresh courses (seed 5151).
 
@@ -32,7 +32,8 @@ from stable_baselines3.common.vec_env import SubprocVecEnv, VecNormalize
 from parkour.jumpgym.deep import score_practice
 from parkour.jumpgym.deep_train import greedy, make_env, settings
 
-EVERY, STEPS = 100_000, 600_000
+STEPS = 600_000
+CHECKS = (25_000, 50_000, *range(100_000, STEPS + 1, 100_000))
 
 
 class DoubleDQN(DQN):
@@ -64,11 +65,11 @@ class DoubleDQN(DQN):
 class Checkpoints(BaseCallback):
     def __init__(self, out: Path) -> None:
         super().__init__()
-        self.out, self.history, self.next = out, list[dict[str, Any]](), EVERY
+        self.out, self.history, self.left = out, list[dict[str, Any]](), list(CHECKS)
 
     def _on_step(self) -> bool:
-        if self.num_timesteps >= self.next:
-            self.next += EVERY
+        if self.left and self.num_timesteps >= self.left[0]:
+            self.left.pop(0)
             norm = self.model.get_vec_normalize_env()
             assert norm is not None
             score = score_practice(greedy(self.model, norm), "plans")
