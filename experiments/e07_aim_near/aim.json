@@ -1,0 +1,134 @@
+{
+ "notes": "PPO over AIMED_PLANS (150 centre + 150 near), 300k plan steps, copy with best Map 1 streaks. held_out = 150 practice courses seed 999. Maps 2-3 were scored by accident (an old --test default) once; nothing was tuned on them.",
+ "runs": {
+  "17": {
+   "held_out": {
+    "chain": 748,
+    "solo": 1102,
+    "solo_tries": 1199
+   },
+   "maps": [
+    {
+     "map": "1",
+     "route": 28,
+     "solo": 28,
+     "streaks": 370,
+     "streak_max": 406
+    },
+    {
+     "map": "2",
+     "route": 12,
+     "solo": 23,
+     "streaks": 123,
+     "streak_max": 300
+    },
+    {
+     "map": "3",
+     "route": 10,
+     "solo": 25,
+     "streaks": 97,
+     "streak_max": 406
+    }
+   ],
+   "map1_validation": [
+    123,
+    358,
+    306,
+    252,
+    262,
+    230,
+    232,
+    228,
+    232,
+    274,
+    242,
+    318,
+    272,
+    230,
+    230,
+    370,
+    210,
+    210,
+    210,
+    210,
+    312,
+    280,
+    210,
+    234,
+    260,
+    316,
+    280,
+    242,
+    210,
+    290
+   ]
+  },
+  "43": {
+   "held_out": {
+    "chain": 759,
+    "solo": 1104,
+    "solo_tries": 1199
+   },
+   "maps": [
+    {
+     "map": "1",
+     "route": 28,
+     "solo": 28,
+     "streaks": 368,
+     "streak_max": 406
+    },
+    {
+     "map": "2",
+     "route": 12,
+     "solo": 23,
+     "streaks": 109,
+     "streak_max": 300
+    },
+    {
+     "map": "3",
+     "route": 11,
+     "solo": 25,
+     "streaks": 91,
+     "streak_max": 406
+    }
+   ],
+   "map1_validation": [
+    218,
+    238,
+    340,
+    254,
+    252,
+    226,
+    317,
+    281,
+    264,
+    290,
+    251,
+    217,
+    240,
+    242,
+    240,
+    292,
+    249,
+    247,
+    258,
+    360,
+    327,
+    257,
+    248,
+    230,
+    236,
+    236,
+    230,
+    368,
+    298,
+    266
+   ]
+  }
+ },
+ "compare_plain_ppo_held_out_chain": {
+  "17": 714,
+  "43": 748
+ },
+ "trained_and_scored_with": "commit 00c9185 (aim logic as in 7f01593; trainer before 4eef2a0: shared course file, no final Validate check, --test default 123). The plain-PPO runs compared against used the same older trainer."
+}

@@ -131,6 +131,7 @@ The first command runs lint, type checks, and the bot protocol test. The second 
 - `parkour/q_learning.py` bins observations and updates the Q-table.
 - `parkour/train.py` drives the Minecraft bot and runs the training loop.
 - `parkour/routing.py` is the TODO for choosing the next platform (try a DQN).
+- `parkour/jumpgym/` practises on generated jumps and uses Maps 1–3 only for validation and testing. See its [README](parkour/jumpgym/README.md).
 
 ## Scripts
 

@@ -1,0 +1,156 @@
+{
+ "pool": [
+  {
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "length": 2,
+   "width": 1,
+   "working": 6,
+   "value": 415.2071585987278
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": 0,
+   "length": 1,
+   "width": 1,
+   "working": 9,
+   "value": 250.75790977788475
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": 0,
+   "length": 1,
+   "width": 2,
+   "working": 9,
+   "value": 250.75790977788475
+  },
+  {
+   "gap": 6,
+   "side": 0,
+   "rise": -5,
+   "length": 2,
+   "width": 1,
+   "working": 9,
+   "value": 263.9629843352794
+  },
+  {
+   "gap": 6,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 1,
+   "working": 9,
+   "value": 269.01355256365434
+  },
+  {
+   "gap": 6,
+   "side": 0,
+   "rise": -5,
+   "length": 1,
+   "width": 2,
+   "working": 9,
+   "value": 269.01355256365434
+  },
+  {
+   "gap": 4,
+   "side": 0,
+   "rise": 0,
+   "length": 2,
+   "width": 1,
+   "working": 9,
+   "value": 327.50490747423316
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": 1,
+   "length": 2,
+   "width": 1,
+   "working": 15,
+   "value": 415.2071585987278
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": 1,
+   "length": 1,
+   "width": 1,
+   "working": 15,
+   "value": 486.39182916291907
+  },
+  {
+   "gap": 3,
+   "side": 0,
+   "rise": 1,
+   "length": 1,
+   "width": 2,
+   "working": 15,
+   "value": 486.39182916291907
+  },
+  {
+   "gap": 6,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 1,
+   "working": 15,
+   "value": 633.4178596894545
+  },
+  {
+   "gap": 6,
+   "side": 1,
+   "rise": -6,
+   "length": 1,
+   "width": 2,
+   "working": 15,
+   "value": 633.4178596894545
+  },
+  {
+   "gap": 5,
+   "side": 1,
+   "rise": -3,
+   "length": 1,
+   "width": 2,
+   "working": 15,
+   "value": 636.3195588442279
+  },
+  {
+   "gap": 6,
+   "side": 1,
+   "rise": -6,
+   "length": 2,
+   "width": 1,
+   "working": 15,
+   "value": 653.4960144751384
+  },
+  {
+   "gap": 4,
+   "side": 1,
+   "rise": -1,
+   "length": 1,
+   "width": 2,
+   "working": 15,
+   "value": 660.438807459897
+  }
+ ],
+ "scores": {
+  "Q-table": {
+   "chain": 96,
+   "solo": 263,
+   "jumps": 320
+  },
+  "DQN": {
+   "chain": 75,
+   "solo": 295,
+   "jumps": 320
+  },
+  "2-jump lookahead": {
+   "chain": 266,
+   "solo": 303,
+   "jumps": 320
+  }
+ }
+}

@@ -25,6 +25,8 @@ jobs:
         with:
           version: '0.11.7'
       - run: npm ci
+      # pyright checks the deep-RL code, so it needs torch, SB3 and sklearn installed.
+      - run: uv sync --locked --all-groups
       - run: npm run check
       - run: uv run --locked python -m unittest discover
       - run: shellcheck scripts/headless scripts/headful

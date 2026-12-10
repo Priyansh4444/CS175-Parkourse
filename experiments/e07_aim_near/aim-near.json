@@ -1,0 +1,1707 @@
+{
+ "notes": "The 85 held-out practice jumps (seed 999) no centre-aimed plan lands from standing, retried with all 150 plans aiming at the closest point margin blocks inside the landing block. near_working = plans that land.",
+ "margin_0.05": [
+  {
+   "course": 4,
+   "jump": 3,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 5,
+   "jump": 6,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 6,
+   "jump": 8,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 8,
+   "jump": 7,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 10,
+   "jump": 1,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 10,
+   "jump": 2,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 11,
+   "jump": 4,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 13,
+   "jump": 4,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 14,
+   "jump": 5,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 20,
+   "jump": 4,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 21,
+   "jump": 8,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 23,
+   "jump": 1,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 23,
+   "jump": 2,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 25,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 26,
+   "jump": 8,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 27,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 28,
+   "jump": 3,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 29,
+   "jump": 8,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 36,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 36,
+   "jump": 7,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 37,
+   "jump": 2,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 42,
+   "jump": 4,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 44,
+   "jump": 3,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 45,
+   "jump": 1,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 47,
+   "jump": 2,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 48,
+   "jump": 6,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 49,
+   "jump": 1,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 51,
+   "jump": 8,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 52,
+   "jump": 3,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 55,
+   "jump": 1,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 55,
+   "jump": 4,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 58,
+   "jump": 1,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 59,
+   "jump": 3,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 59,
+   "jump": 4,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 62,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 63,
+   "jump": 3,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 64,
+   "jump": 6,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 71,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 73,
+   "jump": 7,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 75,
+   "jump": 4,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 75,
+   "jump": 5,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 77,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 78,
+   "jump": 1,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 80,
+   "jump": 2,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 82,
+   "jump": 5,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 88,
+   "jump": 1,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 89,
+   "jump": 6,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 89,
+   "jump": 8,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 91,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 91,
+   "jump": 6,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 15,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 92,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 94,
+   "jump": 5,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 97,
+   "jump": 5,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 101,
+   "jump": 7,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 103,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 103,
+   "jump": 8,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 106,
+   "jump": 4,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 106,
+   "jump": 5,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 107,
+   "jump": 6,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 107,
+   "jump": 8,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 109,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 111,
+   "jump": 2,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 112,
+   "jump": 1,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 115,
+   "jump": 2,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 118,
+   "jump": 6,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 118,
+   "jump": 7,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 119,
+   "jump": 3,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 122,
+   "jump": 8,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 123,
+   "jump": 6,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 124,
+   "jump": 7,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 125,
+   "jump": 6,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 127,
+   "jump": 8,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 129,
+   "jump": 2,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 130,
+   "jump": 8,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 131,
+   "jump": 6,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 133,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 134,
+   "jump": 8,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 135,
+   "jump": 2,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 137,
+   "jump": 1,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 137,
+   "jump": 6,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 138,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 139,
+   "jump": 7,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 144,
+   "jump": 6,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 6,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 146,
+   "jump": 5,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 147,
+   "jump": 7,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  }
+ ],
+ "margin_0.3": [
+  {
+   "course": 4,
+   "jump": 3,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 5,
+   "jump": 6,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 6,
+   "jump": 8,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 8,
+   "jump": 7,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 10,
+   "jump": 1,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 10,
+   "jump": 2,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 11,
+   "jump": 4,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 13,
+   "jump": 4,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 14,
+   "jump": 5,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 20,
+   "jump": 4,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 21,
+   "jump": 8,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 23,
+   "jump": 1,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 23,
+   "jump": 2,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 25,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 26,
+   "jump": 8,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 27,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 28,
+   "jump": 3,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 29,
+   "jump": 8,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 36,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 36,
+   "jump": 7,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 37,
+   "jump": 2,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 42,
+   "jump": 4,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 44,
+   "jump": 3,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 45,
+   "jump": 1,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 47,
+   "jump": 2,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 48,
+   "jump": 6,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 49,
+   "jump": 1,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 51,
+   "jump": 8,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 52,
+   "jump": 3,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 55,
+   "jump": 1,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 55,
+   "jump": 4,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 58,
+   "jump": 1,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 59,
+   "jump": 3,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 59,
+   "jump": 4,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 62,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 63,
+   "jump": 3,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 64,
+   "jump": 6,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 71,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 73,
+   "jump": 7,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 75,
+   "jump": 4,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 75,
+   "jump": 5,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 77,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 78,
+   "jump": 1,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 80,
+   "jump": 2,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 82,
+   "jump": 5,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 88,
+   "jump": 1,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 89,
+   "jump": 6,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 89,
+   "jump": 8,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 91,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 91,
+   "jump": 6,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 15,
+   "example": "Plan(runup=-1.0, pace='run', takeoff=-0.5, air='go')"
+  },
+  {
+   "course": 92,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 94,
+   "jump": 5,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 97,
+   "jump": 5,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 101,
+   "jump": 7,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 103,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 103,
+   "jump": 8,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 106,
+   "jump": 4,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 106,
+   "jump": 5,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 107,
+   "jump": 6,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 107,
+   "jump": 8,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 109,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 111,
+   "jump": 2,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 112,
+   "jump": 1,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 115,
+   "jump": 2,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 118,
+   "jump": 6,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 118,
+   "jump": 7,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 119,
+   "jump": 3,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 122,
+   "jump": 8,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 123,
+   "jump": 6,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 124,
+   "jump": 7,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 125,
+   "jump": 6,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 127,
+   "jump": 8,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 129,
+   "jump": 2,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 130,
+   "jump": 8,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 131,
+   "jump": 6,
+   "gap": 6,
+   "side": 1,
+   "rise": -5,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 133,
+   "jump": 1,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 134,
+   "jump": 8,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 135,
+   "jump": 2,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 137,
+   "jump": 1,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 137,
+   "jump": 6,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 138,
+   "jump": 1,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 139,
+   "jump": 7,
+   "gap": 4,
+   "side": 1,
+   "rise": 0,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 144,
+   "jump": 6,
+   "gap": 3,
+   "side": 1,
+   "rise": 1,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 146,
+   "jump": 5,
+   "gap": 5,
+   "side": 0,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  },
+  {
+   "course": 147,
+   "jump": 7,
+   "gap": 5,
+   "side": 1,
+   "rise": -2,
+   "working": 0,
+   "near_working": 0,
+   "example": null
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "notes": "Held-out = 150 practice courses, seed 999 (validation). Chain = jumps landed in a row from each course start, summed (max 1,199). Simulator only. Q-table = base-own-1.2m (parallel, 1.2M runs), DQN = dqn-plans-17 (Map-1-picked), PPO = ppo-plans-43, Trees = fqi-17 raw. Lookahead planners use the simulator at decision time (planning, not learning). Times: one CPU thread, wall clock per decision, simulator calls included for planners.",
+ "chain_and_decision_time": {
+  "Q-table": {
+   "chain": 638,
+   "courses": 150,
+   "ends": {
+    "choice": 45,
+    "unavoidable": 29,
+    "set-up": 21,
+    "finished": 39,
+    "unknown": 16
+   },
+   "decision_us_median": 80.0,
+   "decision_us_p95": 148.2
+  },
+  "DQN": {
+   "chain": 678,
+   "courses": 150,
+   "ends": {
+    "finished": 48,
+    "unavoidable": 29,
+    "set-up": 23,
+    "choice": 36,
+    "unknown": 14
+   },
+   "decision_us_median": 508.6,
+   "decision_us_p95": 905.4
+  },
+  "PPO": {
+   "chain": 748,
+   "courses": 150,
+   "ends": {
+    "finished": 60,
+    "unavoidable": 29,
+    "choice": 20,
+    "set-up": 25,
+    "unknown": 16
+   },
+   "decision_us_median": 720.5,
+   "decision_us_p95": 1236.9
+  },
+  "Trees": {
+   "chain": 732,
+   "courses": 150,
+   "ends": {
+    "finished": 57,
+    "unavoidable": 29,
+    "set-up": 24,
+    "choice": 24,
+    "unknown": 16
+   },
+   "decision_us_median": 25563.9,
+   "decision_us_p95": 33871.5
+  },
+  "Lookahead-1": {
+   "chain": 821,
+   "courses": 150,
+   "ends": {
+    "finished": 81,
+    "unavoidable": 29,
+    "set-up": 24,
+    "unknown": 16
+   },
+   "decision_us_median": 4969.0,
+   "decision_us_p95": 602979.6
+  },
+  "Lookahead-2": {
+   "chain": 907,
+   "courses": 150,
+   "ends": {
+    "finished": 100,
+    "unavoidable": 29,
+    "unknown": 19,
+    "set-up": 2
+   },
+   "decision_us_median": 11398.0,
+   "decision_us_p95": 1314321.7
+  }
+ },
+ "table_time_breakdown_us": {
+  "row": 0.57,
+  "rank_150_plans_and_pick": 21.2,
+  "cached_best_plan_lookup": 0.05,
+  "note": "bench over the 1,199 held-out standing states; the 80 us in chain_and_decision_time adds Python call and RNG overhead"
+ },
+ "search_side_loss": {
+  "max": 1199,
+  "search": 911,
+  "lost_to_jumps_no_plan_lands": 223,
+  "courses": 29,
+  "search_timed_out_room": 65,
+  "timed_out_courses": 20
+ },
+ "two_tick_execution": {
+  "standing_jumps": 1199,
+  "landable_1_tick": 1114,
+  "landable_2_ticks": 1088,
+  "lost": 27,
+  "gained": 1,
+  "lost_shapes": {
+   "(4, 0, 0)": 17,
+   "(6, 0, -5)": 10
+  },
+  "mean_working_plans_1_tick": 57.3,
+  "mean_working_plans_2_ticks": 51.8
+ },
+ "dagger": {
+  "teacher": "Lookahead-2",
+  "labelled_states_by_round": [
+   4143,
+   7402,
+   10652
+  ],
+  "train_seed": "31337+round, 600 courses per round",
+  "students": {
+   "table student": [
+    {
+     "round": 0,
+     "chain": 668,
+     "ends": {
+      "choice": 41,
+      "unavoidable": 29,
+      "set-up": 22,
+      "finished": 44,
+      "unknown": 14
+     },
+     "decision_us_median": 22.6
+    },
+    {
+     "round": 1,
+     "chain": 679,
+     "ends": {
+      "choice": 41,
+      "unavoidable": 29,
+      "set-up": 20,
+      "finished": 45,
+      "unknown": 15
+     },
+     "decision_us_median": 21.7
+    },
+    {
+     "round": 2,
+     "chain": 676,
+     "ends": {
+      "choice": 39,
+      "unavoidable": 29,
+      "set-up": 22,
+      "finished": 45,
+      "unknown": 15
+     },
+     "decision_us_median": 23.4
+    }
+   ],
+   "tree student": [
+    {
+     "round": 0,
+     "chain": 650,
+     "ends": {
+      "finished": 39,
+      "unavoidable": 29,
+      "choice": 43,
+      "set-up": 23,
+      "unknown": 16
+     },
+     "decision_us_median": 3420.3
+    },
+    {
+     "round": 1,
+     "chain": 682,
+     "ends": {
+      "finished": 46,
+      "unavoidable": 29,
+      "set-up": 24,
+      "choice": 37,
+      "unknown": 14
+     },
+     "decision_us_median": 3284.3
+    },
+    {
+     "round": 2,
+     "chain": 673,
+     "ends": {
+      "finished": 44,
+      "unavoidable": 29,
+      "set-up": 27,
+      "choice": 35,
+      "unknown": 15
+     },
+     "decision_us_median": 3334.3
+    }
+   ]
+  }
+ },
+ "aliasing": {
+  "decisions": 1706,
+  "state_ceiling": 1590,
+  "base": {
+   "rows": 572,
+   "row_ceiling": 1572,
+   "mixed_rows": 11
+  },
+  "gap4": {
+   "rows": 669,
+   "row_ceiling": 1580,
+   "mixed_rows": 6
+  },
+  "gap10": {
+   "rows": 709,
+   "row_ceiling": 1584,
+   "mixed_rows": 4
+  },
+  "gap10-ahead": {
+   "rows": 777,
+   "row_ceiling": 1587,
+   "mixed_rows": 2
+  }
+ }
+}

@@ -1,0 +1,2010 @@
+{
+ "notes": "Held-out = 150 practice courses, generator seed 999, never trained on (but its jump shapes all occur in training, and these courses were used to compare ideas, so treat it as a second validation set). chain = landings in a row from each course's first jump (at most 1199: one course has 7 jumps); solo = one try per jump from standing (1199). Offline simulator only; Maps 2-3 not scored.",
+ "ceiling": {
+  "solo": 1114,
+  "solo_unlandable_by_shape": {
+   "gap 4 side 1 rise 0": 24,
+   "gap 5 side 0 rise -2": 19,
+   "gap 3 side 1 rise 1": 16,
+   "gap 5 side 1 rise -2": 14,
+   "gap 6 side 1 rise -5": 12
+  },
+  "chain_lower_bound": 911,
+  "chain_capped_courses": 20,
+  "chain_capped_room": 65,
+  "chain_max": 1199,
+  "chain_per_course": {
+   "0": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "1": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "2": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "3": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "4": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "5": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "6": {
+    "ceiling": 7,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "7": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "8": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "9": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "10": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "11": {
+    "ceiling": 3,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "12": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "13": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "14": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "15": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "16": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "17": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "18": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "19": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "20": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "21": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "22": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "23": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "24": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "25": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "26": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "27": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "28": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "29": {
+    "ceiling": 7,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "30": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "31": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "32": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "33": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "34": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "35": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "36": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "37": {
+    "ceiling": 1,
+    "jumps": 8
+   },
+   "38": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "39": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "40": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "41": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "42": {
+    "ceiling": 3,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "43": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "44": {
+    "ceiling": 2,
+    "jumps": 8
+   },
+   "45": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "46": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "47": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "48": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "49": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "50": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "51": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "52": {
+    "ceiling": 2,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "53": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "54": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "55": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "56": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "57": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "58": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "59": {
+    "ceiling": 2,
+    "jumps": 8
+   },
+   "60": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "61": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "62": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "63": {
+    "ceiling": 2,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "64": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "65": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "66": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "67": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "68": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "69": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "70": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "71": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "72": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "73": {
+    "ceiling": 6,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "74": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "75": {
+    "ceiling": 3,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "76": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "77": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "78": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "79": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "80": {
+    "ceiling": 1,
+    "jumps": 8
+   },
+   "81": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "82": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "83": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "84": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "85": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "86": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "87": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "88": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "89": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "90": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "91": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "92": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "93": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "94": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "95": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "96": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "97": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "98": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "99": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "100": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "101": {
+    "ceiling": 6,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "102": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "103": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "104": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "105": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "106": {
+    "ceiling": 4,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "107": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "108": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "109": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "110": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "111": {
+    "ceiling": 1,
+    "jumps": 8
+   },
+   "112": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "113": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "114": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "115": {
+    "ceiling": 1,
+    "jumps": 8
+   },
+   "116": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "117": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "118": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "119": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "120": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "121": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "122": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "123": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "124": {
+    "ceiling": 6,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "125": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "126": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "127": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "128": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "129": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "130": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "131": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "132": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "133": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "134": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "135": {
+    "ceiling": 1,
+    "jumps": 8
+   },
+   "136": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "137": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "138": {
+    "ceiling": 0,
+    "jumps": 8
+   },
+   "139": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "140": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "141": {
+    "ceiling": 7,
+    "jumps": 7
+   },
+   "142": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "143": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "144": {
+    "ceiling": 5,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "145": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "146": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "147": {
+    "ceiling": 6,
+    "jumps": 8,
+    "lower_bound": true
+   },
+   "148": {
+    "ceiling": 8,
+    "jumps": 8
+   },
+   "149": {
+    "ceiling": 8,
+    "jumps": 8
+   }
+  }
+ },
+ "plan_table_final": {
+  "17": {
+   "chain": 550,
+   "solo": 1050,
+   "tries": 1199,
+   "picked_at_runs": 16000
+  },
+  "43": {
+   "chain": 568,
+   "solo": 1097,
+   "tries": 1199,
+   "picked_at_runs": 34000
+  },
+  "71": {
+   "chain": 621,
+   "solo": 1091,
+   "tries": 1199,
+   "picked_at_runs": 60000
+  }
+ },
+ "hill": {
+  "base-17": {
+   "runs": 60000,
+   "heldout_chain": 606,
+   "heldout_solo": 1097,
+   "map1_streaks": 233
+  },
+  "base-43": {
+   "runs": 60000,
+   "heldout_chain": 576,
+   "heldout_solo": 1097,
+   "map1_streaks": 164
+  },
+  "count-17": {
+   "runs": 60000,
+   "heldout_chain": 621,
+   "heldout_solo": 1090,
+   "map1_streaks": 286
+  },
+  "count-43": {
+   "runs": 60000,
+   "heldout_chain": 636,
+   "heldout_solo": 1098,
+   "map1_streaks": 218
+  },
+  "decay-17": {
+   "runs": 60000,
+   "heldout_chain": 587,
+   "heldout_solo": 1084,
+   "map1_streaks": 209
+  },
+  "decay-43": {
+   "runs": 60000,
+   "heldout_chain": 631,
+   "heldout_solo": 1096,
+   "map1_streaks": 231
+  },
+  "gap10-17": {
+   "runs": 60000,
+   "heldout_chain": 553,
+   "heldout_solo": 1094,
+   "map1_streaks": 282
+  },
+  "gap10-43": {
+   "runs": 60000,
+   "heldout_chain": 539,
+   "heldout_solo": 1092,
+   "map1_streaks": 319
+  },
+  "gap4-17": {
+   "runs": 60000,
+   "heldout_chain": 573,
+   "heldout_solo": 1100,
+   "map1_streaks": 325
+  },
+  "gap4-43": {
+   "runs": 60000,
+   "heldout_chain": 558,
+   "heldout_solo": 1103,
+   "map1_streaks": 204
+  },
+  "gap4-ahead-17": {
+   "runs": 60000,
+   "heldout_chain": 494,
+   "heldout_solo": 1096,
+   "map1_streaks": 119
+  },
+  "gap4-ahead-43": {
+   "runs": 60000,
+   "heldout_chain": 504,
+   "heldout_solo": 1099,
+   "map1_streaks": 183
+  },
+  "lcb-17": {
+   "runs": 60000,
+   "heldout_chain": 665,
+   "heldout_solo": 1099,
+   "map1_streaks": 221
+  },
+  "lcb-43": {
+   "runs": 60000,
+   "heldout_chain": 609,
+   "heldout_solo": 1103,
+   "map1_streaks": 100
+  },
+  "lcb-71": {
+   "runs": 60000,
+   "heldout_chain": 612,
+   "heldout_solo": 1102,
+   "map1_streaks": 359
+  },
+  "nogo-17": {
+   "runs": 60000,
+   "heldout_chain": 605,
+   "heldout_solo": 1085,
+   "map1_streaks": 178
+  },
+  "nogo-lcb-17": {
+   "runs": 60000,
+   "heldout_chain": 618,
+   "heldout_solo": 1097,
+   "map1_streaks": 227
+  },
+  "nogo-own-17": {
+   "runs": 60000,
+   "heldout_chain": 606,
+   "heldout_solo": 1105,
+   "map1_streaks": 190
+  },
+  "own-17": {
+   "runs": 60000,
+   "heldout_chain": 617,
+   "heldout_solo": 1096,
+   "map1_streaks": 148
+  },
+  "prio-17": {
+   "runs": 60000,
+   "heldout_chain": 592,
+   "heldout_solo": 1103,
+   "map1_streaks": 239
+  },
+  "prio-43": {
+   "runs": 60000,
+   "heldout_chain": 605,
+   "heldout_solo": 1094,
+   "map1_streaks": 137
+  },
+  "prio-decay-count-17": {
+   "runs": 60000,
+   "heldout_chain": 650,
+   "heldout_solo": 1098,
+   "map1_streaks": 231
+  },
+  "prio-decay-count-43": {
+   "runs": 60000,
+   "heldout_chain": 628,
+   "heldout_solo": 1106,
+   "map1_streaks": 266
+  },
+  "backoff-17": {
+   "runs": 60000,
+   "heldout_chain": 597,
+   "heldout_solo": 1082,
+   "map1_streaks": 259
+  },
+  "backoff-43": {
+   "runs": 60000,
+   "heldout_chain": 608,
+   "heldout_solo": 1097,
+   "map1_streaks": 356
+  },
+  "backoff-count-17": {
+   "runs": 60000,
+   "heldout_chain": 665,
+   "heldout_solo": 1103,
+   "map1_streaks": 225
+  },
+  "backoff-count-43": {
+   "runs": 60000,
+   "heldout_chain": 620,
+   "heldout_solo": 1101,
+   "map1_streaks": 253
+  },
+  "hillpy-base-17": {
+   "runs": 60000,
+   "heldout_chain": 606,
+   "heldout_solo": 1097,
+   "map1_streaks": 233,
+   "note": "base-17 re-run with the committed results/hill.py: identical to the scratch-script run"
+  }
+ },
+ "deep": {
+  "batch-table-17": {
+   "held_out": {
+    "chain": 445,
+    "solo": 1026,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 1,
+    "solo": 21,
+    "streaks": 176
+   },
+   "note": "tabular Q-iteration (30 sweeps) with the plan table's rows and shape borrowing, on fqi-17/data.npz"
+  },
+  "batch-table-43": {
+   "held_out": {
+    "chain": 425,
+    "solo": 1001,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 1,
+    "solo": 26,
+    "streaks": 107
+   },
+   "note": "tabular Q-iteration (30 sweeps) with the plan table's rows and shape borrowing, on fqi-43/data.npz"
+  },
+  "dqn-buttons-17": {
+   "map1_validation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "settings": {
+    "algo": "dqn",
+    "level": "buttons",
+    "steps": 2000000,
+    "seed": 17
+   },
+   "note": "stopped by hand at 700k steps to free CPU"
+  },
+  "dqn-plans-17": {
+   "held_out": {
+    "chain": 678,
+    "solo": 1110,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 28,
+    "solo": 28,
+    "streaks": 384
+   },
+   "map1_validation": [
+    135,
+    177,
+    234,
+    298,
+    153,
+    227,
+    127,
+    295,
+    301,
+    181,
+    300,
+    238,
+    384,
+    204,
+    199,
+    218,
+    353,
+    352,
+    207,
+    274,
+    277,
+    383,
+    286,
+    183,
+    200,
+    156,
+    283,
+    330,
+    182,
+    132,
+    132
+   ],
+   "settings": {
+    "algo": "dqn",
+    "level": "plans",
+    "steps": 300000,
+    "seed": 17
+   }
+  },
+  "fqi-17": {
+   "held_out": {
+    "chain": 732,
+    "solo": 1114,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 20,
+    "solo": 28,
+    "streaks": 248
+   }
+  },
+  "fqi-43": {
+   "held_out": {
+    "chain": 734,
+    "solo": 1114,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 28,
+    "solo": 28,
+    "streaks": 378
+   }
+  },
+  "ppo-buttons-17": {
+   "map1_validation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "settings": {
+    "algo": "ppo",
+    "level": "buttons",
+    "steps": 3000000,
+    "seed": 17
+   }
+  },
+  "ppo-buttons-jsrl-17": {
+   "map1_validation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "settings": {
+    "algo": "ppo",
+    "level": "buttons",
+    "steps": 3000000,
+    "seed": 17,
+    "shape": false,
+    "guide": "/home/pronsh/School/parkour-runs/jumpgym-plans-20261208/final/plans-seed17.json"
+   }
+  },
+  "ppo-buttons-shaped-17": {
+   "map1_validation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "settings": {
+    "algo": "ppo",
+    "level": "buttons",
+    "steps": 3000000,
+    "seed": 17,
+    "shape": true
+   }
+  },
+  "ppo-plans-17": {
+   "held_out": {
+    "chain": 714,
+    "solo": 1104,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 28,
+    "solo": 28,
+    "streaks": 388
+   },
+   "map1_validation": [
+    228,
+    147,
+    378,
+    388,
+    322,
+    240,
+    372,
+    270,
+    248,
+    388,
+    254,
+    325,
+    306,
+    315,
+    386,
+    336,
+    282,
+    280,
+    215,
+    209,
+    348,
+    212,
+    222,
+    218,
+    252,
+    218,
+    272,
+    268,
+    302,
+    230,
+    230,
+    230,
+    230,
+    230,
+    230,
+    230,
+    230,
+    230,
+    230
+   ],
+   "settings": {
+    "algo": "ppo",
+    "level": "plans",
+    "steps": 300000,
+    "seed": 17
+   },
+   "note": "the last ten map1_validation entries repeat: a since-fixed end-of-training bug"
+  },
+  "ppo-plans-43": {
+   "held_out": {
+    "chain": 748,
+    "solo": 1100,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 28,
+    "solo": 28,
+    "streaks": 406
+   },
+   "map1_validation": [
+    185,
+    377,
+    280,
+    278,
+    320,
+    306,
+    346,
+    286,
+    406,
+    368,
+    179,
+    229,
+    250,
+    220,
+    137,
+    234,
+    234,
+    374,
+    354,
+    266,
+    354,
+    316,
+    276,
+    270,
+    319,
+    207,
+    312,
+    380,
+    204,
+    238
+   ],
+   "settings": {
+    "algo": "ppo",
+    "level": "plans",
+    "steps": 300000,
+    "seed": 43
+   }
+  },
+  "trees-row-17": {
+   "held_out": {
+    "chain": 704,
+    "solo": 1110,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 20,
+    "solo": 28,
+    "streaks": 233
+   },
+   "note": "Extra-Trees fitted Q-iteration seeing only the plan table's row tuple, on fqi-17/data.npz"
+  },
+  "trees-row-43": {
+   "held_out": {
+    "chain": 686,
+    "solo": 1102,
+    "solo_tries": 1199
+   },
+   "map1": {
+    "route": 18,
+    "solo": 28,
+    "streaks": 278
+   },
+   "note": "Extra-Trees fitted Q-iteration seeing only the plan table's row tuple, on fqi-43/data.npz"
+  }
+ },
+ "air_habits_heldout_chain": [
+  {
+   "learner": "table",
+   "counts": {
+    "moving keep brake land": 56,
+    "moving keep brake miss": 12,
+    "moving keep go land": 21,
+    "moving keep go miss": 15,
+    "moving keep stop land": 25,
+    "moving keep stop miss": 10,
+    "moving stop brake land": 127,
+    "moving stop brake miss": 12,
+    "moving stop go land": 63,
+    "moving stop go miss": 23,
+    "moving stop stop land": 87,
+    "moving stop stop miss": 16,
+    "still keep brake land": 33,
+    "still keep brake miss": 1,
+    "still keep go land": 7,
+    "still keep go miss": 8,
+    "still keep stop land": 14,
+    "still keep stop miss": 4,
+    "still stop brake land": 54,
+    "still stop brake miss": 6,
+    "still stop go land": 37,
+    "still stop go miss": 2,
+    "still stop stop land": 44,
+    "still stop stop miss": 15
+   }
+  },
+  {
+   "learner": "ppo",
+   "counts": {
+    "moving keep brake land": 47,
+    "moving keep brake miss": 1,
+    "moving stop brake land": 211,
+    "moving stop brake miss": 3,
+    "moving stop stop land": 198,
+    "moving stop stop miss": 53,
+    "still keep brake land": 39,
+    "still stop brake land": 115,
+    "still stop stop land": 104,
+    "still stop stop miss": 40
+   }
+  }
+ ],
+ "parallel": {
+  "notes": "results/parallel.py: synchronous parallel Q-learning, visit-weighted merge; held-out seed 999 chain/solo every 100k runs; 'plateau' = mean chain of the last 3 checks. Courses 'own' = 2,000 per worker. No Map 1 picking.",
+  "runs": {
+   "base-same-60k": {
+    "history": [
+     {
+      "runs": 21000,
+      "steps": 36979,
+      "heldout_chain": 477,
+      "heldout_solo": 1045,
+      "map1_streaks": 186,
+      "rows": 2650,
+      "minutes": 0.3
+     },
+     {
+      "runs": 42000,
+      "steps": 89297,
+      "heldout_chain": 536,
+      "heldout_solo": 1091,
+      "map1_streaks": 168,
+      "rows": 3458,
+      "minutes": 0.8
+     },
+     {
+      "runs": 63000,
+      "steps": 146312,
+      "heldout_chain": 547,
+      "heldout_solo": 1088,
+      "map1_streaks": 263,
+      "rows": 3848,
+      "minutes": 1.2
+     }
+    ],
+    "plateau_chain": 520
+   },
+   "base-own-1.2m": {
+    "history": [
+     {
+      "runs": 112000,
+      "steps": 263457,
+      "heldout_chain": 585,
+      "heldout_solo": 1101,
+      "map1_streaks": 163,
+      "rows": 4939,
+      "minutes": 1.6
+     },
+     {
+      "runs": 210000,
+      "steps": 542875,
+      "heldout_chain": 568,
+      "heldout_solo": 1104,
+      "map1_streaks": 162,
+      "rows": 5620,
+      "minutes": 3.2
+     },
+     {
+      "runs": 308000,
+      "steps": 823729,
+      "heldout_chain": 623,
+      "heldout_solo": 1104,
+      "map1_streaks": 172,
+      "rows": 5945,
+      "minutes": 4.9
+     },
+     {
+      "runs": 406000,
+      "steps": 1107517,
+      "heldout_chain": 662,
+      "heldout_solo": 1106,
+      "map1_streaks": 270,
+      "rows": 6156,
+      "minutes": 6.9
+     },
+     {
+      "runs": 504000,
+      "steps": 1392165,
+      "heldout_chain": 681,
+      "heldout_solo": 1109,
+      "map1_streaks": 223,
+      "rows": 6315,
+      "minutes": 8.7
+     },
+     {
+      "runs": 602000,
+      "steps": 1676507,
+      "heldout_chain": 628,
+      "heldout_solo": 1104,
+      "map1_streaks": 324,
+      "rows": 6430,
+      "minutes": 10.5
+     },
+     {
+      "runs": 700000,
+      "steps": 1961688,
+      "heldout_chain": 640,
+      "heldout_solo": 1098,
+      "map1_streaks": 326,
+      "rows": 6522,
+      "minutes": 12.4
+     },
+     {
+      "runs": 812000,
+      "steps": 2288258,
+      "heldout_chain": 666,
+      "heldout_solo": 1107,
+      "map1_streaks": 296,
+      "rows": 6603,
+      "minutes": 14.5
+     },
+     {
+      "runs": 910000,
+      "steps": 2574671,
+      "heldout_chain": 663,
+      "heldout_solo": 1107,
+      "map1_streaks": 199,
+      "rows": 6662,
+      "minutes": 16.1
+     },
+     {
+      "runs": 1008000,
+      "steps": 2861879,
+      "heldout_chain": 644,
+      "heldout_solo": 1110,
+      "map1_streaks": 302,
+      "rows": 6708,
+      "minutes": 17.7
+     },
+     {
+      "runs": 1106000,
+      "steps": 3149367,
+      "heldout_chain": 694,
+      "heldout_solo": 1108,
+      "map1_streaks": 346,
+      "rows": 6747,
+      "minutes": 19.5
+     },
+     {
+      "runs": 1204000,
+      "steps": 3437733,
+      "heldout_chain": 638,
+      "heldout_solo": 1108,
+      "map1_streaks": 325,
+      "rows": 6786,
+      "minutes": 21.2
+     }
+    ],
+    "plateau_chain": 659
+   },
+   "count-own-1.2m": {
+    "history": [
+     {
+      "runs": 112000,
+      "steps": 265408,
+      "heldout_chain": 627,
+      "heldout_solo": 1093,
+      "map1_streaks": 204,
+      "rows": 4927,
+      "minutes": 1.7
+     },
+     {
+      "runs": 210000,
+      "steps": 546699,
+      "heldout_chain": 657,
+      "heldout_solo": 1103,
+      "map1_streaks": 210,
+      "rows": 5582,
+      "minutes": 3.5
+     },
+     {
+      "runs": 308000,
+      "steps": 830781,
+      "heldout_chain": 644,
+      "heldout_solo": 1106,
+      "map1_streaks": 294,
+      "rows": 5899,
+      "minutes": 5.3
+     },
+     {
+      "runs": 406000,
+      "steps": 1116450,
+      "heldout_chain": 636,
+      "heldout_solo": 1102,
+      "map1_streaks": 307,
+      "rows": 6111,
+      "minutes": 7.3
+     },
+     {
+      "runs": 504000,
+      "steps": 1404560,
+      "heldout_chain": 675,
+      "heldout_solo": 1107,
+      "map1_streaks": 189,
+      "rows": 6271,
+      "minutes": 9.3
+     },
+     {
+      "runs": 602000,
+      "steps": 1692657,
+      "heldout_chain": 665,
+      "heldout_solo": 1108,
+      "map1_streaks": 234,
+      "rows": 6387,
+      "minutes": 11.2
+     },
+     {
+      "runs": 700000,
+      "steps": 1981618,
+      "heldout_chain": 659,
+      "heldout_solo": 1108,
+      "map1_streaks": 288,
+      "rows": 6477,
+      "minutes": 13.1
+     },
+     {
+      "runs": 812000,
+      "steps": 2311754,
+      "heldout_chain": 665,
+      "heldout_solo": 1108,
+      "map1_streaks": 353,
+      "rows": 6544,
+      "minutes": 15.1
+     },
+     {
+      "runs": 910000,
+      "steps": 2601912,
+      "heldout_chain": 664,
+      "heldout_solo": 1108,
+      "map1_streaks": 255,
+      "rows": 6599,
+      "minutes": 16.9
+     },
+     {
+      "runs": 1008000,
+      "steps": 2891793,
+      "heldout_chain": 703,
+      "heldout_solo": 1107,
+      "map1_streaks": 305,
+      "rows": 6664,
+      "minutes": 18.7
+     },
+     {
+      "runs": 1106000,
+      "steps": 3182497,
+      "heldout_chain": 673,
+      "heldout_solo": 1106,
+      "map1_streaks": 233,
+      "rows": 6703,
+      "minutes": 20.2
+     },
+     {
+      "runs": 1204000,
+      "steps": 3472283,
+      "heldout_chain": 667,
+      "heldout_solo": 1104,
+      "map1_streaks": 208,
+      "rows": 6736,
+      "minutes": 21.8
+     }
+    ],
+    "plateau_chain": 681
+   },
+   "count-own-1.2m-43": {
+    "history": [
+     {
+      "runs": 102000,
+      "steps": 253231,
+      "heldout_chain": 640,
+      "heldout_solo": 1103,
+      "map1_streaks": 254,
+      "rows": 4872,
+      "minutes": 4.2
+     },
+     {
+      "runs": 204000,
+      "steps": 547406,
+      "heldout_chain": 613,
+      "heldout_solo": 1105,
+      "map1_streaks": 260,
+      "rows": 5487,
+      "minutes": 9.1
+     },
+     {
+      "runs": 300000,
+      "steps": 826868,
+      "heldout_chain": 612,
+      "heldout_solo": 1104,
+      "map1_streaks": 281,
+      "rows": 5817,
+      "minutes": 13.9
+     },
+     {
+      "runs": 402000,
+      "steps": 1125793,
+      "heldout_chain": 681,
+      "heldout_solo": 1106,
+      "map1_streaks": 305,
+      "rows": 6016,
+      "minutes": 18.7
+     },
+     {
+      "runs": 504000,
+      "steps": 1426000,
+      "heldout_chain": 647,
+      "heldout_solo": 1106,
+      "map1_streaks": 228,
+      "rows": 6145,
+      "minutes": 23.6
+     },
+     {
+      "runs": 600000,
+      "steps": 1709179,
+      "heldout_chain": 668,
+      "heldout_solo": 1106,
+      "map1_streaks": 239,
+      "rows": 6239,
+      "minutes": 28.0
+     },
+     {
+      "runs": 702000,
+      "steps": 2009558,
+      "heldout_chain": 648,
+      "heldout_solo": 1106,
+      "map1_streaks": 233,
+      "rows": 6324,
+      "minutes": 33.1
+     },
+     {
+      "runs": 804000,
+      "steps": 2311268,
+      "heldout_chain": 721,
+      "heldout_solo": 1109,
+      "map1_streaks": 378,
+      "rows": 6405,
+      "minutes": 38.1
+     },
+     {
+      "runs": 900000,
+      "steps": 2594472,
+      "heldout_chain": 724,
+      "heldout_solo": 1107,
+      "map1_streaks": 171,
+      "rows": 6449,
+      "minutes": 42.9
+     },
+     {
+      "runs": 1002000,
+      "steps": 2897044,
+      "heldout_chain": 648,
+      "heldout_solo": 1108,
+      "map1_streaks": 182,
+      "rows": 6498,
+      "minutes": 48.2
+     },
+     {
+      "runs": 1104000,
+      "steps": 3199787,
+      "heldout_chain": 700,
+      "heldout_solo": 1108,
+      "map1_streaks": 318,
+      "rows": 6524,
+      "minutes": 53.7
+     },
+     {
+      "runs": 1200000,
+      "steps": 3485421,
+      "heldout_chain": 686,
+      "heldout_solo": 1108,
+      "map1_streaks": 260,
+      "rows": 6566,
+      "minutes": 58.4
+     }
+    ],
+    "plateau_chain": 678
+   },
+   "base-same-1.2m": {
+    "history": [
+     {
+      "runs": 112000,
+      "steps": 265318,
+      "heldout_chain": 614,
+      "heldout_solo": 1106,
+      "map1_streaks": 217,
+      "rows": 4313,
+      "minutes": 1.5
+     },
+     {
+      "runs": 210000,
+      "steps": 546921,
+      "heldout_chain": 631,
+      "heldout_solo": 1104,
+      "map1_streaks": 229,
+      "rows": 4772,
+      "minutes": 3.1
+     },
+     {
+      "runs": 308000,
+      "steps": 831539,
+      "heldout_chain": 625,
+      "heldout_solo": 1095,
+      "map1_streaks": 178,
+      "rows": 5010,
+      "minutes": 4.7
+     },
+     {
+      "runs": 406000,
+      "steps": 1117646,
+      "heldout_chain": 616,
+      "heldout_solo": 1109,
+      "map1_streaks": 279,
+      "rows": 5147,
+      "minutes": 6.6
+     },
+     {
+      "runs": 504000,
+      "steps": 1404328,
+      "heldout_chain": 633,
+      "heldout_solo": 1109,
+      "map1_streaks": 248,
+      "rows": 5288,
+      "minutes": 8.4
+     },
+     {
+      "runs": 602000,
+      "steps": 1691137,
+      "heldout_chain": 683,
+      "heldout_solo": 1109,
+      "map1_streaks": 201,
+      "rows": 5400,
+      "minutes": 10.1
+     },
+     {
+      "runs": 700000,
+      "steps": 1979847,
+      "heldout_chain": 623,
+      "heldout_solo": 1107,
+      "map1_streaks": 235,
+      "rows": 5471,
+      "minutes": 11.8
+     },
+     {
+      "runs": 812000,
+      "steps": 2309994,
+      "heldout_chain": 662,
+      "heldout_solo": 1109,
+      "map1_streaks": 274,
+      "rows": 5553,
+      "minutes": 13.8
+     },
+     {
+      "runs": 910000,
+      "steps": 2599091,
+      "heldout_chain": 646,
+      "heldout_solo": 1108,
+      "map1_streaks": 163,
+      "rows": 5592,
+      "minutes": 15.4
+     },
+     {
+      "runs": 1008000,
+      "steps": 2890235,
+      "heldout_chain": 636,
+      "heldout_solo": 1109,
+      "map1_streaks": 266,
+      "rows": 5646,
+      "minutes": 17.0
+     },
+     {
+      "runs": 1106000,
+      "steps": 3179857,
+      "heldout_chain": 671,
+      "heldout_solo": 1109,
+      "map1_streaks": 198,
+      "rows": 5699,
+      "minutes": 18.7
+     },
+     {
+      "runs": 1204000,
+      "steps": 3470390,
+      "heldout_chain": 671,
+      "heldout_solo": 1107,
+      "map1_streaks": 316,
+      "rows": 5731,
+      "minutes": 20.5
+     }
+    ],
+    "plateau_chain": 659
+   },
+   "gap4-count-600k": {
+    "history": [
+     {
+      "runs": 100000,
+      "steps": 236610,
+      "heldout_chain": 607,
+      "heldout_solo": 1106,
+      "map1_streaks": 326,
+      "rows": 7533,
+      "minutes": 4.1
+     },
+     {
+      "runs": 200000,
+      "steps": 523694,
+      "heldout_chain": 617,
+      "heldout_solo": 1111,
+      "map1_streaks": 346,
+      "rows": 8987,
+      "minutes": 9.1
+     },
+     {
+      "runs": 300000,
+      "steps": 813483,
+      "heldout_chain": 635,
+      "heldout_solo": 1109,
+      "map1_streaks": 241,
+      "rows": 9700,
+      "minutes": 14.7
+     },
+     {
+      "runs": 400000,
+      "steps": 1105464,
+      "heldout_chain": 695,
+      "heldout_solo": 1111,
+      "map1_streaks": 358,
+      "rows": 10149,
+      "minutes": 20.0
+     },
+     {
+      "runs": 500000,
+      "steps": 1399599,
+      "heldout_chain": 640,
+      "heldout_solo": 1111,
+      "map1_streaks": 252,
+      "rows": 10421,
+      "minutes": 24.8
+     },
+     {
+      "runs": 600000,
+      "steps": 1694818,
+      "heldout_chain": 677,
+      "heldout_solo": 1111,
+      "map1_streaks": 265,
+      "rows": 10659,
+      "minutes": 31.4
+     }
+    ],
+    "plateau_chain": 671
+   },
+   "gap4-ahead-count-600k": {
+    "history": [
+     {
+      "runs": 100000,
+      "steps": 204155,
+      "heldout_chain": 509,
+      "heldout_solo": 1099,
+      "map1_streaks": 138,
+      "rows": 15374,
+      "minutes": 3.6
+     },
+     {
+      "runs": 200000,
+      "steps": 462525,
+      "heldout_chain": 585,
+      "heldout_solo": 1113,
+      "map1_streaks": 189,
+      "rows": 20287,
+      "minutes": 8.1
+     },
+     {
+      "runs": 300000,
+      "steps": 737870,
+      "heldout_chain": 603,
+      "heldout_solo": 1113,
+      "map1_streaks": 279,
+      "rows": 23413,
+      "minutes": 13.6
+     },
+     {
+      "runs": 400000,
+      "steps": 1017067,
+      "heldout_chain": 642,
+      "heldout_solo": 1112,
+      "map1_streaks": 268,
+      "rows": 25562,
+      "minutes": 18.8
+     },
+     {
+      "runs": 500000,
+      "steps": 1300058,
+      "heldout_chain": 606,
+      "heldout_solo": 1111,
+      "map1_streaks": 234,
+      "rows": 27158,
+      "minutes": 23.4
+     },
+     {
+      "runs": 600000,
+      "steps": 1585899,
+      "heldout_chain": 642,
+      "heldout_solo": 1112,
+      "map1_streaks": 306,
+      "rows": 28471,
+      "minutes": 29.8
+     }
+    ],
+    "plateau_chain": 630
+   },
+   "backoff-gap4-ahead-count-600k": {
+    "history": [
+     {
+      "runs": 100000,
+      "steps": 260315,
+      "heldout_chain": 593,
+      "heldout_solo": 1109,
+      "map1_streaks": 213,
+      "rows": 23880,
+      "minutes": 4.7
+     },
+     {
+      "runs": 200000,
+      "steps": 550145,
+      "heldout_chain": 602,
+      "heldout_solo": 1111,
+      "map1_streaks": 301,
+      "rows": 30283,
+      "minutes": 10.0
+     },
+     {
+      "runs": 300000,
+      "steps": 842229,
+      "heldout_chain": 655,
+      "heldout_solo": 1110,
+      "map1_streaks": 205,
+      "rows": 33893,
+      "minutes": 16.1
+     },
+     {
+      "runs": 400000,
+      "steps": 1135185,
+      "heldout_chain": 641,
+      "heldout_solo": 1109,
+      "map1_streaks": 305,
+      "rows": 36434,
+      "minutes": 21.5
+     },
+     {
+      "runs": 500000,
+      "steps": 1429814,
+      "heldout_chain": 680,
+      "heldout_solo": 1112,
+      "map1_streaks": 254,
+      "rows": 38347,
+      "minutes": 27.0
+     },
+     {
+      "runs": 600000,
+      "steps": 1724929,
+      "heldout_chain": 669,
+      "heldout_solo": 1112,
+      "map1_streaks": 222,
+      "rows": 39975,
+      "minutes": 32.8
+     }
+    ],
+    "plateau_chain": 663
+   }
+  },
+  "dqn_curve": {
+   "dqn-curve-17": [
+    {
+     "steps": 25000,
+     "chain": 538,
+     "solo": 1038,
+     "solo_tries": 1199
+    },
+    {
+     "steps": 50000,
+     "chain": 643,
+     "solo": 1100,
+     "solo_tries": 1199
+    },
+    {
+     "steps": 100000,
+     "chain": 628,
+     "solo": 1104,
+     "solo_tries": 1199
+    },
+    {
+     "steps": 200000,
+     "chain": 712,
+     "solo": 1105,
+     "solo_tries": 1199
+    },
+    {
+     "steps": 300000,
+     "chain": 693,
+     "solo": 1105,
+     "solo_tries": 1199
+    },
+    {
+     "steps": 600000,
+     "chain": 724,
+     "solo": 1109,
+     "solo_tries": 1199
+    }
+   ],
+   "dqn-curve-43": [
+    {
+     "steps": 25000,
+     "chain": 646,
+     "solo": 1100,
+     "solo_tries": 1199
+    },
+    {
+     "steps": 50000,
+     "chain": 660,
+     "solo": 1100,
+     "solo_tries": 1199
+    },
+    {
+     "steps": 100000,
+     "chain": 665,
+     "solo": 1103,
+     "solo_tries": 1199
+    },
+    {
+     "steps": 200000,
+     "chain": 691,
+     "solo": 1107,
+     "solo_tries": 1199
+    },
+    {
+     "steps": 300000,
+     "chain": 735,
+     "solo": 1113,
+     "solo_tries": 1199
+    },
+    {
+     "steps": 600000,
+     "chain": 710,
+     "solo": 1113,
+     "solo_tries": 1199
+    }
+   ],
+   "note": "results/dqn_curve.py: model as-is at each step count, no Map 1 picking; runs stopped at 600k (session ended before 1M)"
+  },
+  "head_to_head": {
+   "table": "count-own-1.2m",
+   "dqn": "dqn-plans-17 (Map 1 pick)",
+   "solo_both": 1101,
+   "solo_neither": 86,
+   "solo_only_table": 3,
+   "solo_only_dqn": 9,
+   "note": "chains counted without the final landing and with one shared tie-break stream, so totals (table 625, dqn 630) differ from held_out_score; longer chain on 22 courses table, 21 dqn, 107 tied"
+  }
+ }
+}

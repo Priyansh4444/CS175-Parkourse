@@ -29,9 +29,16 @@ type Controls = Record<
   boolean
 >;
 
+// A map number loads that map. A CSV path loads that file instead, which is
+// how parkour/jumpgym hands the simulator its generated practice courses.
 const map = process.argv[2] ?? "";
-if (!["1", "2", "3"].includes(map)) {
-  throw new Error("Usage: node src/offline.ts 1|2|3");
+const platformsFile = ["1", "2", "3"].includes(map)
+  ? new URL(`../parkour/maps/map${map}-platforms.csv`, import.meta.url)
+  : map.endsWith(".csv")
+    ? map
+    : undefined;
+if (platformsFile === undefined) {
+  throw new Error("Usage: node src/offline.ts 1|2|3|platforms.csv");
 }
 
 // Mineflayer installs these packages. Load the same versions it uses.
@@ -45,13 +52,7 @@ const { Vec3 } = require("vec3");
 
 // Each platform row is the top face of solid blocks one level below top_y.
 const solid = new Set<string>();
-const rows = readFileSync(
-  new URL(`../parkour/maps/map${map}-platforms.csv`, import.meta.url),
-  "utf8",
-)
-  .trim()
-  .split("\n")
-  .slice(1);
+const rows = readFileSync(platformsFile, "utf8").trim().split("\n").slice(1);
 for (const row of rows) {
   const [, minX, maxX, minZ, maxZ, topY] = row.split(",").map(Number);
   if ([minX, maxX, minZ, maxZ, topY].some((n) => !Number.isFinite(n))) {

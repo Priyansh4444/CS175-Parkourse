@@ -2,10 +2,26 @@
 name = "cs175-parkourse"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "gymnasium>=1.0",
+]
 
 [dependency-groups]
 dev = ["ruff"]
+# Deep RL baselines (DQN, PPO). CPU-only PyTorch keeps the install small.
+deep = [
+    "scikit-learn>=1.5",
+    "stable-baselines3>=2.3",
+    "torch>=2.4",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
 
 [tool.uv]
 package = false
@@ -30,3 +46,8 @@ select = [
 ]
 # Let the formatter handle line wrapping.
 ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Slide and report build scripts: chart helpers stay unannotated, and labels use
+# intentional typographic characters (×, –, µ, ≥, ·).
+"docs/**/*.py" = ["ANN", "RUF001"]

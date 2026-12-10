@@ -1,0 +1,373 @@
+{
+ "notes": "Simulator only. Chain = jumps landed in a row from each course's start, summed. Seed 999 (150 practice courses, max 1,199) is validation: every new agent and scoring variant was compared there. Seed 5151 (150 fresh practice courses, max 1,200, never used before) was scored once at the end: the best new agent on seed 999 (Hindsight: split) and the saved baselines (Q-table, DQN, PPO, Trees = fqi-17, Lookahead-1/2); nothing was tuned after. Miss taxonomy from results/gap.py play (choice / set-up / unavoidable / unknown; unknown = search ceiling is a lower bound). Decision time: median and p95 wall clock per decision, one thread, tree models scored with n_jobs=1 (decisions.json's Trees time used n_jobs=4). No new agent calls the simulator at decision time; the simulator only collected training data on seed-17 training courses.",
+ "budget": {
+  "practice": "60,000 runs on 2,000 seed-17 courses with the plan table's exploring learner (as fqi.py), except each run also plays its course's last jump; 152,102 jumps (fqi-17 had 146,432).",
+  "trees": "fqi.py settings: 12 FQI iterations, ExtraTrees 30 trees, min leaf 5; with and without the 8 next-jump features, same data.",
+  "landing_model": "HistGradientBoosting P(land | seen, plan) on all 152,102 jumps; ExtraTrees (30 trees, leaf 3) regressor of the observation after a landing (all fields but rise, which the course gives) from (seen, next-jump geometry, plan) on 92,102 landings.",
+  "hindsight": "12,500 more runs (5 x 2,500, rng seeds 50000+part) on the seed-17 courses choosing uniformly among the landing classifier's top-20 plans; at every landing the simulator tries plans in classifier order until one lands the next jump. {\"jumps\": 42828, \"landed\": 37417, \"next_unlandable\": 2227, \"label_plan_steps\": 376869}"
+ },
+ "next_jump_fields": [
+  "has_next",
+  "gap",
+  "side",
+  "rise",
+  "turn (1 - cos)",
+  "room ahead from landing centre",
+  "room behind from landing centre",
+  "next landing length"
+ ],
+ "agents": {
+  "Trees (same data)": "FQI trees on the 9 raw measurements, retrained on this data (control).",
+  "Trees + next jump": "Same, plus the 8 next-jump features.",
+  "Model: land": "argmax P(land) of the landing classifier (learned one-jump check, no lookahead).",
+  "Model: both": "Top-30 plans by P(land); score P(land) * max_q P(land next | predicted landing state, q).",
+  "Model: plus": "Same, P(land) * (1 + max_q P(land next)).",
+  "Model: q": "Same, P(land) * (1 + 0.9 * max_q Q_trees+next(predicted landing state)).",
+  "Hindsight: joint": "Top-20 by P(land); argmax of a classifier P(land and next jump landable | seen, next geometry, plan).",
+  "Hindsight: split": "argmax over all plans of P(land) * P(next jump landable | seen, next geometry, plan, landed).",
+  "Hindsight: model": "Top-30 by P(land); P(land) * P(landable | predicted landing state + jump-after-next geometry) (model-based: regressor + learned value)."
+ },
+ "seed_999": {
+  "new": {
+   "Hindsight: split": {
+    "chain": 777,
+    "courses": 150,
+    "ends": {
+     "choice": 23,
+     "finished": 67,
+     "set-up": 16,
+     "unavoidable": 28,
+     "unknown": 16
+    },
+    "decision_us_median": 6336.8,
+    "decision_us_p95": 13573.5
+   },
+   "Hindsight: model": {
+    "chain": 774,
+    "courses": 150,
+    "ends": {
+     "choice": 18,
+     "finished": 65,
+     "set-up": 20,
+     "unavoidable": 29,
+     "unknown": 18
+    },
+    "decision_us_median": 10208.7,
+    "decision_us_p95": 19151.2
+   },
+   "Hindsight: joint": {
+    "chain": 753,
+    "courses": 150,
+    "ends": {
+     "choice": 19,
+     "finished": 61,
+     "set-up": 24,
+     "unavoidable": 29,
+     "unknown": 17
+    },
+    "decision_us_median": 7525.4,
+    "decision_us_p95": 14307.3
+   },
+   "Trees (same data)": {
+    "chain": 741,
+    "courses": 150,
+    "ends": {
+     "choice": 26,
+     "finished": 61,
+     "set-up": 18,
+     "unavoidable": 29,
+     "unknown": 16
+    },
+    "decision_us_median": 2855.8,
+    "decision_us_p95": 5109.1
+   },
+   "Trees + next jump": {
+    "chain": 696,
+    "courses": 150,
+    "ends": {
+     "choice": 35,
+     "finished": 54,
+     "set-up": 18,
+     "unavoidable": 29,
+     "unknown": 14
+    },
+    "decision_us_median": 2760.5,
+    "decision_us_p95": 5472.7
+   },
+   "Model: land": {
+    "chain": 770,
+    "courses": 150,
+    "ends": {
+     "choice": 17,
+     "finished": 65,
+     "set-up": 22,
+     "unavoidable": 29,
+     "unknown": 17
+    },
+    "decision_us_median": 5039.3,
+    "decision_us_p95": 9268.5
+   },
+   "Model: both": {
+    "chain": 761,
+    "courses": 150,
+    "ends": {
+     "choice": 18,
+     "finished": 62,
+     "set-up": 25,
+     "unavoidable": 29,
+     "unknown": 16
+    },
+    "decision_us_median": 50079.1,
+    "decision_us_p95": 107447.7
+   },
+   "Model: plus": {
+    "chain": 748,
+    "courses": 150,
+    "ends": {
+     "choice": 19,
+     "finished": 60,
+     "set-up": 25,
+     "unavoidable": 29,
+     "unknown": 17
+    },
+    "decision_us_median": 50695.8,
+    "decision_us_p95": 87124.1
+   },
+   "Model: q": {
+    "chain": 760,
+    "courses": 150,
+    "ends": {
+     "choice": 22,
+     "finished": 64,
+     "set-up": 21,
+     "unavoidable": 29,
+     "unknown": 14
+    },
+    "decision_us_median": 14576.5,
+    "decision_us_p95": 26379.6
+   }
+  },
+  "baselines_from_decisions_json": {
+   "Q-table": {
+    "chain": 638,
+    "courses": 150,
+    "ends": {
+     "choice": 45,
+     "unavoidable": 29,
+     "set-up": 21,
+     "finished": 39,
+     "unknown": 16
+    },
+    "decision_us_median": 80.0,
+    "decision_us_p95": 148.2
+   },
+   "DQN": {
+    "chain": 678,
+    "courses": 150,
+    "ends": {
+     "finished": 48,
+     "unavoidable": 29,
+     "set-up": 23,
+     "choice": 36,
+     "unknown": 14
+    },
+    "decision_us_median": 508.6,
+    "decision_us_p95": 905.4
+   },
+   "PPO": {
+    "chain": 748,
+    "courses": 150,
+    "ends": {
+     "finished": 60,
+     "unavoidable": 29,
+     "choice": 20,
+     "set-up": 25,
+     "unknown": 16
+    },
+    "decision_us_median": 720.5,
+    "decision_us_p95": 1236.9
+   },
+   "Trees": {
+    "chain": 732,
+    "courses": 150,
+    "ends": {
+     "finished": 57,
+     "unavoidable": 29,
+     "set-up": 24,
+     "choice": 24,
+     "unknown": 16
+    },
+    "decision_us_median": 25563.9,
+    "decision_us_p95": 33871.5
+   },
+   "Lookahead-1": {
+    "chain": 821,
+    "courses": 150,
+    "ends": {
+     "finished": 81,
+     "unavoidable": 29,
+     "set-up": 24,
+     "unknown": 16
+    },
+    "decision_us_median": 4969.0,
+    "decision_us_p95": 602979.6
+   },
+   "Lookahead-2": {
+    "chain": 907,
+    "courses": 150,
+    "ends": {
+     "finished": 100,
+     "unavoidable": 29,
+     "unknown": 19,
+     "set-up": 2
+    },
+    "decision_us_median": 11398.0,
+    "decision_us_p95": 1314321.7
+   }
+  },
+  "superseded": {
+   "Hindsight: joint over all 150 plans (bug: ranks plans the practice never chose)": {
+    "chain": 117
+   }
+  }
+ },
+ "seed_5151": {
+  "agents": {
+   "Q-table": {
+    "chain": 734,
+    "courses": 150,
+    "ends": {
+     "choice": 45,
+     "finished": 53,
+     "set-up": 26,
+     "unavoidable": 13,
+     "unknown": 13
+    },
+    "decision_us_median": 58.9,
+    "decision_us_p95": 145.7
+   },
+   "DQN": {
+    "chain": 754,
+    "courses": 150,
+    "ends": {
+     "choice": 40,
+     "finished": 59,
+     "set-up": 23,
+     "unavoidable": 13,
+     "unknown": 15
+    },
+    "decision_us_median": 436.5,
+    "decision_us_p95": 810.6
+   },
+   "PPO": {
+    "chain": 822,
+    "courses": 150,
+    "ends": {
+     "choice": 20,
+     "finished": 73,
+     "set-up": 28,
+     "unavoidable": 13,
+     "unknown": 16
+    },
+    "decision_us_median": 660.9,
+    "decision_us_p95": 1115.4
+   },
+   "Trees": {
+    "chain": 824,
+    "courses": 150,
+    "ends": {
+     "choice": 23,
+     "finished": 74,
+     "set-up": 25,
+     "unavoidable": 13,
+     "unknown": 15
+    },
+    "decision_us_median": 3069.4,
+    "decision_us_p95": 6062.8
+   },
+   "Lookahead-1": {
+    "chain": 920,
+    "courses": 150,
+    "ends": {
+     "finished": 92,
+     "set-up": 27,
+     "unavoidable": 13,
+     "unknown": 18
+    },
+    "decision_us_median": 4734.9,
+    "decision_us_p95": 518329.8
+   },
+   "Lookahead-2": {
+    "chain": 1014,
+    "courses": 150,
+    "ends": {
+     "finished": 112,
+     "set-up": 2,
+     "unavoidable": 15,
+     "unknown": 21
+    },
+    "decision_us_median": 12450.7,
+    "decision_us_p95": 1382314.5
+   },
+   "Hindsight: split": {
+    "chain": 846,
+    "courses": 150,
+    "ends": {
+     "choice": 28,
+     "finished": 76,
+     "set-up": 20,
+     "unavoidable": 12,
+     "unknown": 14
+    },
+    "decision_us_median": 7091.9,
+    "decision_us_p95": 13019.8
+   }
+  },
+  "search_ceiling": {
+   "chain": 1020,
+   "max": 1200,
+   "lower_bound_courses": 21
+  }
+ },
+ "gap_closed_fraction_PPO_to_Lookahead2": {
+  "seed_999 (748 -> 907)": {
+   "Hindsight: split": 0.182,
+   "Hindsight: model": 0.164,
+   "Hindsight: joint": 0.031,
+   "Trees (same data)": -0.044,
+   "Trees + next jump": -0.327,
+   "Model: land": 0.138,
+   "Model: both": 0.082,
+   "Model: plus": 0.0,
+   "Model: q": 0.075
+  },
+  "seed_5151": {
+   "Trees": 0.01,
+   "Hindsight: split": 0.125
+  }
+ },
+ "diagnostics": {
+  "land_classifier_heldout_courses": {
+   "auc": 0.981,
+   "accuracy": 0.938,
+   "note": "fit on 4/5 of training courses, tested on the rest"
+  },
+  "landing_state_regressor_heldout_R2": {
+   "gap": 0.942,
+   "to_edge": 0.58,
+   "ahead": 0.983,
+   "speed": 0.763,
+   "side_speed": 0.739,
+   "behind": 0.467
+  },
+  "next_landable_classifier_heldout": {
+   "auc": 0.992,
+   "unlandable_rate": 0.071,
+   "unlandable_caught_p_lt_0.5": 0.844,
+   "landable_false_alarm": 0.011,
+   "note": "split by collection part; same training courses"
+  },
+  "seed_noise": "Earlier runs: PPO plans seed 17 = 714 vs seed 43 = 748; FQI trees seed 17 = 732 vs 43 = 734 (seed 999). Differences under ~20-30 chain are within noise."
+ },
+ "run_folder": "/home/pronsh/School/parkour-runs/lookahead-20261209"
+}

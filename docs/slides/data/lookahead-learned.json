@@ -1,0 +1,137 @@
+{
+ "source": "parkour/jumpgym/results/lookahead_learned.json (learned-lookahead experiment); copied subset",
+ "notes": "Simulator only. Chain = jumps landed in a row from each course's start, summed. Seed 999 (150 practice courses, max 1,199) is validation: every new agent and scoring variant was compared there. Seed 5151 (150 fresh practice courses, max 1,200, never used before) was scored once at the end: the best new agent on seed 999 (Hindsight: split) and the saved baselines (Q-table, DQN, PPO, Trees = fqi-17, Lookahead-1/2); nothing was tuned after. Miss taxonomy from results/gap.py play (choice / set-up / unavoidable / unknown; unknown = search ceiling is a lower bound). Decision time: median and p95 wall clock per decision, one thread, tree models scored with n_jobs=1 (decisions.json's Trees time used n_jobs=4). No new agent calls the simulator at decision time; the simulator only collected training data on seed-17 training courses.",
+ "seed_999": {
+  "new": {
+   "Hindsight: split": {
+    "chain": 777,
+    "courses": 150,
+    "ends": {
+     "choice": 23,
+     "finished": 67,
+     "set-up": 16,
+     "unavoidable": 28,
+     "unknown": 16
+    },
+    "decision_us_median": 6336.8,
+    "decision_us_p95": 13573.5
+   },
+   "Trees (same data)": {
+    "chain": 741,
+    "courses": 150,
+    "ends": {
+     "choice": 26,
+     "finished": 61,
+     "set-up": 18,
+     "unavoidable": 29,
+     "unknown": 16
+    },
+    "decision_us_median": 2855.8,
+    "decision_us_p95": 5109.1
+   },
+   "Trees + next jump": {
+    "chain": 696,
+    "courses": 150,
+    "ends": {
+     "choice": 35,
+     "finished": 54,
+     "set-up": 18,
+     "unavoidable": 29,
+     "unknown": 14
+    },
+    "decision_us_median": 2760.5,
+    "decision_us_p95": 5472.7
+   }
+  }
+ },
+ "seed_5151": {
+  "agents": {
+   "Q-table": {
+    "chain": 734,
+    "courses": 150,
+    "ends": {
+     "choice": 45,
+     "finished": 53,
+     "set-up": 26,
+     "unavoidable": 13,
+     "unknown": 13
+    },
+    "decision_us_median": 58.9,
+    "decision_us_p95": 145.7
+   },
+   "DQN": {
+    "chain": 754,
+    "courses": 150,
+    "ends": {
+     "choice": 40,
+     "finished": 59,
+     "set-up": 23,
+     "unavoidable": 13,
+     "unknown": 15
+    },
+    "decision_us_median": 436.5,
+    "decision_us_p95": 810.6
+   },
+   "Trees": {
+    "chain": 824,
+    "courses": 150,
+    "ends": {
+     "choice": 23,
+     "finished": 74,
+     "set-up": 25,
+     "unavoidable": 13,
+     "unknown": 15
+    },
+    "decision_us_median": 3069.4,
+    "decision_us_p95": 6062.8
+   },
+   "Lookahead-1": {
+    "chain": 920,
+    "courses": 150,
+    "ends": {
+     "finished": 92,
+     "set-up": 27,
+     "unavoidable": 13,
+     "unknown": 18
+    },
+    "decision_us_median": 4734.9,
+    "decision_us_p95": 518329.8
+   },
+   "Lookahead-2": {
+    "chain": 1014,
+    "courses": 150,
+    "ends": {
+     "finished": 112,
+     "set-up": 2,
+     "unavoidable": 15,
+     "unknown": 21
+    },
+    "decision_us_median": 12450.7,
+    "decision_us_p95": 1382314.5
+   },
+   "Hindsight: split": {
+    "chain": 846,
+    "courses": 150,
+    "ends": {
+     "choice": 28,
+     "finished": 76,
+     "set-up": 20,
+     "unavoidable": 12,
+     "unknown": 14
+    },
+    "decision_us_median": 7091.9,
+    "decision_us_p95": 13019.8
+   }
+  },
+  "search_ceiling": {
+   "chain": 1020,
+   "max": 1200,
+   "lower_bound_courses": 21
+  }
+ },
+ "gap_closed": {
+  "Trees": 0.01,
+  "Hindsight: split": 0.125
+ },
+ "seed_noise": "Earlier runs: PPO plans seed 17 = 714 vs seed 43 = 748; FQI trees seed 17 = 732 vs 43 = 734 (seed 999). Differences under ~20-30 chain are within noise."
+}
