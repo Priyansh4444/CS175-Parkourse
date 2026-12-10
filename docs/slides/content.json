@@ -3,8 +3,7 @@
     "kicker": "CS 175 · UC IRVINE",
     "subtitle": "Teaching a Minecraft parkour bot to choose jump plans",
     "notes": [
-      "Hi everyone, we're presenting Parkourse, our Minecraft parkour bot for CS 175.",
-      "We'll compare two learners from the course, a Q-table and a DQN, and show them playing live on a real Minecraft server."
+      "Hi, we're presenting Parkourse, a Minecraft parkour bot. We compare two learners from the course, a Q-table and a DQN, and show them playing live."
     ]
   },
   "sl_02": {
@@ -26,9 +25,8 @@
     ],
     "caption": "Early live run, sped up · one fall ends the streak",
     "notes": [
-      "Our bot jumps block to block across three Minecraft parkour maps, with gaps up to five blocks wide.",
-      "Map 1 has 28 jumps and is our validation map. Maps 2 and 3 are test maps the agents never train on.",
-      "It gets plus 100 for a landing and minus 100 for a fall. Our score is the streak: jumps landed in a row."
+      "The bot jumps block to block across three parkour maps, with gaps up to five blocks.",
+      "Map 1 is for validation; Maps 2 and 3 are test maps it never trains on. Plus 100 for a landing, minus 100 for a fall, and our score is the streak: jumps landed in a row."
     ]
   },
   "sl_w1": {
@@ -36,9 +34,9 @@
     "headline": "150 jump plans replace ~20 button presses",
     "tag": "Illustration · 150 plans = 5 run-ups × 2 paces × 5 take-off points × 3 air moves · the plan presses buttons every tick (20 a second)",
     "notes": [
-      "Our biggest change wasn't a fancier model; it was what the agent decides.",
-      "At first a Q-table pressed a button every two ticks, so about twenty presses shared one reward, and after a fall it couldn't tell which press was wrong.",
-      "Now it makes one decision per jump: one of 150 plans, a run-up, pace, take-off point and air move. The reward lands on the choice that caused it."
+      "Our biggest change was what the agent decides.",
+      "At first a Q-table pressed a button every two ticks, so twenty presses shared one reward and it couldn't tell which one failed.",
+      "Now it picks one of 150 jump plans per jump: run-up, pace, take-off point and air move. The reward lands on the choice that caused it."
     ]
   },
   "sl_06": {
@@ -49,8 +47,8 @@
     "box_body": "Shifted up to 0.2 blocks from its 40/40 start, the button table hit 40/5/3 of 100 on Maps 1–3. It memorised one path.",
     "tag": "Simulator · Q-table · streak as % of the most possible · mean of 3 seeds · Map 1 validation, Maps 2–3 test",
     "notes": [
-      "With the same Q-table, jump plans about double streaks on the unseen maps: Map 2 goes from 17% to 40%, Map 3 from 10% to 19%.",
-      "The button table looked perfect from its usual start, 40 of 40. Move the start by 0.2 blocks and it lands 3 of 100 on Map 3. It had memorised one path."
+      "Same Q-table, now with plans: streaks about double on the unseen maps, Map 2 from 17 to 40 percent, Map 3 from 10 to 19.",
+      "The button table had memorised one path: move its start by a fifth of a block and it lands 3 of 100."
     ]
   },
   "sl_09": {
@@ -58,13 +56,13 @@
     "headline": "DQN learns ~20× faster and ends ~30 higher",
     "tag": "Simulator · 150 held-out validation courses (1,199 jumps) · mean of 2 seeds · DQN plateaus ~711, Q-table ~680",
     "notes": [
-      "To compare agents fairly we score them on 150 generated courses, 1,199 jumps, that no agent trains on.",
-      "DQN, a small neural network over the same 150 plans, passes a streak of 640 after about 50 thousand practice jumps. The Q-table needs about a million, 20 times more.",
-      "And the table levels off around 680, about 30 below DQN's 711."
+      "To compare learners fairly we score them on 150 generated courses no agent trains on.",
+      "DQN, a small neural network over the same plans, needs about 20 times less practice than the table and levels off about 30 higher.",
+      "Why: the table learns each cell alone and tried only 13% of them; the network shares what it learns across similar jumps."
     ]
   },
   "sl_12": {
-    "kicker": "WHY THE TABLE STALLS",
+    "kicker": "BACKUP · WHY THE TABLE STALLS",
     "headline": "The table tried only 13% of its cells",
     "stats": [
       {
@@ -78,9 +76,7 @@
     ],
     "tag": "Simulator · cell = one table row × one plan · same 150 validation courses",
     "notes": [
-      "Why does the table learn slowly? Not because its rows are too coarse: a table with the best plan in every row would be right 98.9% of the time.",
-      "It's coverage. Even after 1.2 million practice runs, only 13% of its 611 thousand cells were ever tried.",
-      "A table learns every cell separately; a network shares what it learns across similar jumps, which fits DQN needing 20 times less practice."
+      "Backup, not narrated. A table with the best plan in every row would be right 98.9% of the time, so its rows are fine; the problem is coverage: after 1.2 million practice runs only 13% of its 611 thousand cells were ever tried."
     ]
   },
   "sl_11": {
@@ -91,10 +87,9 @@
     "box_body": "mistakes where the right plan had already been tried in that row but scored lower; 26 lost by under 10 points.",
     "tag": "Simulator · 150 validation courses · jumps no plan can land (impossible, or after a bad set-up) are skipped · Q-table step 1/visits",
     "notes": [
-      "Here we drop every jump no plan can land, impossible jumps and bad set-ups, and count only wrong choices.",
-      "On jumps some plan can land, the Q-table picks a landing plan 95.2% of the time and DQN 95.1%.",
-      "Could the table learn the right choice? Yes: a table with the best plan in each row would be right 98.9% of the time. In all 53 of its mistakes, the right plan had already been tried in that row; it just scored lower, often by under 10 points.",
-      "Why: one row lumps slightly different positions together, and each score also counts the jumps after this one, so it's a noisy average."
+      "Now only the choices: we skip jumps no plan can land.",
+      "On landable jumps both learners pick a landing plan about 95% of the time.",
+      "In all 53 of the table's mistakes, the right plan had been tried in that row but scored a little lower."
     ]
   },
   "sl_08": {
@@ -130,8 +125,8 @@
     "test_note": "maps they never trained on; after a miss, restart on the next block",
     "tag": "Live Minecraft server · one take, no edits · video: the Q-table · DQN's live run was not filmed",
     "notes": [
-      "Here's the Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. DQN also landed all 28 live, matching the simulator for both.",
-      "On the two test maps they never trained on, in the simulator with a restart after each miss, DQN lands 22 of 24 and 22 of 28, the table 21 and 22."
+      "Here's the Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. DQN also landed all 28 live, as the simulator predicted.",
+      "On the test maps, in the simulator, DQN lands 22 of 24 and 22 of 28; the table 21 and 22."
     ]
   },
   "sl_t1": {
@@ -139,21 +134,18 @@
     "headline": "DQN handles new jump shapes; the table slips",
     "tag": "Simulator · one shape group held out of practice at a time, tested from standing · train seed 17 · a second set of 150 courses agrees",
     "notes": [
-      "Next we held whole jump shapes out of practice and tested them.",
-      "On 3-block gaps and drops, which sit between practised shapes, DQN lands 100%. The table lands 75% and 48%.",
-      "On 1-block climbs, beyond anything practised, the table lands 35%, close to a random plan's 29%. DQN's best copy lands 97%.",
+      "Does it generalize to new kinds of jumps? We held whole jump shapes out of practice.",
+      "On gaps and drops between practised shapes, DQN lands all of them; the table 75 and 48 percent. On climbs it never practised, DQN lands 97 percent, the table 35.",
       "The table memorises situations; the network learns a function."
     ]
   },
   "sl_14": {
-    "kicker": "READING THE TABLE",
+    "kicker": "BACKUP · READING THE TABLE",
     "headline": "The Q-table names the hard jumps; courses get harder",
     "tag": "Simulator · 40 courses per set · hard = the Q-table's 15 lowest shapes, 6.5k–30k tries each · DQN has no visit counts (Bellemare 2016)",
     "notes": [
-      "We read the 15 lowest-scoring jump shapes, gap, rise and side offset, straight from the Q-table and built courses only from them.",
-      "They're harder in general, not just for one agent. Only about 14 of our 150 jump plans land them, versus about 63 on a typical jump. Fewer ways to succeed means less room for error, for a bot or, we think, a person, though we didn't test people. Both learners' streaks drop: the Q-table by 30%, DQN by 47%.",
-      "The table makes this easy. Each row is a named situation, and each cell holds one plan's average reward and its visit count. Those 15 low scores rest on 6,500 to 30,000 tries each, so we know they're hard, not just untried. We can also list exactly what it never tried: 87% of its cells.",
-      "DQN keeps that knowledge in shared weights, so one update moves its values for many situations at once. Its values pick an almost equally hard set, but with no visit counts a low value could mean hard or never seen. Deep RL has to estimate counts, and saliency maps for deep agents are exploratory, not explanatory (Atrey et al., 2020)."
+      "Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses for every agent: only about 14 of 150 plans land them, versus 63 on a typical jump. The Q-table drops 30%, DQN 47%.",
+      "Each low score rests on 6,500 to 30,000 tries, so it means hard, not untried. DQN has no visit counts, so a low value could mean hard or never seen (Bellemare et al., 2016; Atrey et al., 2020)."
     ]
   },
   "sl_rf": {
@@ -174,9 +166,8 @@
       }
     ],
     "notes": [
-      "What worked: we spent weeks tuning a button-pressing table before changing what it decides. Jump plans beat all 14 of our table tweaks.",
-      "What didn't: the table can't share. It learns each cell on its own, so it tried only 13% of them. DQN shares what it learns across similar jumps and needed 20 times less practice.",
-      "And Map 1 was too noisy to rank ideas, so we'd build the 150-course yardstick on day one."
+      "What worked: changing what the agent decides beat all 14 of our table tweaks, and DQN's sharing cut practice 20 times.",
+      "What didn't: weeks of tuning the button table. And we'd build the 150-course yardstick on day one, because Map 1 alone was too noisy to rank ideas."
     ]
   },
   "sl_15": {
@@ -202,9 +193,9 @@
     ],
     "next": "Upgrade: Double DQN with 3-step returns lifts DQN from 754 to 809 on fresh courses (sim). Next: new moves for the jumps no plan can land.",
     "notes": [
-      "To wrap up: deciding one jump plan at a time doubled our streaks on unseen maps, and DQN learned 20 times faster than the table.",
-      "Both learners pick a landing plan about 95% of the time, and both landed every jump of Map 1 live.",
-      "We also upgraded DQN with two textbook fixes, Double DQN and 3-step returns. Picked on validation and scored once on 150 fresh courses, it goes from 754 to 809, because a bad set-up for the next jump now counts against the plan that caused it. The jumps it still misses need new moves, which is our next step. Thanks for watching."
+      "To wrap up: jump plans doubled our streaks, DQN learned 20 times faster, and both landed every jump of Map 1 live.",
+      "We also upgraded DQN with Double DQN and 3-step returns. Picked on validation and scored once on fresh courses, it goes from 754 to 809.",
+      "Next: new moves for the jumps no plan can land. Thanks!"
     ]
   },
   "sl_qa": {
@@ -229,9 +220,9 @@
     ],
     "tag": "Simulator unless marked live · fresh = 150 new courses (seed 5151) scored once at the end",
     "notes": [
-      "Three questions we expect. Does it work on maps it never saw? Yes: DQN never trained on Maps 2 and 3 and still lands 22 of 24 and 22 of 28, and on 150 brand-new courses it still beats the table.",
-      "Is the live run cherry-picked? No: one take per map, every jump shown. Both learners landed all 28 jumps of Map 1 live, as the simulator predicted.",
-      "Why does it still miss? 29 of our 150 test courses hit a jump none of our 150 plans can land. That needs new moves, not a better learner."
+      "Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses DQN still beats the table, 754 to 734.",
+      "Is the live run cherry-picked? No: one take per map, every jump shown.",
+      "Why does it still miss? 29 of 150 courses have a jump none of our plans can land. That needs new moves, not a better learner."
     ]
   }
 }

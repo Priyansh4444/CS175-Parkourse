@@ -740,16 +740,16 @@ ORDER = [
     "sl_w1",
     "sl_06",
     "sl_09",
-    "sl_12",
     "sl_11",
     "sl_08",
     "sl_t1",
-    "sl_14",
     "sl_qa",
     "sl_rf",
     "sl_15",
     "sl_16",
 ]
+# Backup slides after the appendix: in the deck for questions, not narrated (5-minute talk).
+BACKUP = ["sl_12", "sl_14"]
 DROP = ["sl_03", "sl_04", "sl_05", "sl_07", "sl_t2", "sl_la", "sl_13", "sl_10"]
 
 
@@ -789,25 +789,25 @@ def main():
     md = ["# Parkourse: talk script", ""]
     notes = {}
     by_id = {sl.id: sl for sl in S}
-    for sid in ORDER:
+    for sid in ORDER + BACKUP:
         sl, bl = by_id[sid], NOTES[sid]
         words = sum(len(b.split()) for b in bl)
         sec = int(round(t / 5) * 5)
-        cue = f"[{sec // 60}:{sec % 60:02d}]"
+        cue = "[backup]" if sid in BACKUP else f"[{sec // 60}:{sec % 60:02d}]"
         notes[sid] = {"cue": cue, "lines": bl, "words": words, "title": sl.headline}
         md += [f"## {cue} {sl.headline}", ""] + [f"- {b}" for b in bl] + [""]
-        if sid != "sl_16":
+        if sid != "sl_16" and sid not in BACKUP:
             t += words / wpm * 60
             total += words
     md[1:1] = [
         "",
-        f"{len(ORDER)} slides, {total} spoken words, about {t / 60:.1f} minutes at {wpm} words per minute. "
-        "The appendix is not narrated.",
+        f"{len(ORDER) - 1} narrated slides, {total} spoken words, about {t / 60:.1f} minutes at {wpm} words per minute. "
+        f"The appendix and {len(BACKUP)} backup slides after it are not narrated.",
     ]
     (OUT / "notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1))
     (HERE / "script.md").write_text("\n".join(md) + "\n")
     print("slides", len(S), "words", total, "minutes", round(t / 60, 2))
-    for sid in ORDER:
+    for sid in ORDER + BACKUP:
         print(
             f"  {sid}: {notes[sid]['words']:3d}  {by_id[sid].headline} ({len(by_id[sid].headline)})"
         )
