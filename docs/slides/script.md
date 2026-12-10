@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-14 slides, 1014 spoken words, about 7.2 minutes at 140 words per minute. The appendix is not narrated.
+14 slides, 1059 spoken words, about 7.6 minutes at 140 words per minute. The appendix is not narrated.
 
 ## [0:00] Parkourse
 
@@ -77,9 +77,10 @@
 ## [6:50] Jump plans made both learners work, live
 
 - To wrap up: deciding one jump plan at a time doubled our streaks on unseen maps, and DQN learned 20 times faster than the table.
-- Both learners pick a landing plan about 95% of the time, and both landed every jump of Map 1 live. The jumps they still miss need new moves, which is our next step. Thanks for watching.
+- Both learners pick a landing plan about 95% of the time, and both landed every jump of Map 1 live.
+- We also upgraded DQN with two textbook fixes, Double DQN and 3-step returns. Picked on validation and scored once on 150 fresh courses, it goes from 754 to 809, because a bad set-up for the next jump now counts against the plan that caused it. The jumps it still misses need new moves, which is our next step. Thanks for watching.
 
-## [7:15] How we measured
+## [7:35] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
 

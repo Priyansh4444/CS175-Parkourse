@@ -89,7 +89,27 @@ One shape group held out of practice at a time, tested from standing.
 Source: `parkour/jumpgym/results/transfer.json`.
 
 ## DQN upgrades (e11, sim)
-Double DQN and 3-step returns, 2 seeds, 600k steps, checkpoint every 100k scored on seed 999. Results: `experiments/e11_dqn_plus/results.json` (filled in when the runs finish).
+Same DQN settings plus Double DQN (van Hasselt et al., 2016) and/or 3-step returns. 2 seeds each, 600k steps, checked every 100k on seed 999. Source: `experiments/e11_dqn_plus/results.json`.
+
+| Variant | Validation, mean of last 3 checks (seed 17 / 43) |
+|---|---|
+| Base (re-run) | 714 (716 / 712) |
+| Double DQN | 697 (697 / 697) |
+| 3-step returns | 727 (728 / 727) |
+| Double + 3-step | **734** (731 / 737) |
+
+Picked on validation: Double + 3-step, each seed's best checkpoint, scored once.
+
+| Copy | Fresh 5151 | Maps 1 / 2 / 3 (sim, restart after a miss) |
+|---|---|---|
+| Double + 3-step, seed 17 (742 val) | **809** | 27/28 (missed 21) · 22/24 · 23/28 |
+| Double + 3-step, seed 43 (738 val) | 776 | 27/28 (missed 24) · 21/24 · 23/28 |
+| Base re-run, seed 17 (734 val) | 738 | 25/28 · 20/24 · 22/28 |
+| Slides' DQN (dqn-plans-17) | 754 | 28/28 · 22/24 · 22/28 |
+
+- From standing, every copy lands about the same (1,128–1,130 of 1,200 fresh jumps). The gain is in chains: 3-step returns let a set-up that ruins the next jump cost the plan that caused it.
+- Double DQN alone did not help (697 vs 714).
+- On the three real maps the upgrade is even with the slides' DQN (72 of 80 either way); the live slide keeps the original DQN.
 
 ## Not on the slides (kept for the record)
 These agents use the simulator while playing or are outside the course comparison.

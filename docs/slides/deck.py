@@ -677,7 +677,7 @@ s.text(
     12,
     MUTED,
     BODY,
-    runs=[("Next:", {"color": TEXT, "bold": True})] if nxt.startswith("Next:") else (),
+    runs=[(k, {"color": TEXT, "bold": True}) for k in ("Upgrade:", "Next:") if k in nxt],
 )
 notes("sl_15", ["Thanks for watching!"])
 
