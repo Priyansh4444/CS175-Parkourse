@@ -89,7 +89,7 @@
     "tag": "Simulator · 150 validation courses · best possible = every plan sequence tried in the simulator (≥ 911: 20 courses timed out) · a fresh set of 150 courses keeps the order",
     "notes": [
       "How good could any agent be with these 150 plans? We tried every sequence of plans in the simulator, an exhaustive search, and the best streak is at least 911.",
-      "The Q-table gets 75% of that and DQN 78%. The lookahead gets 907, but it isn't a fair race: it checks in the simulator, so it's a two-jump version of that same search.",
+      "The Q-table gets 75% of that and DQN 78%. The lookahead's 907 isn't a fair race: it checks in the simulator, so it's a two-jump version of that same search.",
       "On a fresh set of 150 courses, scored once, the order is the same: 734, 754 and 1,014."
     ]
   },
@@ -112,10 +112,9 @@
     ],
     "tag": "Simulator = our offline copy of the game's jump physics; it matched the live game on every jump of the final run · random-order test: 150 validation courses",
     "notes": [
-      "Our third agent doesn't learn; it plans. Before each jump it plays plans in our copy of the game's physics and keeps one that lands and still leaves the next jump possible. It still needs a representation: the player's exact position and speed start every test.",
-      "So it's close to an answer key: it calculates instead of guessing. With plans tried in random order it still scores 904 against 907. The Q-table's ranking only makes it two to four times faster.",
-      "In course terms that's planning with a known model, Lectures 1 and 4, not learning. Search just means trying moves in the model before making one: two jumps deep here.",
-      "The catch is the model. This works only because our simulator matched the live game on every jump. The learners need no model at all."
+      "Our third agent doesn't learn; it plans. Before each jump it plays plans in our copy of the game's physics, starting from the player's exact position and speed, and keeps one that lands and leaves a way on.",
+      "So it's close to an answer key. In random order it still scores 904 against 907; the Q-table only makes it faster.",
+      "In course terms that's planning with a known model, not learning. Search just means trying moves in the model before making one. The catch: it only works because our simulator matched the live game."
     ]
   },
   "sl_11": {
