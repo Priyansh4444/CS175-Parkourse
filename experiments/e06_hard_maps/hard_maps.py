@@ -11,7 +11,8 @@
    - whether the table's own pick lands it.
 2. Hard maps: chain the landable shapes the table rates lowest, with random
    turns. Easy maps: the shapes it rates highest. Score every learner on
-   them, plus random practice courses for comparison.
+   them, plus random practice courses and, as the fair baseline, random
+   practice-mix courses of landable shapes only ("landable").
 
 uv run --group deep python -m experiments.e06_hard_maps.hard_maps \
     --table runs/par/plans.json --visits runs/par/visits.json --out hard.json
@@ -40,6 +41,7 @@ from parkour.jumpgym.jumps import (
     JumpShape,
     place,
     practice_course,
+    practice_shape,
     too_close,
     write_platforms,
 )
@@ -225,6 +227,25 @@ def main() -> None:
             ]
         sets["random"] = [
             practice_course(Random(7_000 + n), 8, x=500 * n) for n in range(o.courses)
+        ]
+        # The fair baseline: practice-mix jumps, but only shapes some plan can land,
+        # since the hard pool holds only landable shapes.
+        works = {
+            (e["gap"], e["side"], e["rise"], e["length"], e["width"]): e["working"]
+            for e in book
+        }
+        lrng = Random(9_000)
+
+        def landable_spec() -> Spec:
+            while True:
+                shape = practice_shape(lrng)
+                length, width = lrng.choice(((1, 1), (1, 1), (1, 1), (2, 1), (1, 2)))
+                if works[(shape.gap, shape.side, shape.rise, length, width)] > 0:
+                    return shape, length, width
+
+        sets["landable"] = [
+            course_of([landable_spec() for _ in range(8)], lrng, 500 * n)
+            for n in range(o.courses)
         ]
         results["courses"] = {
             k: [[[p.min_x, p.max_x, p.min_z, p.max_z, p.top_y] for p in c] for c in v]

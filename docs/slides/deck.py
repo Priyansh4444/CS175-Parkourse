@@ -24,7 +24,7 @@ SHA = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else
 IMG = f"https://raw.githubusercontent.com/Priyansh4444/CS175-Parkourse/{SHA}/docs/slides/img/"
 LOCAL = HERE / "img"
 OUT = HERE / "requests"
-VER = "r11"  # element-id generation; bump when rebuilding so new ids never clash with old ones
+VER = "r12"  # element-id generation; bump when rebuilding so new ids never clash with old ones
 
 
 def arg(flag):
@@ -486,18 +486,20 @@ s.text(
     True,
     700,
 )
-y = 3.28
-for name, res, col in c(
-    "sl_08",
-    "test_rows",
-    [["Q-table", "21 / 24 · 22 / 28", CYAN], ["DQN", "22 / 24 · 22 / 28", VIOLET]],
-):
-    s.text(6.45, y, 1.4, 0.45, name, 12.5, TEXT, BODY, valign="MIDDLE")
-    s.text(7.5, y, 2.1, 0.45, res, 15, col, HEAD, True, valign="MIDDLE")
-    y += 0.45
+# One column per map, so every score reads as a fraction.
+cols = c("sl_08", "test_cols", ["MAP 1", "MAP 2", "MAP 3"])
+xs = (7.3, 8.05, 8.8)
+for x, h in zip(xs, cols, strict=True):
+    s.text(x, 3.25, 0.75, 0.25, h, 8.5, DIM, BODY, True, 700, align="CENTER")
+y = 3.5
+for name, res, col in c("sl_08", "test_rows", []):
+    s.text(6.45, y, 0.85, 0.4, name, 12.5, TEXT, BODY, valign="MIDDLE")
+    for x, v in zip(xs, res, strict=True):
+        s.text(x, y, 0.75, 0.4, v, 14, col, HEAD, True, align="CENTER", valign="MIDDLE")
+    y += 0.4
 s.text(
     6.45,
-    4.2,
+    4.32,
     3.1,
     0.4,
     c("sl_08", "test_note", "maps they never trained on"),

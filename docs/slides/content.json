@@ -109,16 +109,24 @@
         "A78BFA"
       ]
     ],
-    "test_label": "RETRAINED · SIM · MAPS 1/2/3 OF 28/24/28",
+    "test_label": "RETRAINED · SIMULATOR",
     "test_rows": [
       [
         "Q-table",
-        "27 · 21 · 22",
+        [
+          "27/28",
+          "21/24",
+          "22/28"
+        ],
         "22D3EE"
       ],
       [
         "DQN",
-        "28 · 21 · 22",
+        [
+          "28/28",
+          "21/24",
+          "22/28"
+        ],
         "A78BFA"
       ]
     ],
@@ -126,7 +134,12 @@
     "tag": "Live Minecraft server · one take, no edits · video: the Q-table · live runs used our first models; DQN's was not filmed",
     "notes": [
       "Here's our first Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN also landed all 28 live.",
-      "After we rebalanced practice toward same-height jumps and retrained, the simulator gives the table 27, 21 and 22 on the three maps, and DQN 28, 21 and 22."
+      "After we rebalanced practice toward same-height jumps and retrained, the simulator gives the table 27 of 28, 21 of 24 and 22 of 28 on the three maps, and DQN 28 of 28, 21 of 24 and 22 of 28."
+    ],
+    "test_cols": [
+      "MAP 1",
+      "MAP 2",
+      "MAP 3"
     ]
   },
   "sl_t1": {
@@ -204,7 +217,7 @@
       {
         "q": "Does it work on maps it never saw?",
         "stat": "Maps 2–3",
-        "a": "Never trained on, both land 21 of 24 on Map 2 and 22 of 28 on Map 3. On 150 brand-new courses, scored once, DQN beats the table, 723 to 657."
+        "a": "Never trained on, both land 21 of 24 on Map 2 and 22 of 28 on Map 3. On 150 brand-new courses, scored once, DQN beats the table, 723 to 657 of 1,200."
       },
       {
         "q": "Is the live run cherry-picked?",
@@ -336,12 +349,12 @@
         "40% (474)"
       ],
       [
-        "Validation plateau, Q-table · DQN",
+        "Validation streak (of ~1,200), Q-table · DQN",
         "680 · 711",
         "647 · 685"
       ],
       [
-        "Fresh courses, Q-table · DQN",
+        "Fresh-course streak (of 1,200), Q-table · DQN",
         "734 · 754",
         "657 · 723"
       ],
@@ -356,14 +369,14 @@
         "94.4 · 95.6%"
       ],
       [
-        "Maps 1 · 2 · 3, Q-table",
-        "28 · 21 · 22",
-        "27 · 21 · 22"
+        "Maps 1–3, Q-table, jumps landed",
+        "71 / 80",
+        "70 / 80"
       ],
       [
-        "Maps 1 · 2 · 3, DQN",
-        "28 · 22 · 22",
-        "28 · 21 · 22"
+        "Maps 1–3, DQN, jumps landed",
+        "72 / 80",
+        "71 / 80"
       ],
       [
         "Plans, Maps 2 · 3, % of the most possible",
