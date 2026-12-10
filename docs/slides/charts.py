@@ -715,16 +715,7 @@ def transfer():
             ax.bar(x, v, w, color=col, zorder=2)
             if lk == "table-count":  # the same table when it did practise these jumps
                 ctrl = G[lk]["control"]["held_out_shapes"]["landed_of_landable"] * 100
-                ax.bar(
-                    x,
-                    ctrl,
-                    w,
-                    fill=False,
-                    edgecolor=col,
-                    lw=1.3,
-                    ls=(0, (3, 2)),
-                    zorder=3,
-                )
+                ax.bar(x, ctrl, w, color=col, alpha=0.3, lw=0, zorder=1.5)  # faded
             inside = 85 <= v < 99.5  # keep the label off the 100% line
             ax.text(
                 x,
@@ -781,7 +772,6 @@ def transfer():
         fontsize=9.5,
         fontweight="bold",
     )
-    ax.axhline(100, color=GOOD, lw=1.2, ls=(0, (4, 3)), zorder=1)
     ax.set_xticks(
         range(len(groups)), [f"{n}\n{s_}" for _, n, s_ in groups], fontsize=9.5
     )
@@ -801,7 +791,7 @@ def transfer():
     ax.text(
         1.0,
         1.1,
-        "dashed outline: the Q-table when it did practise them",
+        "faded bar: the Q-table when it did practise them",
         transform=ax.transAxes,
         ha="right",
         va="bottom",

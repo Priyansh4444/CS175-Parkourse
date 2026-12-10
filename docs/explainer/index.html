@@ -373,7 +373,7 @@ footer li{margin-bottom:6px}
       <h3>Landable held-out jumps landed</h3>
       <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Seed 999</span><span class="chip" id="tr-table-note">Q-table: 1.2M practice runs, as on the slides</span></div>
       <div class="fig" id="c-transfer" style="--h:340px"></div>
-      <p class="cap" style="margin:6px 0 0">Dashed outline: the same Q-table when it <b>did</b> practise that group. <b class="c-red">Red dashes</b>: what a random plan lands, with no learning at all. DQN lands 100% of every group when it practised it.</p>
+      <p class="cap" style="margin:6px 0 0">Faded bar: the same Q-table when it <b>did</b> practise that group. <b class="c-red">Red dashes</b>: what a random plan lands, with no learning at all. DQN lands 100% of every group when it practised it.</p>
     </div>
     <div class="cards c3 mt">
       <div class="card rv"><h3>The table memorises situations</h3><p id="tr-c1">A row it never visited holds no scores. Held out, same-height 4-block gaps land <b class="c-cyan">22%</b> (a random plan: 5%); when the table practised them it landed 86%.</p></div>
@@ -655,7 +655,7 @@ charts['c-transfer'] = (W, H) => {
   [0, 50, 100].forEach(t => s += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>` + T(L - 6, Y(t) + 5, t, 'class="m" text-anchor="end" style="font-size:13px"'));
   groups.forEach(([nm, sub, short, tb, dq, rnd, ctl], i) => {
     const cx = L + gw * i + gw / 2, xt = cx - bw - 2, xd = cx + 2;
-    s += `<rect data-fade x="${xt}" y="${Y(ctl)}" width="${bw}" height="${Y(0) - Y(ctl)}" rx="3" fill="none" stroke="${AG.table}" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    s += `<rect data-fade x="${xt}" y="${Y(ctl)}" width="${bw}" height="${Y(0) - Y(ctl)}" rx="3" fill="${AG.table}" fill-opacity="0.3"/>`;
     [[tb, AG.table, xt], [dq, AG.dqn, xd]].forEach(([v, col, x]) => {
       s += `<rect class="gy" data-grow="y" x="${x}" y="${Y(Math.max(v, .8))}" width="${bw}" height="${Y(0) - Y(Math.max(v, .8))}" rx="3" fill="${col}"/>`;
       s += T(x + bw / 2, Y(v) - 7, `<tspan data-count="${Math.round(v)}">${Math.round(v)}</tspan>`, `class="hi" text-anchor="middle" style="fill:${col};font-size:${fs}px"`);
