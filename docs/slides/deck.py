@@ -34,19 +34,38 @@ def arg(flag):
 # Theme tokens
 BG, CARD, LINE = "000000", "0D0D0F", "26262C"
 TEXT, MUTED, DIM = "F5F5F7", "A1A1AA", "6B6B73"
-CYAN, VIOLET, GREEN, RED, AMBER, PINK = "22D3EE", "A78BFA", "34D399", "F87171", "FBBF24", "F06292"
+CYAN, VIOLET, GREEN, RED, AMBER, PINK = (
+    "22D3EE",
+    "A78BFA",
+    "34D399",
+    "F87171",
+    "FBBF24",
+    "F06292",
+)
 HEAD, BODY = "Google Sans", "Google Sans"
 
 
 def rgb(h):
-    return {k: round(int(h[i:i + 2], 16) / 255, 3) for k, i in (("red", 0), ("green", 2), ("blue", 4))}
+    return {
+        k: round(int(h[i : i + 2], 16) / 255, 3)
+        for k, i in (("red", 0), ("green", 2), ("blue", 4))
+    }
 
 
 def box(page, x, y, w, h):
     return {
         "pageObjectId": page,
-        "size": {"width": {"magnitude": round(w * EMU), "unit": "EMU"}, "height": {"magnitude": round(h * EMU), "unit": "EMU"}},
-        "transform": {"scaleX": 1, "scaleY": 1, "translateX": round(x * EMU), "translateY": round(y * EMU), "unit": "EMU"},
+        "size": {
+            "width": {"magnitude": round(w * EMU), "unit": "EMU"},
+            "height": {"magnitude": round(h * EMU), "unit": "EMU"},
+        },
+        "transform": {
+            "scaleX": 1,
+            "scaleY": 1,
+            "translateX": round(x * EMU),
+            "translateY": round(y * EMU),
+            "unit": "EMU",
+        },
     }
 
 
@@ -65,7 +84,10 @@ def style(size=None, color=None, font=None, bold=None, weight=None):
         st["foregroundColor"] = {"opaqueColor": {"rgbColor": rgb(color)}}
         fields.append("foregroundColor")
     if font is not None:
-        st["weightedFontFamily"] = {"fontFamily": font, "weight": weight or (700 if bold else 400)}
+        st["weightedFontFamily"] = {
+            "fontFamily": font,
+            "weight": weight or (700 if bold else 400),
+        }
         fields.append("weightedFontFamily")
     if bold is not None:
         st["bold"] = bold
@@ -79,22 +101,71 @@ class Slide:
         self.id, self.n, self.create, self.headline = sid, 0, create, ""
         self.r = []
         fill = {"stretchedPictureFill": {"contentUrl": IMG + bg}}
-        self.r.append({"updatePageProperties": {"objectId": sid, "pageProperties": {"pageBackgroundFill": fill}, "fields": "pageBackgroundFill"}})
+        self.r.append(
+            {
+                "updatePageProperties": {
+                    "objectId": sid,
+                    "pageProperties": {"pageBackgroundFill": fill},
+                    "fields": "pageBackgroundFill",
+                }
+            }
+        )
 
     def oid(self):
         self.n += 1
         return f"{self.id}_{VER}_{self.n}"
 
-    def text(self, x, y, w, h, s, size=14, color=TEXT, font=BODY, bold=False, weight=None, align="START", runs=(),
-             valign="TOP", spacing=None, space_below=None):
+    def text(
+        self,
+        x,
+        y,
+        w,
+        h,
+        s,
+        size=14,
+        color=TEXT,
+        font=BODY,
+        bold=False,
+        weight=None,
+        align="START",
+        runs=(),
+        valign="TOP",
+        spacing=None,
+        space_below=None,
+    ):
         """runs: (substring, {color, bold, size, font, weight}) applied after the base style."""
         o = self.oid()
-        self.r.append({"createShape": {"objectId": o, "shapeType": "TEXT_BOX", "elementProperties": box(self.id, x, y, w, h)}})
+        self.r.append(
+            {
+                "createShape": {
+                    "objectId": o,
+                    "shapeType": "TEXT_BOX",
+                    "elementProperties": box(self.id, x, y, w, h),
+                }
+            }
+        )
         if valign != "TOP":
-            self.r.append({"updateShapeProperties": {"objectId": o, "shapeProperties": {"contentAlignment": valign}, "fields": "contentAlignment"}})
+            self.r.append(
+                {
+                    "updateShapeProperties": {
+                        "objectId": o,
+                        "shapeProperties": {"contentAlignment": valign},
+                        "fields": "contentAlignment",
+                    }
+                }
+            )
         self.r.append({"insertText": {"objectId": o, "text": s}})
         st, f = style(size, color, font, bold, weight)
-        self.r.append({"updateTextStyle": {"objectId": o, "textRange": {"type": "ALL"}, "style": st, "fields": f}})
+        self.r.append(
+            {
+                "updateTextStyle": {
+                    "objectId": o,
+                    "textRange": {"type": "ALL"},
+                    "style": st,
+                    "fields": f,
+                }
+            }
+        )
         ps, pf = {"alignment": align}, ["alignment"]
         if spacing:
             ps["lineSpacing"] = spacing
@@ -103,18 +174,55 @@ class Slide:
             ps["spaceBelow"] = {"magnitude": space_below, "unit": "PT"}
             pf.append("spaceBelow")
         if pf != ["alignment"] or align != "START":
-            self.r.append({"updateParagraphStyle": {"objectId": o, "textRange": {"type": "ALL"}, "style": ps, "fields": ",".join(pf)}})
+            self.r.append(
+                {
+                    "updateParagraphStyle": {
+                        "objectId": o,
+                        "textRange": {"type": "ALL"},
+                        "style": ps,
+                        "fields": ",".join(pf),
+                    }
+                }
+            )
         for sub, rs in runs:
             i = s.index(sub)
-            st, f = style(rs.get("size"), rs.get("color"), rs.get("font"), rs.get("bold"), rs.get("weight"))
-            self.r.append({"updateTextStyle": {"objectId": o, "textRange": {"type": "FIXED_RANGE", "startIndex": i, "endIndex": i + len(sub)},
-                                               "style": st, "fields": f}})
+            st, f = style(
+                rs.get("size"),
+                rs.get("color"),
+                rs.get("font"),
+                rs.get("bold"),
+                rs.get("weight"),
+            )
+            self.r.append(
+                {
+                    "updateTextStyle": {
+                        "objectId": o,
+                        "textRange": {
+                            "type": "FIXED_RANGE",
+                            "startIndex": i,
+                            "endIndex": i + len(sub),
+                        },
+                        "style": st,
+                        "fields": f,
+                    }
+                }
+            )
         return o
 
-    def rect(self, x, y, w, h, fill=None, outline=LINE, weight=1, dash=None, alpha=None):
+    def rect(
+        self, x, y, w, h, fill=None, outline=LINE, weight=1, dash=None, alpha=None
+    ):
         """Sharp rectangle with a thin border (no big rounded cards)."""
         o = self.oid()
-        self.r.append({"createShape": {"objectId": o, "shapeType": "RECTANGLE", "elementProperties": box(self.id, x, y, w, h)}})
+        self.r.append(
+            {
+                "createShape": {
+                    "objectId": o,
+                    "shapeType": "RECTANGLE",
+                    "elementProperties": box(self.id, x, y, w, h),
+                }
+            }
+        )
         sp = {}
         if fill:
             sf = {"color": {"rgbColor": rgb(fill)}}
@@ -124,21 +232,53 @@ class Slide:
         else:
             sp["shapeBackgroundFill"] = {"propertyState": "NOT_RENDERED"}
         if outline:
-            sp["outline"] = {"outlineFill": {"solidFill": {"color": {"rgbColor": rgb(outline)}}}, "weight": {"magnitude": weight, "unit": "PT"}}
+            sp["outline"] = {
+                "outlineFill": {"solidFill": {"color": {"rgbColor": rgb(outline)}}},
+                "weight": {"magnitude": weight, "unit": "PT"},
+            }
             if dash:
                 sp["outline"]["dashStyle"] = dash
         else:
             sp["outline"] = {"propertyState": "NOT_RENDERED"}
-        self.r.append({"updateShapeProperties": {"objectId": o, "shapeProperties": sp, "fields": ",".join(sp)}})
+        self.r.append(
+            {
+                "updateShapeProperties": {
+                    "objectId": o,
+                    "shapeProperties": sp,
+                    "fields": ",".join(sp),
+                }
+            }
+        )
         return o
 
     def image(self, name, x, y, w, h, outline=None):
         o = self.oid()
-        self.r.append({"createImage": {"objectId": o, "url": IMG + name, "elementProperties": box(self.id, x, y, w, h)}})
+        self.r.append(
+            {
+                "createImage": {
+                    "objectId": o,
+                    "url": IMG + name,
+                    "elementProperties": box(self.id, x, y, w, h),
+                }
+            }
+        )
         if outline:
-            self.r.append({"updateImageProperties": {"objectId": o, "imageProperties": {"outline": {
-                "outlineFill": {"solidFill": {"color": {"rgbColor": rgb(outline)}}}, "weight": {"magnitude": 1.5, "unit": "PT"}}},
-                "fields": "outline"}})
+            self.r.append(
+                {
+                    "updateImageProperties": {
+                        "objectId": o,
+                        "imageProperties": {
+                            "outline": {
+                                "outlineFill": {
+                                    "solidFill": {"color": {"rgbColor": rgb(outline)}}
+                                },
+                                "weight": {"magnitude": 1.5, "unit": "PT"},
+                            }
+                        },
+                        "fields": "outline",
+                    }
+                }
+            )
         return o
 
     def chart(self, name, x, y, w, h):
@@ -160,7 +300,9 @@ class Slide:
         """One short source tag where it matters (simulator / live)."""
         self.text(0.5, 5.2, 9.0, 0.28, s, 9.5, MUTED, BODY, valign="MIDDLE")
 
-    def stat(self, x, y, w, num, label, color=TEXT, nsize=30, lsize=12, lh=0.6, gap=0.62):
+    def stat(
+        self, x, y, w, num, label, color=TEXT, nsize=30, lsize=12, lh=0.6, gap=0.62
+    ):
         self.text(x, y, w, 0.62, num, nsize, color, HEAD, True)
         self.text(x, y + gap, w, lh, label, lsize, MUTED, BODY, spacing=110)
 
@@ -206,8 +348,19 @@ s = new("sl_01", bg="title.png")
 s.headline = "Parkourse"
 s.text(0.6, 1.45, 6.0, 0.3, "CS 175 · FINAL PROJECT", 11, CYAN, BODY, True, 600)
 s.text(0.6, 1.75, 6.5, 1.0, "Parkourse", 60, TEXT, HEAD, True)
-s.text(0.6, 2.75, 5.4, 0.9, c("sl_01", "subtitle", "Teaching a bot Minecraft parkour with a Q-table"), 22, TEXT, HEAD, False, 500,
-       spacing=100)
+s.text(
+    0.6,
+    2.75,
+    5.4,
+    0.9,
+    c("sl_01", "subtitle", "Teaching a bot Minecraft parkour with a Q-table"),
+    22,
+    TEXT,
+    HEAD,
+    False,
+    500,
+    spacing=100,
+)
 s.text(0.6, 4.6, 6.0, 0.35, "[Team member names]", 13, MUTED, BODY)
 notes("sl_01", ["Hi, we're Team Parkourse. We taught a bot to do Minecraft parkour."])
 
@@ -215,10 +368,25 @@ notes("sl_01", ["Hi, we're Team Parkourse. We taught a bot to do Minecraft parko
 s = new("sl_02")
 head(s, "The task", "Land every jump in a row without falling")
 s.image("live-60k-zoom.gif", 0.5, 1.35, 5.8, 3.2625, outline=LINE)
-s.text(0.5, 4.66, 5.8, 0.3, c("sl_02", "caption", "Live Minecraft server, sped up · an early table"), 9, DIM, BODY)
-facts = c("sl_02", "facts", [{"number": "80 jumps", "label": "on 3 maps, gaps up to 5 blocks"},
-                             {"number": "+100 / −100", "label": "for a landing / for a fall"},
-                             {"number": "Streak", "label": "= jumps landed in a row"}])
+s.text(
+    0.5,
+    4.66,
+    5.8,
+    0.3,
+    c("sl_02", "caption", "Live Minecraft server, sped up · an early table"),
+    9,
+    DIM,
+    BODY,
+)
+facts = c(
+    "sl_02",
+    "facts",
+    [
+        {"number": "80 jumps", "label": "on 3 maps, gaps up to 5 blocks"},
+        {"number": "+100 / −100", "label": "for a landing / for a fall"},
+        {"number": "Streak", "label": "= jumps landed in a row"},
+    ],
+)
 for i, f in enumerate(facts):
     y = 1.35 + i * 1.12
     s.text(6.75, y, 2.8, 0.55, f["number"], 26, CYAN if i == 0 else TEXT, HEAD, True)
@@ -226,41 +394,112 @@ for i, f in enumerate(facts):
 notes("sl_02", ["Three maps, 80 jumps, gaps up to five blocks."])
 
 # 3. The idea (explainer visual) ---------------------------------------------
-chart_slide("sl_w1", "The idea", "Decide once per jump, not every two ticks", "why-plans.png",
-            "One plan per jump: the table picks among 150 plans, then the plan presses the buttons every tick")
-notes("sl_w1", ["One decision per jump, so the reward lands on the choice that caused it."])
+chart_slide(
+    "sl_w1",
+    "The idea",
+    "Decide once per jump, not every two ticks",
+    "why-plans.png",
+    "One plan per jump: the table picks among 150 plans, then the plan presses the buttons every tick",
+)
+notes(
+    "sl_w1",
+    ["One decision per jump, so the reward lands on the choice that caused it."],
+)
 
 # 4. Result: plans ------------------------------------------------------------
 s = new("sl_06")
 head(s, "Result", "One choice per jump about doubled our streaks")
 s.chart("plans-result.png", 0.4, 1.3, 6.15, 3.75)
 s.rect(6.85, 1.55, 2.65, 2.9)
-s.text(7.05, 1.7, 2.3, 0.28, c("sl_06", "box_label", "BEFORE: A BUTTON EVERY 2 TICKS").upper(), 8.5, MUTED, BODY, True, 600)
-s.text(7.05, 2.02, 2.3, 0.55, c("sl_06", "box_stat", "40/40 → 3/100"), 21, TEXT, HEAD, True)
-s.text(7.05, 2.62, 2.3, 1.7, c("sl_06", "box_body", "It memorised one path: perfect from its usual start, 3 of 100 on Map 3 once the start moved 0.2 blocks."),
-       11.5, MUTED, BODY, spacing=112)
-s.tag(c("sl_06", "tag", "Simulator · streak = jumps landed in a row, % of the most possible · mean of 3 seeds"))
+s.text(
+    7.05,
+    1.7,
+    2.3,
+    0.28,
+    c("sl_06", "box_label", "BEFORE: A BUTTON EVERY 2 TICKS").upper(),
+    8.5,
+    MUTED,
+    BODY,
+    True,
+    600,
+)
+s.text(
+    7.05, 2.02, 2.3, 0.55, c("sl_06", "box_stat", "40/40 → 3/100"), 21, TEXT, HEAD, True
+)
+s.text(
+    7.05,
+    2.62,
+    2.3,
+    1.7,
+    c(
+        "sl_06",
+        "box_body",
+        "It memorised one path: perfect from its usual start, 3 of 100 on Map 3 once the start moved 0.2 blocks.",
+    ),
+    11.5,
+    MUTED,
+    BODY,
+    spacing=112,
+)
+s.tag(
+    c(
+        "sl_06",
+        "tag",
+        "Simulator · streak = jumps landed in a row, % of the most possible · mean of 3 seeds",
+    )
+)
 notes("sl_06", ["Streaks roughly doubled on maps it never trained on."])
 
 # 5. Final run, live ----------------------------------------------------------
 s = new("sl_08")
 head(s, "Final run", "Live, the simulator called every test-map miss")
-subs = c("sl_08", "sublabels", ["validation · sim said 28", "test · same 3 misses as sim", "test · same 5 misses as sim"])
+subs = c(
+    "sl_08",
+    "sublabels",
+    [
+        "validation · sim said 28",
+        "test · same 3 misses as sim",
+        "test · same 5 misses as sim",
+    ],
+)
 for i, (m, res) in enumerate((("1", "28 / 28"), ("2", "23 / 24"), ("3", "25 / 28"))):
     x = 0.5 + i * 3.05
     s.image(f"la2-live-map{m}.gif", x, 1.35, 2.9, 1.63, outline=LINE)
     s.text(x, 3.08, 2.9, 0.3, f"MAP {m}", 9.5, CYAN, BODY, True, 700)
     s.text(x, 3.36, 2.9, 0.6, res, 30, TEXT, HEAD, True)
     s.text(x, 3.98, 2.9, 0.5, subs[i], 11.5, MUTED, BODY)
-s.tag(c("sl_08", "tag", "Live Minecraft server, 2× speed · trees (fitted Q), our strongest learner · after a miss it restarts on the next block"))
-notes("sl_08", ["Live on all three maps; on the test maps it missed exactly the jumps the simulator predicted."])
+s.tag(
+    c(
+        "sl_08",
+        "tag",
+        "Live Minecraft server, 2× speed · trees (fitted Q), our strongest learner · after a miss it restarts on the next block",
+    )
+)
+notes(
+    "sl_08",
+    [
+        "Live on all three maps; on the test maps it missed exactly the jumps the simulator predicted."
+    ],
+)
 
 # 6-9. Chart slides -----------------------------------------------------------
-chart_slide("sl_09", "Learning speed", "DQN needs ~20× less practice; the table stalls ~30 lower", "learning-curve.png",
-            "Simulator · 150 validation courses (1,199 jumps) · mean of 2 seeds")
+chart_slide(
+    "sl_09",
+    "Learning speed",
+    "DQN needs ~20× less practice; the table stalls ~30 lower",
+    "learning-curve.png",
+    "Simulator · 150 validation courses (1,199 jumps) · mean of 2 seeds",
+)
 notes("sl_09", ["DQN passes 640 after about 50k jumps; the table needs about 1M."])
-chart_slide("sl_10", "How close", "Our learners reach at most ~80% of the best possible", "ceiling.png",
-            "Simulator · best possible = search over every plan (a lower bound) · same 150 courses", y=1.5, h=3.4)
+chart_slide(
+    "sl_10",
+    "How close",
+    "Our learners reach at most ~80% of the best possible",
+    "ceiling.png",
+    "Simulator · best possible = search over every plan (a lower bound) · same 150 courses",
+    y=1.5,
+    h=3.4,
+)
 
 s = new("sl_la", create=True)
 head(s, "How the lookahead works", "Try each plan in the simulator before jumping")
@@ -268,8 +507,29 @@ s.chart("lookahead-how.png", 0.45, 1.2, 9.1, 2.5)
 for i, col in enumerate(c("sl_la", "cols", [])):
     x = 0.5 + i * 3.05
     s.rect(x, 3.84, 2.9, 0.015, fill=LINE, outline=None)
-    s.text(x, 3.92, 2.9, 0.26, col["label"], 8.5, PINK if i == 0 else MUTED, BODY, True, 600)
-    s.text(x, 4.18, 2.9, 0.95, col["body"], 10.5, TEXT if i == 1 else MUTED, BODY, spacing=112)
+    s.text(
+        x,
+        3.92,
+        2.9,
+        0.26,
+        col["label"],
+        8.5,
+        PINK if i == 0 else MUTED,
+        BODY,
+        True,
+        600,
+    )
+    s.text(
+        x,
+        4.18,
+        2.9,
+        0.95,
+        col["body"],
+        10.5,
+        TEXT if i == 1 else MUTED,
+        BODY,
+        spacing=112,
+    )
 s.tag(c("sl_la", "tag", "Simulator = our copy of Minecraft's jump physics"))
 notes("sl_la", ["Before each jump it tries plans in the simulator."])
 notes("sl_10", ["Search finds at least 911; the trees reach 733."])
@@ -277,47 +537,128 @@ s = new("sl_11")
 head(s, "Wrong choices only", "On landable jumps, both learners pick right ~95%")
 s.chart("choices.png", 0.4, 1.3, 6.25, 3.75)
 s.rect(6.95, 1.55, 2.55, 2.9)
-s.text(7.15, 1.7, 2.2, 0.28, c("sl_11", "box_label", "WHY THE TABLE PICKS WRONG").upper(), 8.5, MUTED, BODY, True, 600)
+s.text(
+    7.15,
+    1.7,
+    2.2,
+    0.28,
+    c("sl_11", "box_label", "WHY THE TABLE PICKS WRONG").upper(),
+    8.5,
+    MUTED,
+    BODY,
+    True,
+    600,
+)
 s.text(7.15, 2.02, 2.2, 0.55, c("sl_11", "box_stat", "53 of 53"), 22, TEXT, HEAD, True)
-s.text(7.15, 2.62, 2.2, 1.7, c("sl_11", "box_body", "mistakes where the right plan was tried but scored lower"), 11.5, MUTED, BODY, spacing=112)
-s.tag(c("sl_11", "tag", "Simulator · 150 validation courses · impossible jumps skipped"))
-notes("sl_11", ["223 lost behind unlandable jumps, 65 unknown, 178 or more learner mistakes."])
+s.text(
+    7.15,
+    2.62,
+    2.2,
+    1.7,
+    c("sl_11", "box_body", "mistakes where the right plan was tried but scored lower"),
+    11.5,
+    MUTED,
+    BODY,
+    spacing=112,
+)
+s.tag(
+    c("sl_11", "tag", "Simulator · 150 validation courses · impossible jumps skipped")
+)
+notes(
+    "sl_11",
+    ["223 lost behind unlandable jumps, 65 unknown, 178 or more learner mistakes."],
+)
 
 s = new("sl_12")
 head(s, "Why the table stalls", "A perfect table would land 98.9%; only 13% got filled")
-st = c("sl_12", "stats", [{"number": "98.9%", "label": "of landable jumps, if every cell held the right plan"},
-                          {"number": "13%", "label": "of its 611k cells ever tried (80k)"}])
+st = c(
+    "sl_12",
+    "stats",
+    [
+        {
+            "number": "98.9%",
+            "label": "of landable jumps, if every cell held the right plan",
+        },
+        {"number": "13%", "label": "of its 611k cells ever tried (80k)"},
+    ],
+)
 s.stat(0.5, 1.5, 3.6, st[0]["number"], st[0]["label"], CYAN, 44, 12.5, 0.6, 0.76)
 s.stat(0.5, 3.05, 3.6, st[1]["number"], st[1]["label"], RED, 44, 12.5, 0.6, 0.76)
 s.chart("table-cells.png", 5.0, 1.25, 4.5, 3.8)
 s.tag(c("sl_12", "tag", "Simulator · right: same 60k practice runs, mean of 2 seeds"))
-notes("sl_12", ["Only 13% of the table was ever tried; sharing between rows fixes most of it."])
+notes(
+    "sl_12",
+    ["Only 13% of the table was ever tried; sharing between rows fixes most of it."],
+)
 
-chart_slide("sl_t1", "Transfer", "On new shapes the table falls toward random", "transfer.png",
-            "Simulator · 150 validation courses · one shape group held out at a time, one seed · DQN climbs: 97% kept copy, 72% last")
-notes("sl_t1", ["Trees and DQN carry over between practised shapes; the table does not."])
+chart_slide(
+    "sl_t1",
+    "Transfer",
+    "On new shapes the table falls toward random",
+    "transfer.png",
+    "Simulator · 150 validation courses · one shape group held out at a time, one seed · DQN climbs: 97% kept copy, 72% last",
+)
+notes(
+    "sl_t1", ["Trees and DQN carry over between practised shapes; the table does not."]
+)
 # 10. Speed -------------------------------------------------------------------
 s = new("sl_13")
 head(s, "Speed", "Every learner decides inside one 50 ms tick")
 s.chart("speed.png", 0.4, 1.3, 6.25, 3.75)
 s.rect(6.95, 1.55, 2.55, 2.6)
-s.text(7.15, 1.7, 2.2, 0.55, c("sl_13", "box_stat", "27 of 1,114"), 22, TEXT, HEAD, True)
-s.text(7.15, 2.3, 2.2, 1.7, c("sl_13", "box_body", "landable jumps lost if buttons were pressed every 2 ticks, so plans act every tick"),
-       11.5, MUTED, BODY, spacing=112)
+s.text(
+    7.15, 1.7, 2.2, 0.55, c("sl_13", "box_stat", "27 of 1,114"), 22, TEXT, HEAD, True
+)
+s.text(
+    7.15,
+    2.3,
+    2.2,
+    1.7,
+    c(
+        "sl_13",
+        "box_body",
+        "landable jumps lost if buttons were pressed every 2 ticks, so plans act every tick",
+    ),
+    11.5,
+    MUTED,
+    BODY,
+    spacing=112,
+)
 s.tag(c("sl_13", "tag", "Simulator · wall clock per decision, one CPU thread"))
 notes("sl_13", ["All learners decide far inside one tick."])
 
-chart_slide("sl_14", "Hard courses", "Every learner loses 30–47% on the table's worst jumps", "hard-maps.png",
-            "Simulator · about 320 jumps per course set, one run", y=1.5, h=3.4)
+chart_slide(
+    "sl_14",
+    "Hard courses",
+    "Every learner loses 30–47% on the table's worst jumps",
+    "hard-maps.png",
+    "Simulator · about 320 jumps per course set, one run",
+    y=1.5,
+    h=3.4,
+)
 notes("sl_14", ["The table's scores point at jumps that are hard for everyone."])
 
 # 11. Reflection --------------------------------------------------------------
 s = new("sl_rf", create=True)
 head(s, "Reflection", "What we would tell ourselves at the start")
-lessons = c("sl_rf", "lessons", [
-    {"title": "Pick the actions before the learner", "body": "One decision per jump did more than any change of learner."},
-    {"title": "Build a steady yardstick early", "body": "Map 1 swung by 100+ between checks; 150 held-out courses made ideas comparable."},
-    {"title": "Finer rows made the table worse", "body": "More cells meant fewer tries per cell, even with 10× more data."}])
+lessons = c(
+    "sl_rf",
+    "lessons",
+    [
+        {
+            "title": "Pick the actions before the learner",
+            "body": "One decision per jump did more than any change of learner.",
+        },
+        {
+            "title": "Build a steady yardstick early",
+            "body": "Map 1 swung by 100+ between checks; 150 held-out courses made ideas comparable.",
+        },
+        {
+            "title": "Finer rows made the table worse",
+            "body": "More cells meant fewer tries per cell, even with 10× more data.",
+        },
+    ],
+)
 for i, L in enumerate(lessons):
     x = 0.5 + i * 3.05
     s.rect(x, 1.45, 2.9, 3.3)
@@ -329,43 +670,114 @@ notes("sl_rf", ["What we learned."])
 # 12. Wrap-up -----------------------------------------------------------------
 s = new("sl_15")
 head(s, "Wrap-up", "One plan per jump made the Q-table work")
-tiles = c("sl_15", "tiles", [{"number": "~2×", "label": "streaks on maps it never trained on"},
-                             {"number": "21/24", "label": "Map 2 live, misses as the sim predicted"},
-                             {"number": "≤ 80%", "label": "of the best possible, for our learners"},
-                             {"number": "13%", "label": "of the table ever filled"}])
-for i, (t, col) in enumerate(zip(tiles, (CYAN, VIOLET, PINK, GREEN))):
+tiles = c(
+    "sl_15",
+    "tiles",
+    [
+        {"number": "~2×", "label": "streaks on maps it never trained on"},
+        {"number": "21/24", "label": "Map 2 live, misses as the sim predicted"},
+        {"number": "≤ 80%", "label": "of the best possible, for our learners"},
+        {"number": "13%", "label": "of the table ever filled"},
+    ],
+)
+for i, (t, col) in enumerate(zip(tiles, (CYAN, VIOLET, PINK, GREEN), strict=False)):
     x = 0.5 + i * 2.29
     s.rect(x, 1.5, 2.13, 2.35)
     s.text(x + 0.2, 1.75, 1.8, 0.8, t["number"], 36, col, HEAD, True)
     s.text(x + 0.2, 2.65, 1.75, 1.1, t["label"], 12.5, MUTED, BODY, spacing=112)
-nxt = c("sl_15", "next", "Next: share between rows · add moves for jumps no plan lands · better learned lookahead")
-s.text(0.5, 4.3, 9.0, 0.4, nxt, 12, MUTED, BODY, runs=[("Next:", {"color": TEXT, "bold": True})] if nxt.startswith("Next:") else ())
+nxt = c(
+    "sl_15",
+    "next",
+    "Next: share between rows · add moves for jumps no plan lands · better learned lookahead",
+)
+s.text(
+    0.5,
+    4.3,
+    9.0,
+    0.4,
+    nxt,
+    12,
+    MUTED,
+    BODY,
+    runs=[("Next:", {"color": TEXT, "bold": True})] if nxt.startswith("Next:") else (),
+)
 notes("sl_15", ["Thanks for watching!"])
 
 # 13. Appendix ----------------------------------------------------------------
 s = new("sl_16", create=True)
 s.head("Appendix", "How we measured")
 left = [
-    ("Score.", " Streak = jumps landed in a row from each course start, summed over 150 generated courses (1,199 jumps). No agent trains on them; we compared ideas on them, so they are validation."),
-    ("Fresh check.", " 150 new courses (1,200 jumps), scored once at the end; same order of agents."),
-    ("Maps.", " Map 1 (28 jumps) for validation; Maps 2 and 3 (24, 28) only for testing. Map 3 landing 21 is lowered one block (a 5-block gap is past normal reach)."),
+    (
+        "Score.",
+        " Streak = jumps landed in a row from each course start, summed over 150 generated courses (1,199 jumps). No agent trains on them; we compared ideas on them, so they are validation.",
+    ),
+    (
+        "Fresh check.",
+        " 150 new courses (1,200 jumps), scored once at the end; same order of agents.",
+    ),
+    (
+        "Maps.",
+        " Map 1 (28 jumps) for validation; Maps 2 and 3 (24, 28) only for testing. Map 3 landing 21 is lowered one block (a 5-block gap is past normal reach).",
+    ),
     ("Reward.", " +100 landing, −100 fall, −1 per 0.1 s."),
 ]
 right = [
-    ("Plans.", " 150 per jump: 5 run-ups × 2 paces × 5 take-off points × 3 air moves. Buttons pressed every tick."),
-    ("Agents.", " Q-table: step size 1 / visits, mean of last 3 checks, 2 seeds. DQN: same plans, 2 seeds. Lookahead: ranks plans with a 1.2M-run table (step 0.1), checks 2 jumps ahead in the simulator."),
-    ("Best possible.", " Search over every plan from every state. Some courses timed out, so it is a lower bound."),
-    ("Where.", " Our simulator unless marked live; live runs on a real Minecraft 26.1.2 server. Times on one CPU thread."),
-    ("Live run.", " One take per map, restart after a miss; video paused while the lookahead plans (median 15 ms, longest 31 s)."),
+    (
+        "Plans.",
+        " 150 per jump: 5 run-ups × 2 paces × 5 take-off points × 3 air moves. Buttons pressed every tick.",
+    ),
+    (
+        "Agents.",
+        " Q-table: step size 1 / visits, mean of last 3 checks, 2 seeds. DQN: same plans, 2 seeds. Lookahead: ranks plans with a 1.2M-run table (step 0.1), checks 2 jumps ahead in the simulator.",
+    ),
+    (
+        "Best possible.",
+        " Search over every plan from every state. Some courses timed out, so it is a lower bound.",
+    ),
+    (
+        "Where.",
+        " Our simulator unless marked live; live runs on a real Minecraft 26.1.2 server. Times on one CPU thread.",
+    ),
+    (
+        "Live run.",
+        " One take per map, restart after a miss; video paused while the lookahead plans (median 15 ms, longest 31 s).",
+    ),
 ]
 for col, items in ((0, left), (1, right)):
     body = "\n".join(a + b for a, b in items)
-    s.text(0.5 + col * 4.6, 1.4, 4.4, 3.6, body, 10.5, MUTED, BODY, spacing=112, space_below=8,
-           runs=[(a, {"color": TEXT, "bold": True}) for a, _ in items])
+    s.text(
+        0.5 + col * 4.6,
+        1.4,
+        4.4,
+        3.6,
+        body,
+        10.5,
+        MUTED,
+        BODY,
+        spacing=112,
+        space_below=8,
+        runs=[(a, {"color": TEXT, "bold": True}) for a, _ in items],
+    )
 NOTES["sl_16"] = ["Appendix, not narrated: how we measured, for questions."]
 
-ORDER = ["sl_01", "sl_02", "sl_w1", "sl_06", "sl_09", "sl_12", "sl_10", "sl_la", "sl_11", "sl_08", "sl_t1", "sl_14", "sl_13", "sl_rf",
-         "sl_15", "sl_16"]
+ORDER = [
+    "sl_01",
+    "sl_02",
+    "sl_w1",
+    "sl_06",
+    "sl_09",
+    "sl_12",
+    "sl_10",
+    "sl_la",
+    "sl_11",
+    "sl_08",
+    "sl_t1",
+    "sl_14",
+    "sl_13",
+    "sl_rf",
+    "sl_15",
+    "sl_16",
+]
 DROP = ["sl_03", "sl_04", "sl_05", "sl_07", "sl_t2"]
 
 
@@ -376,19 +788,29 @@ def main():
     batches = {}
     for sl in S:
         req = []
-        if sl.create:
-            if sl.id not in live:
-                req.append({"createSlide": {"objectId": sl.id, "slideLayoutReference": {"predefinedLayout": "BLANK"}}})
+        if sl.create and sl.id not in live:
+            req.append(
+                {
+                    "createSlide": {
+                        "objectId": sl.id,
+                        "slideLayoutReference": {"predefinedLayout": "BLANK"},
+                    }
+                }
+            )
         for oid in live.get(sl.id, []):
             assert oid.startswith("sl_"), oid
             req.append({"deleteObject": {"objectId": oid}})
         batches[sl.id] = req + sl.r
     for k, v in batches.items():
         for r in v:
-            (op, body), = r.items()
-            oid = body.get("objectId") or body.get("elementProperties", {}).get("pageObjectId")
+            ((_op, body),) = r.items()
+            oid = body.get("objectId") or body.get("elementProperties", {}).get(
+                "pageObjectId"
+            )
             assert oid is None or oid.startswith("sl_"), (k, r)
-    (OUT / "slides.json").write_text(json.dumps(batches, separators=(",", ":"), ensure_ascii=False))
+    (OUT / "slides.json").write_text(
+        json.dumps(batches, separators=(",", ":"), ensure_ascii=False)
+    )
 
     # Speaker notes with time cues at ~140 spoken words per minute.
     wpm, t, total = 140, 0.0, 0
@@ -405,13 +827,18 @@ def main():
         if sid != "sl_16":
             t += words / wpm * 60
             total += words
-    md[1:1] = ["", f"{len(ORDER)} slides, {total} spoken words, about {t / 60:.1f} minutes at {wpm} words per minute. "
-               "The appendix is not narrated."]
+    md[1:1] = [
+        "",
+        f"{len(ORDER)} slides, {total} spoken words, about {t / 60:.1f} minutes at {wpm} words per minute. "
+        "The appendix is not narrated.",
+    ]
     (OUT / "notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1))
     (HERE / "script.md").write_text("\n".join(md) + "\n")
     print("slides", len(S), "words", total, "minutes", round(t / 60, 2))
     for sid in ORDER:
-        print(f"  {sid}: {notes[sid]['words']:3d}  {by_id[sid].headline} ({len(by_id[sid].headline)})")
+        print(
+            f"  {sid}: {notes[sid]['words']:3d}  {by_id[sid].headline} ({len(by_id[sid].headline)})"
+        )
 
     if arg("--notes"):
         ids = json.loads(arg("--notes").read_text())
@@ -422,11 +849,36 @@ def main():
             txt = f"{n['cue']} {n['title']}\n{body}"
             head = len(n["cue"]) + 1 + len(n["title"]) + 1
             req.append({"insertText": {"objectId": nid, "text": txt}})
-            req.append({"updateTextStyle": {"objectId": nid, "textRange": {"type": "FIXED_RANGE", "startIndex": 0, "endIndex": head - 1},
-                                            "style": {"bold": True}, "fields": "bold"}})
-            req.append({"createParagraphBullets": {"objectId": nid, "textRange": {"type": "FIXED_RANGE", "startIndex": head, "endIndex": len(txt)},
-                                                   "bulletPreset": "BULLET_DISC_CIRCLE_SQUARE"}})
-        (OUT / "notes-requests.json").write_text(json.dumps(req, separators=(",", ":"), ensure_ascii=False))
+            req.append(
+                {
+                    "updateTextStyle": {
+                        "objectId": nid,
+                        "textRange": {
+                            "type": "FIXED_RANGE",
+                            "startIndex": 0,
+                            "endIndex": head - 1,
+                        },
+                        "style": {"bold": True},
+                        "fields": "bold",
+                    }
+                }
+            )
+            req.append(
+                {
+                    "createParagraphBullets": {
+                        "objectId": nid,
+                        "textRange": {
+                            "type": "FIXED_RANGE",
+                            "startIndex": head,
+                            "endIndex": len(txt),
+                        },
+                        "bulletPreset": "BULLET_DISC_CIRCLE_SQUARE",
+                    }
+                }
+            )
+        (OUT / "notes-requests.json").write_text(
+            json.dumps(req, separators=(",", ":"), ensure_ascii=False)
+        )
         print("notes requests", len(req))
 
 

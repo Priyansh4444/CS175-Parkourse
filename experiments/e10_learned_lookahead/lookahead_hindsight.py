@@ -38,9 +38,6 @@ from typing import Any
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 
-from parkour.jumpgym.env import practice_env
-from parkour.jumpgym.plans import PLANS, PlanEnv
-from parkour.jumpgym.ceiling import restore
 from experiments.e08_decisions.gap import Act
 from experiments.e10_learned_lookahead.lookahead_learned import (
     TRAIN_COURSES,
@@ -51,6 +48,9 @@ from experiments.e10_learned_lookahead.lookahead_learned import (
     next_features,
     with_plans,
 )
+from parkour.jumpgym.ceiling import restore
+from parkour.jumpgym.env import practice_env
+from parkour.jumpgym.plans import PLANS, PlanEnv
 
 TOP = 20
 

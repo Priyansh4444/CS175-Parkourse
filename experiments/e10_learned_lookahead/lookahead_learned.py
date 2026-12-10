@@ -57,14 +57,14 @@ from sklearn.ensemble import (
     HistGradientBoostingClassifier,
 )
 
+from experiments.e08_decisions.gap import Act, play
 from parkour.courses import center
-from parkour.rewards import Platform
 from parkour.jumpgym.env import Observation, Seen, leave, measure, practice_env
 from parkour.jumpgym.fqi import PLAN_FEATURES, REWARD_SCALE, best_value
 from parkour.jumpgym.jumps import shape_of
 from parkour.jumpgym.plan_learn import GAMMA, Table, choose, learn, row
 from parkour.jumpgym.plans import PLANS, PlanEnv
-from experiments.e08_decisions.gap import Act, play
+from parkour.rewards import Platform
 
 Array = NDArray[np.float32]
 M = TypeVar("M")
@@ -360,10 +360,10 @@ def agents(names: list[str], env: PlanEnv, folder: Path) -> dict[str, Act]:
     if base:
         import torch
 
-        from parkour.jumpgym.plan_learn import load
+        from experiments.e06_hard_maps.hard_maps import learners
         from experiments.e08_decisions.gap import planner
-        from .hard_maps import learners
-        from .hill import Learner, Variant
+        from parkour.jumpgym.hill import Learner, Variant
+        from parkour.jumpgym.plan_learn import load
 
         torch.set_num_threads(1)
         table = Learner(Variant.parse("base"), Random(0))
@@ -459,7 +459,7 @@ def main() -> None:
         print(json.dumps({"jumps": len(data["plan"])}), flush=True)
         fit_models(data, o.dir)
     elif o.mode == "ceiling":
-        from .ceiling import chain as search
+        from parkour.jumpgym.ceiling import chain as search
 
         with tempfile.TemporaryDirectory() as d:
             env = PlanEnv(practice_env(150, o.seed, Path(d)))

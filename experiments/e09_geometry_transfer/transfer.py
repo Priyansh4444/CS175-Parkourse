@@ -61,16 +61,16 @@ from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecNormalize
 
-from parkour.rewards import Platform
 from parkour.jumpgym.deep_train import REWARD_SCALE, settings
 from parkour.jumpgym.deep_train import greedy as net_greedy
 from parkour.jumpgym.env import Observation, Seen, practice_env
 from parkour.jumpgym.fqi import best_value, bot_features, features
 from parkour.jumpgym.fqi import greedy as tree_greedy
+from parkour.jumpgym.hill import Learner, Variant
 from parkour.jumpgym.jumps import JumpShape, shape_of
 from parkour.jumpgym.plan_learn import GAMMA, load, save
 from parkour.jumpgym.plans import AT_ONCE, FARTHEST, KEEP, PLANS, Plan, PlanEnv
-from parkour.jumpgym.hill import Learner, Variant
+from parkour.rewards import Platform
 
 Act = Callable[[Observation], int]
 Course = list[Platform]
@@ -277,8 +277,8 @@ class HeldOutPractice(gym.Wrapper[Observation, np.int64, Observation, np.int64])
         if seed is not None:
             self.rng = np.random.default_rng(seed)
         self.course = int(self.usable[int(self.rng.integers(len(self.usable)))])
-        options = self.starts[self.course]
-        jump = int(options[int(self.rng.integers(len(options)))])
+        starts = self.starts[self.course]
+        jump = int(starts[int(self.rng.integers(len(starts)))])
         return self.plan_env.reset(options={"course": self.course, "jump": jump})
 
     def step(

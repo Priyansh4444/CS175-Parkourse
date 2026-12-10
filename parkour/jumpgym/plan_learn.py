@@ -160,7 +160,9 @@ def save(path: Path, table: Table, notes: dict[str, object]) -> None:
 
 def load(path: Path) -> Table:
     saved = json.loads(path.read_text())
-    if saved["plans"] != [vars(p) for p in PLANS]:
+    # Tables saved before plans could aim have no "aim" field; they all looked at the centre.
+    plans = [{"aim": "centre", **p} for p in saved["plans"]]
+    if plans != [vars(p) for p in PLANS]:
         raise ValueError(f"{path} was saved with different plans")
     return {tuple(int(n) for n in k.split(",")): v for k, v in saved["rows"].items()}
 

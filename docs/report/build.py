@@ -78,7 +78,9 @@ def main() -> None:
         "chromium",
     )
     md = (HERE / "FinalReport.md").read_text()
-    body = markdown.markdown(md, extensions=["tables", "attr_list", "md_in_html", "toc"])
+    body = markdown.markdown(
+        md, extensions=["tables", "attr_list", "md_in_html", "toc"]
+    )
     html = (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f"<title>Parkourse: Final Report</title><style>{CSS}</style></head>"

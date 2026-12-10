@@ -24,12 +24,13 @@ import time
 from pathlib import Path
 from random import Random
 
-from parkour.jumpgym.env import Seen, map_env
-from parkour.jumpgym.plan_learn import load
-from parkour.jumpgym.plans import PLANS, PlanEnv
 from parkour.jumpgym.results.ceiling import restore
 from parkour.jumpgym.results.gap import planner
 from parkour.jumpgym.results.hill import Learner, Variant
+
+from parkour.jumpgym.env import map_env
+from parkour.jumpgym.plan_learn import load
+from parkour.jumpgym.plans import PLANS, PlanEnv
 
 LIVE = Path(__file__).resolve().parent
 CMD = LIVE / "cmd"
@@ -38,7 +39,9 @@ GAME = Path("/home/pronsh/School/parkour-runs/visible-final-20261109/game")
 MONITOR, FPS = "PARKOUR", 30
 WORKSPACE = next(
     m["activeWorkspace"]["name"]
-    for m in json.loads(subprocess.check_output(["hyprctl", "monitors", "-j"], text=True))
+    for m in json.loads(
+        subprocess.check_output(["hyprctl", "monitors", "-j"], text=True)
+    )
     if m["name"] == MONITOR
 )
 
@@ -181,6 +184,7 @@ def main() -> None:
         bot = live.parkour
         restore(sim, 0, bot.jump, dict(bot.frame))
         return think(obs)
+
     with tempfile.TemporaryDirectory(prefix="viewer-") as tmp:
         game_dir = Path(tmp) / "game"
         shutil.copytree(GAME, game_dir)
@@ -198,7 +202,9 @@ def main() -> None:
             opts = set_option(opts, key, value)
         (game_dir / "options.txt").write_text(opts)
 
-        console("time set noon", "weather clear", "gamerule send_command_feedback false")
+        console(
+            "time set noon", "weather clear", "gamerule send_command_feedback false"
+        )
         viewer = subprocess.Popen(
             viewer_cmd(game_dir),
             stdout=(LIVE / "viewer.log").open("w"),
@@ -231,7 +237,7 @@ def main() -> None:
             env = PlanEnv(map_env(map_number, live=True))
             course = env.parkour.courses[0]
             last = len(course) - 1
-            rng, events = Random(0), []
+            _rng, events = Random(0), []
             try:
                 obs, _ = env.reset(options={"jump": 1})
                 # Opening shot: high behind the start, looking down the course.
@@ -269,7 +275,9 @@ def main() -> None:
                         cx, cy, cz = centre(course[jump - 1])
                         console(f"tp ParkourseBot {cx:.2f} {cy + 0.2:.2f} {cz:.2f}")
                         time.sleep(0.4)
-                        for attempt in range(4):  # a far teleport can outrun chunk loading
+                        for attempt in range(
+                            4
+                        ):  # a far teleport can outrun chunk loading
                             try:
                                 obs, _ = env.reset(options={"jump": jump})
                                 break
@@ -283,7 +291,10 @@ def main() -> None:
                                 env = PlanEnv(map_env(map_number, live=True))
                                 console(side_camera(course[jump - 1], course[jump]))
                 # Closing shot: above the finish, looking back.
-                (fx, fy, fz), (px, py, pz) = centre(course[last]), centre(course[last - 3])
+                (fx, fy, fz), (px, _py, pz) = (
+                    centre(course[last]),
+                    centre(course[last - 3]),
+                )
                 console(
                     f"tp CourseViewer {fx + (fx - px) * 0.8:.2f} {fy + 7:.2f} "
                     f"{fz + (fz - pz) * 0.8:.2f} facing {fx:.2f} {fy:.2f} {fz:.2f}"

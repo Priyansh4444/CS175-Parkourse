@@ -46,3 +46,8 @@ select = [
 ]
 # Let the formatter handle line wrapping.
 ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Slide and report build scripts: chart helpers stay unannotated, and labels use
+# intentional typographic characters (×, –, µ, ≥, ·).
+"docs/**/*.py" = ["ANN", "RUF001"]

@@ -13,6 +13,8 @@ from random import Random
 import matplotlib
 
 matplotlib.use("Agg")
+import itertools
+
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
@@ -49,7 +51,7 @@ def shapes() -> None:
     def count(courses: list) -> Counter:
         c: Counter = Counter()
         for co in courses:
-            for a, b in zip(co, co[1:], strict=False):
+            for a, b in itertools.pairwise(co):
                 s = shape_of(a, b)
                 c[(s.gap, s.rise)] += 1
         return c
@@ -68,13 +70,20 @@ def shapes() -> None:
         total = sum(data.values())
         grid = np.array([[data[(g, r)] for g in gaps] for r in rises], dtype=float)
         ax.imshow(grid / total, cmap="Blues", vmin=0, vmax=0.22, aspect="auto")
-        for i, r in enumerate(rises):
-            for j, g in enumerate(gaps):
+        for i, _r in enumerate(rises):
+            for j, _g in enumerate(gaps):
                 v = int(grid[i, j])
                 if v:
                     dark = grid[i, j] / total > 0.11
-                    ax.text(j, i, str(v), ha="center", va="center", fontsize=7.5,
-                            color="white" if dark else "#222")
+                    ax.text(
+                        j,
+                        i,
+                        str(v),
+                        ha="center",
+                        va="center",
+                        fontsize=7.5,
+                        color="white" if dark else "#222",
+                    )
         ax.set_xticks(range(len(gaps)), [str(g) for g in gaps])
         ax.set_yticks(range(len(rises)), [f"{r:+d}" if r else "0" for r in rises])
         ax.set_xlabel("gap (blocks of air)")
@@ -91,50 +100,138 @@ def shapes() -> None:
 def chain() -> None:
     """Held-out chain (seed 999) for every agent, with the fresh seed 4242."""
     opt = json.loads((EXP / "e04_deep_rl_and_ceiling/optimality.json").read_text())
-    fresh = json.loads((EXP / "e04_deep_rl_and_ceiling/fresh-4242.json").read_text())["scores"]
+    fresh = json.loads((EXP / "e04_deep_rl_and_ceiling/fresh-4242.json").read_text())[
+        "scores"
+    ]
     dec = json.loads((EXP / "e08_decisions/decisions.json").read_text())
     deep, hill, par = opt["deep"], opt["hill"], opt["parallel"]["runs"]
     st = dec["dagger"]["students"]
     rows = [
         # label, seed-999 values, seed-4242 values, kind
-        ("Plan Q-table, 60k runs", [hill["base-17"]["heldout_chain"], hill["base-43"]["heldout_chain"]],
-         [fresh["table-60k-17"]["chain"], fresh["table-60k-43"]["chain"]], "table"),
-        ("Plan Q-table, 1.2M runs, step 1/visits", [par["count-own-1.2m"]["plateau_chain"], par["count-own-1.2m-43"]["plateau_chain"]], [], "table"),
-        ("DAgger: table copying lookahead-2", [r["chain"] for r in st["table student"]], [], "table"),
-        ("DQN over plans", [deep["dqn-plans-17"]["held_out"]["chain"]], [fresh["dqn-17"]["chain"]], "deep"),
-        ("Trees (FQI), table's row only", [deep["trees-row-17"]["held_out"]["chain"], deep["trees-row-43"]["held_out"]["chain"]],
-         [fresh["trees-row-17"]["chain"], fresh["trees-row-43"]["chain"]], "deep"),
-        ("PPO over plans", [deep["ppo-plans-17"]["held_out"]["chain"], deep["ppo-plans-43"]["held_out"]["chain"]],
-         [fresh["ppo-17"]["chain"], fresh["ppo-43"]["chain"]], "deep"),
-        ("Trees (FQI), raw measurements", [deep["fqi-17"]["held_out"]["chain"], deep["fqi-43"]["held_out"]["chain"]],
-         [fresh["trees-17"]["chain"], fresh["trees-43"]["chain"]], "deep"),
-        ("Lookahead-1 (planner)", [dec["chain_and_decision_time"]["Lookahead-1"]["chain"]], [], "plan"),
-        ("Lookahead-2 (planner)", [dec["chain_and_decision_time"]["Lookahead-2"]["chain"]], [], "plan"),
+        (
+            "Plan Q-table, 60k runs",
+            [hill["base-17"]["heldout_chain"], hill["base-43"]["heldout_chain"]],
+            [fresh["table-60k-17"]["chain"], fresh["table-60k-43"]["chain"]],
+            "table",
+        ),
+        (
+            "Plan Q-table, 1.2M runs, step 1/visits",
+            [
+                par["count-own-1.2m"]["plateau_chain"],
+                par["count-own-1.2m-43"]["plateau_chain"],
+            ],
+            [],
+            "table",
+        ),
+        (
+            "DAgger: table copying lookahead-2",
+            [r["chain"] for r in st["table student"]],
+            [],
+            "table",
+        ),
+        (
+            "DQN over plans",
+            [deep["dqn-plans-17"]["held_out"]["chain"]],
+            [fresh["dqn-17"]["chain"]],
+            "deep",
+        ),
+        (
+            "Trees (FQI), table's row only",
+            [
+                deep["trees-row-17"]["held_out"]["chain"],
+                deep["trees-row-43"]["held_out"]["chain"],
+            ],
+            [fresh["trees-row-17"]["chain"], fresh["trees-row-43"]["chain"]],
+            "deep",
+        ),
+        (
+            "PPO over plans",
+            [
+                deep["ppo-plans-17"]["held_out"]["chain"],
+                deep["ppo-plans-43"]["held_out"]["chain"],
+            ],
+            [fresh["ppo-17"]["chain"], fresh["ppo-43"]["chain"]],
+            "deep",
+        ),
+        (
+            "Trees (FQI), raw measurements",
+            [deep["fqi-17"]["held_out"]["chain"], deep["fqi-43"]["held_out"]["chain"]],
+            [fresh["trees-17"]["chain"], fresh["trees-43"]["chain"]],
+            "deep",
+        ),
+        (
+            "Lookahead-1 (planner)",
+            [dec["chain_and_decision_time"]["Lookahead-1"]["chain"]],
+            [],
+            "plan",
+        ),
+        (
+            "Lookahead-2 (planner)",
+            [dec["chain_and_decision_time"]["Lookahead-2"]["chain"]],
+            [],
+            "plan",
+        ),
     ]
     color = {"table": BLUE, "deep": "#5b8fe0", "plan": GRAY}
     fig, ax = plt.subplots(figsize=(7.0, 3.0))
     ys = np.arange(len(rows))[::-1]
-    for y, (label, v, f, kind) in zip(ys, rows, strict=True):
+    for y, (_label, v, f, kind) in zip(ys, rows, strict=True):
         ax.barh(y, np.mean(v), height=0.62, color=color[kind])
-        ax.scatter(v, [y] * len(v), s=16, color="white", edgecolor="#222", lw=0.8, zorder=3)
+        ax.scatter(
+            v, [y] * len(v), s=16, color="white", edgecolor="#222", lw=0.8, zorder=3
+        )
         if f:
-            ax.scatter(f, [y] * len(f), s=26, marker="D", color=ORANGE, edgecolor="#222", lw=0.6, zorder=4)
+            ax.scatter(
+                f,
+                [y] * len(f),
+                s=26,
+                marker="D",
+                color=ORANGE,
+                edgecolor="#222",
+                lw=0.6,
+                zorder=4,
+            )
         txt = " / ".join(str(x) for x in v)
         if len(v) == 3:
             txt = f"{min(v)}-{max(v)}"
         ax.text(12, y, txt, va="center", fontsize=8, color="white", fontweight="bold")
     ax.axvline(911, color=RED, ls="--", lw=1.2)
-    ax.text(918, ys[0] + 0.55, "search ceiling >= 911", color=RED, fontsize=8, va="center")
+    ax.text(
+        918, ys[0] + 0.55, "search ceiling >= 911", color=RED, fontsize=8, va="center"
+    )
     ax.axvline(1199, color="#bbb", lw=0.8)
     ax.text(1195, ys[-1] - 0.7, "max 1,199", color="#777", fontsize=7.5, ha="right")
     ax.set_yticks(ys, [r[0] for r in rows])
     ax.set_xlim(0, 1210)
     ax.set_ylim(ys[-1] - 1.1, ys[0] + 0.9)
-    ax.set_xlabel("chain: jumps landed in a row from each course start, summed over 150 courses")
+    ax.set_xlabel(
+        "chain: jumps landed in a row from each course start, summed over 150 courses"
+    )
     ax.tick_params(axis="y", length=0)
-    ax.scatter([], [], s=16, color="white", edgecolor="#222", label="seed 999 (validation yardstick), one dot per training seed / round")
-    ax.scatter([], [], s=26, marker="D", color=ORANGE, edgecolor="#222", label="seed 4242 (fresh courses, scored once)")
-    ax.legend(loc="lower right", fontsize=7.5, frameon=False, bbox_to_anchor=(1.0, -0.42), ncol=1)
+    ax.scatter(
+        [],
+        [],
+        s=16,
+        color="white",
+        edgecolor="#222",
+        label="seed 999 (validation yardstick), one dot per training seed / round",
+    )
+    ax.scatter(
+        [],
+        [],
+        s=26,
+        marker="D",
+        color=ORANGE,
+        edgecolor="#222",
+        label="seed 4242 (fresh courses, scored once)",
+    )
+    ax.legend(
+        loc="lower right",
+        fontsize=7.5,
+        frameon=False,
+        bbox_to_anchor=(1.0, -0.42),
+        ncol=1,
+    )
     fig.savefig(OUT / "chain.svg", bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
 
@@ -153,7 +250,16 @@ def curve() -> None:
         xs, ys = zip(*c[key], strict=True)
         ax.plot(xs, ys, ls, color=col, lw=1.5, marker="o", ms=3, label=lab)
     xs, ys = zip(*c["base-same-60k"], strict=True)
-    ax.plot(xs, ys, ":", color=GRAY, lw=1.3, marker="o", ms=3, label="Q-table, step 0.1, first 60k runs")
+    ax.plot(
+        xs,
+        ys,
+        ":",
+        color=GRAY,
+        lw=1.3,
+        marker="o",
+        ms=3,
+        label="Q-table, step 0.1, first 60k runs",
+    )
     ax.axhline(911, color=RED, ls="--", lw=1)
     ax.text(2.2e4, 880, "search ceiling >= 911", color=RED, fontsize=8)
     ax.set_xscale("log")
@@ -161,7 +267,13 @@ def curve() -> None:
     ax.set_xlabel("jumps of practice (log scale)")
     ax.set_ylabel("held-out chain (seed 999)")
     ax.grid(axis="y", color="#eee")
-    ax.legend(fontsize=7.5, frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.25))
+    ax.legend(
+        fontsize=7.5,
+        frameon=False,
+        ncol=3,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.25),
+    )
     fig.savefig(OUT / "curve.svg", bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
 
