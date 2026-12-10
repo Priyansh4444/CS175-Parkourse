@@ -285,7 +285,7 @@ footer li{margin-bottom:6px}
           <tr><td><b class="c-cyan">Q-table</b> (step 1 / visits)</td><td class="n">680</td><td class="n">734</td></tr>
           <tr><td><b class="c-violet">DQN</b></td><td class="n">711</td><td class="n">754</td></tr>
           <tr><td><b class="c-pink">2-jump lookahead</b></td><td class="n">907</td><td class="n">1,014</td></tr>
-          <tr><td class="muted">Search over every plan (best possible, a lower bound)</td><td class="n muted">≥ 911</td><td class="n muted">≥ 1,020</td></tr>
+          <tr><td class="muted">Every plan sequence tried (best possible, a lower bound)</td><td class="n muted">≥ 911</td><td class="n muted">≥ 1,020</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -326,14 +326,14 @@ footer li{margin-bottom:6px}
 <section class="sec" id="lookahead">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><div class="step" style="color:var(--pink)">2-jump lookahead</div><h2>The Q-table ranks plans; the simulator checks them</h2></div>
-      <p class="lead">Our third agent plans instead of learning. Before each jump it tries the Q-table's top plans in our simulator, best first, and keeps the first one that lands and leaves a next jump possible.</p>
+      <div><div class="step" style="color:var(--pink)">2-jump lookahead</div><h2>The lookahead checks the answer; it doesn't learn it</h2></div>
+      <p class="lead">Our third agent plans instead of learning. Before each jump it tries plans in our simulator, a copy of the game's jump physics, and keeps the first one that lands and leaves a next jump possible.</p>
     </div>
     <div class="two">
       <div class="glass rv">
         <h3 style="margin-bottom:12px">Before every jump</h3>
         <ol class="steps">
-          <li>Rank the 150 plans by the Q-table's score for this situation.</li>
+          <li>Order the 150 plans by the Q-table's score. This only sets speed: in random order it still scores 904 of 907.</li>
           <li>Simulate the top plan from the bot's exact position and speed: does it land?</li>
           <li>From where it lands, can any plan land the next jump?</li>
           <li class="win">Take the first plan that passes both. Then plan again at the next block.</li>
@@ -347,8 +347,8 @@ footer li{margin-bottom:6px}
     </div>
     <div class="cards c3 mt">
       <div class="card rv"><h3>It still needs a representation</h3><p>Two, in fact. The Q-table's row for this jump (gap, rise, side offset) decides which plans to try first, which keeps it fast. The player's exact position and velocity, copied from the game, start each simulated jump where the real one starts.</p></div>
-      <div class="card rv"><h3>The course method: model-based planning</h3><p>A depth-2 search in a known model of the MDP, with Q-values as the search order. The Q-table and DQN are model-free; the lookahead is model-based planning on top of the table. The Dyna-Q lecture warns that a wrong model misleads planning; ours matched every live jump.</p></div>
-      <div class="card rv"><h3>Where the idea comes from</h3><p>Limited lookahead, or rollout: test a few steps ahead with a model, act, then plan again. It is close to model-predictive control.</p><p class="cite">Bertsekas, Tsitsiklis &amp; Wu. Rollout algorithms for combinatorial optimization. <i>Journal of Heuristics</i> 3(3):245–262, 1997.</p></div>
+      <div class="card rv"><h3>Planning, not learning</h3><p>Lecture 1 splits methods by one question: do you know the model p(s′, r | s, a)? If yes, you plan (Lecture 4); if not, you learn from experience. The Q-table and DQN learn. The lookahead has the model, our simulator, so it plans. <b>Search</b> just means trying moves in the model before making one: here every plan for this jump, then every plan for the next.</p></div>
+      <div class="card rv"><h3>So is it just the answer key?</h3><p>Nearly. With plans tried in random order instead of the Q-table's order it still scores 904 against 907; the table only makes it 2–4× faster. The catch is the model: this works only because our simulator matched every live jump. The learners need no model at all.</p></div>
     </div>
   </div>
 </section>
@@ -358,7 +358,7 @@ footer li{margin-bottom:6px}
   <div class="wrap">
     <div class="sec-head rv">
       <div><div class="step">Best possible</div><h2>The lookahead gets within 4 of the best possible streak</h2></div>
-      <p class="lead">The simulator gives the same result for the same moves, so a search can try every plan at every jump and find roughly the best any agent could do with these 150 plans: at least 911. It is a lower bound, since some courses hit a time cap.</p>
+      <p class="lead">The simulator gives the same result for the same moves, so we can try every sequence of plans on each course (exhaustive search, Lecture 6) and find the best streak any agent could get with these 150 plans: at least 911. It is a lower bound, since 20 courses hit a 3-minute cap. The lookahead is a two-jump version of the same search, which is why it lands so close.</p>
     </div>
     <div class="figbox rv">
       <h3>Streak on 150 validation courses</h3>
