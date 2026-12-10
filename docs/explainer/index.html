@@ -176,12 +176,12 @@ footer li{margin-bottom:6px}
     </div>
     <figure style="margin:0">
       <div class="gif"><img src="img/live-final.gif" alt="The Q-table on a live Minecraft server landing all 28 jumps of Map 1" loading="eager"></div>
-      <figcaption class="cap"><span class="chip live" style="margin-right:6px">Live server</span>The Q-table on a real Minecraft server: all 28 jumps of Map 1 in one take. DQN also landed all 28 live.</figcaption>
+      <figcaption class="cap"><span class="chip live" style="margin-right:6px">Live server</span>The Q-table on a real Minecraft server: all 28 jumps of Map 1 in one take. DQN also landed all 28 live. Both were our first models; the numbers below are from retraining on balanced practice.</figcaption>
     </figure>
   </div>
   <div class="stats rv-group">
     <div class="stat rv"><b><span data-count="28">28</span>/28</b><span>jumps of Map 1 landed live, by each learner</span></div>
-    <div class="stat rv"><b><span data-count="20">20</span>×</b><span>less practice for DQN than for the Q-table to reach the same streak</span></div>
+    <div class="stat rv"><b><span data-count="30">30</span>×</b><span>less practice for DQN than for the Q-table to reach the same streak</span></div>
     <div class="stat rv"><b><span data-count="95">95</span>%</b><span>of landable jumps where both learners pick a plan that lands</span></div>
     <div class="stat rv"><b><span data-count="80">80</span> µs</b><span>for the Q-table to pick a plan; one game tick is 50,000 µs</span></div>
   </div>
@@ -261,17 +261,17 @@ footer li{margin-bottom:6px}
     <div class="two even">
       <div class="figbox rv">
         <h3>Before: one map, 30 noisy checks</h3>
-        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">Plan table, seed 43</span></div>
+        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">Plan table, seed 43</span><span class="chip">First practice mix</span></div>
         <div class="fig" id="c-map1" style="--h:280px"></div>
       </div>
       <div class="figbox rv">
         <h3>After: 150 held-out courses, smoothed</h3>
-        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Validation seed 999</span></div>
+        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Validation seed 999</span><span class="chip">First practice mix</span></div>
         <div class="fig" id="c-held" style="--h:280px"></div>
       </div>
     </div>
     <div class="cards c3 mt">
-      <div class="card rv"><span class="big c-cyan"><span data-count="150">150</span> courses</span><p>generated with seed 999 and never trained on: <b><span data-count="1199">1,199</span></b> jumps. <b>Streak</b> = jumps landed in a row from each course's start, added up (max 1,199).</p></div>
+      <div class="card rv"><span class="big c-cyan"><span data-count="150">150</span> courses</span><p>generated with seed 999 and never trained on: <b><span data-count="1198">1,198</span></b> jumps. <b>Streak</b> = jumps landed in a row from each course's start, added up (max 1,198).</p></div>
       <div class="card rv"><span class="big c-violet">1 / visits</span><p>Step size: each score becomes the plain average of every try behind it, instead of chasing the latest try with a fixed 0.1. The averages settle instead of swinging.</p></div>
       <div class="card rv"><span class="big c-amber">last 3</span><p>Even on 150 courses one check swings by about 40, so a run's score is the mean of its last three checks, with no picking.</p></div>
     </div>
@@ -281,8 +281,8 @@ footer li{margin-bottom:6px}
       <div class="scroll"><table>
         <thead><tr><th>Agent</th><th class="n"><span class="c-violet">Seed 999</span><br>validation</th><th class="n"><span class="c-amber">Seed 5151</span><br>fresh</th></tr></thead>
         <tbody>
-          <tr><td><b class="c-cyan">Q-table</b> (step 1 / visits)</td><td class="n">680</td><td class="n">734</td></tr>
-          <tr><td><b class="c-violet">DQN</b></td><td class="n">711</td><td class="n">754</td></tr>
+          <tr><td><b class="c-cyan">Q-table</b> (step 1 / visits)</td><td class="n">647</td><td class="n">657</td></tr>
+          <tr><td><b class="c-violet">DQN</b></td><td class="n">685</td><td class="n">729</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -293,27 +293,27 @@ footer li{margin-bottom:6px}
 <section class="sec" id="dqn">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><div class="step">Table vs DQN</div><h2>DQN learns about 20× faster. The table catches up, then stalls</h2></div>
-      <p class="lead">DQN swaps the table for a small neural network, so what it learns about one situation also nudges similar ones. To see if the table was just short of practice, we trained it on 14 processes at once and gave it 20× more.</p>
+      <div><div class="step">Table vs DQN</div><h2>DQN learns about 30× faster. The table catches up, then stalls</h2></div>
+      <p class="lead">DQN swaps the table for a small neural network, so what it learns about one situation also nudges similar ones. To see if the table was just short of practice, we trained it on 4 processes at once and gave it 3.4M jumps, over 5× what DQN got.</p>
     </div>
     <div class="figbox rv">
       <h3>Streak against practice</h3>
       <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Validation seed 999</span><span class="chip">Mean of 2 seeds</span></div>
       <div class="fig" id="c-curve" style="--h:340px"></div>
-      <p class="cap" style="margin:6px 0 0">Plateau (mean of last 3 checks): table <b class="c-cyan">about 680</b>, DQN <b class="c-violet">711</b>, so the table levels off about 30 below. DQN runs stop at 600k jumps.</p>
+      <p class="cap" style="margin:6px 0 0">Plateau (mean of last 3 checks): table <b class="c-cyan">647</b>, DQN <b class="c-violet">685</b>, so the table levels off about 40 below. DQN runs stop at 600k jumps.</p>
     </div>
     <div class="two even mt">
       <div class="figbox rv">
-        <h3>Why the table stalls: it tried only 13% of its cells</h3>
+        <h3>Why the table stalls: it tried only 21% of its cells</h3>
         <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">After 1.2M practice runs</span></div>
         <div class="fig" id="c-cells" style="--h:210px"></div>
-        <p class="cap" style="margin:6px 0 0">A table learns every (row, plan) cell on its own. A network shares what it learns across similar jumps, which fits DQN needing 20× less practice.</p>
+        <p class="cap" style="margin:6px 0 0">A table learns every (row, plan) cell on its own. A network shares what it learns across similar jumps, which fits DQN needing about 30× less practice.</p>
       </div>
       <div class="figbox rv">
         <h3>The simulator predicts the misses</h3>
         <div class="chips" style="margin:6px 0 8px"><span class="chip live">Live server</span><span class="chip">Map 1 (validation): a demo</span></div>
         <div class="gif"><img src="img/live-60k.gif" alt="A 60k-run Q-table on a live server, missing jumps 4 and 19 of Map 1" loading="lazy"></div>
-        <p class="cap">A weaker table (60k runs) misses jumps 4 and 19 live: exactly the two the simulator predicted. That match is why we trust the simulator's numbers.</p>
+        <p class="cap">An early, weaker table (60k runs, first mix) misses jumps 4 and 19 live: exactly the two the simulator predicted. That match is why we trust the simulator's numbers.</p>
       </div>
     </div>
   </div>
@@ -333,8 +333,8 @@ footer li{margin-bottom:6px}
         <div class="fig" id="c-choices" style="--h:300px"></div>
       </div>
       <div class="cards">
-        <div class="card rv"><span class="big c-cyan">53 of 53</span><p>table mistakes where the right plan had <b>already been tried</b> in that row. It just scored lower, and in 26 of them by under 10 points.</p></div>
-        <div class="card rv"><h3>So could the table learn it? Yes</h3><p>A table holding the best plan in every row would be right 98.9% of the time. It misses because one row lumps slightly different positions together, and each score also counts the jumps after this one, so it is a noisy average.</p></div>
+        <div class="card rv"><span class="big c-cyan">62 of 62</span><p>table mistakes where the right plan had <b>already been tried</b> in that row. It just scored lower.</p></div>
+        <div class="card rv"><h3>So could the table learn it? Yes</h3><p>A table holding the best plan in every row would be right 99.1% of the time. It misses because one row lumps slightly different positions together, and each score also counts the jumps after this one, so it is a noisy average.</p></div>
       </div>
     </div>
   </div>
@@ -345,7 +345,7 @@ footer li{margin-bottom:6px}
   <div class="wrap">
     <div class="sec-head rv">
       <div><div class="step">Final run, live</div><h2>Live on Map 1, both learners land all 28 jumps</h2></div>
-      <p class="lead">On a real Minecraft server, each learner decides alone: it reads the jump in front of it and picks a plan in under a millisecond. No simulator is used while playing. One take, no edits.</p>
+      <p class="lead">On a real Minecraft server, our first models each decided alone: it reads the jump in front of it and picks a plan in under a millisecond. No simulator is used while playing. One take, no edits.</p>
     </div>
     <div class="two">
       <figure class="figbox rv" style="margin:0">
@@ -355,8 +355,8 @@ footer li{margin-bottom:6px}
       </figure>
       <div class="cards">
         <div class="card rv"><span class="big"><span class="c-cyan">28</span> · <span class="c-violet">28</span></span><p>of Map 1's 28 jumps landed live by the <b class="c-cyan">Q-table</b> and <b class="c-violet">DQN</b>, exactly what the simulator predicted for both.</p></div>
-        <div class="card rv"><span class="big"><span class="c-violet">22/24</span> · <span class="c-violet">22/28</span></span><p>DQN on test Maps 2 and 3, which it never trained on (simulator, restarting on the next block after a miss). The Q-table: <b class="c-cyan">21/24</b> and <b class="c-cyan">22/28</b>.</p></div>
-        <div class="card rv"><h3>The misses need new moves</h3><p>Half of DQN's 8 test-map misses (jump 15 on Map 2; 12, 15 and 21 on Map 3) are jumps none of the 150 plans can land from standing. A better learner can't fix those; a new kind of plan could.</p></div>
+        <div class="card rv"><span class="big"><span class="c-violet">21/24</span> · <span class="c-violet">21/28</span></span><p>DQN on test Maps 2 and 3, which it never trained on, after retraining on balanced practice (simulator, restarting on the next block after a miss). The Q-table: <b class="c-cyan">21/24</b> and <b class="c-cyan">22/28</b>; on Map 1 both land 27 of 28.</p></div>
+        <div class="card rv"><h3>The misses need new moves</h3><p>4 of DQN's 10 test-map misses (jump 15 on Map 2; 12, 15 and 21 on Map 3) are jumps none of the 150 plans can land from standing. A better learner can't fix those; a new kind of plan could.</p></div>
       </div>
     </div>
   </div>
@@ -366,20 +366,19 @@ footer li{margin-bottom:6px}
 <section class="sec" id="transfer">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><div class="step">New jump shapes</div><h2>DQN handles jump shapes it never practised; the table slips</h2></div>
-      <p class="lead">We held whole jump shapes out of practice, trained on the rest, then tested only on the held-out shapes. Two sit between shapes it practised; one, 1-block climbs, lies beyond anything it practised.</p>
+      <div><div class="step">New jump shapes</div><h2>DQN handles jump shapes it never practised; the table mostly guesses</h2></div>
+      <p class="lead">We held one group of jump shapes out of practice at a time, trained on everything else, then tested from standing on only the held-out jumps. Both learners measure every jump along the line between the two blocks, so a jump looks the same whichever way it faces; what they have to fill in is a new gap or height.</p>
     </div>
-    <div class="two">
-      <div class="figbox rv">
-        <h3>Landable held-out jumps landed</h3>
-        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Seed 999</span></div>
-        <div class="fig" id="c-transfer" style="--h:300px"></div>
-      </div>
-      <div class="cards">
-        <div class="card rv"><h3>The table memorises situations</h3><p>A row it never visited holds no scores, so on 1-block climbs it lands 35%, close to a random plan's 29%.</p></div>
-        <div class="card rv"><h3>The network learns a function</h3><p>DQN lands 100% of the in-between shapes. On climbs, the copy its own check kept lands 97%; its last copy lands 72%, so the choice of copy matters.</p></div>
-        <div class="card rv"><h3>Why it matters for new maps</h3><p>A new course can include jump shapes the agent never practised. The network fills the gap from nearby shapes; the table can only guess.</p></div>
-      </div>
+    <div class="figbox rv">
+      <h3>Landable held-out jumps landed</h3>
+      <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Seed 999</span><span class="chip" id="tr-table-note">Q-table: 120k practice runs</span></div>
+      <div class="fig" id="c-transfer" style="--h:340px"></div>
+      <p class="cap" style="margin:6px 0 0">Dashed outline: the same Q-table when it <b>did</b> practise that group. White dashes: what a random plan lands. DQN lands 100% of every group when it practised it.</p>
+    </div>
+    <div class="cards c3 mt">
+      <div class="card rv"><h3>The table memorises situations</h3><p id="tr-c1">A row it never visited holds no scores. Held out, same-height 4-block gaps land <b class="c-cyan">0%</b> (a random plan: 5%); when the table practised them it landed 86%.</p></div>
+      <div class="card rv"><h3>The network learns a function</h3><p id="tr-c2">DQN lands <b class="c-violet">73–100%</b> of every held-out group, from what it learned on nearby gaps and heights. Same-height 4-gaps are its weakest: they sit at the edge of what the plans can reach.</p></div>
+      <div class="card rv"><h3>When the table lands one, it borrowed</h3><p id="tr-c3">For 146 of 147 held-out 3-block gaps the table played its own row's best plan: rows that other jumps had filled. Same-height 3-gaps land 100% that way; 3-gaps that climb one block land 0%.</p></div>
     </div>
   </div>
 </section>
@@ -406,8 +405,8 @@ footer li{margin-bottom:6px}
       </div>
     </div>
     <div class="cards c3 mt">
-      <div class="card rv"><h3>Hard, not untried</h3><p>Each table row is a named situation (gap, rise, side) and each cell is one plan's average reward with a visit count. The 15 low scores rest on <b class="c-cyan">6,500 to 30,000</b> tries each, so they mean hard, not unknown. We can also list what it never tried: 87% of its cells.</p></div>
-      <div class="card rv"><h3>DQN shares its weights</h3><p>One update moves DQN's values for many situations at once, so no weight belongs to one jump. Its lowest values pick an almost equally hard set (about <b class="c-violet">14</b> working plans per jump), but without counts a low value could mean hard or never seen.</p></div>
+      <div class="card rv"><h3>Hard, not untried</h3><p>Each table row is a named situation (gap, rise, side) and each cell is one plan's average reward with a visit count. The 15 low scores rest on <b class="c-cyan">1,700 to 98,000</b> tries each, so they mean hard, not unknown. We can also list what it never tried: 79% of its cells.</p></div>
+      <div class="card rv"><h3>DQN shares its weights</h3><p>One update moves DQN's values for many situations at once, so no weight belongs to one jump. Its best values barely rank shapes by how many plans land them (Spearman <b class="c-violet">0.03</b>, against the table's 0.76), and without counts a low value could mean hard or never seen.</p></div>
       <div class="card rv"><h3>What the papers say</h3><p>Deep RL can't count visits and has to estimate them with density models (pseudo-counts, Bellemare et al., 2016). Saliency maps, the usual way to explain deep agents, are exploratory, not explanatory (Atrey et al., 2020).</p></div>
     </div>
   </div>
@@ -420,12 +419,12 @@ footer li{margin-bottom:6px}
       <p class="lead">In the class presentations the professor asked teams: does it really generalize, is that demo cherry-picked, and what made things work or not? Our answers, with the number behind each.</p>
     </div>
     <div class="cards c3">
-      <div class="card rv"><h3>Does it work on maps it never saw?</h3><span class="big c-violet">22/24 · 22/28</span><p>DQN on Maps 2 and 3, which no agent trained or was tuned on. On 150 brand-new courses scored once at the end, DQN still beats the table, <b class="c-violet">754</b> to <b class="c-cyan">734</b>. On jump shapes held out of practice, DQN lands 100% of in-between shapes; the table 75% and 48%.</p></div>
-      <div class="card rv"><h3>Is the live video cherry-picked?</h3><span class="big">1 take</span><p>One take, every jump shown, misses included. Both learners landed all 28 jumps of Map 1 live, as the simulator predicted. A weaker 60k-run table missed exactly the 2 jumps the simulator said it would.</p></div>
-      <div class="card rv"><h3>Why does it still miss?</h3><span class="big c-red">29 / 150</span><p>test courses hit a jump that none of our 150 plans can land. No learner can pass those. Of the rest, both learners pick a landing plan about 95% of the time.</p></div>
+      <div class="card rv"><h3>Does it work on maps it never saw?</h3><span class="big c-violet">21/24 · 21/28</span><p>DQN on Maps 2 and 3, which no agent trained or was tuned on (the table: 21/24 · 22/28). On 150 brand-new courses scored once at the end, DQN beats the table, <b class="c-violet">729</b> to <b class="c-cyan">657</b>. On jump shapes held out of practice, DQN lands 73–100% of every group; the table 0–48%, close to a random plan.</p></div>
+      <div class="card rv"><h3>Is the live video cherry-picked?</h3><span class="big">1 take</span><p>One take, every jump shown, misses included. Our first models both landed all 28 jumps of Map 1 live, as the simulator predicted. A weaker 60k-run table missed exactly the 2 jumps the simulator said it would.</p></div>
+      <div class="card rv"><h3>Why does it still miss?</h3><span class="big c-red">58 / 150</span><p>fresh test courses have a jump that none of our 150 plans can land from standing, mostly same-height 4-block gaps. No learner can pass those. Of the rest, both learners pick a landing plan about 95% of the time.</p></div>
       <div class="card rv"><h3>Isn't practising in a simulator cheating?</h3><span class="big">practice ≠ play</span><p>The learners practise in a fast copy of the game's physics, like another team in our class (Cave Explorer) did with a NumPy copy of Minecraft. While playing live, each learner decides alone in under 1 ms, with no simulator.</p></div>
-      <div class="card rv"><h3>What worked, and what didn't?</h3><span class="big c-green">~2×</span><p>Worked: one decision per jump doubled streaks on unseen maps, and DQN's sharing cut practice 20×. Didn't: 14 tweaks to the button table gained at most about 50, and the table never tried 87% of its cells.</p></div>
-      <div class="card rv" id="dqn-plus-card"><h3>Can DQN do better?</h3><span class="big c-violet">754 → 809</span><p>Yes, on new courses. We added two textbook upgrades, Double DQN and 3-step returns, and picked the version on validation (734 vs 714, both seeds). Scored once on 150 fresh courses, the picked copy reaches <b>809</b> (the other seed 776) against the slides’ DQN’s 754. From standing it lands the same; the gain is in chains, because a set-up that ruins the next jump now costs the plan that caused it. On the three real maps it ties: 72 of 80 jumps either way (simulator).</p></div>
+      <div class="card rv"><h3>What worked, and what didn't?</h3><span class="big c-green">~2×</span><p>Worked: one decision per jump doubled streaks on unseen maps, and DQN's sharing cut practice about 30×. Didn't: 14 tweaks to the button table gained at most about 50, and the table never tried 79% of its cells.</p></div>
+      <div class="card rv" id="dqn-plus-card"><h3>Can DQN do better?</h3><span class="big c-violet">729 → 752</span><p>Yes, on new courses. We added two textbook upgrades, Double DQN and 3-step returns: on validation 721 against 685 (mean of 2 seeds). Scored once on 150 fresh courses, the best copy per seed averages <b>752</b> (736 and 767) against the base DQN’s 729. From standing it lands the same; the gain is in chains, because a set-up that ruins the next jump now costs the plan that caused it. On the three real maps it is even: 73 and 68 of 80 against 69 and 69 (simulator).</p></div>
     </div>
   </div>
 </section>
@@ -439,11 +438,11 @@ footer li{margin-bottom:6px}
     </div>
     <div class="lessons">
       <div class="card rv"><b>Redesign actions before models</b><p>Jump plans did more than all 14 table tweaks we tried, which gained at most about 50.</p></div>
-      <div class="card rv"><b>Let the learner share</b><p>The table learns each cell alone and tried only 13% of them. DQN shares across similar jumps and needed about 20× less practice.</p></div>
+      <div class="card rv"><b>Let the learner share</b><p>The table learns each cell alone and tried only 21% of them. DQN shares across similar jumps and needed about 30× less practice.</p></div>
       <div class="card rv"><b>Build a quiet yardstick early</b><p>Map 1 was too noisy to rank ideas (368, then 120 two thousand runs later), so we built the 150-course set.</p></div>
       <div class="card rv"><b>Sparse reward is a credit problem</b><p>Twenty presses sharing one ±100 can't learn. One decision per jump puts the reward on the choice that earned it.</p></div>
-      <div class="card rv"><b>A table learns every cell alone</b><p>That is why DQN needs about 20× less practice. Filled perfectly the table would pick right 98.9% of the time; the hard part is filling 611k cells.</p></div>
-      <div class="card rv"><b>Readable beats clever, sometimes</b><p>Every table score is an average of real tries with a count behind it. That let us name the hard jumps, tell hard from untried, and build courses that cut both learners by 30–47%.</p></div>
+      <div class="card rv"><b>A table learns every cell alone</b><p>That is why DQN needs about 30× less practice. Filled perfectly the table would pick right 99.1% of the time; the hard part is filling 804k cells.</p></div>
+      <div class="card rv"><b>Readable beats clever, sometimes</b><p>Every table score is an average of real tries with a count behind it. That let us name the hard jumps, tell hard from untried, and build courses that cut both learners by about a quarter.</p></div>
     </div>
   </div>
 </section>
@@ -458,7 +457,8 @@ footer li{margin-bottom:6px}
       <li>Map 1 is validation and shaped the design. Maps 2 and 3 are test maps; nothing was tuned on them. Map 3 landing 21 is lowered one block, since a 5-block gap is past normal reach.</li>
       <li>Live runs: one take, no edits. The Q-table video is shown; DQN's live Map 1 run was not filmed. Maps 2 and 3 numbers are from the simulator with a restart on the next block after a miss.</li>
       <li>Learners have 2 seeds each; DQN curves stop at 600k jumps.</li>
-      <li>Sources: experiments e01–e11 and their JSON results in the project repository, docs/slides/data, docs/report/FinalReport.md.</li>
+      <li>Practice mix: our first practice courses were mostly 2–6-block drops, so we rebalanced them toward same-height and one-block jumps and retrained every learner. Seeds 999 and 5151 were re-drawn with the new mix, so their scores are lower than our first numbers and do not compare with them. The live videos and the yardstick charts are from the first models; every other number is from the retrained ones.</li>
+      <li>Sources: experiments e01–e12 and their JSON results in the project repository, docs/slides/data, docs/report/FinalReport.md.</li>
     </ul>
   </div>
 </footer>
@@ -481,6 +481,11 @@ const COUNT17 = [[265408,627],[546699,657],[830781,644],[1116450,636],[1404560,6
 const COUNT43 = [[253231,640],[547406,613],[826868,612],[1125793,681],[1426000,647],[1709179,668],[2009558,648],[2311268,721],[2594472,724],[2897044,648],[3199787,700],[3485421,686]];
 const DQN17 = [[25000,538],[50000,643],[100000,628],[200000,712],[300000,693],[600000,724]];
 const DQN43 = [[25000,646],[50000,660],[100000,665],[200000,691],[300000,735],[600000,710]];
+/* balanced practice mix (e12), docs/slides/data/parallel-curves.json */
+const BAL_TABLE17 = [[252384,612],[533507,609],[816201,629],[1101979,608],[1387581,647],[1673186,643],[1961418,656],[2249117,676],[2537015,639],[2825456,650],[3114136,637],[3404467,652]];
+const BAL_TABLE43 = [[251512,534],[532495,621],[815595,592],[1100477,599],[1385022,624],[1672372,647],[1959415,629],[2246777,631],[2534048,663],[2821577,650],[3111195,658],[3398486,634]];
+const BAL_DQN17 = [[25000,602],[50000,644],[100000,669],[200000,660],[300000,699],[400000,667],[500000,674],[600000,687]];
+const BAL_DQN43 = [[25000,577],[50000,668],[100000,636],[200000,673],[300000,696],[400000,689],[500000,691],[600000,702]];
 const mean2 = (a, b) => a.map((p, i) => [(p[0] + b[i][0]) / 2, (p[1] + b[i][1]) / 2]);
 
 /* ---------- svg helpers ---------- */
@@ -520,7 +525,7 @@ charts['c-shift'] = (W, H) => {
 };
 
 charts['c-plans'] = (W, H) => {
-  const rows = [['Map 1', 'validation', 39, 82], ['Map 2', 'test', 17, 40], ['Map 3', 'test', 10, 19]];
+  const rows = [['Map 1', 'validation', 41, 63], ['Map 2', 'test', 12, 28], ['Map 3', 'test', 9, 16]];
   const L = 104, R = 52, top = 62, bw = W - L - R, rh = (H - top - 30) / 3, X = v => L + bw * v / 100;
   let s = better(0, 16, 'Higher is better: streaks, % of max');
   [0, 25, 50, 75, 100].forEach(t => { s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 4}" y2="${H - 26}" stroke="var(--line)"/>` + T(X(t), H - 6, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'); });
@@ -533,9 +538,9 @@ charts['c-plans'] = (W, H) => {
     s += T(X(b) + 14, y + 6, `<tspan data-count="${b}">${b}</tspan>%`, 'class="hi" style="fill:var(--cyan);font-size:15px"');
   });
   const y2 = top + rh * 1.5, ax = X(W < 520 ? 44 : 56), ay = top + rh * 2.45;
-  s += ann(ax, ay, W < 520 ? ['Never trained', 'on Map 2'] : ['Never trained on Map 2:', '17% → 40%']);
-  s += arrow(ax + 2, ay - 14, X(40) + 10, y2 + 8, .25);
-  if (W >= 520) s += T(X(39), top - 16, 'buttons', 'class="m" text-anchor="middle" style="font-size:13px"') + T(X(82), top - 16, 'plans', 'text-anchor="middle" style="font-size:13px;fill:var(--cyan)"');
+  s += ann(ax, ay, W < 520 ? ['Never trained', 'on Map 2'] : ['Never trained on Map 2:', '12% → 28%']);
+  s += arrow(ax + 2, ay - 14, X(28) + 10, y2 + 8, .25);
+  if (W >= 520) s += T(X(41), top - 16, 'buttons', 'class="m" text-anchor="middle" style="font-size:13px"') + T(X(63), top - 16, 'plans', 'text-anchor="middle" style="font-size:13px;fill:var(--cyan)"');
   return s;
 };
 
@@ -578,51 +583,60 @@ charts['c-held'] = (W, H) => {
 charts['c-curve'] = (W, H) => {
   const L = 44, R = W < 520 ? 70 : 96, top = 34, B = 34, a = 2e4, b = 4.5e6, lo = 520, hi = 750;
   const X = v => logx(v, a, b, L, W - R), Y = v => H - B - ((v - lo) / (hi - lo)) * (H - top - B);
-  let s = better(0, 16, 'Higher is better: chain score (max 1,199)');
+  let s = better(0, 16, 'Higher is better: chain score (max 1,198)');
   [550, 600, 650, 700].forEach(t => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>` + T(L - 8, Y(t) + 5, t, 'class="m" text-anchor="end" style="font-size:13px"'); });
   const ticks = W < 520 ? [[3e4, '30k'], [3e5, '300k'], [3e6, '3M']] : [[3e4, '30k'], [1e5, '100k'], [3e5, '300k'], [1e6, '1M'], [3e6, '3M']];
   ticks.forEach(([v, l]) => s += T(X(v), H - 12, l, 'class="m" text-anchor="middle" style="font-size:13px"'));
   s += T(W - R, H - 12 - 18, 'jumps of practice (log scale)', 'class="m" text-anchor="end" style="font-size:13px"');
-  const dq = mean2(DQN17, DQN43).map(p => [X(p[0]), Y(p[1])]);
-  const tb = mean2(COUNT17, COUNT43).map(p => [X(p[0]), Y(p[1])]);
+  const dq = mean2(BAL_DQN17, BAL_DQN43).map(p => [X(p[0]), Y(p[1])]);
+  const tb = mean2(BAL_TABLE17, BAL_TABLE43).map(p => [X(p[0]), Y(p[1])]);
   s += `<path data-draw d="${pathOf(dq)}" fill="none" stroke="var(--violet)" stroke-width="2.6" stroke-linejoin="round"/>`;
   s += dq.map(p => `<circle data-fade cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--violet)"/>`).join('');
   s += `<path data-draw d="${pathOf(tb)}" fill="none" stroke="var(--cyan)" stroke-width="2.6" stroke-linejoin="round"/>`;
   s += tb.map(p => `<circle data-fade cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--cyan)"/>`).join('');
   s += T(dq[dq.length - 1][0] + 8, dq[dq.length - 1][1] - 10, 'DQN', 'class="lab" style="fill:var(--violet)"');
   s += T(tb[tb.length - 1][0] + 8, tb[tb.length - 1][1] + 5, 'Q-table', 'class="lab" style="fill:var(--cyan)"');
-  const yA = Y(575), x1 = X(5e4), x2 = X(1e6);
+  const yA = Y(575), x1 = X(5e4), x2 = X(1.67e6);
   s += `<g data-fade><line x1="${x1}" x2="${x2}" y1="${yA}" y2="${yA}" stroke="var(--amber)" stroke-width="1.6"/><path d="M${x1 + 8},${yA - 5} L${x1},${yA} L${x1 + 8},${yA + 5} M${x2 - 8},${yA - 5} L${x2},${yA} L${x2 - 8},${yA + 5}" fill="none" stroke="var(--amber)" stroke-width="1.6"/>`;
-  s += `<line x1="${x1}" x2="${x1}" y1="${Y(643)}" y2="${yA}" stroke="var(--amber)" stroke-dasharray="3 3"/><line x1="${x2}" x2="${x2}" y1="${Y(640)}" y2="${yA}" stroke="var(--amber)" stroke-dasharray="3 3"/></g>`;
-  s += ann((x1 + x2) / 2, yA + 22, W < 520 ? ['20–40× more practice', 'to reach 640+'] : ['DQN passes 640 after 25–50k jumps.', 'The table needs about 1M: 20–40× more.'], 'middle');
+  s += `<line x1="${x1}" x2="${x1}" y1="${Y(656)}" y2="${yA}" stroke="var(--amber)" stroke-dasharray="3 3"/><line x1="${x2}" x2="${x2}" y1="${Y(645)}" y2="${yA}" stroke="var(--amber)" stroke-dasharray="3 3"/></g>`;
+  s += ann((x1 + x2) / 2, yA + 22, W < 520 ? ['~30× more practice', 'to reach 640'] : ['DQN passes 640 after 50k jumps.', 'The table needs about 1.7M: ~30× more.'], 'middle');
   return s;
 };
 
 charts['c-cells'] = (W, H) => {
-  const n = 100, lit = 13, cols = 20, rowsN = 5, legend = W < 520 ? 58 : 0, gw = Math.min(W - (W < 520 ? 0 : 210), 560), cs = Math.min(gw / cols, (H - 40 - legend) / rowsN), gap = Math.max(2, cs * .14);
+  const n = 100, lit = 21, cols = 20, rowsN = 5, legend = W < 520 ? 58 : 0, gw = Math.min(W - (W < 520 ? 0 : 210), 560), cs = Math.min(gw / cols, (H - 40 - legend) / rowsN), gap = Math.max(2, cs * .14);
   let s = better(0, 16, 'More tried is better: share of table cells', true);
   for (let i = 0; i < n; i++) {
-    const c = i % cols, r = Math.floor(i / cols), on = (c < 3 && r < 4) || (c === 3 && r === 0);
+    const c = i % cols, r = Math.floor(i / cols), on = c < 4 || (c === 4 && r === 0);
     s += `<rect ${on ? 'data-fade' : ''} x="${c * cs}" y="${32 + r * cs}" width="${cs - gap}" height="${cs - gap}" rx="2" fill="${on ? 'var(--cyan)' : 'var(--dim)'}"/>`;
   }
   const lx = W < 520 ? 0 : cols * cs + 18, ly = W < 520 ? 32 + rowsN * cs + 22 : 60;
-  s += T(lx, ly, '<tspan data-count="80198">80,198</tspan> tried', 'class="hi" style="fill:var(--cyan);font-size:17px"');
-  s += T(lx, ly + 24, 'of about 611,000 cells (13%)', 'class="m" style="font-size:13px"');
-  s += W < 520 ? '' : T(lx, ly + 64, 'one square ≈ 6,100 cells', 'class="m" style="font-size:13px"');
+  s += T(lx, ly, '<tspan data-count="166947">166,947</tspan> tried', 'class="hi" style="fill:var(--cyan);font-size:17px"');
+  s += T(lx, ly + 24, 'of 804,150 cells (21%)', 'class="m" style="font-size:13px"');
+  s += W < 520 ? '' : T(lx, ly + 64, 'one square ≈ 8,000 cells', 'class="m" style="font-size:13px"');
   return s;
 };
 
 
+/* held-out study on the balanced mix (e12/e09), seed 999, train seed 17; DQN = kept copy */
+const TRANSFER = [
+  ['same height', 'any gap, ±1 block', 'flat', 40, 95, 39, 97],
+  ['4-block gaps', 'same height', 'flat 4', 0, 73, 5, 86],
+  ['3-block gaps', 'between 2 and 4', '3-gap', 48, 100, 24, 100],
+  ['4-block gaps', 'between 3 and 5', '4-gap', 33, 89, 12, 100],
+  ['3-block drops', 'between 2 and 4', 'drop', 42, 100, 42, 91],
+  ['1-block climbs', 'beyond practice', 'climb', 44, 94, 41, 98],
+];
 /* three agents, one colour each, everywhere */
 const AG = { table: 'var(--cyan)', dqn: 'var(--violet)' };
 
 charts['c-choices'] = (W, H) => {
-  const rows = [['Q-table', 'step 1 / visits', 95.2, 53, AG.table], ['Q-table', 'step 0.1', 93.9, 68, AG.table], ['DQN', '', 95.1, 54, AG.dqn]];
+  const rows = [['Q-table', 'step 1 / visits', 94.4, 62, AG.table], ['DQN', '', 95.9, 45, AG.dqn]];
   const narrow = W < 560, L = narrow ? 0 : 150, R = 28, top = 96, B = 30, lo = 90, hi = 100, X = v => L + (W - L - R) * (v - lo) / (hi - lo), rh = (H - top - B) / rows.length;
   let s = better(0, 16, 'Higher is better: % of landable decisions right');
   [90, 92, 94, 96, 98, 100].forEach(t => s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - B}" stroke="var(--line)"/>` + T(X(t), H - 8, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'));
-  s += `<line x1="${X(98.9)}" x2="${X(98.9)}" y1="${top - 30}" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
-  s += lines(X(98.9) - 6, top - 52, narrow ? ['best plan per row:', '98.9%'] : ['a table with the best', 'plan in every row: 98.9%'], 'text-anchor="end" style="font-size:13px"');
+  s += `<line x1="${X(99.1)}" x2="${X(99.1)}" y1="${top - 30}" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
+  s += lines(X(99.1) - 6, top - 52, narrow ? ['best plan per row:', '99.1%'] : ['a table with the best', 'plan in every row: 99.1%'], 'text-anchor="end" style="font-size:13px"');
   rows.forEach(([n, sub, v, wrong, col], i) => {
     const y = top + i * rh + rh / 2 + (narrow ? 8 : 0);
     if (narrow) s += T(0, y - 13, n + (sub ? ` · ${sub}` : ''), `style="font-size:13px;fill:${col}"`);
@@ -634,21 +648,22 @@ charts['c-choices'] = (W, H) => {
 };
 
 charts['c-transfer'] = (W, H) => {
-  const groups = [['3-block gaps', 'between practised', 75.2, 100, 38.6], ['3-block drops', 'between practised', 48.0, 100, 43.6], ['1-block climbs', 'beyond practised', 34.7, 97.2, 29.2]];
-  const narrow = W < 520, top = 70, B = narrow ? 56 : 48, L = 34, R = 6, gw = (W - L - R) / 3, Y = v => H - B - (H - top - B) * v / 100, bw = Math.min(46, gw * .26);
+  /* [name, sub, short, Q-table held out, DQN held out, random plan, Q-table control] */
+  const groups = TRANSFER;
+  const narrow = W < 620, top = 74, B = narrow ? 40 : 52, L = 34, R = 6, n = groups.length, gw = (W - L - R) / n, Y = v => H - B - (H - top - B) * v / 100, bw = Math.min(40, gw * .3), fs = narrow ? 11 : 14;
   let s = better(0, 16, 'Higher is better: % of landable held-out jumps');
   [0, 50, 100].forEach(t => s += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>` + T(L - 6, Y(t) + 5, t, 'class="m" text-anchor="end" style="font-size:13px"'));
-  groups.forEach(([n, sub, tb, dq, rnd], i) => {
-    const cx = L + gw * i + gw / 2;
-    [[tb, AG.table, -1], [dq, AG.dqn, 1]].forEach(([v, col, k]) => {
-      const x = cx + k * (bw / 2 + 3) - bw / 2;
-      s += `<rect class="gy" data-grow="y" x="${x}" y="${Y(v)}" width="${bw}" height="${Y(0) - Y(v)}" rx="3" fill="${col}"/>`;
-      s += T(x + bw / 2, Y(v) - 8, `<tspan data-count="${Math.round(v)}">${Math.round(v)}</tspan>`, `class="hi" text-anchor="middle" style="fill:${col};font-size:14px"`);
+  groups.forEach(([nm, sub, short, tb, dq, rnd, ctl], i) => {
+    const cx = L + gw * i + gw / 2, xt = cx - bw - 2, xd = cx + 2;
+    s += `<rect data-fade x="${xt}" y="${Y(ctl)}" width="${bw}" height="${Y(0) - Y(ctl)}" rx="3" fill="none" stroke="${AG.table}" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    [[tb, AG.table, xt], [dq, AG.dqn, xd]].forEach(([v, col, x]) => {
+      s += `<rect class="gy" data-grow="y" x="${x}" y="${Y(Math.max(v, .8))}" width="${bw}" height="${Y(0) - Y(Math.max(v, .8))}" rx="3" fill="${col}"/>`;
+      s += T(x + bw / 2, Y(v) - 7, `<tspan data-count="${Math.round(v)}">${Math.round(v)}</tspan>`, `class="hi" text-anchor="middle" style="fill:${col};font-size:${fs}px"`);
     });
-    s += `<line data-fade x1="${cx - bw - 12}" x2="${cx + bw + 12}" y1="${Y(rnd)}" y2="${Y(rnd)}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 3"/>`;
-    s += lines(cx, H - B + 20, narrow ? [n] : [n, sub], 'text-anchor="middle" style="font-size:13px"');
+    s += `<line data-fade x1="${xt - 3}" x2="${xd + bw + 3}" y1="${Y(rnd)}" y2="${Y(rnd)}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+    s += lines(cx, H - B + 18, narrow ? [short] : [nm, sub], 'text-anchor="middle" style="font-size:' + (narrow ? 11 : 13) + 'px"');
   });
-  s += T(0, 42, 'Q-table', `class="lab" style="fill:${AG.table};font-size:13px"`) + T(62, 42, 'DQN', `class="lab" style="fill:${AG.dqn};font-size:13px"`) + T(106, 42, '- - - random plan', 'class="m" style="font-size:13px"');
+  s += T(0, 44, 'Q-table', `class="lab" style="fill:${AG.table};font-size:13px"`) + T(62, 44, 'DQN', `class="lab" style="fill:${AG.dqn};font-size:13px"`) + T(106, 44, '- - - random plan', 'class="m" style="font-size:13px"');
   return s;
 };
 
@@ -667,7 +682,7 @@ charts['c-ways'] = (W, H) => {
 };
 
 charts['c-hard'] = (W, H) => {
-  const rows = [['Q-table', 56, 39, AG.table, -30], ['DQN', 67, 35, AG.dqn, -47]];
+  const rows = [['Q-table', 54, 40, AG.table, -25], ['DQN', 58, 44, AG.dqn, -24]];
   const narrow = W < 520, L = narrow ? 0 : 80, R = 50, top = 58, B = 30, rh = (H - top - B) / rows.length, X = v => L + (W - L - R) * (v - 20) / 60;
   let s = better(0, 16, 'Higher is better: % of jumps landed in a row');
   [25, 50, 75].forEach(t => s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - B}" stroke="var(--line)"/>` + T(X(t), H - 8, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'));

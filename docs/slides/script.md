@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-12 narrated slides, 614 spoken words, about 4.4 minutes at 140 words per minute. The appendix, 1 hidden slide and 2 backup slides after it are not narrated.
+12 narrated slides, 650 spoken words, about 4.6 minutes at 140 words per minute. The appendix, 2 hidden slide and 2 backup slides after it are not narrated.
 
 ## [0:00] Parkourse
 
@@ -24,62 +24,66 @@
 
 ## [1:20] Jump plans about double streaks on unseen maps
 
-- Same Q-table, now with plans: streaks about double on the unseen maps, Map 2 from 17 to 40 percent, Map 3 from 10 to 19.
+- Same Q-table, now with plans: streaks roughly double on the unseen maps, Map 2 from 12 to 28 percent, Map 3 from 9 to 16.
 - The button table had memorised one path: move its start by a fifth of a block and it lands 3 of 100.
 
-## [1:40] DQN learns ~20× faster and ends ~30 higher
+## [1:40] DQN learns ~30× faster and ends ~40 higher
 
 - To compare learners fairly we score them on 150 generated courses no agent trains on.
-- DQN, a small neural network over the same plans, needs about 20 times less practice than the table and levels off about 30 higher.
-- Why: the table learns each cell alone and tried only 13% of them; the network shares what it learns across similar jumps.
+- DQN, a small neural network over the same plans, needs about 30 times less practice than the table and levels off about 40 higher.
+- Why: the table learns each cell alone and tried only 21% of them; the network shares what it learns across similar jumps.
 
-## [2:05] On landable jumps, both learners pick right ~95%
+## [2:05] On landable jumps, both learners pick right 94–96%
 
 - Now only the choices: we skip jumps no plan can land.
-- On landable jumps both learners pick a landing plan about 95% of the time.
-- In all 53 of the table's mistakes, the right plan had been tried in that row but scored a little lower.
+- On landable jumps the table picks a landing plan 94% of the time, DQN 96%.
+- In all 62 of the table's mistakes, the right plan had been tried in that row but scored lower.
 
 ## [2:25] Live on Map 1, both learners land all 28 jumps
 
-- Here's the Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. DQN also landed all 28 live, as the simulator predicted.
-- On the test maps, in the simulator, DQN lands 22 of 24 and 22 of 28; the table 21 and 22.
+- Here's our first Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN also landed all 28 live.
+- After we rebalanced practice toward same-height jumps and retrained, the simulator gives both 27 of 28 on Map 1 and 21 of 24 on Map 2; on Map 3 the table lands 22, DQN 21.
 
-## [2:45] DQN fills in jumps it never practised; the table guesses
+## [2:50] DQN fills in jumps it never practised; the table guesses
 
-- Does it generalize? We held one kind of jump out of practice at a time, then tested it.
-- Same height first: DQN never practised a flat jump, yet lands 98% of them, filling in from jumps one block up or down. The table lands 39%, close to a random plan, and on same-height 4-block gaps it is at random, 4%; DQN 75.
-- On new gaps, drops and climbs, DQN stays at 91 to 100%. The table memorises situations; the network fills in.
+- Does it generalize? We held one kind of jump out of practice at a time, then tested it. The dashed outline is the table when it did practise them: 86 to 100%.
+- Same height first: DQN never practised a flat jump, yet lands 95% of them, filling in from jumps one block up or down. The table lands 40%, about a random plan; on same-height 4-block gaps it lands none, DQN 73%.
+- On new gaps, drops and climbs, DQN stays at 89 to 100%; the table at 33 to 48%. The table only reuses rows other jumps filled; the network fills in between.
 
-## [3:20] The results hold on unseen maps, live and fresh courses
+## [3:35] The results hold on unseen maps, live and fresh courses
 
-- Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses DQN still beats the table, 754 to 734.
+- Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses DQN beats the table, 729 to 657.
 - Is the live run cherry-picked? No: one take per map, every jump shown.
-- Why does it still miss? 29 of 150 courses have a jump none of our plans can land. That needs new moves, not a better learner.
+- Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. That needs new moves, not a better learner.
 
-## [3:50] What worked: better actions, then a network that shares
+## [4:05] What worked: better actions, then a network that shares
 
-- What worked: changing what the agent decides beat all 14 of our table tweaks, and DQN's sharing cut practice 20 times.
+- What worked: changing what the agent decides beat all 14 of our table tweaks, and DQN's sharing cut practice 30 times.
 - What didn't: weeks of tuning the button table. And we'd build the 150-course yardstick on day one, because Map 1 alone was too noisy to rank ideas.
 
-## [4:10] Jump plans made both learners work, live
+## [4:25] Jump plans made both learners work, live
 
-- To wrap up: jump plans doubled our streaks, DQN learned 20 times faster, and both landed every jump of Map 1 live.
+- To wrap up: jump plans doubled our streaks, DQN learned 30 times faster, and both landed every jump of Map 1 live.
 - Next: new moves for the jumps no plan can land. Thanks!
 
-## [hidden] Double DQN + 3-step returns: 754 → 809 on fresh courses
+## [hidden] Double DQN + 3-step returns: 729 → 752 on fresh courses
 
 - Hidden slide, not narrated: our DQN upgrade, for questions.
 
-## [4:25] How we measured
+## [hidden] Rebalanced practice: lower raw scores, same ranking
+
+- Hidden slide, not narrated: how the numbers moved when we rebalanced practice, for questions.
+
+## [4:40] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
 
-## [backup] The table tried only 13% of its cells
+## [backup] The table tried only 21% of its cells
 
-- Backup, not narrated. A table with the best plan in every row would be right 98.9% of the time, so its rows are fine; the problem is coverage: after 1.2 million practice runs only 13% of its 611 thousand cells were ever tried.
+- Backup, not narrated. A table with the best plan in every row would be right 99.1% of the time, so its rows are fine; the problem is coverage: after 1.2 million practice runs only 21% of its 804 thousand cells were ever tried.
 
 ## [backup] The Q-table names the hard jumps; courses get harder
 
-- Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses for every agent: only about 14 of 150 plans land them, versus 63 on a typical jump. The Q-table drops 30%, DQN 47%.
-- Each low score rests on 6,500 to 30,000 tries, so it means hard, not untried. DQN has no visit counts, so a low value could mean hard or never seen (Bellemare et al., 2016; Atrey et al., 2020).
+- Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses for every agent: only about 14 of 150 plans land them, versus 63 on a typical jump. The Q-table drops 25%, DQN 24%.
+- Each low score rests on 1,700 to 98,000 tries, so it means hard, not untried. DQN has no visit counts, so a low value could mean hard or never seen (Bellemare et al., 2016; Atrey et al., 2020).
 

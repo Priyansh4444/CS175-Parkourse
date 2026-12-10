@@ -54,7 +54,7 @@
   "sl_09": {
     "kicker": "Q-TABLE VS DQN",
     "headline": "DQN learns ~30× faster and ends ~40 higher",
-    "tag": "Simulator · 150 held-out validation courses (1,198 jumps) · mean of 2 seeds · DQN plateaus ~685, Q-table ~647",
+    "tag": "Sim, mean of 2 seeds on 150 held-out validation courses (1,198 jumps). DQN plateaus ~685 vs Q-table ~647.",
     "notes": [
       "To compare learners fairly we score them on 150 generated courses no agent trains on.",
       "DQN, a small neural network over the same plans, needs about 30 times less practice than the table and levels off about 40 higher.",
@@ -109,16 +109,16 @@
         "A78BFA"
       ]
     ],
-    "test_label": "RETRAINED · MAPS 1 / 2 / 3 · SIMULATOR",
+    "test_label": "RETRAINED · SIM · MAPS 1/2/3 OF 28/24/28",
     "test_rows": [
       [
         "Q-table",
-        "27 / 28 · 21 / 24 · 22 / 28",
+        "27 · 21 · 22",
         "22D3EE"
       ],
       [
         "DQN",
-        "27 / 28 · 21 / 24 · 21 / 28",
+        "27 · 21 · 21",
         "A78BFA"
       ]
     ],
@@ -183,7 +183,7 @@
         "label": "less practice for DQN than the Q-table (sim)"
       },
       {
-        "number": "94–96%",
+        "number": "~95%",
         "label": "right plan picked on landable jumps (sim)"
       },
       {
@@ -319,6 +319,66 @@
     "tag": "Simulator · picked on validation (seed 999), scored once on fresh courses (seed 5151) · Double DQN: van Hasselt et al., 2016",
     "notes": [
       "Hidden slide, not narrated: our DQN upgrade, for questions."
+    ]
+  },
+  "sl_mx": {
+    "kicker": "HIDDEN SLIDE · PRACTICE MIX",
+    "headline": "Rebalanced practice: lower raw scores, same ranking",
+    "cols": [
+      "",
+      "FIRST MIX",
+      "BALANCED (ON SLIDES)"
+    ],
+    "rows": [
+      [
+        "Same-height jumps in the 150 validation courses",
+        "11% (133)",
+        "40% (474)"
+      ],
+      [
+        "Validation plateau, Q-table · DQN",
+        "680 · 711",
+        "647 · 685"
+      ],
+      [
+        "Fresh courses, Q-table · DQN",
+        "734 · 754",
+        "657 · 729"
+      ],
+      [
+        "Less practice for DQN to reach 640",
+        "~20×",
+        "~30×"
+      ],
+      [
+        "Right plan picked, Q-table · DQN",
+        "95.2 · 95.1%",
+        "94.4 · 95.9%"
+      ],
+      [
+        "Maps 1 · 2 · 3, Q-table",
+        "28 · 21 · 22",
+        "27 · 21 · 22"
+      ],
+      [
+        "Maps 1 · 2 · 3, DQN",
+        "28 · 22 · 22",
+        "27 · 21 · 21"
+      ],
+      [
+        "Plans, Maps 2 · 3, % of the most possible",
+        "40 · 19%",
+        "28 · 16%"
+      ],
+      [
+        "Never-practised 3-gaps landed, Q-table · DQN",
+        "75 · 100%",
+        "TBD"
+      ]
+    ],
+    "tag": "Simulator · the first mix was mostly 2–6-block drops; test courses were re-drawn, so raw scores don't compare",
+    "notes": [
+      "Hidden slide, not narrated: how the numbers moved when we rebalanced practice, for questions."
     ]
   }
 }

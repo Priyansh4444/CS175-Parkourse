@@ -25,6 +25,7 @@ Groups (shapes from jumps.shape_of, folded to 0-45 degrees):
 Learners:
 - table-base: the plan Q-table (parkour/jumpgym/hill.py, variant base)
 - table-backoff: the same, borrowing from ever coarser rows down to (gap, rise)
+- table-count: the slides' Q-table (step 1/visits, hill.py variant count)
 - fqi-raw: fitted Q-iteration with Extra-Trees on the raw measurements,
   on the jumps of table-base's first 60,000 runs (fqi.py's usual data)
 - fqi-row: the same trees and jumps, but seeing only the table's rounded row
@@ -116,6 +117,7 @@ SELECT_COURSES, SELECT_SEED = 60, 31
 FQI_ITERATIONS = 12
 LEVEL_NAMES = {
     "base": ("row", "shape row"),
+    "count": ("row", "shape row"),
     "backoff": ("row", "row without speed", "shape row", "gap and rise"),
 }
 
@@ -729,6 +731,7 @@ def summary(runs: Path, out: Path) -> None:
             for learner in (
                 "table-base",
                 "table-backoff",
+                "table-count",
                 "fqi-raw",
                 "fqi-row",
                 "dqn",
@@ -753,10 +756,13 @@ def main() -> None:
         "mode", choices=("table", "fqi", "dqn", "score", "ceiling", "summary")
     )
     parser.add_argument("--group", choices=tuple(GROUPS), default="control")
-    parser.add_argument("--variant", choices=("base", "backoff"), default="base")
+    parser.add_argument(
+        "--variant", choices=("base", "backoff", "count"), default="base"
+    )
     parser.add_argument("--state", choices=("raw", "row"), default="raw")
     parser.add_argument(
-        "--learner", help="table-base, table-backoff, fqi-raw, fqi-row, dqn, dqn-final"
+        "--learner",
+        help="table-base, table-backoff, table-count, fqi-raw, fqi-row, dqn, dqn-final",
     )
     parser.add_argument("--seed", type=int, default=TRAIN_SEED)
     parser.add_argument("--runs", type=int, default=120_000)
