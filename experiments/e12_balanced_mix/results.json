@@ -1033,5 +1033,107 @@
    }
   }
  },
- "main_dqn_note": "Main slides use each learner's last copy: DQN base seed 17 step-600k, Q-table final after 1.2M runs. dqn_picked holds the copies picked on validation (used only on the hidden DQN-upgrade slide)."
+ "main_dqn_note": "Main slides use each learner's last copy: DQN base seed 17 step-600k, Q-table final after 1.2M runs. dqn_picked holds the copies picked on validation (used only on the hidden DQN-upgrade slide).",
+ "hard_courses_200": {
+  "17": {
+   "hard": {
+    "Q-table": {
+     "chain": 585,
+     "solo": 1249,
+     "jumps": 1600
+    },
+    "DQN": {
+     "chain": 647,
+     "solo": 1531,
+     "jumps": 1600
+    }
+   },
+   "easy": {
+    "Q-table": {
+     "chain": 1226,
+     "solo": 1598,
+     "jumps": 1598
+    },
+    "DQN": {
+     "chain": 1568,
+     "solo": 1598,
+     "jumps": 1598
+    }
+   },
+   "random": {
+    "Q-table": {
+     "chain": 905,
+     "solo": 1456,
+     "jumps": 1600
+    },
+    "DQN": {
+     "chain": 954,
+     "solo": 1481,
+     "jumps": 1600
+    }
+   },
+   "landable": {
+    "Q-table": {
+     "chain": 1222,
+     "solo": 1569,
+     "jumps": 1599
+    },
+    "DQN": {
+     "chain": 1372,
+     "solo": 1597,
+     "jumps": 1599
+    }
+   }
+  },
+  "43": {
+   "hard": {
+    "Q-table": {
+     "chain": 585,
+     "solo": 1249,
+     "jumps": 1600
+    },
+    "DQN": {
+     "chain": 672,
+     "solo": 1404,
+     "jumps": 1600
+    }
+   },
+   "easy": {
+    "Q-table": {
+     "chain": 1226,
+     "solo": 1598,
+     "jumps": 1598
+    },
+    "DQN": {
+     "chain": 1578,
+     "solo": 1598,
+     "jumps": 1598
+    }
+   },
+   "random": {
+    "Q-table": {
+     "chain": 905,
+     "solo": 1456,
+     "jumps": 1600
+    },
+    "DQN": {
+     "chain": 992,
+     "solo": 1479,
+     "jumps": 1600
+    }
+   },
+   "landable": {
+    "Q-table": {
+     "chain": 1222,
+     "solo": 1569,
+     "jumps": 1599
+    },
+    "DQN": {
+     "chain": 1322,
+     "solo": 1594,
+     "jumps": 1599
+    }
+   }
+  }
+ }
 }

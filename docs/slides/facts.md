@@ -77,17 +77,21 @@ Jumps no plan can land (impossible, or after a bad set-up) are skipped.
 - Live (first mix, earlier models): the Q-table after 1.2M practice runs landed all 28 Map 1 jumps in one take, video `docs/slides/img/live-final.gif`; DQN `dqn-plans-17` also landed 28/28 (not filmed). The retrained models have not been run live.
 - First-mix sim for comparison: Q-table 28 / 21 / 22, DQN 28 / 22 / 22.
 
-## Hard courses (sim, one run, 320 jumps per set)
-Built from the 15 jump shapes the table rates lowest (1.7k–98k tries each).
+## Hard courses (sim, 200 courses = 1,600 jumps per set)
+Built from the 15 jump shapes the Q-table (seed 17) rates lowest (1.7k–98k tries each). Baseline: random practice-mix courses of landable shapes only, since the hard pool holds only landable shapes. Last copies; DQN seed 17 on the slide.
 
-| Agent | Random courses | Hard courses | Drop |
-|---|---|---|---|
-| Q-table | 54.1% | 40.3% | −25% |
-| DQN | 55.0% | 51.6% | −6% |
+| Agent | Random landable courses | Hard courses | Change | From standing: random landable → hard |
+|---|---|---|---|---|
+| Q-table | 76.4% | 36.6% | −52% | 98.1% → 78.1% |
+| DQN seed 17 | 85.8% | 40.4% | −53% | 99.9% → 95.7% |
+| DQN seed 43 | 82.7% | 42.0% | −49% | 99.7% → 87.8% |
 
+- Against all random courses (which include jumps no plan can land): Q-table 56.6%, DQN 59.6% / 62.0%.
+- An earlier 40-course run gave DQN 55% → 52% against all random courses; it was too small and used the unfair baseline.
 - About 14 of 150 plans land a hard-course shape, against 63 for a typical shape.
 - The table's best score per shape ranks shapes by how many plans land them with Spearman ρ = 0.75; DQN's best Q-value with 0.38 (190 landable shapes in the encyclopedia in `docs/slides/data/hard-maps.json`).
-- DQN seed 17's step-300k copy: 57.8% → 44.1% (−24%), ρ = 0.03. One run per set, so DQN's drop depends on the copy.
+
+Source: `docs/slides/data/hard-maps.json` (DQN seed 17) and `hard-maps-dqn43.json`.
 
 ## New jump shapes (e09 on the balanced mix, sim, train seed 17)
 One shape group held out of practice at a time, tested from standing. Landed of landable held-out jumps; random = expected share for a random plan; control = trained with nothing held out.

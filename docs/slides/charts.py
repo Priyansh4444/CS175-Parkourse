@@ -468,15 +468,17 @@ def hard_maps():
 
     # Right: the learners on random vs hard courses.
     names, cols = ["Q-table", "DQN"], [TABLE, DQN]
+    # Fair baseline: random practice-mix courses of landable shapes only, like the hard pool.
+    base = "landable" if "landable" in d["scores"] else "random"
     pct = {
         g: {
             n: d["scores"][g][n]["chain"] / d["scores"][g][n]["jumps"] * 100
             for n in names
         }
-        for g in ("random", "hard")
+        for g in (base, "hard")
     }
     for y, (n, col) in enumerate(zip(names, cols, strict=True)):
-        e, h = pct["random"][n], pct["hard"][n]
+        e, h = pct[base][n], pct["hard"][n]
         a2.annotate(
             "",
             xy=(h + 1.0, y),
@@ -491,11 +493,11 @@ def hard_maps():
         a2.scatter([e], [y], s=80, color=BASE, zorder=3, edgecolor=CARD, lw=1.2)
         a2.scatter([h], [y], s=90, color=col, zorder=3, edgecolor=CARD, lw=1.2)
         a2.text(
-            e + 1.8,
-            y - 0.3,
+            e,
+            y - 0.33,
             f"{e:.0f}%",
             va="center",
-            ha="left",
+            ha="center",
             fontsize=10.5,
             color=MUTED,
         )
@@ -510,7 +512,7 @@ def hard_maps():
             fontweight="bold",
         )
         a2.text(
-            77,
+            93,
             y,
             f"{h / e - 1:+.0%}",
             va="center",
@@ -523,13 +525,23 @@ def hard_maps():
     a2.tick_params(axis="y", length=0, labelcolor=TEXT)
     a2.set_ylim(-0.7, len(names) - 0.4)
     a2.invert_yaxis()
-    a2.set_xlim(25, 85)
-    a2.set_xticks([25, 50, 75], ["25%", "50%", "75%"])
+    a2.set_xlim(25, 103)
+    a2.set_xticks([25, 50, 75, 100], ["25%", "50%", "75%", "100%"])
     a2.grid(axis="x")
     a2.set_axisbelow(True)
     a2.spines["left"].set_visible(False)
     a2.set_xlabel("streak, % of all jumps   → higher is better")
-    key(a2, [("random courses", BASE), ("hard courses", TEXT)], y=1.04)
+    key(
+        a2,
+        [
+            (
+                "random landable courses" if base == "landable" else "random courses",
+                BASE,
+            ),
+            ("hard courses", TEXT),
+        ],
+        y=1.04,
+    )
     save(f, "hard-maps")
 
 

@@ -398,10 +398,10 @@ footer li{margin-bottom:6px}
         <p class="cap" style="margin:6px 0 0">Average over the 190 landable shapes vs the 15 hard-course shapes. This does not depend on any agent. We think it tracks difficulty for a person too, but we did not test people.</p>
       </div>
       <div class="figbox rv">
-        <h3>Both learners drop on the hard courses</h3>
-        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">40 courses per set, ~320 jumps</span></div>
+        <h3>Both learners' streaks halve on the hard courses</h3>
+        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">200 courses per set, 1,600 jumps</span></div>
         <div class="fig" id="c-hard" style="--h:200px"></div>
-        <p class="cap" style="margin:6px 0 0">Random courses also include jumps no plan can land; the hard courses use only landable shapes, and the learners still fall.</p>
+        <p class="cap" style="margin:6px 0 0">Both sets use only jumps some plan can land: random practice-mix jumps against the 15 hard shapes. DQN's other seed: 83% → 42%. From standing, DQN misses 4–12% of hard jumps against under 1% of random ones.</p>
       </div>
     </div>
     <div class="cards c3 mt">
@@ -442,7 +442,7 @@ footer li{margin-bottom:6px}
       <div class="card rv"><b>Build a quiet yardstick early</b><p>Map 1 was too noisy to rank ideas (368, then 120 two thousand runs later), so we built the 150-course set.</p></div>
       <div class="card rv"><b>Sparse reward is a credit problem</b><p>Twenty presses sharing one ±100 can't learn. One decision per jump puts the reward on the choice that earned it.</p></div>
       <div class="card rv"><b>A table learns every cell alone</b><p>That is why DQN needs about 30× less practice. Filled perfectly the table would pick right 99.1% of the time; the hard part is filling 804k cells.</p></div>
-      <div class="card rv"><b>Readable beats clever, sometimes</b><p>Every table score is an average of real tries with a count behind it. That let us name the hard jumps, tell hard from untried, and build courses that cut the table's streak by a quarter.</p></div>
+      <div class="card rv"><b>Readable beats clever, sometimes</b><p>Every table score is an average of real tries with a count behind it. That let us name the hard jumps, tell hard from untried, and build courses that cut both learners' streaks in half.</p></div>
     </div>
   </div>
 </section>
@@ -682,12 +682,12 @@ charts['c-ways'] = (W, H) => {
 };
 
 charts['c-hard'] = (W, H) => {
-  const rows = [['Q-table', 54, 40, AG.table, -25], ['DQN', 55, 52, AG.dqn, -6]];
-  const narrow = W < 520, L = narrow ? 0 : 80, R = 50, top = 58, B = 30, rh = (H - top - B) / rows.length, X = v => L + (W - L - R) * (v - 20) / 60;
+  const rows = [['Q-table', 76, 37, AG.table, -52], ['DQN', 86, 40, AG.dqn, -53]];
+  const narrow = W < 520, L = narrow ? 0 : 80, R = 50, top = 58, B = 30, rh = (H - top - B) / rows.length, X = v => L + (W - L - R) * (v - 20) / 80;
   let s = better(0, 16, 'Higher is better: % of jumps landed in a row');
-  [25, 50, 75].forEach(t => s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - B}" stroke="var(--line)"/>` + T(X(t), H - 8, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'));
-  s += `<circle cx="${L + 6}" cy="${top - 24}" r="5" fill="none" stroke="var(--muted)" stroke-width="2"/>` + T(L + 16, top - 19, 'random', 'class="m" style="font-size:13px"');
-  s += `<circle cx="${L + 86}" cy="${top - 24}" r="6" fill="var(--muted)"/>` + T(L + 96, top - 19, 'hard courses', 'class="m" style="font-size:13px"');
+  [25, 50, 75, 100].forEach(t => s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - B}" stroke="var(--line)"/>` + T(X(t), H - 8, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'));
+  s += `<circle cx="${L + 6}" cy="${top - 24}" r="5" fill="none" stroke="var(--muted)" stroke-width="2"/>` + T(L + 16, top - 19, 'random landable', 'class="m" style="font-size:13px"');
+  s += `<circle cx="${L + 136}" cy="${top - 24}" r="6" fill="var(--muted)"/>` + T(L + 146, top - 19, 'hard courses', 'class="m" style="font-size:13px"');
   rows.forEach(([n, r, h, col, ch], i) => {
     const y = top + i * rh + rh / 2 + (narrow ? 8 : 0);
     s += narrow ? T(0, y - 14, n, `style="font-size:13px;fill:${col}"`) : T(L - 12, y + 5, n, `class="lab" text-anchor="end" style="fill:${col}"`);
