@@ -61,8 +61,11 @@ def lands(env: PlanEnv, course: int, jump: int, frame: Frame, plan: int) -> bool
     return bool(env.step(plan)[4]["landed"])
 
 
-def planner(env: PlanEnv, table: Learner, depth: int) -> Act:
-    """Take the table's highest plan that lands (and, at depth 2, leaves a
+Rank = Callable[[Learner, Observation], list[int]]
+
+
+def planner(env: PlanEnv, table: Learner, depth: int, rank: Rank = ranked) -> Act:
+    """Take the first plan in `rank` order that lands (and, at depth 2, leaves a
     landable next jump), checked in the simulator from the current state."""
 
     def act(obs: Observation) -> int:
@@ -71,7 +74,7 @@ def planner(env: PlanEnv, table: Learner, depth: int) -> Act:
         jump, frame = bot.jump, dict(bot.frame)
         last = len(bot.course) - 1
         fallback = None
-        for p in ranked(table, obs):
+        for p in rank(table, obs):
             if not lands(env, course, jump, frame, p):  # type: ignore[arg-type]
                 continue
             if depth == 1 or jump == last:
@@ -79,12 +82,12 @@ def planner(env: PlanEnv, table: Learner, depth: int) -> Act:
                 break
             fallback = p if fallback is None else fallback
             after = dict(bot.frame)
-            nxt = ranked(table, bot.observe())
+            nxt = rank(table, bot.observe())
             if any(lands(env, course, jump + 1, after, q) for q in nxt):  # type: ignore[arg-type]
                 choice = p
                 break
         else:
-            choice = fallback if fallback is not None else ranked(table, obs)[0]
+            choice = fallback if fallback is not None else rank(table, obs)[0]
         restore(env, course, jump, frame)  # type: ignore[arg-type]
         return choice
 

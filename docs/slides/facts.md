@@ -67,12 +67,15 @@ Lookahead-2: the 1.2M-run table (step 0.1) ranks the 150 plans; each is checked 
 | Search over every plan (lower bound) | ≥ 911 | `experiments/e04…/optimality.json` |
 | 2-jump lookahead (tries plans in the sim) | 907 | `experiments/e08_decisions/decisions.json` |
 | 1-jump lookahead (sim) | 821 | same |
+| 2-jump lookahead, plans in random order | 904 (median 34.6 ms vs 9.6 ms in Q-table order; 2–4× across two runs, 14 processes at once) | `experiments/e08_decisions/order.json` |
+| 2-jump lookahead, plans in index order | 904 (median 37.3 ms) | same |
 | Trees (fitted Q, raw inputs) | 733 (732 / 734, 2 seeds) | e04 |
 | DQN (plateau) | ≈ 711 (710 / 712) | `docs/slides/data/parallel-curves.json` |
 | Q-table, step 1/visits (plateau, mean of last 3 checks) | ≈ 680 (681 / 678) | same |
 | Q-table copying the planner (DAgger), last round | 676 (rounds 668 / 679 / 676) | e08 dagger |
 
 - Learners reach at most about 80% of the search (733 / 911).
+- The lookahead is planning, not learning: without the Q-table's order it still gets 904 of 907. The table only sets how fast it finds a plan that works.
 - Sample efficiency: DQN passes 640 after about 50k jumps; the table needs about 1M, about 20× more. The table then plateaus about 30 below DQN.
 
 ## Where the trees' misses go (seed 999, sim)

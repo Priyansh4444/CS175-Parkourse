@@ -510,7 +510,7 @@ def lookahead_how():
     block(3.0, 0.9, 0.7, "next block")
     block(5.6, 1.5, 0.5, "the one after")
     # plan 1: falls short
-    arc(1.4, 2.6, 0.95, 0.15, 0.6, BAD, (0, (3, 2)))
+    arc(1.45, 2.6, 0.9, 0.15, 0.6, BAD, (0, (3, 2)))
     ax.text(
         2.62,
         0.05,
@@ -522,8 +522,8 @@ def lookahead_how():
         va="center",
     )
     # plan 2: lands at the far edge, but nothing reaches the next block
-    arc(1.45, 3.62, 0.95, 0.95, 0.95, LOOK)
-    arc(3.62, 5.1, 0.95, 0.3, 0.5, LOOK, (0, (1.5, 2)))
+    arc(1.5, 3.62, 0.9, 0.9, 0.95, LOOK)
+    arc(3.62, 5.1, 0.9, 0.3, 0.5, LOOK, (0, (1.5, 2)))
     ax.text(
         5.15,
         0.15,
@@ -535,8 +535,8 @@ def lookahead_how():
         va="center",
     )
     # plan 3: lands near and the next jump is still possible
-    arc(1.5, 3.2, 0.95, 0.95, 0.75, GOOD)
-    arc(3.2, 5.85, 0.95, 1.55, 0.7, GOOD, (0, (1.5, 2)))
+    arc(1.5, 3.2, 0.9, 0.9, 0.75, GOOD)
+    arc(3.2, 5.85, 0.9, 1.5, 0.7, GOOD, (0, (1.5, 2)))
     ax.text(
         5.85,
         2.05,
@@ -549,7 +549,7 @@ def lookahead_how():
     )
     # the rule, right side
     steps = [
-        ("1", "Rank the 150 plans by the Q-table's score", TEXT),
+        ("1", "Order plans by Q-table score (speed only)", TEXT),
         ("2", "Simulate the top plan: does it land?", TEXT),
         ("3", "From there, can any plan land the next jump?", TEXT),
         ("4", "Take the first plan that passes both", GOOD),

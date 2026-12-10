@@ -24,7 +24,7 @@ SHA = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else
 IMG = f"https://raw.githubusercontent.com/Priyansh4444/CS175-Parkourse/{SHA}/docs/slides/img/"
 LOCAL = HERE / "img"
 OUT = HERE / "requests"
-VER = "r8"  # element-id generation; bump when rebuilding so new ids never clash with old ones
+VER = "r9"  # element-id generation; bump when rebuilding so new ids never clash with old ones
 
 
 def arg(flag):

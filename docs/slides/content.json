@@ -86,35 +86,36 @@
   "sl_10": {
     "kicker": "HOW CLOSE TO THE BEST",
     "headline": "A lookahead nearly reaches the best possible streak",
-    "tag": "Simulator · 150 validation courses · best possible = search over every plan (≥ 911, a lower bound) · a fresh set of 150 courses keeps the order",
+    "tag": "Simulator · 150 validation courses · best possible = every plan sequence tried in the simulator (≥ 911: 20 courses timed out) · a fresh set of 150 courses keeps the order",
     "notes": [
-      "How good could any agent be with these 150 plans? A search over every plan reaches a streak of at least 911.",
-      "The Q-table gets 75% of that and DQN 78%. Our third agent, a 2-jump lookahead, gets 907, within 4 of the search.",
+      "How good could any agent be with these 150 plans? We tried every sequence of plans in the simulator, an exhaustive search, and the best streak is at least 911.",
+      "The Q-table gets 75% of that and DQN 78%. The lookahead gets 907, but it isn't a fair race: it checks in the simulator, so it's a two-jump version of that same search.",
       "On a fresh set of 150 courses, scored once, the order is the same: 734, 754 and 1,014."
     ]
   },
   "sl_la": {
     "kicker": "HOW THE LOOKAHEAD WORKS",
-    "headline": "The Q-table ranks plans; the simulator checks them",
+    "headline": "The lookahead checks the answer; it doesn't learn it",
     "cols": [
       {
         "label": "WHAT IT IS",
-        "body": "Before each jump, it tries the Q-table's top plans in the simulator. It keeps the first that lands and leaves a next jump possible. It learns nothing new."
+        "body": "Before each jump it plays plans in our copy of the game's physics, from the player's exact position and speed, and keeps one that lands and leaves a way on."
       },
       {
-        "label": "WHAT IT STILL NEEDS",
-        "body": "Two representations: Q-table rows (gap, rise, side offset) set which plans to try first; the player's exact position and speed start each test."
+        "label": "WHY IT'S NEAR-PERFECT",
+        "body": "It calculates instead of guessing. Trying plans in random order still scores 904 vs 907: the Q-table's order only makes it 2–4× faster."
       },
       {
         "label": "COURSE METHOD",
-        "body": "Model-based planning: a 2-step search in a known model, ordered by Q-values. This is rollout (Bertsekas et al., 1997). Model given, not learned."
+        "body": "Planning, not learning (Lectures 1, 4): it needs the model. Search = trying moves in the model before acting; here 2 jumps deep."
       }
     ],
-    "tag": "Simulator = our offline copy of the game's jump physics; it matched the live game on every jump of the final run",
+    "tag": "Simulator = our offline copy of the game's jump physics; it matched the live game on every jump of the final run · random-order test: 150 validation courses",
     "notes": [
-      "Our best agent only plans. Before each jump it tries the Q-table's top plans in our simulator and keeps the first that lands without a dead end.",
-      "It still needs a representation, two in fact: the Q-table's row for this jump sets which plans to try first, and the player's exact position and speed start each test.",
-      "In course terms it's model-based planning: a 2-step search in a known model, ordered by Q-values, called rollout (Bertsekas, 1997). The Dyna-Q lecture warns that a wrong model misleads planning; ours matched the live game on every jump."
+      "Our third agent doesn't learn; it plans. Before each jump it plays plans in our copy of the game's physics and keeps one that lands and still leaves the next jump possible. It still needs a representation: the player's exact position and speed start every test.",
+      "So it's close to an answer key: it calculates instead of guessing. With plans tried in random order it still scores 904 against 907. The Q-table's ranking only makes it two to four times faster.",
+      "In course terms that's planning with a known model, Lectures 1 and 4, not learning. Search just means trying moves in the model before making one: two jumps deep here.",
+      "The catch is the model. This works only because our simulator matched the live game on every jump. The learners need no model at all."
     ]
   },
   "sl_11": {
