@@ -11,7 +11,7 @@ from argparse import Namespace
 from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import torch
@@ -36,13 +36,15 @@ def rollout(
     stochastic: bool = False,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     env = env_for(map_number)
-    rows = []
+    rows: list[dict[str, Any]] = []
     try:
         obs, info = env.reset(seed=seed)
         while True:
             j = info["target_jump"]
             use = specialist is not None and lo <= j <= hi
-            a = act(specialist if use else base, obs, stochastic)
+            a = act(
+                specialist if specialist is not None and use else base, obs, stochastic
+            )
             nxt, reward, term, trunc, end = env.step(a)
             rows.append(
                 {
@@ -68,8 +70,8 @@ def evaluate(
     episodes: int | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     n = a.episodes if episodes is None else episodes
-    with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(a.seed)
+    with torch.random.fork_rng(devices=[]):  # pyright: ignore[reportUnknownMemberType]
+        torch.manual_seed(a.seed)  # pyright: ignore[reportUnknownMemberType]
         rows, det = rollout(base, specialist, a.map, a.start, a.end, a.seed)
         samples = [
             rollout(base, specialist, a.map, a.start, a.end, a.seed + i + 1, True)[1]
@@ -94,7 +96,7 @@ def load_recoveries(a: Namespace | SimpleNamespace) -> list[dict[str, Any]]:
     d = json.loads(a.dataset.read_text(encoding="utf8"))
     if d["map"] != a.map or d["platform_sha256"] != signature(a.map):
         raise ValueError("Recovery dataset map or platform hash mismatch")
-    cs = []
+    cs: list[dict[str, Any]] = []
     for c in d["corrections"]:
         if c["failed_jump"] != a.end or not a.start <= c["path"][0]["target"] <= a.end:
             continue
@@ -113,14 +115,15 @@ def gather(
     """Add actual prefix decisions in specialist interval, then verified labels.
     Prefix is replayed only during dataset generation, never during evaluation.
     """
-    x, y = [], []
-    roots = []
-    seen = set()
+    x: list[np.ndarray | list[float]] = []
+    y: list[int] = []
+    roots: list[dict[str, Any]] = []
+    seen: set[tuple[tuple[float, ...], int]] = set()
     env = env_for(a.map)
     try:
         for c in cs:
             obs, info = env.reset(seed=17)
-            prefix = []
+            prefix: list[int] = []
             for action in c["prefix"]:
                 j = info["target_jump"]
                 if a.start <= j <= a.end:
@@ -219,6 +222,7 @@ def clone(
     )
     counts = np.bincount(y, minlength=len(ACTIONS))
     weights = np.sqrt(counts.max() / np.maximum(counts, 1)).clip(1, 4)
+    loss = torch.tensor(0.0)
     for epoch in range(epochs):
         for ids in np.array_split(
             rng.permutation(len(y)), max(1, int(np.ceil(len(y) / 64)))
@@ -227,14 +231,17 @@ def clone(
             w = torch.tensor(weights[y[ids]], dtype=torch.float32)
             loss = -(d.log_prob(torch.as_tensor(y[ids])) * w).sum() / w.sum()
             opt.zero_grad()
-            loss.backward()
+            loss.backward()  # pyright: ignore[reportUnknownMemberType]
             torch.nn.utils.clip_grad_norm_(policy.parameters(), 1.0)
-            opt.step()
+            opt.step()  # pyright: ignore[reportUnknownMemberType]
         if (epoch + 1) % 10 == 0 or epoch == 0:
             with torch.no_grad():
                 pred = (
-                    policy.get_distribution(torch.as_tensor(x))
-                    .distribution.probs.argmax(1)
+                    cast(
+                        torch.distributions.Categorical,
+                        policy.get_distribution(torch.as_tensor(x)).distribution,
+                    )
+                    .probs.argmax(1)
                     .numpy()
                 )
                 print(
@@ -242,7 +249,7 @@ def clone(
                         {
                             "epoch": epoch + 1,
                             "bc_loss": float(loss.detach()),
-                            "accuracy": float(np.mean(pred == y)),
+                            "accuracy": float(np.mean(pred == y)),  # pyright: ignore[reportUnknownArgumentType]
                         }
                     ),
                     flush=True,
@@ -270,7 +277,7 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=170)
     a = p.parse_args()
     torch.set_num_threads(1)
-    torch.manual_seed(a.seed)
+    torch.manual_seed(a.seed)  # pyright: ignore[reportUnknownMemberType]
     if (
         not 1 <= a.start <= a.end
         or a.episodes < 1
@@ -280,12 +287,15 @@ def main() -> None:
         p.error("Invalid parameters")
     if a.command != "evaluate" and a.dataset is None:
         p.error("--dataset required")
-    base = PPO.load(a.base, device="cpu")
+    base = PPO.load(a.base, device="cpu")  # pyright: ignore[reportUnknownMemberType]
     base.policy.set_training_mode(False)
-    if base.observation_space.shape != (24,) or base.action_space.n != 10:
+    if (
+        base.observation_space.shape != (24,)  # pyright: ignore[reportUnknownMemberType]
+        or getattr(base.action_space, "n", 0) != 10  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType]
+    ):
         p.error("Expected V5-compatible model")
     if a.command == "evaluate":
-        specialist = PPO.load(a.specialist, device="cpu") if a.specialist else None
+        specialist = PPO.load(a.specialist, device="cpu") if a.specialist else None  # pyright: ignore[reportUnknownMemberType]
         result, rows = evaluate(base, specialist, a)
         write(a.out, {"metrics": result, "trace": rows})
         print(json.dumps(result, indent=2))
@@ -322,7 +332,7 @@ def main() -> None:
     if best.exists() or a.out.exists():
         p.error("Choose a new output path")
     digest = hashlib.sha256(a.base.read_bytes()).hexdigest()
-    model = PPO.load(a.specialist or a.base, device="cpu")
+    model = PPO.load(a.specialist or a.base, device="cpu")  # pyright: ignore[reportUnknownMemberType]
     # Baseline specialist is identical to frozen base, so rollback is exact.
     base.save(best)
     best_score = score(baseline)
@@ -371,7 +381,7 @@ def main() -> None:
             # preserve best full-course policy independently.
             work = a.out.with_name(a.out.stem + "-working.zip")
             model.save(work)
-            model = PPO.load(
+            model = PPO.load(  # pyright: ignore[reportUnknownMemberType]
                 work,
                 env=env,
                 device="cpu",
@@ -381,7 +391,7 @@ def main() -> None:
                 seed=a.seed,
             )
             for rnd in range(a.rounds):
-                model.learn(total_timesteps=a.timesteps, reset_num_timesteps=False)
+                model.learn(total_timesteps=a.timesteps, reset_num_timesteps=False)  # pyright: ignore[reportUnknownMemberType]
                 assess(f"ppo-{rnd + 1}")
     finally:
         env.close()

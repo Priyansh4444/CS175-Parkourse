@@ -41,7 +41,7 @@ def digest(p: str | Path) -> str:
 
 def record(path: Path, lo: int | None = None, hi: int | None = None) -> dict[str, Any]:
     path = Path(path)
-    r = {"path": str(path), "sha256": digest(path)}
+    r: dict[str, Any] = {"path": str(path), "sha256": digest(path)}
     if lo is not None:
         r.update(start=lo, end=hi)
     return r
@@ -50,8 +50,11 @@ def record(path: Path, lo: int | None = None, hi: int | None = None) -> dict[str
 def model_load(r: dict[str, Any]) -> PPO:
     if digest(r["path"]) != r["sha256"]:
         raise ValueError("Checkpoint hash mismatch: " + r["path"])
-    m = PPO.load(r["path"], device="cpu")
-    if m.observation_space.shape != (24,) or m.action_space.n != len(ACTIONS):
+    m = PPO.load(r["path"], device="cpu")  # pyright: ignore[reportUnknownMemberType]
+    if (
+        m.observation_space.shape != (24,)  # pyright: ignore[reportUnknownMemberType]
+        or getattr(m.action_space, "n", 0) != len(ACTIONS)  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType]
+    ):
         raise ValueError("Expected V5-compatible model")
     m.policy.set_training_mode(False)
     return m
@@ -64,15 +67,15 @@ class Router:
         if signature(self.map) != reg["platform_sha256"]:
             raise ValueError("Map hash mismatch")
         self.base = model_load(reg["base"])
-        self.specialists = []
+        self.specialists: list[tuple[int, int, PPO]] = []
         for r in reg["specialists"]:
             self.specialists.append((r["start"], r["end"], model_load(r)))
-        covered = set()
+        covered: set[int] = set()
         for lo, hi, _ in self.specialists:
             if lo < 1 or lo > hi or covered.intersection(range(lo, hi + 1)):
                 raise ValueError("Invalid overlapping specialist ranges")
             covered.update(range(lo, hi + 1))
-        self.candidate = None
+        self.candidate: tuple[int, int, PPO] | None = None
 
     def pick(self, j: int) -> PPO:
         if self.candidate is not None:
@@ -96,7 +99,7 @@ def rollout(
     trace: bool = True,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     obs, info = env.reset(seed=seed)
-    rows = []
+    rows: list[dict[str, Any]] = []
     while True:
         j = info["target_jump"]
         a = router.act(obs, j, stochastic)
@@ -123,14 +126,14 @@ def evaluate(
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     env = env_for(router.map)
     try:
-        with torch.random.fork_rng(devices=[]):
-            torch.manual_seed(seed)
+        with torch.random.fork_rng(devices=[]):  # pyright: ignore[reportUnknownMemberType]
+            torch.manual_seed(seed)  # pyright: ignore[reportUnknownMemberType]
             rows, det = rollout(router, env, seed)
-            samples = []
+            samples: list[dict[str, Any]] = []
             for i in range(episodes):
                 # Independent RNG per episode prevents changes in one episode's
                 # length from shifting the random stream for the next episode.
-                torch.manual_seed(seed + i + 1)
+                torch.manual_seed(seed + i + 1)  # pyright: ignore[reportUnknownMemberType]
                 samples.append(rollout(router, env, seed + i + 1, True, False)[1])
         return {
             "deterministic_jumps": det["jumps_completed"],
@@ -181,18 +184,18 @@ def search(
     env = env_for(router.map)
     rng = np.random.default_rng(seed)
     expert = demos(router.map)
-    corrections = []
-    seen = set()
+    corrections: list[dict[str, Any]] = []
+    seen: set[tuple[int, ...]] = set()
     try:
-        with torch.random.fork_rng(devices=[]):
-            torch.manual_seed(seed)
+        with torch.random.fork_rng(devices=[]):  # pyright: ignore[reportUnknownMemberType]
+            torch.manual_seed(seed)  # pyright: ignore[reportUnknownMemberType]
             trace, _end = rollout(router, env)
             traces = [trace]
             for i in range(stochastic_roots):
-                torch.manual_seed(seed + i + 1)
+                torch.manual_seed(seed + i + 1)  # pyright: ignore[reportUnknownMemberType]
                 rows, _ = rollout(router, env, seed + i + 1, True)
                 traces.append(rows)
-            roots = []
+            roots: list[tuple[list[int], list[float]]] = []
             for rows in traces:
                 prev = [
                     i
@@ -221,13 +224,13 @@ def search(
                         seen.add(k)
             if not roots:
                 return []
-            unique = set()
+            unique: set[tuple[tuple[int, ...], tuple[int, ...]]] = set()
             for t in range(trials):
                 root = t % len(roots)
                 cycle = t // len(roots)
                 prefix, expected = roots[root]
                 obs, info = replay(env, prefix, expected)
-                path = []
+                path: list[dict[str, Any]] = []
                 last_j = info["target_jump"]
                 first = (
                     ACTIONS.index("run_jump")
@@ -312,8 +315,8 @@ def dataset_for(
 ) -> tuple[np.ndarray, np.ndarray, list[dict[str, Any]]]:
     """Reconstruct successful prefixes; include entry roots even if root==entry."""
     env = env_for(router.map)
-    labels = {}
-    roots = {}
+    labels: dict[tuple[tuple[float, ...], int], tuple[np.ndarray, int]] = {}
+    roots: dict[tuple[int, ...], dict[str, Any]] = {}
 
     def add(obs: np.ndarray, a: int) -> None:
         k = (tuple(float(v) for v in obs), int(a))
@@ -333,7 +336,7 @@ def dataset_for(
             if c["failed_jump"] != hi or not lo <= c["path"][0]["target"] <= hi:
                 raise ValueError("Correction range mismatch")
             obs, info = env.reset(seed=17)
-            prefix = []
+            prefix: list[int] = []
             full = [
                 *((int(a), None) for a in c["prefix"]),
                 *((r["action"], r) for r in c["path"]),
@@ -365,7 +368,8 @@ def dataset_for(
         env.close()
     if not labels or not roots:
         raise ValueError("Empty specialist dataset")
-    x, y = zip(*labels.values(), strict=True)
+    x = [label[0] for label in labels.values()]
+    y = [label[1] for label in labels.values()]
     return np.stack(x), np.array(y, np.int64), list(roots.values())
 
 
@@ -398,7 +402,7 @@ def save_dataset(
         ):
             raise ValueError("Existing dataset mismatch")
         cs = old["corrections"] + cs
-    unique = {}
+    unique: dict[tuple[tuple[int, ...], tuple[int, ...]], dict[str, Any]] = {}
     for c in cs:
         k = (tuple(c["prefix"]), tuple(r["action"] for r in c["path"]))
         unique[k] = c
@@ -455,7 +459,7 @@ def train(
     best_score = score(baseline)
     print(json.dumps(history[-1]), flush=True)
     write(out / "history.json", history)
-    model = PPO.load(router.reg["base"]["path"], device="cpu")
+    model = PPO.load(router.reg["base"]["path"], device="cpu")  # pyright: ignore[reportUnknownMemberType]
 
     def assess(stage: str) -> None:
         nonlocal best_score
@@ -482,7 +486,7 @@ def train(
         if a.rounds:
             work = out / "working.zip"
             model.save(work)
-            model = PPO.load(
+            model = PPO.load(  # pyright: ignore[reportUnknownMemberType]
                 work,
                 env=env,
                 device="cpu",
@@ -492,7 +496,7 @@ def train(
                 seed=a.seed,
             )
             for rnd in range(a.rounds):
-                model.learn(total_timesteps=a.timesteps, reset_num_timesteps=False)
+                model.learn(total_timesteps=a.timesteps, reset_num_timesteps=False)  # pyright: ignore[reportUnknownMemberType]
                 assess(f"ppo-{rnd + 1}")
     finally:
         env.close()
@@ -502,7 +506,7 @@ def train(
         return False
     # Validate saved candidate on a separate seed. Require deterministic
     # improvement for automatic registration; stochastic-only gains are archived.
-    router.candidate = (lo, hi, PPO.load(best, device="cpu"))
+    router.candidate = (lo, hi, PPO.load(best, device="cpu"))  # pyright: ignore[reportUnknownMemberType]
     try:
         confirm, trace = evaluate(router, a.confirm_episodes, a.confirm_seed)
     finally:
@@ -554,7 +558,7 @@ def main() -> None:
     p.add_argument("--max-stages", type=int, default=4)
     a = p.parse_args()
     torch.set_num_threads(1)
-    torch.manual_seed(a.seed)
+    torch.manual_seed(a.seed)  # pyright: ignore[reportUnknownMemberType]
     if (
         min(
             a.episodes,
@@ -572,7 +576,7 @@ def main() -> None:
     if a.command == "init":
         if not a.base or a.registry.exists():
             p.error("Provide --base and a new registry path")
-        reg = {
+        reg: dict[str, Any] = {
             "map": a.map,
             "platform_sha256": signature(a.map),
             "base": record(a.base),
