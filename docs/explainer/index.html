@@ -282,7 +282,7 @@ footer li{margin-bottom:6px}
         <thead><tr><th>Agent</th><th class="n"><span class="c-violet">Seed 999</span><br>validation</th><th class="n"><span class="c-amber">Seed 5151</span><br>fresh</th></tr></thead>
         <tbody>
           <tr><td><b class="c-cyan">Q-table</b> (step 1 / visits)</td><td class="n">647</td><td class="n">657</td></tr>
-          <tr><td><b class="c-violet">DQN</b></td><td class="n">685</td><td class="n">729</td></tr>
+          <tr><td><b class="c-violet">DQN</b></td><td class="n">685</td><td class="n">723</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -355,8 +355,8 @@ footer li{margin-bottom:6px}
       </figure>
       <div class="cards">
         <div class="card rv"><span class="big"><span class="c-cyan">28</span> · <span class="c-violet">28</span></span><p>of Map 1's 28 jumps landed live by the <b class="c-cyan">Q-table</b> and <b class="c-violet">DQN</b>, exactly what the simulator predicted for both.</p></div>
-        <div class="card rv"><span class="big"><span class="c-violet">21/24</span> · <span class="c-violet">21/28</span></span><p>DQN on test Maps 2 and 3, which it never trained on, after retraining on balanced practice (simulator, restarting on the next block after a miss). The Q-table: <b class="c-cyan">21/24</b> and <b class="c-cyan">22/28</b>; on Map 1 both land 27 of 28.</p></div>
-        <div class="card rv"><h3>The misses need new moves</h3><p>4 of DQN's 10 test-map misses (jump 15 on Map 2; 12, 15 and 21 on Map 3) are jumps none of the 150 plans can land from standing. A better learner can't fix those; a new kind of plan could.</p></div>
+        <div class="card rv"><span class="big"><span class="c-violet">21/24</span> · <span class="c-violet">22/28</span></span><p>DQN on test Maps 2 and 3, which it never trained on, after retraining on balanced practice (simulator, restarting on the next block after a miss). The Q-table lands the same: <b class="c-cyan">21/24</b> and <b class="c-cyan">22/28</b>. On Map 1 the table lands 27 of 28, DQN all 28.</p></div>
+        <div class="card rv"><h3>The misses need new moves</h3><p>4 of DQN's 9 test-map misses (jump 15 on Map 2; 12, 15 and 21 on Map 3) are jumps none of the 150 plans can land from standing. A better learner can't fix those; a new kind of plan could.</p></div>
       </div>
     </div>
   </div>
@@ -406,7 +406,7 @@ footer li{margin-bottom:6px}
     </div>
     <div class="cards c3 mt">
       <div class="card rv"><h3>Hard, not untried</h3><p>Each table row is a named situation (gap, rise, side) and each cell is one plan's average reward with a visit count. The 15 low scores rest on <b class="c-cyan">1,700 to 98,000</b> tries each, so they mean hard, not unknown. We can also list what it never tried: 79% of its cells.</p></div>
-      <div class="card rv"><h3>DQN shares its weights</h3><p>One update moves DQN's values for many situations at once, so no weight belongs to one jump. Its best values barely rank shapes by how many plans land them (Spearman <b class="c-violet">0.03</b>, against the table's 0.76), and without counts a low value could mean hard or never seen.</p></div>
+      <div class="card rv"><h3>DQN shares its weights</h3><p>One update moves DQN's values for many situations at once, so no weight belongs to one jump. Its best values rank shapes only loosely by how many plans land them (Spearman <b class="c-violet">0.38</b>, against the table's 0.75), and without counts a low value could mean hard or never seen.</p></div>
       <div class="card rv"><h3>What the papers say</h3><p>Deep RL can't count visits and has to estimate them with density models (pseudo-counts, Bellemare et al., 2016). Saliency maps, the usual way to explain deep agents, are exploratory, not explanatory (Atrey et al., 2020).</p></div>
     </div>
   </div>
@@ -419,12 +419,12 @@ footer li{margin-bottom:6px}
       <p class="lead">In the class presentations the professor asked teams: does it really generalize, is that demo cherry-picked, and what made things work or not? Our answers, with the number behind each.</p>
     </div>
     <div class="cards c3">
-      <div class="card rv"><h3>Does it work on maps it never saw?</h3><span class="big c-violet">21/24 · 21/28</span><p>DQN on Maps 2 and 3, which no agent trained or was tuned on (the table: 21/24 · 22/28). On 150 brand-new courses scored once at the end, DQN beats the table, <b class="c-violet">729</b> to <b class="c-cyan">657</b>. On jump shapes held out of practice, DQN lands 73–100% of every group; the table 0–48%, close to a random plan.</p></div>
+      <div class="card rv"><h3>Does it work on maps it never saw?</h3><span class="big c-violet">21/24 · 22/28</span><p>Both learners on Maps 2 and 3, which no agent trained or was tuned on. On 150 brand-new courses scored once at the end, with each learner's last copy, DQN beats the table, <b class="c-violet">723</b> to <b class="c-cyan">657</b>. On jump shapes held out of practice, DQN lands 73–100% of every group; the table 0–48%, close to a random plan.</p></div>
       <div class="card rv"><h3>Is the live video cherry-picked?</h3><span class="big">1 take</span><p>One take, every jump shown, misses included. Our first models both landed all 28 jumps of Map 1 live, as the simulator predicted. A weaker 60k-run table missed exactly the 2 jumps the simulator said it would.</p></div>
-      <div class="card rv"><h3>Why does it still miss?</h3><span class="big c-red">58 / 150</span><p>fresh test courses have a jump that none of our 150 plans can land from standing, mostly same-height 4-block gaps. No learner can pass those. Of the rest, both learners pick a landing plan about 95% of the time.</p></div>
+      <div class="card rv"><h3>Why does it still miss?</h3><span class="big c-red">58 / 150</span><p>fresh test courses have a jump that none of our 150 plans can land from standing, mostly same-height 4-block gaps. No learner can pass those. Of every other jump, the Q-table lands <b class="c-cyan">98%</b> from standing and DQN all of them; in chains, both pick a landing plan about 95% of the time.</p></div>
       <div class="card rv"><h3>Isn't practising in a simulator cheating?</h3><span class="big">practice ≠ play</span><p>The learners practise in a fast copy of the game's physics, like another team in our class (Cave Explorer) did with a NumPy copy of Minecraft. While playing live, each learner decides alone in under 1 ms, with no simulator.</p></div>
       <div class="card rv"><h3>What worked, and what didn't?</h3><span class="big c-green">~2×</span><p>Worked: one decision per jump doubled streaks on unseen maps, and DQN's sharing cut practice about 30×. Didn't: 14 tweaks to the button table gained at most about 50, and the table never tried 79% of its cells.</p></div>
-      <div class="card rv" id="dqn-plus-card"><h3>Can DQN do better?</h3><span class="big c-violet">729 → 752</span><p>Yes, on new courses. We added two textbook upgrades, Double DQN and 3-step returns: on validation 721 against 685 (mean of 2 seeds). Scored once on 150 fresh courses, the best copy per seed averages <b>752</b> (736 and 767) against the base DQN’s 729. From standing it lands the same; the gain is in chains, because a set-up that ruins the next jump now costs the plan that caused it. On the three real maps it is even: 73 and 68 of 80 against 69 and 69 (simulator).</p></div>
+      <div class="card rv" id="dqn-plus-card"><h3>Can DQN do better?</h3><span class="big c-violet">729 → 752</span><p>Yes, on new courses. We added two textbook upgrades, Double DQN and 3-step returns: on validation 721 against 685 (mean of 2 seeds). Scored once on 150 fresh courses, the best copy per seed averages <b>752</b> (736 and 767) against the base DQN’s best copies, 729. From standing it lands the same; the gain is in chains, because a set-up that ruins the next jump now costs the plan that caused it. On the three real maps it is even: 73 and 68 of 80 against 69 and 69 (simulator).</p></div>
     </div>
   </div>
 </section>
@@ -442,7 +442,7 @@ footer li{margin-bottom:6px}
       <div class="card rv"><b>Build a quiet yardstick early</b><p>Map 1 was too noisy to rank ideas (368, then 120 two thousand runs later), so we built the 150-course set.</p></div>
       <div class="card rv"><b>Sparse reward is a credit problem</b><p>Twenty presses sharing one ±100 can't learn. One decision per jump puts the reward on the choice that earned it.</p></div>
       <div class="card rv"><b>A table learns every cell alone</b><p>That is why DQN needs about 30× less practice. Filled perfectly the table would pick right 99.1% of the time; the hard part is filling 804k cells.</p></div>
-      <div class="card rv"><b>Readable beats clever, sometimes</b><p>Every table score is an average of real tries with a count behind it. That let us name the hard jumps, tell hard from untried, and build courses that cut both learners by about a quarter.</p></div>
+      <div class="card rv"><b>Readable beats clever, sometimes</b><p>Every table score is an average of real tries with a count behind it. That let us name the hard jumps, tell hard from untried, and build courses that cut the table's streak by a quarter.</p></div>
     </div>
   </div>
 </section>
@@ -456,7 +456,7 @@ footer li{margin-bottom:6px}
       <li>Seed 999 courses were used to compare ideas, so they act as a validation set. Seed 5151 was scored once, after all choices.</li>
       <li>Map 1 is validation and shaped the design. Maps 2 and 3 are test maps; nothing was tuned on them. Map 3 landing 21 is lowered one block, since a 5-block gap is past normal reach.</li>
       <li>Live runs: one take, no edits. The Q-table video is shown; DQN's live Map 1 run was not filmed. Maps 2 and 3 numbers are from the simulator with a restart on the next block after a miss.</li>
-      <li>Learners have 2 seeds each; DQN curves stop at 600k jumps.</li>
+      <li>Learners have 2 seeds each; DQN curves stop at 600k jumps. Fresh courses and maps use each learner's last copy, so nothing is picked for either.</li>
       <li>Practice mix: our first practice courses were mostly 2–6-block drops, so we rebalanced them toward same-height and one-block jumps and retrained every learner. Seeds 999 and 5151 were re-drawn with the new mix, so their scores are lower than our first numbers and do not compare with them. The live videos and the yardstick charts are from the first models; every other number is from the retrained ones.</li>
       <li>Sources: experiments e01–e12 and their JSON results in the project repository, docs/slides/data, docs/report/FinalReport.md.</li>
     </ul>
@@ -631,7 +631,7 @@ const TRANSFER = [
 const AG = { table: 'var(--cyan)', dqn: 'var(--violet)' };
 
 charts['c-choices'] = (W, H) => {
-  const rows = [['Q-table', 'step 1 / visits', 94.4, 62, AG.table], ['DQN', '', 95.9, 45, AG.dqn]];
+  const rows = [['Q-table', 'step 1 / visits', 94.4, 62, AG.table], ['DQN', '', 95.6, 49, AG.dqn]];
   const narrow = W < 560, L = narrow ? 0 : 150, R = 28, top = 96, B = 30, lo = 90, hi = 100, X = v => L + (W - L - R) * (v - lo) / (hi - lo), rh = (H - top - B) / rows.length;
   let s = better(0, 16, 'Higher is better: % of landable decisions right');
   [90, 92, 94, 96, 98, 100].forEach(t => s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - B}" stroke="var(--line)"/>` + T(X(t), H - 8, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'));
@@ -682,7 +682,7 @@ charts['c-ways'] = (W, H) => {
 };
 
 charts['c-hard'] = (W, H) => {
-  const rows = [['Q-table', 54, 40, AG.table, -25], ['DQN', 58, 44, AG.dqn, -24]];
+  const rows = [['Q-table', 54, 40, AG.table, -25], ['DQN', 55, 52, AG.dqn, -6]];
   const narrow = W < 520, L = narrow ? 0 : 80, R = 50, top = 58, B = 30, rh = (H - top - B) / rows.length, X = v => L + (W - L - R) * (v - 20) / 60;
   let s = better(0, 16, 'Higher is better: % of jumps landed in a row');
   [25, 50, 75].forEach(t => s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - B}" stroke="var(--line)"/>` + T(X(t), H - 8, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'));

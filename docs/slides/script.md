@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-12 narrated slides, 650 spoken words, about 4.6 minutes at 140 words per minute. The appendix, 2 hidden slide and 2 backup slides after it are not narrated.
+12 narrated slides, 656 spoken words, about 4.7 minutes at 140 words per minute. The appendix, 2 hidden slide and 2 backup slides after it are not narrated.
 
 ## [0:00] Parkourse
 
@@ -42,7 +42,7 @@
 ## [2:25] Live on Map 1, both learners land all 28 jumps
 
 - Here's our first Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN also landed all 28 live.
-- After we rebalanced practice toward same-height jumps and retrained, the simulator gives both 27 of 28 on Map 1 and 21 of 24 on Map 2; on Map 3 the table lands 22, DQN 21.
+- After we rebalanced practice toward same-height jumps and retrained, the simulator gives the table 27, 21 and 22 on the three maps, and DQN 28, 21 and 22.
 
 ## [2:50] DQN fills in jumps it never practised; the table guesses
 
@@ -50,11 +50,11 @@
 - Same height first: DQN never practised a flat jump, yet lands 95% of them, filling in from jumps one block up or down. The table lands 40%, about a random plan; on same-height 4-block gaps it lands none, DQN 73%.
 - On new gaps, drops and climbs, DQN stays at 89 to 100%; the table at 33 to 48%. The table only reuses rows other jumps filled; the network fills in between.
 
-## [3:35] The results hold on unseen maps, live and fresh courses
+## [3:30] The results hold on unseen maps, live and fresh courses
 
-- Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses DQN beats the table, 729 to 657.
+- Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses DQN beats the table, 723 to 657.
 - Is the live run cherry-picked? No: one take per map, every jump shown.
-- Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. That needs new moves, not a better learner.
+- Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. Of every other jump, the table lands 98% from standing and DQN all of them; the table loses ground in chains.
 
 ## [4:05] What worked: better actions, then a network that shares
 
@@ -82,8 +82,8 @@
 
 - Backup, not narrated. A table with the best plan in every row would be right 99.1% of the time, so its rows are fine; the problem is coverage: after 1.2 million practice runs only 21% of its 804 thousand cells were ever tried.
 
-## [backup] The Q-table names the hard jumps; courses get harder
+## [backup] The Q-table names the hard jumps; both learners land fewer
 
-- Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses for every agent: only about 14 of 150 plans land them, versus 63 on a typical jump. The Q-table drops 25%, DQN 24%.
+- Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses: only about 14 of 150 plans land them, versus 63 on a typical jump. The Q-table drops 25%, DQN 6%; an earlier DQN copy dropped 24%, so DQN's drop depends on the copy.
 - Each low score rests on 1,700 to 98,000 tries, so it means hard, not untried. DQN has no visit counts, so a low value could mean hard or never seen (Bellemare et al., 2016; Atrey et al., 2020).
 
