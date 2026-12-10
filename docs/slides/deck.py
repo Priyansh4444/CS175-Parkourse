@@ -24,7 +24,7 @@ SHA = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else
 IMG = f"https://raw.githubusercontent.com/Priyansh4444/CS175-Parkourse/{SHA}/docs/slides/img/"
 LOCAL = HERE / "img"
 OUT = HERE / "requests"
-VER = "r9"  # element-id generation; bump when rebuilding so new ids never clash with old ones
+VER = "r10"  # element-id generation; bump when rebuilding so new ids never clash with old ones
 
 
 def arg(flag):
@@ -452,35 +452,63 @@ notes("sl_06", ["Streaks roughly doubled on maps it never trained on."])
 
 # 5. Final run, live ----------------------------------------------------------
 s = new("sl_08")
-head(s, "Final run", "Live, the simulator called every test-map miss")
-subs = c(
-    "sl_08",
-    "sublabels",
-    [
-        "validation · sim said 28",
-        "test · same 3 misses as sim",
-        "test · same 5 misses as sim",
-    ],
+head(s, "Final run", "Live on Map 1, both learners land all 28 jumps")
+s.image(c("sl_08", "gif", "live-final.gif"), 0.5, 1.35, 5.6, 3.15, outline=LINE)
+s.text(
+    6.45,
+    1.35,
+    3.1,
+    0.3,
+    c("sl_08", "live_label", "MAP 1 · LIVE"),
+    9.5,
+    CYAN,
+    BODY,
+    True,
+    700,
 )
-for i, (m, res) in enumerate((("1", "28 / 28"), ("2", "23 / 24"), ("3", "25 / 28"))):
-    x = 0.5 + i * 3.05
-    s.image(f"la2-live-map{m}.gif", x, 1.35, 2.9, 1.63, outline=LINE)
-    s.text(x, 3.08, 2.9, 0.3, f"MAP {m}", 9.5, CYAN, BODY, True, 700)
-    s.text(x, 3.36, 2.9, 0.6, res, 30, TEXT, HEAD, True)
-    s.text(x, 3.98, 2.9, 0.5, subs[i], 11.5, MUTED, BODY)
+y = 1.68
+for name, res, col in c(
+    "sl_08", "live_rows", [["Q-table", "28 / 28", CYAN], ["DQN", "28 / 28", VIOLET]]
+):
+    s.text(6.45, y, 1.4, 0.5, name, 14, TEXT, BODY, valign="MIDDLE")
+    s.text(7.85, y, 1.7, 0.5, res, 24, col, HEAD, True, valign="MIDDLE")
+    y += 0.52
+s.rect(6.45, 2.85, 3.05, 0.015, fill=LINE, outline=None)
+s.text(
+    6.45,
+    2.95,
+    3.1,
+    0.3,
+    c("sl_08", "test_label", "MAPS 2–3 · TEST · SIMULATOR"),
+    9.5,
+    MUTED,
+    BODY,
+    True,
+    700,
+)
+y = 3.28
+for name, res, col in c(
+    "sl_08",
+    "test_rows",
+    [["Q-table", "21 / 24 · 22 / 28", CYAN], ["DQN", "22 / 24 · 22 / 28", VIOLET]],
+):
+    s.text(6.45, y, 1.4, 0.45, name, 12.5, TEXT, BODY, valign="MIDDLE")
+    s.text(7.5, y, 2.1, 0.45, res, 15, col, HEAD, True, valign="MIDDLE")
+    y += 0.45
+s.text(
+    6.45,
+    4.2,
+    3.1,
+    0.4,
+    c("sl_08", "test_note", "maps they never trained on"),
+    10.5,
+    MUTED,
+    BODY,
+)
 s.tag(
-    c(
-        "sl_08",
-        "tag",
-        "Live Minecraft server, 2× speed · trees (fitted Q), our strongest learner · after a miss it restarts on the next block",
-    )
+    c("sl_08", "tag", "Live Minecraft server · one take, no edits · video: the Q-table")
 )
-notes(
-    "sl_08",
-    [
-        "Live on all three maps; on the test maps it missed exactly the jumps the simulator predicted."
-    ],
-)
+notes("sl_08", ["Live on Map 1."])
 
 # 6-9. Chart slides -----------------------------------------------------------
 chart_slide(
@@ -491,48 +519,7 @@ chart_slide(
     "Simulator · 150 validation courses (1,199 jumps) · mean of 2 seeds",
 )
 notes("sl_09", ["DQN passes 640 after about 50k jumps; the table needs about 1M."])
-chart_slide(
-    "sl_10",
-    "How close",
-    "Our learners reach at most ~80% of the best possible",
-    "ceiling.png",
-    "Simulator · best possible = search over every plan (a lower bound) · same 150 courses",
-    y=1.5,
-    h=3.4,
-)
 
-s = new("sl_la", create=True)
-head(s, "How the lookahead works", "Try each plan in the simulator before jumping")
-s.chart("lookahead-how.png", 0.45, 1.2, 9.1, 2.5)
-for i, col in enumerate(c("sl_la", "cols", [])):
-    x = 0.5 + i * 3.05
-    s.rect(x, 3.84, 2.9, 0.015, fill=LINE, outline=None)
-    s.text(
-        x,
-        3.92,
-        2.9,
-        0.26,
-        col["label"],
-        8.5,
-        PINK if i == 0 else MUTED,
-        BODY,
-        True,
-        600,
-    )
-    s.text(
-        x,
-        4.18,
-        2.9,
-        0.95,
-        col["body"],
-        10.5,
-        TEXT if i == 1 else MUTED,
-        BODY,
-        spacing=112,
-    )
-s.tag(c("sl_la", "tag", "Simulator = our copy of Minecraft's jump physics"))
-notes("sl_la", ["Before each jump it tries plans in the simulator."])
-notes("sl_10", ["Search finds at least 911; the trees reach 733."])
 s = new("sl_11")
 head(s, "Wrong choices only", "On landable jumps, both learners pick right ~95%")
 s.chart("choices.png", 0.4, 1.3, 6.25, 3.75)
@@ -601,32 +588,6 @@ chart_slide(
 notes(
     "sl_t1", ["Trees and DQN carry over between practised shapes; the table does not."]
 )
-# 10. Speed -------------------------------------------------------------------
-s = new("sl_13")
-head(s, "Speed", "Every learner decides inside one 50 ms tick")
-s.chart("speed.png", 0.4, 1.3, 6.25, 3.75)
-s.rect(6.95, 1.55, 2.55, 2.6)
-s.text(
-    7.15, 1.7, 2.2, 0.55, c("sl_13", "box_stat", "27 of 1,114"), 22, TEXT, HEAD, True
-)
-s.text(
-    7.15,
-    2.3,
-    2.2,
-    1.7,
-    c(
-        "sl_13",
-        "box_body",
-        "landable jumps lost if buttons were pressed every 2 ticks, so plans act every tick",
-    ),
-    11.5,
-    MUTED,
-    BODY,
-    spacing=112,
-)
-s.tag(c("sl_13", "tag", "Simulator · wall clock per decision, one CPU thread"))
-notes("sl_13", ["All learners decide far inside one tick."])
-
 chart_slide(
     "sl_14",
     "Hard courses",
@@ -637,6 +598,23 @@ chart_slide(
     h=3.4,
 )
 notes("sl_14", ["The table's scores point at jumps that are hard for everyone."])
+
+# 10b. What the results mean (the questions we expect) ----------------------
+s = new("sl_qa", create=True)
+head(
+    s,
+    "What the results mean",
+    "The results hold on unseen maps, live and fresh courses",
+)
+cards = c("sl_qa", "cards", [])
+for i, card in enumerate(cards):
+    x = 0.5 + i * 3.05
+    s.rect(x, 1.45, 2.9, 3.45)
+    s.text(x + 0.22, 1.6, 2.5, 0.5, card["q"], 12, CYAN, HEAD, True, 600, spacing=105)
+    s.text(x + 0.22, 2.12, 2.5, 0.6, card["stat"], 28, TEXT, HEAD, True)
+    s.text(x + 0.22, 2.78, 2.5, 2.05, card["a"], 11, MUTED, BODY, spacing=115)
+s.tag(c("sl_qa", "tag", "Simulator unless marked live"))
+notes("sl_qa", ["Three questions we expect."])
 
 # 11. Reflection --------------------------------------------------------------
 s = new("sl_rf", create=True)
@@ -688,7 +666,7 @@ for i, (t, col) in enumerate(zip(tiles, (CYAN, VIOLET, PINK, GREEN), strict=Fals
 nxt = c(
     "sl_15",
     "next",
-    "Next: share between rows · add moves for jumps no plan lands · better learned lookahead",
+    "Next: share between rows · add moves for jumps no plan lands · better sharing in the table",
 )
 s.text(
     0.5,
@@ -728,11 +706,7 @@ right = [
     ),
     (
         "Agents.",
-        " Q-table: step size 1 / visits, mean of last 3 checks, 2 seeds. DQN: same plans, 2 seeds. Lookahead: ranks plans with a 1.2M-run table (step 0.1), checks 2 jumps ahead in the simulator.",
-    ),
-    (
-        "Best possible.",
-        " Search over every plan from every state. Some courses timed out, so it is a lower bound.",
+        " Q-table: step size 1 / visits, mean of last 3 checks, 2 seeds. DQN: same plans, 2 seeds. Both decide on their own while playing; the simulator is only for practice and scoring.",
     ),
     (
         "Where.",
@@ -740,7 +714,7 @@ right = [
     ),
     (
         "Live run.",
-        " One take per map, restart after a miss; video paused while the lookahead plans (median 15 ms, longest 31 s).",
+        " One take per map per agent, restart on the next block after a miss, every jump shown. Map 3 landing 21 lowered one block, as in the simulator.",
     ),
 ]
 for col, items in ((0, left), (1, right)):
@@ -767,18 +741,16 @@ ORDER = [
     "sl_06",
     "sl_09",
     "sl_12",
-    "sl_10",
-    "sl_la",
     "sl_11",
     "sl_08",
     "sl_t1",
     "sl_14",
-    "sl_13",
+    "sl_qa",
     "sl_rf",
     "sl_15",
     "sl_16",
 ]
-DROP = ["sl_03", "sl_04", "sl_05", "sl_07", "sl_t2"]
+DROP = ["sl_03", "sl_04", "sl_05", "sl_07", "sl_t2", "sl_la", "sl_13", "sl_10"]
 
 
 # ---------------------------------------------------------------------------

@@ -35,7 +35,7 @@ BG, CARD, LINE = "#000000", "#0D0D0F", "#1C1C21"
 TEXT, MUTED, AXIS = "#F5F5F7", "#9A9AA3", "#3A3A42"
 # Categorical series, validated on the dark surface (validate_palette.js --mode dark --pairs all):
 CYAN, VIOLET, PINK = "#08AFCB", "#8B5CF6", "#F06292"
-# One colour per agent across every chart: Q-table cyan, DQN violet, 2-jump lookahead pink.
+# One colour per agent across every chart: Q-table cyan, DQN violet.
 # Every mark also carries a text label.
 TABLE, DQN, LA = CYAN, VIOLET, PINK
 BASE = "#4A5568"  # neutral baseline ("before", out of reach)
@@ -305,86 +305,9 @@ def learning_curve():
     save(f, "learning-curve")
 
 
-def ceiling():
-    """Slide: the three agents vs the search ceiling, held-out seed 999."""
-    f, ax = fig(9.0, 2.75)
-    rows = [  # (label, score, colour)
-        (
-            "Q-table",
-            680,
-            TABLE,
-        ),  # parallel 1.2M, step 1/visits, last 3 checks, seeds 17/43: 681/678
-        ("DQN", 711, DQN),  # 710/712
-        ("2-jump lookahead", 907, LA),  # e08 decisions.json
-    ]
-    ys = np.arange(len(rows))[::-1]
-    ax.barh(ys, [r[1] for r in rows], color=[r[2] for r in rows], height=0.6)
-    for y, (_name, v, _col) in zip(ys, rows, strict=False):
-        ax.text(
-            v - 14,
-            y,
-            f"{v}",
-            va="center",
-            ha="right",
-            color=BG,
-            fontsize=13,
-            fontweight="bold",
-        )
-        ax.text(
-            v + 14,
-            y,
-            {680: "75% of search", 711: "78% of search", 907: "within 4 of search"}[v],
-            va="center",
-            ha="left",
-            color=MUTED,
-            fontsize=10.5,
-        )
-    ax.set_yticks(ys, [r[0] for r in rows], fontsize=12)
-    ax.tick_params(axis="y", length=0, labelcolor=TEXT)
-    ax.axvline(911, color=TEXT, ls=(0, (4, 3)), lw=1.2)
-    ax.text(
-        1150,
-        2.0,
-        "best possible\n≥ 911 (search)",
-        ha="right",
-        va="center",
-        fontsize=10.5,
-        color=TEXT,
-    )
-    ax.set_xlim(0, 1199)
-    ax.set_ylim(-0.5, len(rows) - 0.5)
-    ax.set_xticks([0, 300, 600, 900, 1199], ["0", "300", "600", "900", "1,199"])
-    ax.grid(axis="x")
-    ax.set_axisbelow(True)
-    ax.spines["left"].set_visible(False)
-    ax.set_xlabel("streak on 150 held-out courses (max 1,199)   → higher is better")
-    ax.annotate(
-        "",
-        xy=(907, 0.5),
-        xytext=(680, 0.5),
-        arrowprops={
-            "arrowstyle": "-|>",
-            "color": LOOK,
-            "lw": 1.5,
-            "mutation_scale": 13,
-        },
-    )
-    ax.text(
-        668,
-        0.5,
-        "+227 over the best Q-table",
-        color=LOOK,
-        fontsize=11,
-        fontweight="semibold",
-        ha="right",
-        va="center",
-    )
-    save(f, "ceiling")
-
-
 def choices():
     """Slide sl_11: share of right choices on decisions where some plan lands (landable-choices.json).
-    Impossible jumps and bad set-ups are skipped. The lookahead checks every plan, so it is right by construction."""
+    Impossible jumps and bad set-ups are skipped."""
     d = json.loads((DATA / "landable-choices.json").read_text())
 
     def pct(k):
@@ -398,14 +321,13 @@ def choices():
             TABLE,
         ),
         ("DQN", pct("DQN"), d["DQN"]["counts"]["wrong"], DQN),
-        ("2-jump lookahead", 100.0, 0, LA),
     ]
     f, ax = fig(6.1, 2.9)
     ys = np.arange(len(rows))[::-1]
     ax.axvline(98.9, color=TEXT, ls=(0, (4, 3)), lw=1.2)
     ax.text(
         98.75,
-        2.55,
+        1.6,
         "a table with the best\nplan in every row: 98.9%",
         ha="right",
         va="center",
@@ -436,7 +358,7 @@ def choices():
     ax.tick_params(axis="y", length=0, labelcolor=TEXT)
     ax.spines["left"].set_visible(False)
     ax.set_xlim(90, 100.6)
-    ax.set_ylim(-0.45, 2.85)
+    ax.set_ylim(-0.5, 1.9)
     ax.set_xticks(
         [90, 92, 94, 96, 98, 100], ["90%", "92%", "94%", "96%", "98%", "100%"]
     )
@@ -475,205 +397,6 @@ def table_cells():
     ax.text(0.75, 12.25, "never tried (531k)", color=TEXT, fontsize=10.5, va="bottom")
     ax.set_ylim(-0.1, 13.2)
     save(f, "table-cells")
-
-
-def lookahead_how():
-    """Explainer: how the 2-jump lookahead picks a plan. Three candidate plans from block A, checked in the simulator."""
-    from matplotlib.patches import FancyBboxPatch
-
-    f, ax = fig(9.1, 2.55)
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-0.15, 2.9)
-    ax.axis("off")
-
-    def block(x, y, w, lab):
-        ax.add_patch(
-            FancyBboxPatch(
-                (x, y - 0.28), w, 0.28, boxstyle="square,pad=0", fc="#2A2A31", ec="none"
-            )
-        )
-        ax.text(
-            x + w / 2, y - 0.5, lab, color=MUTED, fontsize=10, ha="center", va="center"
-        )
-
-    def arc(x0, x1, y0, y1, h, col, ls="-"):
-        t = np.linspace(0, 1, 50)
-        ax.plot(
-            x0 + (x1 - x0) * t,
-            y0 + (y1 - y0) * t + h * np.sin(np.pi * t),
-            color=col,
-            lw=2,
-            ls=ls,
-        )
-
-    block(0.0, 0.9, 1.5, "now")
-    block(3.0, 0.9, 0.7, "next block")
-    block(5.6, 1.5, 0.5, "the one after")
-    # plan 1: falls short
-    arc(1.45, 2.6, 0.9, 0.15, 0.6, BAD, (0, (3, 2)))
-    ax.text(
-        2.62,
-        0.05,
-        "✗ A",
-        color=BAD,
-        fontsize=15,
-        fontweight="bold",
-        ha="center",
-        va="center",
-    )
-    # plan 2: lands at the far edge, but nothing reaches the next block
-    arc(1.5, 3.62, 0.9, 0.9, 0.95, LOOK)
-    arc(3.62, 5.1, 0.9, 0.3, 0.5, LOOK, (0, (1.5, 2)))
-    ax.text(
-        5.15,
-        0.15,
-        "✗ B",
-        color=LOOK,
-        fontsize=15,
-        fontweight="bold",
-        ha="center",
-        va="center",
-    )
-    # plan 3: lands near and the next jump is still possible
-    arc(1.5, 3.2, 0.9, 0.9, 0.75, GOOD)
-    arc(3.2, 5.85, 0.9, 1.5, 0.7, GOOD, (0, (1.5, 2)))
-    ax.text(
-        5.85,
-        2.05,
-        "✓ C",
-        color=GOOD,
-        fontsize=15,
-        fontweight="bold",
-        ha="center",
-        va="center",
-    )
-    # the rule, right side
-    steps = [
-        ("1", "Order plans by Q-table score (speed only)", TEXT),
-        ("2", "Simulate the top plan: does it land?", TEXT),
-        ("3", "From there, can any plan land the next jump?", TEXT),
-        ("4", "Take the first plan that passes both", GOOD),
-    ]
-    for i, (n_, t, col) in enumerate(steps):
-        y = 2.55 - i * 0.62
-        ax.text(
-            6.75,
-            y,
-            n_,
-            color=LA,
-            fontsize=13,
-            fontweight="bold",
-            va="center",
-            ha="center",
-        )
-        ax.text(7.05, y, t, color=col, fontsize=10.5, va="center", wrap=True)
-    ax.text(
-        0.0,
-        2.75,
-        "plan A falls short · plan B lands, but leaves no way on · plan C lands and keeps a way on",
-        color=MUTED,
-        fontsize=9.5,
-        va="center",
-    )
-    save(f, "lookahead-how")
-
-
-def speed():
-    """Slide: time per decision, median dot and slowest-5% line, one CPU thread (seed 999)."""
-    d = decisions()["chain_and_decision_time"]
-    rows = [  # (label, median s, p95 s, colour)
-        (
-            "Q-table",
-            d["Q-table"]["decision_us_median"] / 1e6,
-            d["Q-table"]["decision_us_p95"] / 1e6,
-            TABLE,
-        ),
-        (
-            "DQN",
-            d["DQN"]["decision_us_median"] / 1e6,
-            d["DQN"]["decision_us_p95"] / 1e6,
-            DQN,
-        ),
-        (
-            "2-jump lookahead",
-            d["Lookahead-2"]["decision_us_median"] / 1e6,
-            d["Lookahead-2"]["decision_us_p95"] / 1e6,
-            LA,
-        ),
-    ]
-    f, ax = fig(6.1, 2.9)
-    ys = np.arange(len(rows))[::-1]
-    ax.axvspan(0.05, 3, color=BAD, alpha=0.15, lw=0)
-    ax.text(
-        0.4,
-        2.25,
-        "slower than\none tick",
-        color=BAD,
-        fontsize=10.5,
-        fontweight="semibold",
-        ha="center",
-        va="center",
-    )
-    for y, (_name, m, p, col) in zip(ys, rows, strict=False):
-        ax.plot([m, p], [y, y], color=col, lw=2.4, solid_capstyle="round", alpha=0.75)
-        ax.plot([p], [y], marker="|", ms=10, mew=2, color=col)
-        ax.scatter([m], [y], s=70, color=col, zorder=3, edgecolor=CARD, lw=1.2)
-
-        def lab(t):
-            return (
-                f"{t * 1e6:.0f} µs"
-                if t < 1e-3
-                else (f"{t * 1e3:.1f} ms" if t < 1 else f"{t:.1f} s")
-            )
-
-        if p < 0.01:
-            ax.text(
-                p * 1.5,
-                y,
-                lab(m),
-                color=TEXT,
-                fontsize=11,
-                ha="left",
-                va="center",
-                fontweight="semibold",
-            )
-        else:
-            ax.text(
-                m,
-                y + 0.28,
-                lab(m),
-                color=TEXT,
-                fontsize=11,
-                ha="center",
-                va="bottom",
-                fontweight="semibold",
-            )
-            ax.text(
-                p,
-                y + 0.28,
-                lab(p),
-                color=MUTED,
-                fontsize=10.5,
-                ha="center",
-                va="bottom",
-            )
-    ax.set_yticks(ys, [r[0] for r in rows], fontsize=11.5)
-    ax.tick_params(axis="y", length=0, labelcolor=TEXT)
-    ax.spines["left"].set_visible(False)
-    ax.set_xscale("log")
-    ax.set_xlim(2e-5, 3)
-    ax.set_ylim(-0.5, len(rows) - 0.25)
-    ax.axvline(0.05, color=TEXT, lw=1.3)
-    ax.set_xticks(
-        [1e-4, 1e-3, 1e-2, 1e-1, 1], ["100 µs", "1 ms", "10 ms", "100 ms", "1 s"]
-    )
-    ax.minorticks_off()
-    ax.grid(axis="x")
-    ax.set_axisbelow(True)
-    ax.set_xlabel(
-        "time to choose one jump: dot = median, bar end = slowest 5%   ← faster is better"
-    )
-    save(f, "speed")
 
 
 def hard_maps():
@@ -1097,11 +820,8 @@ if __name__ == "__main__":
         transfer,
         plans_result,
         learning_curve,
-        ceiling,
         choices,
         table_cells,
-        lookahead_how,
-        speed,
         hard_maps,
         background,
         title_frame,

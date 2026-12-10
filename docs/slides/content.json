@@ -4,7 +4,7 @@
     "subtitle": "Teaching a Minecraft parkour bot to choose jump plans",
     "notes": [
       "Hi everyone, we're presenting Parkourse, our Minecraft parkour bot for CS 175.",
-      "We'll compare three agents, a Q-table, a DQN and a lookahead planner, and end with a live run of the best one."
+      "We'll compare two learners from the course, a Q-table and a DQN, and show them playing live on a real Minecraft server."
     ]
   },
   "sl_02": {
@@ -83,40 +83,6 @@
       "A table learns every cell separately; a network shares what it learns across similar jumps, which fits DQN needing 20 times less practice."
     ]
   },
-  "sl_10": {
-    "kicker": "HOW CLOSE TO THE BEST",
-    "headline": "A lookahead nearly reaches the best possible streak",
-    "tag": "Simulator · 150 validation courses · best possible = every plan sequence tried (≥ 911; 20 courses timed out) · a fresh set keeps the order",
-    "notes": [
-      "How good could any agent be with these 150 plans? We tried every sequence of plans in the simulator, an exhaustive search, and the best streak is at least 911.",
-      "The Q-table gets 75% of that and DQN 78%. The lookahead's 907 isn't a fair race: it checks in the simulator, so it's a two-jump version of that same search.",
-      "On a fresh set of 150 courses, scored once, the order is the same: 734, 754 and 1,014."
-    ]
-  },
-  "sl_la": {
-    "kicker": "HOW THE LOOKAHEAD WORKS",
-    "headline": "The lookahead checks the answer; it doesn't learn it",
-    "cols": [
-      {
-        "label": "WHAT IT IS",
-        "body": "Before each jump it tries plans in our copy of the game's physics, starting from the player's exact position and speed. It keeps one that lands."
-      },
-      {
-        "label": "WHY IT'S NEAR-PERFECT",
-        "body": "It calculates instead of guessing. Trying plans in random order still scores 904 vs 907: the Q-table's order only makes it 2–4× faster."
-      },
-      {
-        "label": "COURSE METHOD",
-        "body": "Planning, not learning (Lectures 1, 4): it needs the model. Search = trying moves in the model before acting; here 2 jumps deep."
-      }
-    ],
-    "tag": "Simulator = our offline copy of the game's jump physics; it matched every live jump in the final run · random-order test: 150 validation courses",
-    "notes": [
-      "Our third agent doesn't learn; it plans. Before each jump it plays plans in our copy of the game's physics, starting from the player's exact position and speed, and keeps one that lands and leaves a way on.",
-      "So it's close to an answer key. In random order it still scores 904 against 907; the Q-table only makes it faster.",
-      "In course terms that's planning with a known model, not learning. Search just means trying moves in the model before making one. The catch: it only works because our simulator matched the live game."
-    ]
-  },
   "sl_11": {
     "kicker": "WRONG CHOICES ONLY",
     "headline": "On landable jumps, both learners pick right ~95%",
@@ -126,24 +92,46 @@
     "tag": "Simulator · 150 validation courses · jumps no plan can land (impossible, or after a bad set-up) are skipped · Q-table step 1/visits",
     "notes": [
       "Here we drop every jump no plan can land, impossible jumps and bad set-ups, and count only wrong choices.",
-      "On jumps some plan can land, the Q-table picks a landing plan 95.2% of the time and DQN 95.1%. The lookahead is always right, because it checks.",
+      "On jumps some plan can land, the Q-table picks a landing plan 95.2% of the time and DQN 95.1%.",
       "Could the table learn the right choice? Yes: a table with the best plan in each row would be right 98.9% of the time. In all 53 of its mistakes, the right plan had already been tried in that row; it just scored lower, often by under 10 points.",
       "Why: one row lumps slightly different positions together, and each score also counts the jumps after this one, so it's a noisy average."
     ]
   },
   "sl_08": {
     "kicker": "FINAL RUN, LIVE",
-    "headline": "Live: 76 of 80 jumps; no plan can land the other 4",
-    "sublabels": [
-      "validation · no misses\nsimulator said 28 / 28",
-      "test · missed jump 15\nno plan can land it",
-      "test · missed 12, 15, 21\nno plan can land them"
+    "headline": "Live on Map 1, both learners land all 28 jumps",
+    "gif": "live-final.gif",
+    "live_label": "MAP 1 · LIVE",
+    "live_rows": [
+      [
+        "Q-table",
+        "28 / 28",
+        "22D3EE"
+      ],
+      [
+        "DQN",
+        "28 / 28",
+        "A78BFA"
+      ]
     ],
-    "tag": "Live Minecraft server, 2× speed · one take per map · after a miss it restarts on the next block · video paused while it plans",
+    "test_label": "MAPS 2–3 · TEST · SIMULATOR",
+    "test_rows": [
+      [
+        "Q-table",
+        "21 / 24 · 22 / 28",
+        "22D3EE"
+      ],
+      [
+        "DQN",
+        "22 / 24 · 22 / 28",
+        "A78BFA"
+      ]
+    ],
+    "test_note": "maps they never trained on; after a miss, restart on the next block",
+    "tag": "Live Minecraft server · one take, no edits · video: the Q-table · DQN's live run was not filmed",
     "notes": [
-      "Here's our final run: the 2-jump lookahead on a real Minecraft server, one take per map, restarting on the next block after a miss.",
-      "It lands all 28 jumps on Map 1, 23 of 24 on test Map 2 and 25 of 28 on test Map 3: 76 of 80. In the simulator, the same protocol gives the Q-table 71 and DQN 72.",
-      "Every miss was predicted by the simulator, and none of our 150 plans can land those four jumps. So the next gain needs new moves, not a better learner."
+      "Here's the Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. DQN also landed all 28 live, matching the simulator for both.",
+      "On the two test maps they never trained on, in the simulator with a restart after each miss, DQN lands 22 of 24 and 22 of 28, the table 21 and 22."
     ]
   },
   "sl_t1": {
@@ -154,7 +142,7 @@
       "Next we held whole jump shapes out of practice and tested them.",
       "On 3-block gaps and drops, which sit between practised shapes, DQN lands 100%. The table lands 75% and 48%.",
       "On 1-block climbs, beyond anything practised, the table lands 35%, close to a random plan's 29%. DQN's best copy lands 97%.",
-      "The table memorises situations; the network learns a function. The lookahead lands any jump some plan can land, because it checks first."
+      "The table memorises situations; the network learns a function."
     ]
   },
   "sl_14": {
@@ -168,29 +156,17 @@
       "DQN keeps that knowledge in shared weights, so one update moves its values for many situations at once. Its values pick an almost equally hard set, but with no visit counts a low value could mean hard or never seen. Deep RL has to estimate counts, and saliency maps for deep agents are exploratory, not explanatory (Atrey et al., 2020)."
     ]
   },
-  "sl_13": {
-    "kicker": "SPEED",
-    "headline": "Learners decide in under 1 ms; lookahead can take 1 s",
-    "box_stat": "−26 jumps",
-    "box_body": "if a plan pressed buttons every 2 ticks instead of every tick: 27 landable jumps lost, 1 gained.",
-    "tag": "Simulator · one CPU thread · one game tick = 50 ms · dot = median, bar end = slowest 5%",
-    "notes": [
-      "A game tick is 50 milliseconds. The Q-table decides in 80 microseconds and DQN in half a millisecond.",
-      "The lookahead's median is 11 milliseconds, but its slowest 5% take over a second. That's fine when the bot can stand still between jumps, as in our live run, but not mid-run.",
-      "And plans must act every tick: pressing buttons every second tick would lose 26 jumps."
-    ]
-  },
   "sl_rf": {
     "kicker": "REFLECTION",
-    "headline": "Our biggest gains came from actions and the simulator",
+    "headline": "What worked: better actions, then a network that shares",
     "lessons": [
       {
         "title": "Redesign actions before models",
         "body": "Jump plans did more than all 14 table tweaks we tried, which gained at most ~50."
       },
       {
-        "title": "Use the model you already have",
-        "body": "Checking plans in our simulator took the same table from 638 to 907. DQN added +31 over the table."
+        "title": "Let the learner share",
+        "body": "The table learns each cell alone and tried only 13%. DQN shares across similar jumps: 20× less practice."
       },
       {
         "title": "Build a quiet yardstick early",
@@ -198,14 +174,14 @@
       }
     ],
     "notes": [
-      "Looking back: we spent weeks tuning a button-pressing table before changing what it decides. Jump plans beat all 14 of our table tweaks.",
-      "We had a simulator from the start. Using it at decision time took the same table from 638 to 907; switching to DQN added 31.",
+      "What worked: we spent weeks tuning a button-pressing table before changing what it decides. Jump plans beat all 14 of our table tweaks.",
+      "What didn't: the table can't share. It learns each cell on its own, so it tried only 13% of them. DQN shares what it learns across similar jumps and needed 20 times less practice.",
       "And Map 1 was too noisy to rank ideas, so we'd build the 150-course yardstick on day one."
     ]
   },
   "sl_15": {
     "kicker": "TAKEAWAYS",
-    "headline": "Jump plans plus a lookahead: 76 of 80 jumps live",
+    "headline": "Jump plans made both learners work, live",
     "tiles": [
       {
         "number": "~2×",
@@ -216,18 +192,45 @@
         "label": "less practice for DQN than the Q-table (sim)"
       },
       {
-        "number": "907",
-        "label": "lookahead streak; best possible ≥ 911 (sim)"
+        "number": "95%",
+        "label": "right plan picked on landable jumps, both learners (sim)"
       },
       {
-        "number": "76 / 80",
-        "label": "jumps landed live; no plan can land the other 4"
+        "number": "28 / 28",
+        "label": "Map 1 jumps landed live, by each learner"
       }
     ],
-    "next": "Next: new moves for the jumps no plan can land (near-edge aiming already recovers 21 of 85), and a learned lookahead that runs without the simulator.",
+    "next": "Next: new moves for the jumps no plan can land (near-edge aiming already recovers 21 of 85).",
     "notes": [
-      "To wrap up: jump plans doubled our streaks, DQN learns 20 times faster than the table, and checking plans in the simulator gets within 4 of the best possible.",
-      "Live, that lookahead landed 76 of 80 jumps. The 4 it missed need new moves, which is our next step. Thanks for watching."
+      "To wrap up: deciding one jump plan at a time doubled our streaks on unseen maps, and DQN learned 20 times faster than the table.",
+      "Both learners pick a landing plan about 95% of the time, and both landed every jump of Map 1 live. The jumps they still miss need new moves, which is our next step. Thanks for watching."
+    ]
+  },
+  "sl_qa": {
+    "kicker": "WHAT THE RESULTS MEAN",
+    "headline": "The results hold on unseen maps, live and fresh courses",
+    "cards": [
+      {
+        "q": "Does it work on maps it never saw?",
+        "stat": "Maps 2–3",
+        "a": "Never trained on, DQN still lands 22 of 24 and 22 of 28. On 150 brand-new courses, scored once, DQN still beats the table, 754 to 734."
+      },
+      {
+        "q": "Is the live run cherry-picked?",
+        "stat": "1 take",
+        "a": "One take per map, every jump shown, misses included. Both learners landed all 28 jumps of Map 1 live, as the simulator predicted."
+      },
+      {
+        "q": "Why does it still miss?",
+        "stat": "29 / 150",
+        "a": "courses hit a jump that none of our 150 plans can land. No learner can pass those; they need new moves, not a better learner."
+      }
+    ],
+    "tag": "Simulator unless marked live · fresh = 150 new courses (seed 5151) scored once at the end",
+    "notes": [
+      "Three questions we expect. Does it work on maps it never saw? Yes: DQN never trained on Maps 2 and 3 and still lands 22 of 24 and 22 of 28, and on 150 brand-new courses it still beats the table.",
+      "Is the live run cherry-picked? No: one take per map, every jump shown. Both learners landed all 28 jumps of Map 1 live, as the simulator predicted.",
+      "Why does it still miss? 29 of our 150 test courses hit a jump none of our 150 plans can land. That needs new moves, not a better learner."
     ]
   }
 }
