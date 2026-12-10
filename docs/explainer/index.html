@@ -1,46 +1,30 @@
+<meta charset="utf-8">
 <title>Parkourse Explainer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')}catch(e){}
-/* ===== Experiments still running. Fill `results` when they finish: it is a one-line change. =====
-   E09 geometry transfer. results: [{ name: 'Q-table', trained: 0, unseen: 0 }, ...]
-     trained = score on the shapes it practised, unseen = score on shapes it never saw (same metric, same max).
-   E10 learned lookahead. results: [{ name: 'Learned 1-jump lookahead', chain: 0, decision_ms: 0 }]
-     chain = chain score on the 150 held-out courses (seed 999, max 1,199), drawn against the reference bars. */
-window.E09 = {
-  status: 'running',
-  question: 'Does what a learner picks up on one set of jump shapes carry over to shapes it never practised?',
-  metric: 'chain score',
-  max: 1199,
-  results: null
-};
-window.E10 = {
-  status: 'running',
-  question: 'Can a small learned model stand in for the simulator inside the 1-jump lookahead?',
-  results: null
-};
 </script>
 <style>
-/* VOICE work: a keynote companion, dense charts, plain words
-   IDEA the deck's dark "X-class" stage: glass cards on a night ground, one cyan learner on every chart
-   PICTURE the live Map 1 run up top, then the animated jump plan and one hand-drawn SVG chart per step
-   COLOUR #0B0F17 ground, #121826 glass, cyan for the Q-table, violet for DQN, green good, red bad, amber call-outs
-   TYPE Space Grotesk headings + Inter body
+/* VOICE a keynote companion: dense charts, plain words
+   IDEA the deck's OLED stage: true black, hairline cards, one colour per agent on every chart
+   PICTURE the live lookahead run up top, the animated jump plan, then one hand-drawn SVG chart per step
+   COLOUR #000 ground, #0C0C0E cards; cyan = Q-table, violet = DQN, pink = 2-jump lookahead; green good, red bad, amber call-outs
+   TYPE Google Sans throughout
    LAYOUT laptop: sticky step rail, text beside its chart; phone: rail scrolls sideways, everything stacks */
-:root{color-scheme:dark;--bg:#0B0F17;--card:#121826;--line:#1F2A3A;--ink:#E6EDF3;--muted:#8B98A9;--cyan:#22D3EE;--violet:#A78BFA;--green:#34D399;--red:#F87171;--amber:#FBBF24;--dim:#2A3648}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0B0F17;--card:#121826;--line:#1F2A3A;--ink:#E6EDF3;--muted:#8B98A9}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0B0F17;--card:#121826;--line:#1F2A3A;--ink:#E6EDF3;--muted:#8B98A9}
+:root{color-scheme:dark;--bg:#000000;--card:#0C0C0E;--line:#26262C;--ink:#F5F5F7;--muted:#A1A1AA;--cyan:#22D3EE;--violet:#A78BFA;--pink:#F06292;--green:#34D399;--red:#F87171;--amber:#FBBF24;--dim:#1F1F24;--chipbg:#09090B;--hover:#141417}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000000;--card:#0C0C0E;--line:#26262C;--ink:#F5F5F7;--muted:#A1A1AA}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#000000;--card:#0C0C0E;--line:#26262C;--ink:#F5F5F7;--muted:#A1A1AA}
 /* The deck is dark in every theme, so a light viewer theme keeps the same stage on purpose. */
-:root[data-theme="light"]{color-scheme:dark;--bg:#0B0F17;--card:#121826;--line:#1F2A3A;--ink:#E6EDF3;--muted:#8B98A9}
+:root[data-theme="light"]{color-scheme:dark;--bg:#000000;--card:#0C0C0E;--line:#26262C;--ink:#F5F5F7;--muted:#A1A1AA}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Google Sans","Google Sans Flex",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1,h2,h3{font-family:"Google Sans","Google Sans Flex",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
 h1{font-size:clamp(36px,5.4vw,60px);font-weight:700}
 h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;max-width:22ch}
 h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
@@ -48,10 +32,10 @@ p{margin:0 0 14px}
 a{color:var(--cyan)}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .muted{color:var(--muted)}
-.lead{font-size:18px;color:#C9D3DE;max-width:62ch}
+.lead{font-size:18px;color:#D4D4D8;max-width:62ch}
 .glass{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.chip{max-width:100%;font-size:13px;line-height:1;padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#0F1522;white-space:nowrap}
+.chip{max-width:100%;font-size:13px;line-height:1;padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--chipbg);white-space:nowrap}
 .chip.sim{color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 35%,var(--line))}
 .chip.live{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
 .chip.val{color:var(--violet);border-color:color-mix(in srgb,var(--violet) 40%,var(--line))}
@@ -64,11 +48,11 @@ a{color:var(--cyan)}
 .rail ol::-webkit-scrollbar{display:none}
 .rail li{flex:1 0 auto}
 .rail a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap;transition:color .2s,background .2s}
-.rail a:hover{color:var(--ink);background:#151D2C}
+.rail a:hover{color:var(--ink);background:var(--hover)}
 .rail a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .rail .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);flex:none;transition:all .2s}
 .rail a.done .dot{background:var(--muted)}
-.rail a.on{color:var(--ink);background:#162033}
+.rail a.on{color:var(--ink);background:var(--hover)}
 .rail a.on .dot{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 25%,transparent)}
 .rail a.soon .dot{border-style:dashed;border-color:var(--amber)}
 .bar{height:2px;background:var(--line)}
@@ -78,12 +62,12 @@ a{color:var(--cyan)}
 .hero{padding-block:clamp(36px,6vw,72px) clamp(28px,4vw,48px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,48px);align-items:center}
 .hero h1{margin-bottom:18px;max-width:14ch}
-.gif{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#05080D;aspect-ratio:16/9}
+.gif{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
 .gif img{display:block;width:100%;height:100%;object-fit:cover}
 .cap{font-size:14px;color:var(--muted);margin-top:10px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,40px)}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.stat b{display:block;font:700 clamp(28px,3.2vw,38px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.stat b{display:block;font:700 clamp(28px,3.2vw,38px)/1 "Google Sans","Google Sans Flex",sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .stat>span{display:block;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4}
 
 /* sections */
@@ -98,22 +82,22 @@ a{color:var(--cyan)}
 .cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .card h3{margin-bottom:8px}
-.card p{font-size:15px;color:#C9D3DE;margin:0}
+.card p{font-size:15px;color:#D4D4D8;margin:0}
 .card p+p{margin-top:8px}
-.big{font:700 clamp(30px,3.6vw,44px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap;display:block;margin-bottom:8px}
-.c-cyan{color:var(--cyan)}.c-violet{color:var(--violet)}.c-green{color:var(--green)}.c-red{color:var(--red)}.c-amber{color:var(--amber)}
+.big{font:700 clamp(30px,3.6vw,44px)/1 "Google Sans","Google Sans Flex",sans-serif;letter-spacing:-.02em;white-space:nowrap;display:block;margin-bottom:8px}
+.c-cyan{color:var(--cyan)}.c-pink{color:var(--pink)}.c-violet{color:var(--violet)}.c-green{color:var(--green)}.c-red{color:var(--red)}.c-amber{color:var(--amber)}
 .fig{position:relative;height:var(--h,340px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .figbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
 .figbox h3{margin-bottom:4px}
 .figbox .sub{font-size:14px;color:var(--muted);margin-bottom:10px}
 .mt{margin-top:18px}
-ul.plain{margin:0;padding-left:18px;color:#C9D3DE}
+ul.plain{margin:0;padding-left:18px;color:#D4D4D8}
 ul.plain li{margin-bottom:6px}
-svg text{font-family:Inter,sans-serif;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+svg text{font-family:"Google Sans","Google Sans Flex",sans-serif;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 svg .m{fill:var(--muted)}
 svg .lab{font-weight:600}
-svg .hi{font-family:"Space Grotesk",sans-serif;font-weight:700}
+svg .hi{font-family:"Google Sans","Google Sans Flex",sans-serif;font-weight:700}
 svg .ann text{fill:var(--amber)}
 .gx{transform-box:fill-box;transform-origin:0 50%}
 .gy{transform-box:fill-box;transform-origin:50% 100%}
@@ -123,10 +107,10 @@ svg .ann text{fill:var(--amber)}
 .prow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center}
 .prow>span{font-size:14px;color:var(--muted)}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
-.opt{font-style:normal;font-size:13px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);color:var(--muted);background:#0F1522;white-space:nowrap;transition:all .25s}
+.opt{font-style:normal;font-size:13px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);color:var(--muted);background:var(--chipbg);white-space:nowrap;transition:all .25s}
 .opt.pick{color:var(--ink);border-color:color-mix(in srgb,var(--cyan) 50%,var(--line))}
-.opt.pick.now{background:color-mix(in srgb,var(--cyan) 18%,#0F1522);border-color:var(--cyan);color:#fff}
-.phase{font-size:15px;min-height:48px;color:#C9D3DE;margin-top:8px}
+.opt.pick.now{background:color-mix(in srgb,var(--cyan) 18%,var(--chipbg));border-color:var(--cyan);color:#fff}
+.phase{font-size:15px;min-height:48px;color:#D4D4D8;margin-top:8px}
 .phase b{color:var(--cyan)}
 
 /* tables */
@@ -137,12 +121,12 @@ th{color:var(--muted);font-weight:500;font-size:14px}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* coming soon */
-.soon-box{border:1px dashed color-mix(in srgb,var(--amber) 55%,var(--line));border-radius:16px;padding:22px;background:repeating-linear-gradient(135deg,#121826 0 14px,#111723 14px 28px)}
+.soon-box{border:1px dashed color-mix(in srgb,var(--amber) 55%,var(--line));border-radius:16px;padding:22px;background:var(--card)}
 .soon-box .tag{display:inline-block;font-size:13px;font-weight:600;color:#1a1305;background:var(--amber);border-radius:999px;padding:5px 10px;margin-bottom:12px}
 .soon-box code{font-size:13px;color:var(--amber);overflow-wrap:anywhere}
 
 .lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.lessons .card b{display:block;font:600 19px/1.25 "Space Grotesk",sans-serif;margin-bottom:8px}
+.lessons .card b{display:block;font:600 19px/1.25 "Google Sans","Google Sans Flex",sans-serif;margin-bottom:8px}
 footer{border-top:1px solid var(--line);padding-block:40px 56px;font-size:14px;color:var(--muted)}
 footer ul{padding-left:18px;margin:10px 0 0}
 footer li{margin-bottom:6px}
@@ -153,8 +137,18 @@ footer li{margin-bottom:6px}
 @media (max-width:980px){.cards.c3,.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.hero-grid,.two,.two.even,.sec-head{grid-template-columns:minmax(0,1fr)}.hero h1{max-width:none}}
 @media (max-width:600px){.cards.c3,.cards.c2,.lessons{grid-template-columns:minmax(0,1fr)}.glass,.figbox{padding:14px}table{font-size:13px}th,td{padding:6px 4px}.lead{font-size:17px}.prow{grid-template-columns:minmax(0,1fr);gap:6px}}
-@media (max-width:560px){#c-speed{--h:380px !important}#c-ceiling{--h:400px !important}#c-arc{--h:230px !important}#c-hard{--h:280px !important}}
+@media (max-width:560px){#c-speed{--h:330px !important}#c-ceiling{--h:330px !important}#c-arc{--h:230px !important}#c-hard{--h:300px !important}#c-choices{--h:330px !important}#c-transfer{--h:340px !important}#c-la{--h:250px !important}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.anim .rv{opacity:1;transform:none}}
+
+.gifs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gifs figure{margin:0}
+.gifs .score{font:700 clamp(28px,3vw,36px)/1 "Google Sans","Google Sans Flex",sans-serif;letter-spacing:-.02em;display:block;margin:12px 0 4px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;color:#D4D4D8}
+.steps li::before{content:counter(s);font-weight:700;color:var(--pink);font-size:18px;line-height:1.3}
+.steps li.win{color:var(--green)}
+.cite{font-size:14px;color:var(--muted);border-left:2px solid var(--pink);padding-left:12px;margin-top:14px}
+@media (max-width:860px){.gifs{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <nav class="rail" aria-label="Story progress">
@@ -163,10 +157,12 @@ footer li{margin-bottom:6px}
     <li><a href="#plans"><i class="dot"></i>Plans</a></li>
     <li><a href="#yardstick"><i class="dot"></i>Fair yardstick</a></li>
     <li><a href="#dqn"><i class="dot"></i>Table vs DQN</a></li>
-    <li><a href="#ceiling"><i class="dot"></i>Ceiling</a></li>
-    <li><a href="#misses"><i class="dot"></i>Where the misses go</a></li>
-    <li><a href="#transfer" class="soon"><i class="dot"></i>Transfer</a></li>
-    <li><a href="#lookahead" class="soon"><i class="dot"></i>Lookahead</a></li>
+    <li><a href="#lookahead"><i class="dot"></i>Lookahead</a></li>
+    <li><a href="#ceiling"><i class="dot"></i>Best possible</a></li>
+    <li><a href="#choices"><i class="dot"></i>Wrong choices</a></li>
+    <li><a href="#live"><i class="dot"></i>Live run</a></li>
+    <li><a href="#transfer"><i class="dot"></i>New shapes</a></li>
+    <li><a href="#hard"><i class="dot"></i>Hard courses</a></li>
     <li><a href="#lessons"><i class="dot"></i>Lessons</a></li>
   </ol>
   <div class="bar"><i id="railbar"></i></div>
@@ -175,20 +171,20 @@ footer li{margin-bottom:6px}
 <header class="hero wrap">
   <div class="hero-grid">
     <div>
-      <h1>How a Q-table learned Minecraft parkour</h1>
-      <p class="lead">Parkourse is our CS 175 project. A bot has to jump block to block across a Minecraft course without falling, and the thing choosing its moves is a plain lookup table of scores: no neural network. This page walks through how we got there, what broke on the way, and how close it gets to the best possible score.</p>
-      <div class="chips"><span class="chip sim">Simulator unless marked</span><span class="chip live">Live server</span><span class="chip val">Validation seed 999</span><span class="chip fresh">Fresh seed 4242</span></div>
+      <h1>Teaching a bot to choose its jumps</h1>
+      <p class="lead">Parkourse is our CS 175 project: a bot jumps block to block across Minecraft courses without falling. We compare three agents that pick one of 150 jump plans before every jump: a <b class="c-cyan">Q-table</b>, a <b class="c-violet">DQN</b>, and a <b class="c-pink">2-jump lookahead</b> that checks the table's best plans in a simulator first.</p>
+      <div class="chips"><span class="chip sim">Simulator unless marked</span><span class="chip live">Live server</span><span class="chip val">Validation seed 999</span><span class="chip fresh">Fresh seed 5151</span></div>
     </div>
     <figure style="margin:0">
-      <div class="gif"><img src="img/live-final.gif" alt="The bot on a live Minecraft server clearing all 28 jumps of Map 1 in one run" loading="eager"></div>
-      <figcaption class="cap"><span class="chip live" style="margin-right:6px">Live server</span>The final table (1.2M practice runs) on a real Minecraft server: all 28 jumps of Map 1 in one go, no resets. Map 1 is our validation map, so treat this as a demo, not a test score.</figcaption>
+      <div class="gif"><img src="img/la2-live-map1.gif" alt="The 2-jump lookahead on a live Minecraft server landing all 28 jumps of Map 1" loading="eager"></div>
+      <figcaption class="cap"><span class="chip live" style="margin-right:6px">Live server</span>The 2-jump lookahead on a real Minecraft server: all 28 jumps of Map 1, first take. Shown at 2× speed; the video pauses while it plans.</figcaption>
     </figure>
   </div>
   <div class="stats rv-group">
-    <div class="stat rv"><b><span data-count="28">28</span>/28</b><span>Map 1 jumps landed in one live run</span></div>
-    <div class="stat rv"><b><span data-count="46">46</span>–<span data-count="48">48</span></b><span>of 52 test jumps landed from standing, on maps never trained on</span></div>
-    <div class="stat rv"><b><span data-count="80">~80</span>%</b><span>of the search ceiling: the most any of our learners reach</span></div>
-    <div class="stat rv"><b><span data-count="80">80</span> µs</b><span>for the table to pick a move; one game tick is 50,000 µs</span></div>
+    <div class="stat rv"><b><span data-count="76">76</span>/80</b><span>jumps landed live on all three maps; no plan can land the other 4</span></div>
+    <div class="stat rv"><b><span data-count="907">907</span></b><span>lookahead streak; the best possible is at least 911 (higher is better)</span></div>
+    <div class="stat rv"><b><span data-count="95">95</span>%</b><span>of landable jumps where both learners pick a plan that lands</span></div>
+    <div class="stat rv"><b><span data-count="80">80</span> µs</b><span>for the Q-table to pick a plan; one game tick is 50,000 µs</span></div>
   </div>
 </header>
 
@@ -204,13 +200,12 @@ footer li{margin-bottom:6px}
       <div class="cards">
         <div class="card rv"><h3>It worked, once</h3><p>Random button-mashing lands Map 3's first jump 0.05% of the time, so ε-greedy almost never sees a reward. Holding each random button for 1–4 steps and replaying successes backward got it to 40 of 40 on a live server.</p></div>
         <div class="card rv"><h3>Then we moved the start</h3><p>Shift the starting spot by up to 0.2 blocks and the same frozen table lands 40, 5 and 3 out of 100 on Maps 1, 2 and 3. It had learned one path, not a skill.</p></div>
-        <div class="card rv"><h3>A clean restart helped a little</h3><p>We rebuilt it to practise only on random generated courses (Map 1 for validation, Maps 2–3 for test). It landed 31–43 of the 52 test jumps from standing, but validation stopped improving after about 100k runs, and 5 of 6 test routes fell on the first jump.</p></div>
       </div>
       <div class="figbox rv">
         <h3>Same table, start nudged by a fifth of a block</h3>
         <div class="chips" style="margin:6px 0 4px"><span class="chip live">Fixed start: live server</span><span class="chip sim">Shifted starts: simulator</span></div>
         <div class="fig" id="c-shift" style="--h:300px"></div>
-        <p class="cap" style="margin:6px 0 0">Why it failed: about 20 button presses share one ±100, so the table can't tell which press caused a fall; the same row ("0.75 blocks from the edge, slow") appears before a 2-gap and a 4-gap; and a 2-tick step can skip the last moment to jump.</p>
+        <p class="cap" style="margin:6px 0 0">Why it failed: about 20 button presses share one ±100, so the table can't tell which press caused a fall; and the same row ("0.75 blocks from the edge, slow") appears before a 2-gap and a 4-gap.</p>
       </div>
     </div>
   </div>
@@ -221,7 +216,7 @@ footer li{margin-bottom:6px}
   <div class="wrap">
     <div class="sec-head rv">
       <div><div class="step">Jump plans</div><h2>Choose one plan per jump, the way a player does</h2></div>
-      <p class="lead">Instead of a button every 2 ticks, the table now picks one of 150 jump plans when it lands. The plan then presses buttons every tick until the next landing, so the +100 or −100 lands right on the choice that caused it.</p>
+      <p class="lead">Instead of a button every 2 ticks, the agent now picks one of 150 jump plans when it lands. The plan presses buttons every tick until the next landing, so the +100 or −100 lands right on the choice that caused it.</p>
     </div>
     <div class="two">
       <div class="glass rv">
@@ -245,14 +240,13 @@ footer li{margin-bottom:6px}
     <div class="two mt">
       <div class="figbox rv">
         <h3>Streaks roughly doubled on unseen maps</h3>
-        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">Mean of 3 seeds</span></div>
+        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">Same Q-table learner, mean of 3 seeds</span></div>
         <div class="fig" id="c-plans" style="--h:280px"></div>
         <p class="cap" style="margin:6px 0 0">Streaks: from every block on the map, how many jumps in a row the bot lands, added up and shown as a share of the most possible.</p>
       </div>
       <div class="cards">
-        <div class="card rv"><span class="big c-cyan"><span data-count="46">46</span>–<span data-count="48">48</span> <small class="muted" style="font-size:.5em">of 52</small></span><p>test jumps landed from standing, up from 31–43 with buttons. 49 is the most any plan can do: three Map 3 jumps are out of reach.</p></div>
         <div class="card rv"><span class="big"><span class="c-red" style="text-decoration:line-through;text-decoration-thickness:2px">55</span> → <span class="c-green" data-count="7">7</span> min</span><p>to train one seed: 60,000 plan runs against 600,000 button runs for the old table.</p></div>
-        <div class="card rv"><h3>Why press buttons every tick, not every 2?</h3><p>Pressing every 2 ticks inside a plan loses <b class="c-red">27</b> standing jumps (1,114 → 1,088) and gains 1. All 27 are the hardest shapes: gap 4 flat (17) and gap 6 down 5 (10).</p></div>
+        <div class="card rv"><h3>Why press buttons every tick, not every 2?</h3><p>Pressing every 2 ticks inside a plan loses <b class="c-red">27</b> standing jumps and gains 1. All 27 are the hardest shapes: gap 4 flat (17) and gap 6 down 5 (10).</p></div>
       </div>
     </div>
   </div>
@@ -278,20 +272,20 @@ footer li{margin-bottom:6px}
       </div>
     </div>
     <div class="cards c3 mt">
-      <div class="card rv"><span class="big c-cyan"><span data-count="150">150</span> courses</span><p>generated with seed 999 and never trained on: <b><span data-count="1199">1,199</span></b> jumps. <b>Chain</b> = jumps landed in a row from each course's start, added up (max 1,199). <b>Solo</b> = each jump tried once from standing.</p></div>
+      <div class="card rv"><span class="big c-cyan"><span data-count="150">150</span> courses</span><p>generated with seed 999 and never trained on: <b><span data-count="1199">1,199</span></b> jumps. <b>Streak</b> = jumps landed in a row from each course's start, added up (max 1,199).</p></div>
       <div class="card rv"><span class="big c-violet">1 / visits</span><p>Step size: each score becomes the plain average of every try behind it, instead of chasing the latest try with a fixed 0.1. The averages settle instead of swinging.</p></div>
       <div class="card rv"><span class="big c-amber">last 3</span><p>Even on 150 courses one check swings by about 40, so a run's score is the mean of its last three checks, with no picking.</p></div>
     </div>
     <div class="glass rv mt">
       <h3 style="margin-bottom:6px">Final claims use a fresh seed</h3>
-      <p class="muted" style="font-size:15px">We compared ideas on seed 999, so it is really a second validation set. After every choice was made, the main learners were scored once on 150 courses from seed 4242. The fresh courses are a little easier, but the order and gaps hold. Chain score, higher is better; two seeds where shown.</p>
+      <p class="muted" style="font-size:15px">We compared ideas on seed 999, so it is really a second validation set. After every choice was made, the three agents were scored once on 150 new courses from seed 5151. The order holds. Streak, higher is better.</p>
       <div class="scroll"><table>
-        <thead><tr><th>Learner</th><th class="n"><span class="c-violet">Seed 999</span><br>validation</th><th class="n"><span class="c-amber">Seed 4242</span><br>fresh</th></tr></thead>
+        <thead><tr><th>Agent</th><th class="n"><span class="c-violet">Seed 999</span><br>validation</th><th class="n"><span class="c-amber">Seed 5151</span><br>fresh</th></tr></thead>
         <tbody>
-          <tr><td>Plan Q-table, 60k runs</td><td class="n">606 / 576</td><td class="n">645 / 650</td></tr>
-          <tr><td>DQN over plans</td><td class="n">678</td><td class="n">723</td></tr>
-          <tr><td>Trees on the table's rows</td><td class="n">704 / 686</td><td class="n">741 / 748</td></tr>
-          <tr><td>Trees on raw measurements</td><td class="n">732 / 734</td><td class="n">815 / 797</td></tr>
+          <tr><td><b class="c-cyan">Q-table</b> (step 1 / visits)</td><td class="n">680</td><td class="n">734</td></tr>
+          <tr><td><b class="c-violet">DQN</b></td><td class="n">711</td><td class="n">754</td></tr>
+          <tr><td><b class="c-pink">2-jump lookahead</b></td><td class="n">907</td><td class="n">1,014</td></tr>
+          <tr><td class="muted">Search over every plan (best possible, a lower bound)</td><td class="n muted">≥ 911</td><td class="n muted">≥ 1,020</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -302,131 +296,205 @@ footer li{margin-bottom:6px}
 <section class="sec" id="dqn">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><div class="step">Table vs DQN</div><h2>DQN learns ~20× faster. The table catches up, then stalls</h2></div>
+      <div><div class="step">Table vs DQN</div><h2>DQN learns about 20× faster. The table catches up, then stalls</h2></div>
       <p class="lead">DQN swaps the table for a small neural network, so what it learns about one situation also nudges similar ones. To see if the table was just short of practice, we trained it on 14 processes at once and gave it 20× more.</p>
     </div>
     <div class="figbox rv">
-      <h3>Chain score against practice</h3>
-      <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Validation seed 999</span><span class="chip">No Map 1 picking, mean of 2 seeds</span></div>
+      <h3>Streak against practice</h3>
+      <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Validation seed 999</span><span class="chip">Mean of 2 seeds</span></div>
       <div class="fig" id="c-curve" style="--h:340px"></div>
-      <p class="cap" style="margin:6px 0 0">Plateau (mean of last 3 checks): table <b class="c-cyan">681 / 678</b>, DQN <b class="c-violet">710 / 712</b>, so the table levels off about 30–50 below. Finer rows didn't help even with 10× more data. DQN runs stop at 600k jumps.</p>
+      <p class="cap" style="margin:6px 0 0">Plateau (mean of last 3 checks): table <b class="c-cyan">about 680</b>, DQN <b class="c-violet">711</b>, so the table levels off about 30 below. DQN runs stop at 600k jumps.</p>
     </div>
     <div class="two even mt">
       <div class="figbox rv">
-        <h3>The weaker table misses where the simulator said</h3>
-        <div class="chips" style="margin:6px 0 8px"><span class="chip live">Live server</span><span class="chip">Map 1 (validation): a demo</span></div>
-        <div class="gif"><img src="img/live-60k.gif" alt="The 60k-run table on a live server, missing jumps 4 and 19 of Map 1" loading="lazy"></div>
-        <p class="cap">After only 60k runs the table misses jumps 4 and 19 live: exactly the two the simulator predicted. The 1.2M-run table at the top of the page lands all 28.</p>
+        <h3>Why the table stalls: it tried only 13% of its cells</h3>
+        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">After 1.2M practice runs</span></div>
+        <div class="fig" id="c-cells" style="--h:210px"></div>
+        <p class="cap" style="margin:6px 0 0">A table learns every (row, plan) cell on its own. A network shares what it learns across similar jumps, which fits DQN needing 20× less practice.</p>
       </div>
       <div class="figbox rv">
-        <h3>But you can read the table</h3>
-        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">40 courses per pool</span></div>
-        <div class="fig" id="c-hard" style="--h:250px"></div>
-        <p class="cap" style="margin:6px 0 0">The table's best score per jump shape tracks how many plans really land it (Spearman <b class="c-cyan">0.69</b>, DQN <b class="c-violet">0.61</b>, 190 landable shapes). Courses built from its 15 lowest-scoring shapes cut every learner's chain by <b>46–61%</b>.</p>
+        <h3>The simulator predicts the misses</h3>
+        <div class="chips" style="margin:6px 0 8px"><span class="chip live">Live server</span><span class="chip">Map 1 (validation): a demo</span></div>
+        <div class="gif"><img src="img/live-60k.gif" alt="A 60k-run Q-table on a live server, missing jumps 4 and 19 of Map 1" loading="lazy"></div>
+        <p class="cap">A weaker table (60k runs) misses jumps 4 and 19 live: exactly the two the simulator predicted. That match is what lets the lookahead trust the simulator.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 5 -->
-<section class="sec" id="ceiling">
+<section class="sec" id="lookahead">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><div class="step">Ceiling</div><h2>Trying every plan sets the bar at 911 or more</h2></div>
-      <p class="lead">The simulator gives the same result for the same moves, so a search can try all 150 plans at every jump and find roughly the best any learner could do with them. It is a lower bound: 20 courses hit a 3-minute cap, leaving room for at most 65 more.</p>
+      <div><div class="step" style="color:var(--pink)">2-jump lookahead</div><h2>The Q-table ranks plans; the simulator checks them</h2></div>
+      <p class="lead">Our third agent plans instead of learning. Before each jump it tries the Q-table's top plans in our simulator, best first, and keeps the first one that lands and leaves a next jump possible.</p>
     </div>
-    <div class="figbox rv">
-      <h3>Chain score on 150 held-out courses</h3>
-      <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Validation seed 999</span><span class="chip" style="color:var(--ink)">Solid bar: learned</span><span class="chip" style="color:var(--ink);white-space:normal;line-height:1.3"><b class="c-amber">▨</b>&nbsp;Hatched: planner, tries plans in the simulator while playing</span></div>
-      <div class="fig" id="c-ceiling" style="--h:360px"></div>
-    </div>
-    <div class="two mt">
-      <div class="cards">
-        <div class="card rv"><h3>Speed is not the limit. Accuracy is.</h3><p>The bot makes one decision per jump (1–2 s of game time) and presses buttons every 50 ms tick. Every learner decides well inside one tick: the table in 80 µs, DQN in 0.51 ms.</p><p>The planners score higher only because they spend their time checking plans in the simulator. That is planning, not learning, and it needs a simulator that matches the game.</p></div>
+    <div class="two">
+      <div class="glass rv">
+        <h3 style="margin-bottom:12px">Before every jump</h3>
+        <ol class="steps">
+          <li>Rank the 150 plans by the Q-table's score for this situation.</li>
+          <li>Simulate the top plan from the bot's exact position and speed: does it land?</li>
+          <li>From where it lands, can any plan land the next jump?</li>
+          <li class="win">Take the first plan that passes both. Then plan again at the next block.</li>
+        </ol>
       </div>
       <div class="figbox rv">
-        <h3>Time to choose one plan</h3>
-        <div class="chips" style="margin:6px 0 4px"><span class="chip">One CPU thread, wall clock</span></div>
-        <div class="fig" id="c-speed" style="--h:300px"></div>
+        <h3>Three tries at one jump</h3>
+        <div class="sub">Plan A falls short. Plan B lands, but leaves no way on. Plan C lands and keeps a way on, so the bot takes C.</div>
+        <div class="fig" id="c-la" style="--h:280px"></div>
       </div>
+    </div>
+    <div class="cards c3 mt">
+      <div class="card rv"><h3>It still needs a representation</h3><p>Two, in fact. The Q-table's row for this jump (gap, rise, side offset) decides which plans to try first, which keeps it fast. The player's exact position and velocity, copied from the game, start each simulated jump where the real one starts.</p></div>
+      <div class="card rv"><h3>The course method: model-based planning</h3><p>A depth-2 search in a known model of the MDP, with Q-values as the search order. The Q-table and DQN are model-free; the lookahead is model-based planning on top of the table. The Dyna-Q lecture warns that a wrong model misleads planning; ours matched every live jump.</p></div>
+      <div class="card rv"><h3>Where the idea comes from</h3><p>Limited lookahead, or rollout: test a few steps ahead with a model, act, then plan again. It is close to model-predictive control.</p><p class="cite">Bertsekas, Tsitsiklis &amp; Wu. Rollout algorithms for combinatorial optimization. <i>Journal of Heuristics</i> 3(3):245–262, 1997.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 6 -->
-<section class="sec" id="misses">
+<section class="sec" id="ceiling">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><div class="step">Where the misses go</div><h2>Most of the missing 40% is not the learner's fault</h2></div>
-      <p class="lead">Trees (fitted Q) chain 733 of 1,199 jumps (61%). We sorted each of the 466 lost jumps by cause, using the search to see whether any plan could have landed it.</p>
+      <div><div class="step">Best possible</div><h2>The lookahead gets within 4 of the best possible streak</h2></div>
+      <p class="lead">The simulator gives the same result for the same moves, so a search can try every plan at every jump and find roughly the best any agent could do with these 150 plans: at least 911. It is a lower bound, since some courses hit a time cap.</p>
     </div>
     <div class="figbox rv">
-      <h3>From every jump down to what the trees land</h3>
+      <h3>Streak on 150 validation courses</h3>
       <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Validation seed 999</span></div>
-      <div class="fig" id="c-water" style="--h:360px"></div>
-      <p class="cap" style="margin:6px 0 0">223 jumps are lost behind a jump no plan can land (on 29 courses), and up to 65 more sit on courses the search ran out of time on: about half the gap. The other 178 or more are learner mistakes: picking a plan that misses when one would land, or landing somewhere that leaves no plan for the next jump. A 1-jump lookahead removes every wrong-choice mistake (821); a 2-jump lookahead removes all but 2 set-up mistakes (907).</p>
+      <div class="fig" id="c-ceiling" style="--h:280px"></div>
     </div>
     <div class="two mt">
-      <div class="figbox rv">
-        <h3>The table could be near perfect. It just can't fill itself</h3>
-        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span></div>
-        <div class="fig" id="c-cells" style="--h:210px"></div>
-      </div>
       <div class="cards">
-        <div class="card rv"><span class="big c-green"><span data-count="98.9" data-dec="1">98.9</span>%</span><p>A perfectly filled table, with today's rows, would land 1,572 of 1,590 landable states. Merging situations into rows costs only 18 landings; finer rows win back 8–15 but need 17–36% more rows to fill.</p></div>
-        <div class="card rv"><h3>The real problem: filling the cells</h3><p>About 611k (row, plan) cells, only 80,198 ever tried, each learned alone from noisy outcomes. Trees given the table's own rows share across neighbours and gain about +105 chain. Raw measurements add only about +40 more.</p></div>
-        <div class="card rv"><h3>Copying the planner gets to DQN, then stops</h3><p>Teaching the table from the 2-jump planner (DAgger, ~10k labels) lifts its streak to 668–679 across rounds (676 in the last), about where the table already plateaus. A lookup on the current row can't see the next jump, which is where the planner's skill comes from.</p></div>
+        <div class="card rv"><h3>The cost is time</h3><p>The bot decides once per jump and presses buttons every 50 ms tick. The learners decide well inside one tick. The lookahead's median is 11 ms, but its slowest 5% take over a second: fine when the bot can stand still between jumps, as in our live run, not mid-run.</p></div>
+        <div class="card rv"><h3>Same table, 638 → 907</h3><p>The lookahead ranks plans with a 1.2M-run table (step 0.1) that scores 638 on its own. Checking plans in the simulator adds 269 to that same table; switching from table to DQN adds 31.</p></div>
+      </div>
+      <div class="figbox rv">
+        <h3>Time to choose one plan</h3>
+        <div class="chips" style="margin:6px 0 4px"><span class="chip">One CPU thread, wall clock</span></div>
+        <div class="fig" id="c-speed" style="--h:240px"></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 7 -->
-<section class="sec" id="transfer">
+<section class="sec" id="choices">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><div class="step c-amber">Transfer: experiment e09, still running</div><h2>Do learned jumps carry over to new geometry?</h2></div>
-      <p class="lead" id="e09-q"></p>
+      <div><div class="step">Wrong choices only</div><h2>On landable jumps, both learners pick right about 95% of the time</h2></div>
+      <p class="lead">Some jumps no plan can land, and some misses come from a bad set-up on the jump before. We skip both and count only decisions where some plan lands: did the agent pick one of them?</p>
     </div>
-    <div id="e09"></div>
+    <div class="two">
+      <div class="figbox rv">
+        <h3>Right plan picked, landable decisions only</h3>
+        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Validation seed 999</span><span class="chip">~1,110 decisions each</span></div>
+        <div class="fig" id="c-choices" style="--h:300px"></div>
+      </div>
+      <div class="cards">
+        <div class="card rv"><span class="big c-cyan">53 of 53</span><p>table mistakes where the right plan had <b>already been tried</b> in that row. It just scored lower, and in 26 of them by under 10 points.</p></div>
+        <div class="card rv"><h3>So could the table learn it? Yes</h3><p>A table holding the best plan in every row would be right 98.9% of the time. It misses because one row lumps slightly different positions together, and each score also counts the jumps after this one, so it is a noisy average.</p></div>
+        <div class="card rv"><h3>The lookahead never picks wrong</h3><p>It checks every plan it takes in the simulator, so on landable jumps it is right by construction.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- 8 -->
-<section class="sec" id="lookahead">
+<section class="sec" id="live">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><div class="step c-amber">Lookahead: experiment e10, still running</div><h2>Can a learner see one jump ahead?</h2></div>
-      <p class="lead" id="e10-q"></p>
+      <div><div class="step">Final run, live</div><h2>76 of 80 jumps live; no plan can land the other 4</h2></div>
+      <p class="lead">The 2-jump lookahead on a real Minecraft server, one take per map, restarting on the next block after a miss. Map 1 is validation; Maps 2 and 3 were never used to tune anything.</p>
     </div>
-    <div class="two">
-      <div class="cards">
-        <div class="card rv"><h3>Why this one</h3><p>The 1-jump lookahead scores 821 because it checks where each plan lands, then how good the next jump looks from there. That is the one thing the planners have and the learners lack. The idea: a small model that predicts where a plan lands, so no simulator is needed while playing.</p></div>
-        <div id="e10-note"></div>
-      </div>
-      <div class="figbox rv">
-        <h3>Where a learned lookahead would sit</h3>
-        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Validation seed 999</span></div>
-        <div class="fig" id="c-e10" style="--h:300px"></div>
-      </div>
+    <div class="gifs">
+      <figure class="figbox rv">
+        <div class="chips" style="margin:0 0 10px"><span class="chip val">Map 1 · validation</span></div>
+        <div class="gif"><img src="img/la2-live-map1.gif" alt="Live Map 1: all 28 jumps landed" loading="lazy"></div>
+        <span class="score c-green">28 / 28</span>
+        <p class="cap" style="margin:0">No misses. The simulator said 28 / 28.</p>
+      </figure>
+      <figure class="figbox rv">
+        <div class="chips" style="margin:0 0 10px"><span class="chip fresh">Map 2 · test</span></div>
+        <div class="gif"><img src="img/la2-live-map2.gif" alt="Live Map 2: 23 of 24 jumps landed, missing jump 15" loading="lazy"></div>
+        <span class="score">23 / 24</span>
+        <p class="cap" style="margin:0">Missed jump 15. No plan can land it.</p>
+      </figure>
+      <figure class="figbox rv">
+        <div class="chips" style="margin:0 0 10px"><span class="chip fresh">Map 3 · test</span></div>
+        <div class="gif"><img src="img/la2-live-map3.gif" alt="Live Map 3: 25 of 28 jumps landed, missing jumps 12, 15 and 21" loading="lazy"></div>
+        <span class="score">25 / 28</span>
+        <p class="cap" style="margin:0">Missed 12, 15 and 21. No plan can land them.</p>
+      </figure>
+    </div>
+    <div class="cards c3 mt">
+      <div class="card rv"><span class="big c-pink"><span data-count="76">76</span> / 80</span><p>live, exactly what the simulator predicted, jump for jump.</p></div>
+      <div class="card rv"><span class="big"><span class="c-cyan">71</span> · <span class="c-violet">72</span></span><p>for the Q-table and DQN under the same protocol in the simulator.</p></div>
+      <div class="card rv"><h3>The next gain is new moves</h3><p>From standing, 0 of the 150 plans land any of the 4 missed jumps. A better learner can't fix that; a new kind of plan could.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 9 -->
+<section class="sec" id="transfer">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="step">New jump shapes</div><h2>DQN handles jump shapes it never practised; the table slips</h2></div>
+      <p class="lead">We held whole jump shapes out of practice, trained on the rest, then tested only on the held-out shapes. Two sit between shapes it practised; one, 1-block climbs, lies beyond anything it practised.</p>
+    </div>
+    <div class="two">
+      <div class="figbox rv">
+        <h3>Landable held-out jumps landed</h3>
+        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Seed 999</span></div>
+        <div class="fig" id="c-transfer" style="--h:300px"></div>
+      </div>
+      <div class="cards">
+        <div class="card rv"><h3>The table memorises situations</h3><p>A row it never visited holds no scores, so on 1-block climbs it lands 35%, close to a random plan's 29%.</p></div>
+        <div class="card rv"><h3>The network learns a function</h3><p>DQN lands 100% of the in-between shapes. On climbs, the copy its own check kept lands 97%; its last copy lands 72%, so the choice of copy matters.</p></div>
+        <div class="card rv"><h3>The lookahead doesn't need to transfer</h3><p>It checks each plan in the simulator, so it lands any jump some plan can land, practised or not.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="sec" id="hard">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="step">Hard courses</div><h2>Hard courses cut the learners 30–47%; the lookahead gains</h2></div>
+      <p class="lead">We could read the hardest jump shapes straight out of the Q-table: its 15 lowest-scoring shapes. Courses built only from them hurt both learners. The lookahead goes up, because it uses the table only to order its tries.</p>
+    </div>
+    <div class="two">
+      <div class="figbox rv">
+        <h3>Share of jumps landed in a row: random vs hard courses</h3>
+        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">40 courses per set, ~320 jumps</span></div>
+        <div class="fig" id="c-hard" style="--h:260px"></div>
+        <p class="cap" style="margin:6px 0 0">Random courses also include jumps no plan can land; hard courses use only landable shapes. That is why the lookahead's score rises.</p>
+      </div>
+      <div class="cards">
+        <div class="card rv"><h3>Stress test for the lookahead</h3><p>Courses built from the 15 shapes the fewest plans land (6 to 15 of 150): the learners fall to <b class="c-cyan">30%</b> and <b class="c-violet">23%</b>; the lookahead still gets <b class="c-pink">83%</b>.</p></div>
+        <div class="card rv"><h3>Reading the Q-table</h3><p>Each row is a named situation (gap, rise, side), and each cell is one plan's expected reward with a visit count. So you can see which jumps it finds hard and how much evidence it has. Its best score ranks real difficulty with a Spearman of <b class="c-cyan">0.69</b>.</p></div>
+        <div class="card rv"><h3>Reading DQN is harder</h3><p>Its knowledge is spread over thousands of shared weights. Its Q-values rank difficulty a bit worse (<b class="c-violet">0.61</b>), and there is no cell or visit count to point to. Explaining one choice needs probing or attribution tools, which we didn't get to.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
 <section class="sec" id="lessons">
   <div class="wrap">
     <div class="sec-head rv">
       <div><div class="step">Lessons</div><h2>What we would tell the next team</h2></div>
-      <p class="lead">The biggest gain came from changing what the agent decides, not from a bigger learner.</p>
+      <p class="lead">Our biggest gains came from changing what the agent decides and from using the simulator we already had, not from a bigger learner.</p>
     </div>
     <div class="lessons">
-      <div class="card rv"><b>Pick the actions before the learner</b><p>150 plans did more than any algorithm swap: one decision per jump roughly doubled streaks on the unseen maps, before we changed the learner at all.</p></div>
+      <div class="card rv"><b>Redesign actions before models</b><p>Jump plans did more than all 14 table tweaks we tried, which gained at most about 50.</p></div>
+      <div class="card rv"><b>Use the model you already have</b><p>Checking plans in our simulator took the same table from 638 to 907. Switching to DQN added 31.</p></div>
+      <div class="card rv"><b>Build a quiet yardstick early</b><p>Map 1 was too noisy to rank ideas (368, then 120 two thousand runs later), so we built the 150-course set.</p></div>
       <div class="card rv"><b>Sparse reward is a credit problem</b><p>Twenty presses sharing one ±100 can't learn. One decision per jump puts the reward on the choice that earned it.</p></div>
-      <div class="card rv"><b>Judge on many held-out courses</b><p>One 28-jump map swung by 100+. 150 courses, averaged steps and a last-3 mean gave a ruler we could trust, and a fresh seed checks the final claims.</p></div>
-      <div class="card rv"><b>A table learns every cell alone</b><p>That is why DQN needs ~20× less practice. Filled perfectly the table lands 98.9%; the hard part is filling 611k cells.</p></div>
-      <div class="card rv"><b>Readable beats clever, sometimes</b><p>Every table score is an average of real tries with a count behind it. That let us find the hard jumps and build courses that cut every learner by 46–61%.</p></div>
-      <div class="card rv"><b>Speed was never the problem</b><p>Every learner decides inside one game tick. The remaining gap is accuracy: choosing a plan that lands and leaves a good next jump.</p></div>
+      <div class="card rv"><b>A table learns every cell alone</b><p>That is why DQN needs about 20× less practice. Filled perfectly the table would pick right 98.9% of the time; the hard part is filling 611k cells.</p></div>
+      <div class="card rv"><b>Readable beats clever, sometimes</b><p>Every table score is an average of real tries with a count behind it. That let us find the hard jumps and build courses that cut both learners by 30–47%.</p></div>
     </div>
   </div>
 </section>
@@ -436,11 +504,12 @@ footer li{margin-bottom:6px}
   <div class="wrap">
     <b style="color:var(--ink)">Honesty notes</b>
     <ul>
-      <li>Everything is from the offline simulator unless marked live. The simulator runs the same physics code the bot uses live; it matched 120 of 120 early live episodes.</li>
-      <li>Seed 999 courses were used to compare ideas, so they act as a validation set. Seed 4242 was scored once, after all choices.</li>
-      <li>Map 1 is validation and shaped the design (stop-first plans, 1-tick timing). Saved Map 1 copies are the best of many checks, so Map 1 numbers are optimistic. Maps 2–3 were seen once in an early pilot; nothing was tuned on them.</li>
-      <li>Deep learners and trees have 2 seeds each; DQN curves stop at 600k jumps. The search ceiling is a lower bound (911–976).</li>
-      <li>Sources: experiments e01–e08 and their JSON results, docs/research/decisions.md, optimality.md, progression.md, parkour/jumpgym/README.md.</li>
+      <li>Everything is from our offline simulator (Mineflayer's physics engine) unless marked live. In the final live run it matched the game on every jump.</li>
+      <li>Seed 999 courses were used to compare ideas, so they act as a validation set. Seed 5151 was scored once, after all choices.</li>
+      <li>Map 1 is validation and shaped the design. Maps 2 and 3 are test maps; nothing was tuned on them. Map 3 landing 21 is lowered one block, since a 5-block gap is past normal reach.</li>
+      <li>Live run: one take per map, restarting on the next block after a miss. The video pauses while the lookahead plans (median 15 ms, longest 31 s) and plays at 2×.</li>
+      <li>Learners have 2 seeds each; DQN curves stop at 600k jumps. The best-possible search is a lower bound.</li>
+      <li>Sources: experiments e01–e10 and their JSON results in the project repository, docs/slides/data, docs/report/FinalReport.md.</li>
     </ul>
   </div>
 </footer>
@@ -481,7 +550,6 @@ const pathOf = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' 
 
 /* ---------- charts ---------- */
 const charts = {};
-
 charts['c-shift'] = (W, H) => {
   const rows = [['Map 1', 40], ['Map 2', 5], ['Map 3', 3]];
   const L = 62, R = W < 520 ? 74 : 150, top = 34, bw = W - L - R, rh = (H - top - 8) / 3;
@@ -577,89 +645,7 @@ charts['c-curve'] = (W, H) => {
   const yA = Y(575), x1 = X(5e4), x2 = X(1e6);
   s += `<g data-fade><line x1="${x1}" x2="${x2}" y1="${yA}" y2="${yA}" stroke="var(--amber)" stroke-width="1.6"/><path d="M${x1 + 8},${yA - 5} L${x1},${yA} L${x1 + 8},${yA + 5} M${x2 - 8},${yA - 5} L${x2},${yA} L${x2 - 8},${yA + 5}" fill="none" stroke="var(--amber)" stroke-width="1.6"/>`;
   s += `<line x1="${x1}" x2="${x1}" y1="${Y(643)}" y2="${yA}" stroke="var(--amber)" stroke-dasharray="3 3"/><line x1="${x2}" x2="${x2}" y1="${Y(640)}" y2="${yA}" stroke="var(--amber)" stroke-dasharray="3 3"/></g>`;
-  s += ann((x1 + x2) / 2, yA + 22, W < 520 ? ['~20× more practice', 'to reach 640+'] : ['DQN passes 640 after about 50k jumps.', 'The table needs about 1M: ~20× more.'], 'middle');
-  return s;
-};
-
-charts['c-hard'] = (W, H) => {
-  const rows = [['Q-table', 55.9, 39.4, 'var(--cyan)'], ['DQN', 66.9, 35.3, 'var(--violet)'], ['Trees', 68.4, 42.8, 'var(--muted)']];
-  const L = 70, R = 52, top = 104, B = 8, bw = W - L - R, rh = (H - top - B) / 3, X = v => L + bw * (v - 25) / 55;
-  let s = better(0, 16, 'Higher is better: streak, % of all jumps');
-  s += T(X(39), top - 10, 'hard', 'class="m" text-anchor="middle" style="font-size:13px"') + T(X(64), top - 10, 'random', 'class="m" text-anchor="middle" style="font-size:13px"');
-  rows.forEach(([n, e, h, col], i) => {
-    const y = top + i * rh + rh / 2;
-    s += T(0, y + 5, n, `class="lab" style="fill:${col === 'var(--muted)' ? 'var(--ink)' : col}"`);
-    s += `<line x1="${X(h)}" x2="${X(e)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2" opacity=".5"/>`;
-    s += `<circle cx="${X(e)}" cy="${y}" r="5" fill="none" stroke="${col}" stroke-width="2"/><circle data-fade cx="${X(h)}" cy="${y}" r="6" fill="${col}"/>`;
-    s += T(X(e) + 10, y + 5, `−${Math.round((1 - h / e) * 100)}%`, 'style="fill:var(--red);font-size:13px;font-weight:600"');
-    s += T(X(h) - 12, y + 5, Math.round(h) + '%', `text-anchor="end" style="fill:${col};font-size:13px;font-weight:600"`);
-  });
-  const ax = L, ay = 44;
-  s += ann(ax, ay, ['Every learner loses 30–47%', 'on its hardest shapes']);
-  return s;
-};
-
-charts['c-ceiling'] = (W, H) => {
-  const rows = [['2-jump lookahead', 907, 1], ['1-jump lookahead', 821, 1], ['Trees (fitted Q)', 733, 0], ['DQN', 711, 0], ['Q-table', 680, 0], ['Table copying the planner', 676, 0]];
-  const narrow = W < 600, L = narrow ? 0 : 196, R = narrow ? 56 : 130, top = 62, B = 6, bw = W - L - R, rh = (H - top - B) / rows.length, X = v => L + bw * v / 960;
-  let s = better(0, 16, 'Higher is better: chain score (max 1,199)');
-  s += `<line x1="${X(911)}" x2="${X(911)}" y1="${top - 14}" y2="${H}" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
-  s += T(X(911), top - 12, narrow ? 'search ≥ 911' : 'search over every plan ≥ 911', 'text-anchor="end" style="font-size:13px"');
-  rows.forEach(([n, v, plan], i) => {
-    const y0 = top + i * rh, bh = narrow ? rh * .36 : rh * .58, by = narrow ? y0 + rh * .5 : y0 + (rh - bh) / 2;
-    const col = plan ? 'var(--amber)' : (n === 'Q-table' ? 'var(--cyan)' : (n === 'DQN' ? 'var(--violet)' : '#5B6B80'));
-    s += narrow ? T(0, y0 + rh * .4, n, 'style="font-size:13px"') : T(L - 12, by + bh / 2 + 5, n, 'text-anchor="end"');
-    s += plan ? `<rect class="gx" data-grow="x" x="${L}" y="${by}" width="${X(v) - L}" height="${bh}" rx="3" fill="url(#hatch)" stroke="var(--amber)" stroke-width="1.2"/>`
-              : `<rect class="gx" data-grow="x" x="${L}" y="${by}" width="${X(v) - L}" height="${bh}" rx="3" fill="${col}"/>`;
-    s += T(X(v) + 8, by + bh / 2 + 5, `<tspan data-count="${v}">${v}</tspan>`, `class="hi" style="fill:${plan ? 'var(--amber)' : (col === '#5B6B80' ? 'var(--ink)' : col)};font-size:15px"`);
-  });
-  const bestY = top + 2 * rh + (narrow ? rh * .68 : rh / 2), ax = narrow ? W - 2 : X(911) + 16, ay = narrow ? top + 5 * rh + rh * .4 : top + rh * 3.4;
-  s = `<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="color-mix(in srgb,var(--amber) 14%,transparent)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--amber)" stroke-width="2" opacity=".5"/></pattern></defs>` + s;
-  s += narrow ? ann(ax, ay, ['Learners: at most', '~80% of search'], 'end') : ann(ax, ay, ['Our learners:', 'at most ~80%', 'of the search']);
-  s += narrow ? arrow(ax - 40, ay - 16, X(733) + 30, bestY + 10, .2) : arrow(ax + 20, ay - 18, X(733) + 40, bestY + 2, .3);
-  return s;
-};
-
-charts['c-speed'] = (W, H) => {
-  const rows = [['Table copying planner', 22e-6, 0, 0], ['Q-table', 80e-6, 148e-6, 0], ['DQN', 509e-6, 905e-6, 0], ['Trees (fitted Q)', 2.86e-3, 5.1e-3, 0], ['1-jump lookahead', 5e-3, .603, 1], ['2-jump lookahead', 11.4e-3, 1.314, 1]];
-  const narrow = W < 560, L = narrow ? 8 : 150, R = 20, top = 40, B = narrow ? 84 : 30, a = 1e-5, b = 3, X = v => logx(v, a, b, L, W - R), rh = (H - top - B) / rows.length;
-  let s = better(0, 16, 'Lower is better: seconds per decision (log)', false);
-  s += `<rect x="${X(.05)}" y="${top - 8}" width="${W - R - X(.05)}" height="${H - B - top + 8}" fill="var(--red)" opacity=".08"/>`;
-  s += `<line x1="${X(.05)}" x2="${X(.05)}" y1="${top - 8}" y2="${H - B}" stroke="var(--red)" stroke-width="1.5"/>`;
-  s += T(X(.05) + 6, H - B - 6, narrow ? '1 tick' : 'one tick (50 ms)', 'style="fill:var(--red);font-size:13px"');
-  (narrow ? [[1e-4, '100µs'], [1e-2, '10ms'], [1, '1s']] : [[1e-5, '10µs'], [1e-4, '100µs'], [1e-3, '1ms'], [1e-2, '10ms'], [.1, '100ms'], [1, '1s']]).forEach(([v, l]) => s += T(X(v), H - 8, l, 'class="m" text-anchor="middle" style="font-size:13px"'));
-  rows.forEach(([n, m, p, plan], i) => {
-    const y = top + i * rh + rh / 2, col = plan ? 'var(--amber)' : (n === 'Q-table' ? 'var(--cyan)' : n === 'DQN' ? 'var(--violet)' : '#9AA8B8');
-    if (p) s += `<line class="gx" data-grow="x" x1="${X(m)}" x2="${X(p)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2" opacity=".6"/>`;
-    s += `<circle data-fade cx="${X(m)}" cy="${y}" r="5.5" fill="${col}"/>`;
-    s += narrow ? T(X(m) + (m > 1e-3 ? -10 : 10), y - 8, n, `style="font-size:13px;fill:${col}" text-anchor="${m > 1e-3 ? 'end' : 'start'}"`) : T(L - 12, y + 5, n, `text-anchor="end" style="font-size:13px;fill:${col === '#9AA8B8' ? 'var(--ink)' : col}"`);
-  });
-  const ty = top + 4.5 * rh;
-  if (narrow) { const ax = 0, ay = H - 54; s += ann(ax, ay, ['Learners fit in a tick;', 'planners’ slow tail does not']); s += arrow(ax + 165, ay - 4, X(.603) - 4, ty + 6, .2); }
-  else { const ax = X(1.2e-5) + 4, ay = top + rh * 4.9; s += ann(ax, ay, ['Every learner fits in a tick.', 'The planners’ slowest 5% do not']); s += arrow(ax + 190, ay + 16, X(.603) - 6, ty + 4, -.25); }
-  return s;
-};
-
-charts['c-water'] = (W, H) => {
-  const st = [['Every jump', 1199, 'tot', 'var(--dim)'], ['Behind an unlandable jump', -223, 'drop', '#5B6B80'], ['Search ran out of time', -65, 'drop', 'url(#hatch2)'], ['Learner mistakes', -178, 'drop', 'var(--red)'], ['Trees land', 733, 'tot', 'var(--cyan)']];
-  const narrow = W < 560, L = 4, R = 4, top = 40, B = narrow ? 44 : 40, cw = (W - L - R) / 5, bw = Math.min(110, cw * .62), Y = v => H - B - (v / 1300) * (H - top - B);
-  let s = `<defs><pattern id="hatch2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#2A3648"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8B98A9" stroke-width="2" opacity=".6"/></pattern></defs>`;
-  s += better(0, 16, 'Higher is better: chain on 150 courses');
-  let run = 1199;
-  st.forEach(([n, v, k, col], i) => {
-    const cx = L + cw * i + cw / 2, x = cx - bw / 2;
-    let y, h;
-    if (k === 'tot') { y = Y(v); h = Y(0) - Y(v); } else { y = Y(run); h = Y(run + v) - Y(run); run += v; }
-    s += `<rect class="gy" data-grow="y" data-d="${i * 420}" x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${col}"/>`;
-    if (i < 4) s += `<line data-fade x1="${x + bw}" x2="${x + cw}" y1="${Y(k === 'tot' ? v : run)}" y2="${Y(k === 'tot' ? v : run)}" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
-    const lab = k === 'tot' ? fmt(v) : '−' + (-v), lc = i === 3 ? 'var(--red)' : i === 4 ? 'var(--cyan)' : 'var(--ink)';
-    s += T(cx, y - 8, lab, `class="hi" text-anchor="middle" data-fade style="fill:${lc};font-size:${narrow ? 14 : 17}px"`);
-    const short = [['Every', 'jump'], ['Behind', 'unlandable'], ['Search', 'timed out'], ['Learner', 'mistakes'], ['Trees', 'land']][i];
-    s += lines(cx, H - B + 18, narrow ? short : [n], `text-anchor="middle" class="m" style="font-size:13px"`);
-  });
-  const ax = narrow ? W - 6 : L + cw * 4.95, ay = Y(1235), rx = L + cw * 3.5 + bw / 2 + 4, ry = Y(840);
-  s += ann(ax, ay, narrow ? ['178+ of 466', 'are learner', 'mistakes'] : ['178 or more of the 466', 'lost jumps are', 'the learner’s fault'], 'end');
-  s += arrow(ax - (narrow ? 60 : 90), ay + (narrow ? 44 : 42), rx, ry, .25);
+  s += ann((x1 + x2) / 2, yA + 22, W < 520 ? ['20–40× more practice', 'to reach 640+'] : ['DQN passes 640 after 25–50k jumps.', 'The table needs about 1M: 20–40× more.'], 'middle');
   return s;
 };
 
@@ -677,24 +663,124 @@ charts['c-cells'] = (W, H) => {
   return s;
 };
 
-/* e10: reference bars plus the learned lookahead slot */
-charts['c-e10'] = (W, H) => {
-  const res = (window.E10 && Array.isArray(E10.results)) ? E10.results : null;
-  const rows = [['2-jump lookahead (sim)', 907, 'plan'], ['1-jump lookahead (sim)', 821, 'plan']]
-    .concat(res ? res.map(r => [String(r.name), +r.chain, 'new']) : [['Learned lookahead', null, 'new']])
-    .concat([['Trees (same data)', 741, 'ref'], ['Q-table', 680, 'ref']]);
-  const narrow = W < 560, L = narrow ? 0 : 172, R = 70, top = 60, rh = (H - top - 4) / rows.length, X = v => L + (W - L - R) * v / 960;
-  let s = better(0, 16, 'Higher is better: chain score (max 1,199)');
-  s += `<line x1="${X(911)}" x2="${X(911)}" y1="${top - 10}" y2="${H}" stroke="var(--ink)" stroke-dasharray="5 4"/>` + T(X(911), top - 12, '≥ 911', 'text-anchor="end" style="font-size:13px"');
-  rows.forEach(([n, v, k], i) => {
-    const y0 = top + i * rh, bh = narrow ? rh * .36 : rh * .56, by = narrow ? y0 + rh * .5 : y0 + (rh - bh) / 2;
-    s += narrow ? T(0, y0 + rh * .4, esc(n), 'style="font-size:13px"') : T(L - 12, by + bh / 2 + 5, esc(n), `text-anchor="end" style="${k === 'new' ? 'fill:var(--amber);font-weight:600' : ''}"`);
-    if (v == null) {
-      s += `<rect x="${L}" y="${by}" width="${X(860) - L}" height="${bh}" rx="3" fill="none" stroke="var(--amber)" stroke-dasharray="6 5"/>` + T(L + 12, by + bh / 2 + 5, 'results coming', 'style="fill:var(--amber);font-size:13px;font-weight:600;stroke:none"');
-    } else {
-      const col = k === 'new' ? 'var(--amber)' : k === 'plan' ? '#5B6B80' : (n.startsWith('Q-table') ? 'var(--cyan)' : '#5B6B80');
-      s += `<rect class="gx" data-grow="x" x="${L}" y="${by}" width="${X(v) - L}" height="${bh}" rx="3" fill="${col}"/>` + T(X(v) + 8, by + bh / 2 + 5, fmt(v), `class="hi" style="fill:${k === 'new' ? 'var(--amber)' : 'var(--ink)'};font-size:15px"`);
-    }
+
+/* three agents, one colour each, everywhere */
+const AG = { table: 'var(--cyan)', dqn: 'var(--violet)', la: 'var(--pink)' };
+
+charts['c-la'] = (W, H) => {
+  const narrow = W < 520, s = Math.min(W / 10.2, (H - 24) / 6.5), ox = (W - 9.6 * s) / 2, gy = 12 + 4.5 * s;
+  const P = (x, y) => [ox + x * s, gy - y * s];
+  const block = (x0, w, y0 = 0, lbl = '') => {
+    const [x, y] = P(x0, y0 + .6);
+    return `<rect x="${x}" y="${y}" width="${w * s}" height="${.6 * s}" rx="3" fill="var(--dim)" stroke="var(--line)"/>` + (lbl ? T(x + w * s / 2, y + .6 * s + 22, lbl, 'class="m" text-anchor="middle" style="font-size:13px"') : '');
+  };
+  let o = block(0, 2.2, 0, 'now') + block(4.2, 1.2, 0, 'next block') + block(8.2, 1.2, 1.2, 'the one after');
+  const arcTo = (x0, x1, y1, h, col, dash, w = 2.4) => {
+    const [ax, ay] = P(x0, .6), [bx, by] = P(x1, y1), [cx, cy] = P((x0 + x1) / 2, h);
+    return `<path data-draw d="M${ax},${ay} Q${cx},${cy} ${bx},${by}" fill="none" stroke="${col}" stroke-width="${w}" ${dash ? 'stroke-dasharray="6 6"' : ''} stroke-linecap="round"/>`;
+  };
+  // A: falls short into the gap
+  o += arcTo(2.2, 3.4, -1.1, 2.6, 'var(--red)', true);
+  // B: lands on next, then its follow-up can't reach
+  o += arcTo(2.2, 4.8, .6, 4.4, 'var(--amber)', false);
+  o += arcTo(5.4, 7.2, -1.0, 2.8, 'var(--amber)', true, 1.8);
+  // C: lands on next, then lands the one after
+  o += arcTo(2.2, 4.5, .6, 3.7, 'var(--pink)', false, 3);
+  o += arcTo(5.4, 8.8, 1.8, 4.6, 'var(--green)', true, 2);
+  const lab = (x, y, t, col) => { const [px, py] = P(x, y); return `<g data-fade>${T(px, py, t, `class="hi" text-anchor="middle" style="fill:${col};font-size:${narrow ? 14 : 16}px"`)}</g>`; };
+  o += lab(3.4, -1.75, '✕ A', 'var(--red)') + lab(7.2, -1.65, '✕ B', 'var(--amber)') + lab(8.8, 3.0, '✓ C', 'var(--green)');
+  return o;
+};
+
+charts['c-ceiling'] = (W, H) => {
+  const rows = [['Q-table', 680, AG.table, '75% of search'], ['DQN', 711, AG.dqn, '78% of search'], ['2-jump lookahead', 907, AG.la, 'within 4 of search']];
+  const narrow = W < 600, L = narrow ? 0 : 150, R = narrow ? 8 : 150, top = 56, B = 28, bw = W - L - R, rh = (H - top - B) / rows.length, X = v => L + bw * v / 1000;
+  let s = better(0, 16, 'Higher is better: streak (max 1,199)');
+  if (!narrow) [0, 300, 600, 900].forEach(t => s += T(X(t), H - 6, t, 'class="m" text-anchor="middle" style="font-size:13px"'));
+  s += `<line x1="${X(911)}" x2="${X(911)}" y1="${top - 14}" y2="${H - B + 4}" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
+  s += T(X(911) + (narrow ? -4 : 8), top - 18, narrow ? 'best ≥ 911' : 'best possible ≥ 911 (search)', `${narrow ? 'text-anchor="end"' : ''} style="font-size:13px"`);
+  rows.forEach(([n, v, col, sub], i) => {
+    const y0 = top + i * rh, bh = narrow ? rh * .36 : rh * .52, by = narrow ? y0 + rh * .48 : y0 + (rh - bh) / 2;
+    s += narrow ? T(0, y0 + rh * .38, n, `class="lab" style="font-size:14px;fill:${col}"`) : T(L - 12, by + bh / 2 + 5, n, `class="lab" text-anchor="end" style="fill:${col}"`);
+    s += `<rect class="gx" data-grow="x" x="${L}" y="${by}" width="${X(v) - L}" height="${bh}" rx="4" fill="${col}"/>`;
+    s += T(X(v) - 10, by + bh / 2 + 6, `<tspan data-count="${v}">${v}</tspan>`, 'class="hi" text-anchor="end" style="fill:#000;stroke:none;font-size:16px"');
+    if (!narrow) s += T(X(911) + 10, by + bh / 2 + (i === 2 ? -2 : 5), sub, 'class="m" style="font-size:13px"');
+  });
+  if (!narrow) { const by = top + 2 * rh + rh / 2; s += `<g class="ann" data-fade>${T(X(911) + 10, by + 22, '+227 over the Q-table', 'style="font-weight:600;font-size:13px"')}</g>`; }
+  else s += `<g class="ann" data-fade>${T(0, H - 6, '+227 over the Q-table', 'style="font-weight:600;font-size:13px"')}</g>`;
+  return s;
+};
+
+charts['c-speed'] = (W, H) => {
+  const rows = [['Q-table', 80e-6, 148e-6, AG.table], ['DQN', 509e-6, 905e-6, AG.dqn], ['2-jump lookahead', 11.4e-3, 1.314, AG.la]];
+  const narrow = W < 560, L = narrow ? 6 : 140, R = 20, top = 40, B = 30, a = 2e-5, b = 3, X = v => logx(v, a, b, L, W - R), rh = (H - top - B) / rows.length;
+  let s = better(0, 16, 'Lower is better: seconds per decision (log)', false);
+  s += `<rect x="${X(.05)}" y="${top - 8}" width="${W - R - X(.05)}" height="${H - B - top + 8}" fill="var(--red)" opacity=".09"/>`;
+  s += `<line x1="${X(.05)}" x2="${X(.05)}" y1="${top - 8}" y2="${H - B}" stroke="var(--red)" stroke-width="1.5"/>`;
+  s += T(X(.05) + 6, top + 8, narrow ? '> 1 tick' : 'slower than one tick (50 ms)', 'style="fill:var(--red);font-size:13px"');
+  (narrow ? [[1e-4, '100µs'], [1e-2, '10ms'], [1, '1s']] : [[1e-4, '100µs'], [1e-3, '1ms'], [1e-2, '10ms'], [.1, '100ms'], [1, '1s']]).forEach(([v, l]) => s += T(X(v), H - 8, l, 'class="m" text-anchor="middle" style="font-size:13px"'));
+  rows.forEach(([n, m, p, col], i) => {
+    const y = top + i * rh + rh / 2 + (narrow ? 8 : 0);
+    s += `<line class="gx" data-grow="x" x1="${X(m)}" x2="${X(p)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2.4" opacity=".7"/><line x1="${X(p)}" x2="${X(p)}" y1="${y - 6}" y2="${y + 6}" stroke="${col}" stroke-width="2"/>`;
+    s += `<circle data-fade cx="${X(m)}" cy="${y}" r="6" fill="${col}"/>`;
+    const lbl = m < 1e-3 ? `${Math.round(m * 1e6)} µs` : `${(m * 1e3).toFixed(1)} ms`;
+    s += narrow ? T(X(m) - 4, y - 12, `${n} · ${lbl}`, `style="font-size:13px;fill:${col}" text-anchor="${i === 2 ? 'end' : 'start'}"`)
+                : T(L - 12, y + 5, n, `class="lab" text-anchor="end" style="font-size:14px;fill:${col}"`) + T(X(m), y - 12, lbl, `text-anchor="middle" style="font-size:13px;fill:${col}"`);
+  });
+  if (!narrow) s += T(X(1.314), top + 2 * rh + rh / 2 + 22, 'slowest 5%: 1.3 s', 'text-anchor="end" class="m" style="font-size:13px"');
+  return s;
+};
+
+charts['c-choices'] = (W, H) => {
+  const rows = [['Q-table', 'step 1 / visits', 95.2, 53, AG.table], ['Q-table', 'step 0.1', 93.9, 68, AG.table], ['DQN', '', 95.1, 54, AG.dqn], ['2-jump lookahead', 'checks every plan', 100, 0, AG.la]];
+  const narrow = W < 560, L = narrow ? 0 : 150, R = 28, top = 96, B = 30, lo = 90, hi = 100, X = v => L + (W - L - R) * (v - lo) / (hi - lo), rh = (H - top - B) / rows.length;
+  let s = better(0, 16, 'Higher is better: % of landable decisions right');
+  [90, 92, 94, 96, 98, 100].forEach(t => s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - B}" stroke="var(--line)"/>` + T(X(t), H - 8, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'));
+  s += `<line x1="${X(98.9)}" x2="${X(98.9)}" y1="${top - 30}" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
+  s += lines(X(98.9) - 6, top - 52, narrow ? ['best plan per row:', '98.9%'] : ['a table with the best', 'plan in every row: 98.9%'], 'text-anchor="end" style="font-size:13px"');
+  rows.forEach(([n, sub, v, wrong, col], i) => {
+    const y = top + i * rh + rh / 2 + (narrow ? 8 : 0);
+    if (narrow) s += T(0, y - 13, n + (sub ? ` · ${sub}` : ''), `style="font-size:13px;fill:${col}"`);
+    else { s += T(L - 14, y + (sub ? 0 : 5), n, `class="lab" text-anchor="end" style="fill:${col}"`); if (sub) s += T(L - 14, y + 17, sub, 'class="m" text-anchor="end" style="font-size:12px"'); }
+    s += `<circle data-fade cx="${X(v)}" cy="${y}" r="8" fill="${col}"/>`;
+    s += T(X(v) + (v === 100 ? -14 : 14), y + 5, `${v.toFixed(1)}%${wrong ? ` · ${wrong} wrong` : ''}`, `class="hi" ${v === 100 ? 'text-anchor="end"' : ''} style="font-size:14px;fill:${col}"`);
+  });
+  return s;
+};
+
+charts['c-transfer'] = (W, H) => {
+  const groups = [['3-block gaps', 'between practised', 75.2, 100, 38.6], ['3-block drops', 'between practised', 48.0, 100, 43.6], ['1-block climbs', 'beyond practised', 34.7, 97.2, 29.2]];
+  const narrow = W < 520, top = 70, B = narrow ? 56 : 48, L = 34, R = 6, gw = (W - L - R) / 3, Y = v => H - B - (H - top - B) * v / 100, bw = Math.min(46, gw * .26);
+  let s = better(0, 16, 'Higher is better: % of landable held-out jumps');
+  [0, 50, 100].forEach(t => s += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>` + T(L - 6, Y(t) + 5, t, 'class="m" text-anchor="end" style="font-size:13px"'));
+  groups.forEach(([n, sub, tb, dq, rnd], i) => {
+    const cx = L + gw * i + gw / 2;
+    [[tb, AG.table, -1], [dq, AG.dqn, 1]].forEach(([v, col, k]) => {
+      const x = cx + k * (bw / 2 + 3) - bw / 2;
+      s += `<rect class="gy" data-grow="y" x="${x}" y="${Y(v)}" width="${bw}" height="${Y(0) - Y(v)}" rx="3" fill="${col}"/>`;
+      s += T(x + bw / 2, Y(v) - 8, `<tspan data-count="${Math.round(v)}">${Math.round(v)}</tspan>`, `class="hi" text-anchor="middle" style="fill:${col};font-size:14px"`);
+    });
+    s += `<line data-fade x1="${cx - bw - 12}" x2="${cx + bw + 12}" y1="${Y(rnd)}" y2="${Y(rnd)}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+    s += lines(cx, H - B + 20, narrow ? [n] : [n, sub], 'text-anchor="middle" style="font-size:13px"');
+  });
+  s += T(0, 42, 'Q-table', `class="lab" style="fill:${AG.table};font-size:13px"`) + T(62, 42, 'DQN', `class="lab" style="fill:${AG.dqn};font-size:13px"`) + T(106, 42, '- - - random plan', 'class="m" style="font-size:13px"');
+  return s;
+};
+
+charts['c-hard'] = (W, H) => {
+  const rows = [['Q-table', 56, 39, AG.table, -30], ['DQN', 67, 35, AG.dqn, -47], ['2-jump lookahead', 79, 90, AG.la, 14]];
+  const narrow = W < 560, L = narrow ? 0 : 140, R = 56, top = 64, B = 30, rh = (H - top - B) / rows.length, X = v => L + (W - L - R) * v / 100;
+  let s = better(0, 16, 'Higher is better: % of jumps landed in a row');
+  [0, 25, 50, 75, 100].forEach(t => s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - B}" stroke="var(--line)"/>` + T(X(t), H - 8, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'));
+  s += `<circle cx="${L + 6}" cy="${top - 26}" r="5" fill="none" stroke="var(--muted)" stroke-width="2"/>` + T(L + 16, top - 21, 'random courses', 'class="m" style="font-size:13px"');
+  s += `<circle cx="${L + 136}" cy="${top - 26}" r="6" fill="var(--muted)"/>` + T(L + 146, top - 21, 'hard courses', 'class="m" style="font-size:13px"');
+  rows.forEach(([n, r, h, col, ch], i) => {
+    const y = top + i * rh + rh / 2 + (narrow ? 8 : 0);
+    s += narrow ? T(0, y - 14, n, `style="font-size:13px;fill:${col}"`) : T(L - 12, y + 5, n, `class="lab" text-anchor="end" style="fill:${col}"`);
+    s += `<line class="gx" data-grow="x" x1="${X(Math.min(r, h))}" x2="${X(Math.max(r, h))}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2" opacity=".55"/>`;
+    s += `<circle cx="${X(r)}" cy="${y}" r="6" fill="none" stroke="${col}" stroke-width="2"/><circle data-fade cx="${X(h)}" cy="${y}" r="7" fill="${col}"/>`;
+    s += T(X(h), y - 13, `${h}%`, `class="hi" text-anchor="middle" style="fill:${col};font-size:14px"`);
+    s += T(W - R + 8, y + 5, `${ch > 0 ? '+' : '−'}${Math.abs(ch)}%`, `style="fill:${ch > 0 ? 'var(--green)' : 'var(--red)'};font-size:14px;font-weight:700"`);
   });
   return s;
 };
@@ -727,7 +813,7 @@ function play(el) {
   anime({ targets: $$('[data-grow="x"]', el), scaleX: [0, 1], duration: 900, delay: del, easing: 'easeOutCubic' });
   anime({ targets: $$('[data-grow="y"]', el), scaleY: [0, 1], duration: 700, delay: del, easing: 'easeOutCubic' });
   anime({ targets: $$('[data-draw]', el), strokeDashoffset: [anime.setDashoffset, 0], duration: 1500, delay: (n, i) => i * 250, easing: 'easeInOutSine' });
-  const longest = el.id === 'c-water' ? 1900 : 900;
+  const longest = 900;
   anime({ targets: $$('[data-fade]', el), opacity: [0, 1], duration: 500, delay: (n, i) => longest + i * 20, easing: 'linear' });
   counts(el, 250);
 }
@@ -774,14 +860,14 @@ function arcDraw() {
   const P = (x, y) => [ox + x * s, gy - y * s];
   geo = { s, P };
   let o = '';
-  const block = (bx, by) => { const [x, y] = P(bx, by); return `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#1A2333" stroke="#2C3A50"/><rect x="${x}" y="${y}" width="${s}" height="${s * .16}" fill="#2E8A57" opacity=".85"/>`; };
+  const block = (bx, by) => { const [x, y] = P(bx, by); return `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="var(--dim)" stroke="var(--line)"/><rect x="${x}" y="${y}" width="${s}" height="${s * .16}" fill="#2E8A57" opacity=".85"/>`; };
   for (let i = 0; i < 3; i++) o += block(i, 0);
   o += block(6, 0);
   const [ex] = P(3, 0), [lx] = P(6, 0), ly = gy;
   o += `<line x1="${ex}" x2="${lx}" y1="${ly + s * .55}" y2="${ly + s * .55}" stroke="var(--muted)" stroke-dasharray="3 4"/>` + T((ex + lx) / 2, ly + s * .55 + 20, 'gap: 3 blocks', 'class="m" text-anchor="middle" style="font-size:13px"');
   const [bx16] = P(1.4, 0);
   o += `<line x1="${bx16}" x2="${ex}" y1="${ly + 14}" y2="${ly + 14}" stroke="var(--cyan)" stroke-width="1.5"/><line x1="${bx16}" x2="${bx16}" y1="${ly + 9}" y2="${ly + 19}" stroke="var(--cyan)"/><line x1="${ex}" x2="${ex}" y1="${ly + 9}" y2="${ly + 19}" stroke="var(--cyan)"/>` + T((bx16 + ex) / 2, ly + 34, '1.6', 'text-anchor="middle" style="fill:var(--cyan);font-size:13px"');
-  o += `<g id="bot" opacity=".9"><rect id="bot-b" width="${.6 * s}" height="${1.8 * s}" rx="${.08 * s}" fill="var(--cyan)" opacity=".9"/><rect width="${.6 * s}" height="${.55 * s}" rx="${.08 * s}" fill="#E6EDF3"/><rect x="${.36 * s}" y="${.2 * s}" width="${.1 * s}" height="${.1 * s}" fill="#0B0F17"/></g><g id="dots"></g><g id="tk"></g>`;
+  o += `<g id="bot" opacity=".9"><rect id="bot-b" width="${.6 * s}" height="${1.8 * s}" rx="${.08 * s}" fill="var(--cyan)" opacity=".9"/><rect width="${.6 * s}" height="${.55 * s}" rx="${.08 * s}" fill="#F5F5F7"/><rect x="${.36 * s}" y="${.2 * s}" width="${.1 * s}" height="${.1 * s}" fill="#000"/></g><g id="dots"></g><g id="tk"></g>`;
   arc.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Animated jump plan: back up, sprint, take off at the edge, fly the gap, brake and land">${o}</svg>`;
   arcRender(arcT);
 }
@@ -809,38 +895,6 @@ if (ANIM) {
   const arcIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? arcAnim.play() : arcAnim.pause()), { threshold: .2 });
   arcIO.observe(arc);
 }
-
-/* ---------- e09 / e10 sections ---------- */
-$('#e09-q').textContent = E09.question;
-$('#e10-q').textContent = E10.question;
-(() => {
-  const box = $('#e09');
-  if (!Array.isArray(E09.results)) {
-    box.innerHTML = `<div class="soon-box rv"><span class="tag">Results coming</span><h3 style="margin-bottom:8px">Geometry transfer is still training</h3><p class="muted" style="max-width:66ch;margin:0">This section fills itself in when <code>E09.results</code> at the top of the page is set: one row per learner with its ${esc(E09.metric)} on practised shapes and on unseen shapes. Everything above uses shapes that also occur in practice, so this is the first test on genuinely new geometry.</p></div>`;
-    return;
-  }
-  box.innerHTML = `<div class="figbox rv"><h3>Practised shapes vs unseen shapes</h3><div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span></div><div class="fig" id="c-e09" style="--h:${70 + E09.results.length * 56}px"></div></div>`;
-  charts['c-e09'] = (W, H) => {
-    const r = E09.results, L = W < 520 ? 0 : 140, R = 60, top = 40, rh = (H - top) / r.length, mx = +E09.max || Math.max(...r.map(q => Math.max(q.trained, q.unseen))), X = v => L + (W - L - R) * v / mx;
-    let s = better(0, 16, `Higher is better: ${esc(E09.metric)} (max ${fmt(mx)})`);
-    r.forEach((q, i) => {
-      const y = top + i * rh + rh / 2 + (W < 520 ? 8 : 0);
-      s += W < 520 ? T(0, y - 14, esc(q.name), 'class="lab" style="font-size:13px"') : T(L - 12, y + 5, esc(q.name), 'class="lab" text-anchor="end"');
-      s += `<line x1="${X(q.unseen)}" x2="${X(q.trained)}" y1="${y}" y2="${y}" stroke="var(--cyan)" stroke-width="2" opacity=".5"/><circle cx="${X(q.trained)}" cy="${y}" r="6" fill="var(--muted)"/><circle cx="${X(q.unseen)}" cy="${y}" r="7" fill="var(--cyan)"/>`;
-      s += T(X(Math.max(q.trained, q.unseen)) + 12, y + 5, `${fmt(q.trained)} → ${fmt(q.unseen)}`, 'style="font-size:13px"');
-    });
-    return s;
-  };
-  const f = $('#c-e09'); draw(f, true); figs.push(f); ro.observe(f);
-})();
-(() => {
-  const n = $('#e10-note');
-  if (Array.isArray(E10.results)) {
-    n.innerHTML = E10.results.map(r => `<div class="card rv"><span class="big c-amber">${fmt(+r.chain)}</span><p>${esc(r.name)}: chain score on the 150 held-out courses${r.decision_ms != null ? `, ${esc(r.decision_ms)} ms per decision` : ''}.</p></div>`).join('');
-  } else {
-    n.innerHTML = `<div class="soon-box rv"><span class="tag">Results coming</span><p class="muted" style="margin:0">Set <code>E10.results</code> at the top of the page and the dashed bar on the chart becomes the real score.</p></div>`;
-  }
-})();
 
 /* ---------- reveals ---------- */
 const rvs = $$('.rv');
