@@ -693,7 +693,7 @@ def transfer():
         ("drop3", "3-block drops", "between 2 and 4"),
         ("up1", "1-block climbs", "beyond practice"),
     ]
-    learners = [("table-base", "Q-table", TABLE), ("dqn", "DQN", DQN)]
+    learners = [("table-count", "Q-table", TABLE), ("dqn", "DQN", DQN)]
     f, ax = fig(9.1, 3.6)
     w = 0.33
     ticks = 0
@@ -712,7 +712,7 @@ def transfer():
             v = G[lk]["held_out_trained"]["held_out_shapes"]["landed_of_landable"] * 100
             x = gi + (li - 0.5) * (w + 0.03)
             ax.bar(x, v, w, color=col, zorder=2)
-            if lk == "table-base":  # the same table when it did practise these jumps
+            if lk == "table-count":  # the same table when it did practise these jumps
                 ctrl = G[lk]["control"]["held_out_shapes"]["landed_of_landable"] * 100
                 ax.bar(
                     x,

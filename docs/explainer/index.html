@@ -371,14 +371,14 @@ footer li{margin-bottom:6px}
     </div>
     <div class="figbox rv">
       <h3>Landable held-out jumps landed</h3>
-      <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Seed 999</span><span class="chip" id="tr-table-note">Q-table: 120k practice runs</span></div>
+      <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Seed 999</span><span class="chip" id="tr-table-note">Q-table: 1.2M practice runs, as on the slides</span></div>
       <div class="fig" id="c-transfer" style="--h:340px"></div>
       <p class="cap" style="margin:6px 0 0">Dashed outline: the same Q-table when it <b>did</b> practise that group. White dashes: what a random plan lands. DQN lands 100% of every group when it practised it.</p>
     </div>
     <div class="cards c3 mt">
-      <div class="card rv"><h3>The table memorises situations</h3><p id="tr-c1">A row it never visited holds no scores. Held out, same-height 4-block gaps land <b class="c-cyan">0%</b> (a random plan: 5%); when the table practised them it landed 86%.</p></div>
+      <div class="card rv"><h3>The table memorises situations</h3><p id="tr-c1">A row it never visited holds no scores. Held out, same-height 4-block gaps land <b class="c-cyan">22%</b> (a random plan: 5%); when the table practised them it landed 86%.</p></div>
       <div class="card rv"><h3>The network learns a function</h3><p id="tr-c2">DQN lands <b class="c-violet">73–100%</b> of every held-out group, from what it learned on nearby gaps and heights. Same-height 4-gaps are its weakest: they sit at the edge of what the plans can reach.</p></div>
-      <div class="card rv"><h3>When the table lands one, it borrowed</h3><p id="tr-c3">For 146 of 147 held-out 3-block gaps the table played its own row's best plan: rows that other jumps had filled. Same-height 3-gaps land 100% that way; 3-gaps that climb one block land 0%.</p></div>
+      <div class="card rv"><h3>When the table lands one, it borrowed</h3><p id="tr-c3">For 146 of 147 held-out 3-block gaps the table played its own row's best plan: rows that other jumps had filled. Same-height 3-gaps land 100% that way; 3-gaps that climb one block land 0%, one block down 24%.</p></div>
     </div>
   </div>
 </section>
@@ -419,7 +419,7 @@ footer li{margin-bottom:6px}
       <p class="lead">In the class presentations the professor asked teams: does it really generalize, is that demo cherry-picked, and what made things work or not? Our answers, with the number behind each.</p>
     </div>
     <div class="cards c3">
-      <div class="card rv"><h3>Does it work on maps it never saw?</h3><span class="big c-violet">21/24 · 22/28</span><p>Both learners on Maps 2 and 3, which no agent trained or was tuned on. On 150 brand-new courses scored once at the end, with each learner's last copy, DQN beats the table, <b class="c-violet">723</b> to <b class="c-cyan">657</b>. On jump shapes held out of practice, DQN lands 73–100% of every group; the table 0–48%, close to a random plan.</p></div>
+      <div class="card rv"><h3>Does it work on maps it never saw?</h3><span class="big c-violet">21/24 · 22/28</span><p>Both learners on Maps 2 and 3, which no agent trained or was tuned on. On 150 brand-new courses scored once at the end, with each learner's last copy, DQN beats the table, <b class="c-violet">723</b> to <b class="c-cyan">657</b>. On jump shapes held out of practice, DQN lands 73–100% of every group; the table 22–53%, close to a random plan.</p></div>
       <div class="card rv"><h3>Is the live video cherry-picked?</h3><span class="big">1 take</span><p>One take, every jump shown, misses included. Our first models both landed all 28 jumps of Map 1 live, as the simulator predicted. A weaker 60k-run table missed exactly the 2 jumps the simulator said it would.</p></div>
       <div class="card rv"><h3>Why does it still miss?</h3><span class="big c-red">58 / 150</span><p>fresh test courses have a jump that none of our 150 plans can land from standing, mostly same-height 4-block gaps. No learner can pass those. Of every other jump, the Q-table lands <b class="c-cyan">98%</b> from standing and DQN all of them; in chains, both pick a landing plan about 95% of the time.</p></div>
       <div class="card rv"><h3>Isn't practising in a simulator cheating?</h3><span class="big">practice ≠ play</span><p>The learners practise in a fast copy of the game's physics, like another team in our class (Cave Explorer) did with a NumPy copy of Minecraft. While playing live, each learner decides alone in under 1 ms, with no simulator.</p></div>
@@ -618,14 +618,14 @@ charts['c-cells'] = (W, H) => {
 };
 
 
-/* held-out study on the balanced mix (e12/e09), seed 999, train seed 17; DQN = kept copy */
+/* held-out study on the balanced mix (e12/e09), seed 999, train seed 17; Q-table = the slides' table (step 1/visits, 1.2M runs); DQN = kept copy */
 const TRANSFER = [
-  ['same height', 'any gap, ±1 block', 'flat', 40, 95, 39, 97],
-  ['4-block gaps', 'same height', 'flat 4', 0, 73, 5, 86],
-  ['3-block gaps', 'between 2 and 4', '3-gap', 48, 100, 24, 100],
-  ['4-block gaps', 'between 3 and 5', '4-gap', 33, 89, 12, 100],
-  ['3-block drops', 'between 2 and 4', 'drop', 42, 100, 42, 91],
-  ['1-block climbs', 'beyond practice', 'climb', 44, 94, 41, 98],
+  ['same height', 'any gap, ±1 block', 'flat', 38, 95, 39, 97],
+  ['4-block gaps', 'same height', 'flat 4', 22, 73, 5, 86],
+  ['3-block gaps', 'between 2 and 4', '3-gap', 49, 100, 24, 100],
+  ['4-block gaps', 'between 3 and 5', '4-gap', 40, 89, 12, 100],
+  ['3-block drops', 'between 2 and 4', 'drop', 53, 100, 42, 98],
+  ['1-block climbs', 'beyond practice', 'climb', 40, 94, 40, 98],
 ];
 /* three agents, one colour each, everywhere */
 const AG = { table: 'var(--cyan)', dqn: 'var(--violet)' };

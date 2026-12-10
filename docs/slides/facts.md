@@ -98,15 +98,16 @@ One shape group held out of practice at a time, tested from standing. Landed of 
 
 | Held-out group | Landable (999) | Q-table | DQN kept / last | Random | Q-table control | 5151: Q-table / DQN |
 |---|---|---|---|---|---|---|
-| Same height, any gap | 425 | 40% | 95 / 96% | 39% | 97% | 36 / 96% |
-| Same height, 4-gaps | 79 | 0% | 73 / 73% | 5% | 86% | 0 / 73% |
-| Straight 3-gaps | 147 | 48% | 100 / 95% | 24% | 100% | 58 / 100% |
-| Straight 4-gaps | 121 | 33% | 89 / 92% | 12% | 100% | 35 / 91% |
-| 3-block drops | 45 | 42% | 100 / 100% | 42% | 91% | 35 / 98% |
-| 1-block climbs | 222 | 44% | 94 / 93% | 41% | 98% | 39 / 94% |
+| Same height, any gap | 425 | 38% (160) | 95 / 96% | 39% | 97% | 38 / 96% |
+| Same height, 4-gaps | 79 | 22% (17) | 73 / 73% | 5% | 86% | 27 / 73% |
+| Straight 3-gaps | 147 | 49% (72) | 100 / 95% | 24% | 100% | 58 / 100% |
+| Straight 4-gaps | 121 | 40% (48) | 89 / 92% | 12% | 100% | 45 / 91% |
+| 3-block drops | 45 | 53% (24) | 100 / 100% | 42% | 98% | 37 / 98% |
+| 1-block climbs | 222 | 40% (88) | 94 / 93% | 40% | 98% | 47 / 94% |
 
-- DQN controls: 100% on every group. The table here is the 120k-run base variant, as in the first e09.
-- The table plays its own row's best plan for 146 of 147 held-out 3-gaps: it reuses rows other jumps filled. It lands held-out same-height 3-gaps 100%, but 1-block climbs 0% and one-block-down 3-gaps 21%.
+- The Q-table is the slides' table: step 1/visits, 1.2M practice runs, seed 17 (`table-count-*`). DQN controls: 100% on every group.
+- The older 120k-run base table (first e09) lands 40 / 0 / 48 / 33 / 42 / 44%: within a few points except same-height 4-gaps (0 → 22%) and drops (42 → 53%). Both stay near a random plan.
+- The table plays its own row's best plan for 146 of 147 held-out 3-gaps: it reuses rows other jumps filled. It lands held-out same-height 3-gaps 100% (52/52), but 1-block climbs 0% (0/45) and one-block-down 3-gaps 24% (8/33).
 - First mix, same group: table 75%. The drop is mostly which 3-gaps are tested: on the first mix 58% of them were drops of 2–6 blocks, which a random plan lands 38–65% of the time; now 88% are at −1, 0 or +1.
 - Same-height 4-gaps are DQN's weakest group (73% of 79). They sit at the edge of the plans' reach: 49 of 128 cannot be landed by any plan.
 

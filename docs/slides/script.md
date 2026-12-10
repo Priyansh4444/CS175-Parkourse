@@ -47,8 +47,8 @@
 ## [2:55] DQN fills in jumps it never practised; the table guesses
 
 - Does it generalize? We held one kind of jump out of practice at a time, then tested it. The dashed outline is the table when it did practise them: 86 to 100%.
-- Same height first: DQN never practised a flat jump, yet lands 95% of them, filling in from jumps one block up or down. The table lands 40%, about a random plan; on same-height 4-block gaps it lands none, DQN 73%.
-- On new gaps, drops and climbs, DQN stays at 89 to 100%; the table at 33 to 48%. The table only reuses rows other jumps filled; the network fills in between.
+- Same height first: DQN never practised a flat jump, yet lands 95% of them, filling in from jumps one block up or down. The table lands 38%, about a random plan; on same-height 4-block gaps it lands 22%, DQN 73%.
+- On new gaps, drops and climbs, DQN stays at 89 to 100%; the table at 40 to 53%. The table only reuses rows other jumps filled; the network fills in between.
 
 ## [3:35] The results hold on unseen maps, live and fresh courses
 
