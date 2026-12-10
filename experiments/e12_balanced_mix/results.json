@@ -210,7 +210,7 @@
    }
   }
  },
- "main_dqn": "/home/pronsh/School/parkour-runs/balanced-20261209/dqn-base-17/step-300k",
+ "main_dqn": "/home/pronsh/School/parkour-runs/balanced-20261209/dqn-base-17/step-600k",
  "table": {
   "17": {
    "fresh_5151": {
@@ -931,5 +931,107 @@
     }
    ]
   }
- }
+ },
+ "dqn_last": {
+  "dqn-base-17/step-600k": {
+   "fresh_5151": {
+    "chain": 724,
+    "solo": 1123,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 28,
+    "misses": []
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 21,
+    "misses": [
+     14,
+     15,
+     20
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 22,
+    "misses": [
+     9,
+     11,
+     12,
+     15,
+     21,
+     26
+    ]
+   }
+  },
+  "dqn-double-nstep-17/step-600k": {
+   "fresh_5151": {
+    "chain": 733,
+    "solo": 1119,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 28,
+    "misses": []
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 23,
+    "misses": [
+     15
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 25,
+    "misses": [
+     12,
+     15,
+     21
+    ]
+   }
+  },
+  "dqn-double-nstep-43/step-600k": {
+   "fresh_5151": {
+    "chain": 737,
+    "solo": 1122,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 24,
+    "misses": [
+     4,
+     19,
+     21,
+     28
+    ]
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 20,
+    "misses": [
+     13,
+     15,
+     20,
+     24
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 23,
+    "misses": [
+     9,
+     11,
+     12,
+     15,
+     21
+    ]
+   }
+  }
+ },
+ "main_dqn_note": "Main slides use each learner's last copy: DQN base seed 17 step-600k, Q-table final after 1.2M runs. dqn_picked holds the copies picked on validation (used only on the hidden DQN-upgrade slide)."
 }

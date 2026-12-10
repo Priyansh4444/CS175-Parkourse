@@ -43,8 +43,10 @@ Source: `experiments/e12_balanced_mix/results.json`; runs in `parkour-runs/balan
 
 - Sample efficiency: the 2-seed mean passes 640 after 50k jumps for DQN and 1.67M for the table, about 30× more. The table then plateaus about 40 below DQN.
 - Both play greedily: the table takes the highest score in its row (a random plan only if the row is empty), DQN the highest Q-value. Neither searches or simulates while playing.
-- From standing they are close: on fresh courses the table lands 1,106–1,112 of 1,200 jumps, DQN 1,122–1,123. The gap is in chains.
-- Fresh check (seed 5151, scored once, mean of 2 seeds): Q-table 657 (623 / 691), DQN 729 (736 / 722). Slides' DQN: seed 17, step 300k (best validation check).
+- From standing they are close: on fresh courses the table lands 1,106–1,112 of 1,200 jumps, DQN 1,122–1,123 (76 fresh jumps no plan can land). The gap is in chains.
+- Fresh check (seed 5151, scored once, last copy of each learner, mean of 2 seeds): Q-table 657 (623 / 691), DQN 723 (724 / 722). Picking DQN's best validation copy instead gives 729 (736 / 722), so the pick adds only 6.
+- Slides' models: the Q-table after 1.2M runs and DQN seed 17 at 600k steps, both the last copy; nothing is picked for either.
+- From standing on validation, of the 1,113 jumps some plan can land: Q-table 1,091–1,099 over its last checks (about 98%), DQN 1,111–1,113 (about 100%).
 
 ## Why the table stalls (sim)
 | Fact | Value | Source |
@@ -58,7 +60,7 @@ Jumps no plan can land (impossible, or after a bad set-up) are skipped.
 | Agent | Right plan picked | Wrong |
 |---|---|---|
 | Q-table | 94.4% (1,052 / 1,114) | 62 |
-| DQN | 95.9% (1,065 / 1,110) | 45 |
+| DQN | 95.6% (1,054 / 1,103) | 49 |
 
 - In all 62 table mistakes the right plan had already been tried in that row but scored lower.
 - 85 of 1,198 validation jumps (65 of 150 courses) have no plan that lands from standing; 49 of them are same-height 4-gaps.
@@ -66,11 +68,12 @@ Jumps no plan can land (impossible, or after a bad set-up) are skipped.
 ## Live and test maps
 | Map | Q-table (seed 17) | DQN (seed 17) | Where |
 |---|---|---|---|
-| Map 1 (validation) | 27/28, missed 19 | 27/28, missed 21 | sim, restart on the next block after a miss |
-| Map 2 (test) | 21/24, missed 15, 20, 24 | 21/24, missed 13, 15, 24 | same |
-| Map 3 (test) | 22/28, missed 7, 11, 12, 13, 15, 21 | 21/28, missed 7, 11, 12, 15, 19, 21, 26 | same |
+| Map 1 (validation) | 27/28, missed 19 | 28/28 | sim, restart on the next block after a miss |
+| Map 2 (test) | 21/24, missed 15, 20, 24 | 21/24, missed 14, 15, 20 | same |
+| Map 3 (test) | 22/28, missed 7, 11, 12, 13, 15, 21 | 22/28, missed 9, 11, 12, 15, 21, 26 | same |
 
 - Seed 43: Q-table 27 / 21 / 24, DQN 26 / 19 / 24.
+- DQN seed 17's step-300k copy (picked on validation, used before): 27 / 21 / 21.
 - Live (first mix, earlier models): the Q-table after 1.2M practice runs landed all 28 Map 1 jumps in one take, video `docs/slides/img/live-final.gif`; DQN `dqn-plans-17` also landed 28/28 (not filmed). The retrained models have not been run live.
 - First-mix sim for comparison: Q-table 28 / 21 / 22, DQN 28 / 22 / 22.
 
@@ -80,10 +83,11 @@ Built from the 15 jump shapes the table rates lowest (1.7k–98k tries each).
 | Agent | Random courses | Hard courses | Drop |
 |---|---|---|---|
 | Q-table | 54.1% | 40.3% | −25% |
-| DQN | 57.8% | 44.1% | −24% |
+| DQN | 55.0% | 51.6% | −6% |
 
 - About 14 of 150 plans land a hard-course shape, against 63 for a typical shape.
-- The table's best score per shape ranks shapes by how many plans land them with Spearman ρ = 0.76; DQN's best Q-value with 0.03 (computed on the encyclopedia in `docs/slides/data/hard-maps.json`).
+- The table's best score per shape ranks shapes by how many plans land them with Spearman ρ = 0.75; DQN's best Q-value with 0.38 (190 landable shapes in the encyclopedia in `docs/slides/data/hard-maps.json`).
+- DQN seed 17's step-300k copy: 57.8% → 44.1% (−24%), ρ = 0.03. One run per set, so DQN's drop depends on the copy.
 
 ## New jump shapes (e09 on the balanced mix, sim, train seed 17)
 One shape group held out of practice at a time, tested from standing. Landed of landable held-out jumps; random = expected share for a random plan; control = trained with nothing held out.

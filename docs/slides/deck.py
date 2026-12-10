@@ -881,7 +881,7 @@ right = [
     ),
     (
         "Agents.",
-        " Q-table: step size 1 / visits, mean of last 3 checks, 2 seeds. DQN: same plans, 2 seeds. Both decide on their own while playing; the simulator is only for practice and scoring.",
+        " Q-table: step size 1 / visits; DQN: same plans; 2 seeds each. Curves: mean of last 3 checks; fresh courses and maps: each learner's last copy. Both decide on their own while playing; the simulator is only for practice and scoring.",
     ),
     (
         "Where.",

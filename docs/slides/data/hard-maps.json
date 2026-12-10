@@ -20,7 +20,7 @@
    "plan": 23,
    "own_row": true,
    "tries": 67490,
-   "dqn_value": 1183.2,
+   "dqn_value": 1047.7,
    "working": 96,
    "lands": {
     "Q-table": true,
@@ -47,7 +47,7 @@
    "plan": 77,
    "own_row": true,
    "tries": 16017,
-   "dqn_value": 1180.1,
+   "dqn_value": 1014.3,
    "working": 99,
    "lands": {
     "Q-table": true,
@@ -74,7 +74,7 @@
    "plan": 23,
    "own_row": true,
    "tries": 67490,
-   "dqn_value": 1174.0,
+   "dqn_value": 1039.2,
    "working": 111,
    "lands": {
     "Q-table": true,
@@ -101,7 +101,7 @@
    "plan": 36,
    "own_row": true,
    "tries": 53328,
-   "dqn_value": 1199.7,
+   "dqn_value": 1062.2,
    "working": 42,
    "lands": {
     "Q-table": true,
@@ -128,7 +128,7 @@
    "plan": 127,
    "own_row": true,
    "tries": 15089,
-   "dqn_value": 1218.5,
+   "dqn_value": 984.7,
    "working": 45,
    "lands": {
     "Q-table": true,
@@ -155,7 +155,7 @@
    "plan": 36,
    "own_row": true,
    "tries": 53328,
-   "dqn_value": 1206.6,
+   "dqn_value": 1055.1,
    "working": 42,
    "lands": {
     "Q-table": true,
@@ -182,7 +182,7 @@
    "plan": 36,
    "own_row": true,
    "tries": 53328,
-   "dqn_value": 1206.1,
+   "dqn_value": 1012.7,
    "working": 39,
    "lands": {
     "Q-table": true,
@@ -209,7 +209,7 @@
    "plan": 127,
    "own_row": true,
    "tries": 15089,
-   "dqn_value": 1158.0,
+   "dqn_value": 978.4,
    "working": 42,
    "lands": {
     "Q-table": true,
@@ -236,7 +236,7 @@
    "plan": 11,
    "own_row": true,
    "tries": 15875,
-   "dqn_value": 1169.7,
+   "dqn_value": 1030.2,
    "working": 33,
    "lands": {
     "Q-table": true,
@@ -263,7 +263,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 55723,
-   "dqn_value": 1168.3,
+   "dqn_value": 1007.0,
    "working": 15,
    "lands": {
     "Q-table": true,
@@ -290,7 +290,7 @@
    "plan": 100,
    "own_row": true,
    "tries": 15441,
-   "dqn_value": 1128.5,
+   "dqn_value": 1002.3,
    "working": 15,
    "lands": {
     "Q-table": true,
@@ -317,7 +317,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 55723,
-   "dqn_value": 1144.7,
+   "dqn_value": 1006.5,
    "working": 15,
    "lands": {
     "Q-table": true,
@@ -344,7 +344,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 55723,
-   "dqn_value": -83.6,
+   "dqn_value": -86.1,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -371,7 +371,7 @@
    "plan": 100,
    "own_row": true,
    "tries": 15441,
-   "dqn_value": 994.6,
+   "dqn_value": 683.9,
    "working": 6,
    "lands": {
     "Q-table": false,
@@ -398,7 +398,7 @@
    "plan": 14,
    "own_row": true,
    "tries": 14641,
-   "dqn_value": -96.3,
+   "dqn_value": -95.5,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -425,7 +425,7 @@
    "plan": 90,
    "own_row": true,
    "tries": 102250,
-   "dqn_value": 1238.2,
+   "dqn_value": 1022.5,
    "working": 91,
    "lands": {
     "Q-table": true,
@@ -452,7 +452,7 @@
    "plan": 125,
    "own_row": true,
    "tries": 25984,
-   "dqn_value": 1192.7,
+   "dqn_value": 993.2,
    "working": 116,
    "lands": {
     "Q-table": true,
@@ -479,7 +479,7 @@
    "plan": 90,
    "own_row": true,
    "tries": 102250,
-   "dqn_value": 1227.6,
+   "dqn_value": 1016.2,
    "working": 104,
    "lands": {
     "Q-table": true,
@@ -506,7 +506,7 @@
    "plan": 94,
    "own_row": true,
    "tries": 80061,
-   "dqn_value": 1193.4,
+   "dqn_value": 1041.0,
    "working": 69,
    "lands": {
     "Q-table": true,
@@ -533,7 +533,7 @@
    "plan": 68,
    "own_row": true,
    "tries": 22670,
-   "dqn_value": 1204.4,
+   "dqn_value": 1007.9,
    "working": 90,
    "lands": {
     "Q-table": true,
@@ -560,7 +560,7 @@
    "plan": 94,
    "own_row": true,
    "tries": 80061,
-   "dqn_value": 1172.8,
+   "dqn_value": 1030.7,
    "working": 69,
    "lands": {
     "Q-table": true,
@@ -587,7 +587,7 @@
    "plan": 94,
    "own_row": true,
    "tries": 80061,
-   "dqn_value": 1209.0,
+   "dqn_value": 1068.4,
    "working": 60,
    "lands": {
     "Q-table": true,
@@ -614,7 +614,7 @@
    "plan": 68,
    "own_row": true,
    "tries": 22670,
-   "dqn_value": 1183.9,
+   "dqn_value": 1025.4,
    "working": 75,
    "lands": {
     "Q-table": true,
@@ -641,7 +641,7 @@
    "plan": 4,
    "own_row": true,
    "tries": 21351,
-   "dqn_value": 1175.0,
+   "dqn_value": 1027.3,
    "working": 74,
    "lands": {
     "Q-table": true,
@@ -668,7 +668,7 @@
    "plan": 98,
    "own_row": true,
    "tries": 82044,
-   "dqn_value": 1200.4,
+   "dqn_value": 1000.0,
    "working": 39,
    "lands": {
     "Q-table": true,
@@ -695,7 +695,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 21768,
-   "dqn_value": 1181.5,
+   "dqn_value": 974.8,
    "working": 39,
    "lands": {
     "Q-table": true,
@@ -722,7 +722,7 @@
    "plan": 98,
    "own_row": true,
    "tries": 82044,
-   "dqn_value": 1197.5,
+   "dqn_value": 1000.0,
    "working": 39,
    "lands": {
     "Q-table": true,
@@ -749,7 +749,7 @@
    "plan": 98,
    "own_row": true,
    "tries": 82044,
-   "dqn_value": 1172.5,
+   "dqn_value": 1018.2,
    "working": 36,
    "lands": {
     "Q-table": true,
@@ -776,7 +776,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 21768,
-   "dqn_value": 1134.0,
+   "dqn_value": 988.4,
    "working": 36,
    "lands": {
     "Q-table": true,
@@ -803,7 +803,7 @@
    "plan": 37,
    "own_row": true,
    "tries": 24239,
-   "dqn_value": 1144.5,
+   "dqn_value": 1026.1,
    "working": 33,
    "lands": {
     "Q-table": true,
@@ -830,7 +830,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 97647,
-   "dqn_value": 1100.2,
+   "dqn_value": 1007.8,
    "working": 9,
    "lands": {
     "Q-table": true,
@@ -857,7 +857,7 @@
    "plan": 69,
    "own_row": true,
    "tries": 25309,
-   "dqn_value": 1070.9,
+   "dqn_value": 1047.4,
    "working": 9,
    "lands": {
     "Q-table": true,
@@ -884,7 +884,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 97647,
-   "dqn_value": 1072.8,
+   "dqn_value": 996.2,
    "working": 9,
    "lands": {
     "Q-table": true,
@@ -911,7 +911,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 97647,
-   "dqn_value": -72.8,
+   "dqn_value": -91.1,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -938,7 +938,7 @@
    "plan": 69,
    "own_row": true,
    "tries": 25309,
-   "dqn_value": -83.2,
+   "dqn_value": -90.1,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -965,7 +965,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 97647,
-   "dqn_value": -85.9,
+   "dqn_value": -96.9,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -992,7 +992,7 @@
    "plan": 74,
    "own_row": true,
    "tries": 51257,
-   "dqn_value": 1208.7,
+   "dqn_value": 1047.7,
    "working": 105,
    "lands": {
     "Q-table": true,
@@ -1019,7 +1019,7 @@
    "plan": 122,
    "own_row": true,
    "tries": 12119,
-   "dqn_value": 1184.8,
+   "dqn_value": 1020.3,
    "working": 135,
    "lands": {
     "Q-table": true,
@@ -1046,7 +1046,7 @@
    "plan": 74,
    "own_row": true,
    "tries": 51257,
-   "dqn_value": 1187.3,
+   "dqn_value": 1044.0,
    "working": 98,
    "lands": {
     "Q-table": true,
@@ -1073,7 +1073,7 @@
    "plan": 113,
    "own_row": true,
    "tries": 40680,
-   "dqn_value": 1158.5,
+   "dqn_value": 1007.7,
    "working": 80,
    "lands": {
     "Q-table": true,
@@ -1100,7 +1100,7 @@
    "plan": 67,
    "own_row": true,
    "tries": 10977,
-   "dqn_value": 1143.8,
+   "dqn_value": 1018.0,
    "working": 100,
    "lands": {
     "Q-table": true,
@@ -1127,7 +1127,7 @@
    "plan": 113,
    "own_row": true,
    "tries": 40680,
-   "dqn_value": 1157.1,
+   "dqn_value": 1006.4,
    "working": 83,
    "lands": {
     "Q-table": true,
@@ -1154,7 +1154,7 @@
    "plan": 113,
    "own_row": true,
    "tries": 40680,
-   "dqn_value": 1162.1,
+   "dqn_value": 1040.9,
    "working": 77,
    "lands": {
     "Q-table": true,
@@ -1181,7 +1181,7 @@
    "plan": 67,
    "own_row": true,
    "tries": 10977,
-   "dqn_value": 1147.9,
+   "dqn_value": 1028.2,
    "working": 99,
    "lands": {
     "Q-table": true,
@@ -1208,7 +1208,7 @@
    "plan": 144,
    "own_row": true,
    "tries": 11824,
-   "dqn_value": 1184.4,
+   "dqn_value": 1030.3,
    "working": 91,
    "lands": {
     "Q-table": true,
@@ -1235,7 +1235,7 @@
    "plan": 101,
    "own_row": true,
    "tries": 40216,
-   "dqn_value": 1126.9,
+   "dqn_value": 1013.3,
    "working": 34,
    "lands": {
     "Q-table": true,
@@ -1262,7 +1262,7 @@
    "plan": 34,
    "own_row": true,
    "tries": 11274,
-   "dqn_value": 1132.4,
+   "dqn_value": 1004.2,
    "working": 45,
    "lands": {
     "Q-table": true,
@@ -1289,7 +1289,7 @@
    "plan": 101,
    "own_row": true,
    "tries": 40216,
-   "dqn_value": 1123.7,
+   "dqn_value": 1011.4,
    "working": 37,
    "lands": {
     "Q-table": true,
@@ -1316,7 +1316,7 @@
    "plan": 101,
    "own_row": true,
    "tries": 40216,
-   "dqn_value": 1123.7,
+   "dqn_value": 1015.7,
    "working": 49,
    "lands": {
     "Q-table": true,
@@ -1343,7 +1343,7 @@
    "plan": 34,
    "own_row": true,
    "tries": 11274,
-   "dqn_value": 1123.6,
+   "dqn_value": 974.5,
    "working": 51,
    "lands": {
     "Q-table": true,
@@ -1370,7 +1370,7 @@
    "plan": 37,
    "own_row": true,
    "tries": 11468,
-   "dqn_value": 1147.5,
+   "dqn_value": 1030.1,
    "working": 42,
    "lands": {
     "Q-table": true,
@@ -1397,7 +1397,7 @@
    "plan": 70,
    "own_row": true,
    "tries": 49323,
-   "dqn_value": 1133.0,
+   "dqn_value": 1034.0,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -1424,7 +1424,7 @@
    "plan": 97,
    "own_row": true,
    "tries": 11171,
-   "dqn_value": 1122.6,
+   "dqn_value": 1024.5,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -1451,7 +1451,7 @@
    "plan": 70,
    "own_row": true,
    "tries": 49323,
-   "dqn_value": 1133.0,
+   "dqn_value": 1036.7,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -1478,7 +1478,7 @@
    "plan": 70,
    "own_row": true,
    "tries": 49323,
-   "dqn_value": 1097.0,
+   "dqn_value": 1006.6,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -1505,7 +1505,7 @@
    "plan": 97,
    "own_row": true,
    "tries": 11171,
-   "dqn_value": 1042.6,
+   "dqn_value": 1019.7,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -1532,7 +1532,7 @@
    "plan": 70,
    "own_row": true,
    "tries": 49323,
-   "dqn_value": 1005.9,
+   "dqn_value": 995.3,
    "working": 15,
    "lands": {
     "Q-table": true,
@@ -1559,7 +1559,7 @@
    "plan": 88,
    "own_row": true,
    "tries": 8561,
-   "dqn_value": 1194.5,
+   "dqn_value": 1060.3,
    "working": 100,
    "lands": {
     "Q-table": true,
@@ -1586,7 +1586,7 @@
    "plan": 27,
    "own_row": true,
    "tries": 1995,
-   "dqn_value": 1140.2,
+   "dqn_value": 1048.0,
    "working": 135,
    "lands": {
     "Q-table": true,
@@ -1613,7 +1613,7 @@
    "plan": 88,
    "own_row": true,
    "tries": 8561,
-   "dqn_value": 1174.9,
+   "dqn_value": 1054.9,
    "working": 93,
    "lands": {
     "Q-table": true,
@@ -1640,7 +1640,7 @@
    "plan": 136,
    "own_row": true,
    "tries": 6392,
-   "dqn_value": 1130.0,
+   "dqn_value": 1027.5,
    "working": 89,
    "lands": {
     "Q-table": true,
@@ -1667,7 +1667,7 @@
    "plan": 52,
    "own_row": true,
    "tries": 1901,
-   "dqn_value": 1125.7,
+   "dqn_value": 1003.8,
    "working": 107,
    "lands": {
     "Q-table": true,
@@ -1694,7 +1694,7 @@
    "plan": 136,
    "own_row": true,
    "tries": 6392,
-   "dqn_value": 1123.5,
+   "dqn_value": 1023.6,
    "working": 89,
    "lands": {
     "Q-table": true,
@@ -1721,7 +1721,7 @@
    "plan": 136,
    "own_row": true,
    "tries": 6392,
-   "dqn_value": 1126.0,
+   "dqn_value": 1011.9,
    "working": 72,
    "lands": {
     "Q-table": true,
@@ -1748,7 +1748,7 @@
    "plan": 52,
    "own_row": true,
    "tries": 1901,
-   "dqn_value": 1154.8,
+   "dqn_value": 1055.5,
    "working": 101,
    "lands": {
     "Q-table": true,
@@ -1775,7 +1775,7 @@
    "plan": 2,
    "own_row": true,
    "tries": 2193,
-   "dqn_value": 1161.4,
+   "dqn_value": 1036.1,
    "working": 94,
    "lands": {
     "Q-table": true,
@@ -1802,7 +1802,7 @@
    "plan": 41,
    "own_row": true,
    "tries": 6845,
-   "dqn_value": 1133.1,
+   "dqn_value": 1036.1,
    "working": 59,
    "lands": {
     "Q-table": true,
@@ -1829,7 +1829,7 @@
    "plan": 70,
    "own_row": true,
    "tries": 1745,
-   "dqn_value": 1134.5,
+   "dqn_value": 1006.9,
    "working": 75,
    "lands": {
     "Q-table": true,
@@ -1856,7 +1856,7 @@
    "plan": 41,
    "own_row": true,
    "tries": 6845,
-   "dqn_value": 1132.8,
+   "dqn_value": 1041.1,
    "working": 56,
    "lands": {
     "Q-table": true,
@@ -1883,7 +1883,7 @@
    "plan": 41,
    "own_row": true,
    "tries": 6845,
-   "dqn_value": 1135.1,
+   "dqn_value": 1021.1,
    "working": 44,
    "lands": {
     "Q-table": true,
@@ -1910,7 +1910,7 @@
    "plan": 70,
    "own_row": true,
    "tries": 1745,
-   "dqn_value": 1144.4,
+   "dqn_value": 988.0,
    "working": 51,
    "lands": {
     "Q-table": true,
@@ -1937,7 +1937,7 @@
    "plan": 64,
    "own_row": true,
    "tries": 1819,
-   "dqn_value": 1121.9,
+   "dqn_value": 1004.2,
    "working": 43,
    "lands": {
     "Q-table": true,
@@ -1964,7 +1964,7 @@
    "plan": 10,
    "own_row": true,
    "tries": 7203,
-   "dqn_value": 1178.7,
+   "dqn_value": 1027.0,
    "working": 39,
    "lands": {
     "Q-table": true,
@@ -1991,7 +1991,7 @@
    "plan": 101,
    "own_row": true,
    "tries": 1735,
-   "dqn_value": 1176.7,
+   "dqn_value": 992.7,
    "working": 39,
    "lands": {
     "Q-table": true,
@@ -2018,7 +2018,7 @@
    "plan": 10,
    "own_row": true,
    "tries": 7203,
-   "dqn_value": 1181.8,
+   "dqn_value": 1029.1,
    "working": 39,
    "lands": {
     "Q-table": true,
@@ -2045,7 +2045,7 @@
    "plan": 10,
    "own_row": true,
    "tries": 7203,
-   "dqn_value": 1175.9,
+   "dqn_value": 1023.1,
    "working": 36,
    "lands": {
     "Q-table": true,
@@ -2072,7 +2072,7 @@
    "plan": 101,
    "own_row": true,
    "tries": 1735,
-   "dqn_value": 1147.0,
+   "dqn_value": 979.4,
    "working": 36,
    "lands": {
     "Q-table": true,
@@ -2099,7 +2099,7 @@
    "plan": 10,
    "own_row": true,
    "tries": 7203,
-   "dqn_value": 1136.7,
+   "dqn_value": 1002.1,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -2126,7 +2126,7 @@
    "plan": 85,
    "own_row": true,
    "tries": 7470,
-   "dqn_value": 30.6,
+   "dqn_value": -45.9,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -2153,7 +2153,7 @@
    "plan": 14,
    "own_row": true,
    "tries": 1975,
-   "dqn_value": -68.0,
+   "dqn_value": -74.0,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -2180,7 +2180,7 @@
    "plan": 85,
    "own_row": true,
    "tries": 7470,
-   "dqn_value": -31.2,
+   "dqn_value": -73.1,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -2207,7 +2207,7 @@
    "plan": 85,
    "own_row": true,
    "tries": 7470,
-   "dqn_value": -84.1,
+   "dqn_value": -101.7,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -2234,7 +2234,7 @@
    "plan": 14,
    "own_row": true,
    "tries": 1975,
-   "dqn_value": -101.2,
+   "dqn_value": -106.3,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -2261,7 +2261,7 @@
    "plan": 85,
    "own_row": true,
    "tries": 7470,
-   "dqn_value": -93.6,
+   "dqn_value": -105.5,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -2288,7 +2288,7 @@
    "plan": 106,
    "own_row": true,
    "tries": 8327,
-   "dqn_value": 1218.3,
+   "dqn_value": 1051.5,
    "working": 91,
    "lands": {
     "Q-table": true,
@@ -2315,7 +2315,7 @@
    "plan": 2,
    "own_row": true,
    "tries": 1860,
-   "dqn_value": 1148.6,
+   "dqn_value": 1043.7,
    "working": 119,
    "lands": {
     "Q-table": true,
@@ -2342,7 +2342,7 @@
    "plan": 106,
    "own_row": true,
    "tries": 8327,
-   "dqn_value": 1205.1,
+   "dqn_value": 1050.3,
    "working": 87,
    "lands": {
     "Q-table": true,
@@ -2369,7 +2369,7 @@
    "plan": 141,
    "own_row": true,
    "tries": 6922,
-   "dqn_value": 1112.1,
+   "dqn_value": 1029.6,
    "working": 89,
    "lands": {
     "Q-table": true,
@@ -2396,7 +2396,7 @@
    "plan": 10,
    "own_row": true,
    "tries": 1647,
-   "dqn_value": 1161.5,
+   "dqn_value": 1050.1,
    "working": 114,
    "lands": {
     "Q-table": true,
@@ -2423,7 +2423,7 @@
    "plan": 141,
    "own_row": true,
    "tries": 6922,
-   "dqn_value": 1118.9,
+   "dqn_value": 1028.9,
    "working": 94,
    "lands": {
     "Q-table": true,
@@ -2450,7 +2450,7 @@
    "plan": 141,
    "own_row": true,
    "tries": 6922,
-   "dqn_value": 1124.3,
+   "dqn_value": 1052.5,
    "working": 100,
    "lands": {
     "Q-table": true,
@@ -2477,7 +2477,7 @@
    "plan": 10,
    "own_row": true,
    "tries": 1647,
-   "dqn_value": 1136.9,
+   "dqn_value": 1045.1,
    "working": 117,
    "lands": {
     "Q-table": true,
@@ -2504,7 +2504,7 @@
    "plan": 55,
    "own_row": true,
    "tries": 1791,
-   "dqn_value": 1106.2,
+   "dqn_value": 1034.5,
    "working": 94,
    "lands": {
     "Q-table": true,
@@ -2531,7 +2531,7 @@
    "plan": 54,
    "own_row": true,
    "tries": 6571,
-   "dqn_value": 1140.4,
+   "dqn_value": 1004.4,
    "working": 65,
    "lands": {
     "Q-table": true,
@@ -2558,7 +2558,7 @@
    "plan": 98,
    "own_row": true,
    "tries": 1894,
-   "dqn_value": 1112.3,
+   "dqn_value": 987.0,
    "working": 82,
    "lands": {
     "Q-table": true,
@@ -2585,7 +2585,7 @@
    "plan": 54,
    "own_row": true,
    "tries": 6571,
-   "dqn_value": 1131.2,
+   "dqn_value": 1005.9,
    "working": 67,
    "lands": {
     "Q-table": true,
@@ -2612,7 +2612,7 @@
    "plan": 54,
    "own_row": true,
    "tries": 6571,
-   "dqn_value": 1120.2,
+   "dqn_value": 1062.7,
    "working": 65,
    "lands": {
     "Q-table": true,
@@ -2639,7 +2639,7 @@
    "plan": 98,
    "own_row": true,
    "tries": 1894,
-   "dqn_value": 1138.6,
+   "dqn_value": 1027.5,
    "working": 81,
    "lands": {
     "Q-table": true,
@@ -2666,7 +2666,7 @@
    "plan": 94,
    "own_row": true,
    "tries": 1712,
-   "dqn_value": 1147.0,
+   "dqn_value": 1054.9,
    "working": 61,
    "lands": {
     "Q-table": true,
@@ -2693,7 +2693,7 @@
    "plan": 95,
    "own_row": true,
    "tries": 8435,
-   "dqn_value": 1141.9,
+   "dqn_value": 991.0,
    "working": 37,
    "lands": {
     "Q-table": true,
@@ -2720,7 +2720,7 @@
    "plan": 123,
    "own_row": true,
    "tries": 1778,
-   "dqn_value": 1155.5,
+   "dqn_value": 995.4,
    "working": 45,
    "lands": {
     "Q-table": true,
@@ -2747,7 +2747,7 @@
    "plan": 95,
    "own_row": true,
    "tries": 8435,
-   "dqn_value": 1138.1,
+   "dqn_value": 995.9,
    "working": 37,
    "lands": {
     "Q-table": true,
@@ -2774,7 +2774,7 @@
    "plan": 95,
    "own_row": true,
    "tries": 8435,
-   "dqn_value": 1155.1,
+   "dqn_value": 1033.5,
    "working": 45,
    "lands": {
     "Q-table": true,
@@ -2801,7 +2801,7 @@
    "plan": 123,
    "own_row": true,
    "tries": 1778,
-   "dqn_value": 1172.8,
+   "dqn_value": 1006.5,
    "working": 45,
    "lands": {
     "Q-table": true,
@@ -2828,7 +2828,7 @@
    "plan": 95,
    "own_row": true,
    "tries": 8435,
-   "dqn_value": 1174.5,
+   "dqn_value": 1031.2,
    "working": 45,
    "lands": {
     "Q-table": true,
@@ -2855,7 +2855,7 @@
    "plan": 101,
    "own_row": true,
    "tries": 6886,
-   "dqn_value": 1182.8,
+   "dqn_value": 1007.9,
    "working": 24,
    "lands": {
     "Q-table": true,
@@ -2882,7 +2882,7 @@
    "plan": 96,
    "own_row": true,
    "tries": 2547,
-   "dqn_value": 1127.7,
+   "dqn_value": 922.0,
    "working": 24,
    "lands": {
     "Q-table": true,
@@ -2909,7 +2909,7 @@
    "plan": 101,
    "own_row": true,
    "tries": 6886,
-   "dqn_value": 1183.9,
+   "dqn_value": 1002.6,
    "working": 24,
    "lands": {
     "Q-table": true,
@@ -2936,7 +2936,7 @@
    "plan": 101,
    "own_row": true,
    "tries": 6886,
-   "dqn_value": 800.5,
+   "dqn_value": 956.6,
    "working": 21,
    "lands": {
     "Q-table": true,
@@ -2963,7 +2963,7 @@
    "plan": 96,
    "own_row": true,
    "tries": 2547,
-   "dqn_value": 599.9,
+   "dqn_value": 882.1,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -2990,7 +2990,7 @@
    "plan": 101,
    "own_row": true,
    "tries": 6886,
-   "dqn_value": 113.8,
+   "dqn_value": 416.1,
    "working": 15,
    "lands": {
     "Q-table": true,
@@ -3017,7 +3017,7 @@
    "plan": 79,
    "own_row": true,
    "tries": 7552,
-   "dqn_value": 1209.1,
+   "dqn_value": 1025.9,
    "working": 87,
    "lands": {
     "Q-table": true,
@@ -3044,7 +3044,7 @@
    "plan": 132,
    "own_row": true,
    "tries": 1944,
-   "dqn_value": 1149.1,
+   "dqn_value": 1042.9,
    "working": 111,
    "lands": {
     "Q-table": true,
@@ -3071,7 +3071,7 @@
    "plan": 79,
    "own_row": true,
    "tries": 7552,
-   "dqn_value": 1191.7,
+   "dqn_value": 1027.5,
    "working": 82,
    "lands": {
     "Q-table": true,
@@ -3098,7 +3098,7 @@
    "plan": 143,
    "own_row": true,
    "tries": 5870,
-   "dqn_value": 1097.9,
+   "dqn_value": 1035.8,
    "working": 100,
    "lands": {
     "Q-table": true,
@@ -3125,7 +3125,7 @@
    "plan": 32,
    "own_row": true,
    "tries": 1629,
-   "dqn_value": 1160.9,
+   "dqn_value": 1023.5,
    "working": 135,
    "lands": {
     "Q-table": true,
@@ -3152,7 +3152,7 @@
    "plan": 143,
    "own_row": true,
    "tries": 5870,
-   "dqn_value": 1100.1,
+   "dqn_value": 1039.8,
    "working": 110,
    "lands": {
     "Q-table": true,
@@ -3179,7 +3179,7 @@
    "plan": 143,
    "own_row": true,
    "tries": 5870,
-   "dqn_value": 1120.1,
+   "dqn_value": 1000.1,
    "working": 100,
    "lands": {
     "Q-table": true,
@@ -3206,7 +3206,7 @@
    "plan": 32,
    "own_row": true,
    "tries": 1629,
-   "dqn_value": 1138.6,
+   "dqn_value": 1060.2,
    "working": 115,
    "lands": {
     "Q-table": true,
@@ -3233,7 +3233,7 @@
    "plan": 56,
    "own_row": true,
    "tries": 1554,
-   "dqn_value": 1104.9,
+   "dqn_value": 987.0,
    "working": 111,
    "lands": {
     "Q-table": true,
@@ -3260,7 +3260,7 @@
    "plan": 116,
    "own_row": true,
    "tries": 6528,
-   "dqn_value": 1127.7,
+   "dqn_value": 1022.7,
    "working": 71,
    "lands": {
     "Q-table": true,
@@ -3287,7 +3287,7 @@
    "plan": 91,
    "own_row": true,
    "tries": 2184,
-   "dqn_value": 1131.1,
+   "dqn_value": 1001.8,
    "working": 89,
    "lands": {
     "Q-table": true,
@@ -3314,7 +3314,7 @@
    "plan": 116,
    "own_row": true,
    "tries": 6528,
-   "dqn_value": 1128.4,
+   "dqn_value": 1016.2,
    "working": 71,
    "lands": {
     "Q-table": true,
@@ -3341,7 +3341,7 @@
    "plan": 116,
    "own_row": true,
    "tries": 6528,
-   "dqn_value": 1102.9,
+   "dqn_value": 1028.7,
    "working": 69,
    "lands": {
     "Q-table": true,
@@ -3368,7 +3368,7 @@
    "plan": 91,
    "own_row": true,
    "tries": 2184,
-   "dqn_value": 1098.7,
+   "dqn_value": 996.3,
    "working": 91,
    "lands": {
     "Q-table": false,
@@ -3395,7 +3395,7 @@
    "plan": 94,
    "own_row": true,
    "tries": 1676,
-   "dqn_value": 1093.5,
+   "dqn_value": 1036.4,
    "working": 56,
    "lands": {
     "Q-table": true,
@@ -3422,7 +3422,7 @@
    "plan": 128,
    "own_row": true,
    "tries": 7980,
-   "dqn_value": 1121.7,
+   "dqn_value": 1046.7,
    "working": 32,
    "lands": {
     "Q-table": true,
@@ -3449,7 +3449,7 @@
    "plan": 11,
    "own_row": true,
    "tries": 1683,
-   "dqn_value": 1165.2,
+   "dqn_value": 1024.7,
    "working": 45,
    "lands": {
     "Q-table": true,
@@ -3476,7 +3476,7 @@
    "plan": 128,
    "own_row": true,
    "tries": 7980,
-   "dqn_value": 1129.1,
+   "dqn_value": 1041.5,
    "working": 32,
    "lands": {
     "Q-table": true,
@@ -3503,7 +3503,7 @@
    "plan": 128,
    "own_row": true,
    "tries": 7980,
-   "dqn_value": 1143.9,
+   "dqn_value": 1018.5,
    "working": 46,
    "lands": {
     "Q-table": true,
@@ -3530,7 +3530,7 @@
    "plan": 11,
    "own_row": true,
    "tries": 1683,
-   "dqn_value": 1161.6,
+   "dqn_value": 1011.6,
    "working": 51,
    "lands": {
     "Q-table": true,
@@ -3557,7 +3557,7 @@
    "plan": 128,
    "own_row": true,
    "tries": 7980,
-   "dqn_value": 1153.2,
+   "dqn_value": 1015.5,
    "working": 49,
    "lands": {
     "Q-table": true,
@@ -3584,7 +3584,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 7740,
-   "dqn_value": 1187.8,
+   "dqn_value": 1026.4,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -3611,7 +3611,7 @@
    "plan": 128,
    "own_row": true,
    "tries": 1656,
-   "dqn_value": 1194.9,
+   "dqn_value": 989.4,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -3638,7 +3638,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 7740,
-   "dqn_value": 1192.7,
+   "dqn_value": 1026.0,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -3665,7 +3665,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 7740,
-   "dqn_value": 1247.9,
+   "dqn_value": 993.9,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -3692,7 +3692,7 @@
    "plan": 128,
    "own_row": true,
    "tries": 1656,
-   "dqn_value": 1204.1,
+   "dqn_value": 969.2,
    "working": 36,
    "lands": {
     "Q-table": true,
@@ -3719,7 +3719,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 7740,
-   "dqn_value": 1243.4,
+   "dqn_value": 981.3,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -3746,7 +3746,7 @@
    "plan": 80,
    "own_row": true,
    "tries": 6917,
-   "dqn_value": 1178.1,
+   "dqn_value": 1013.8,
    "working": 82,
    "lands": {
     "Q-table": true,
@@ -3773,7 +3773,7 @@
    "plan": 117,
    "own_row": true,
    "tries": 1602,
-   "dqn_value": 1131.1,
+   "dqn_value": 1042.5,
    "working": 108,
    "lands": {
     "Q-table": true,
@@ -3800,7 +3800,7 @@
    "plan": 80,
    "own_row": true,
    "tries": 6917,
-   "dqn_value": 1164.5,
+   "dqn_value": 1010.2,
    "working": 82,
    "lands": {
     "Q-table": true,
@@ -3827,7 +3827,7 @@
    "plan": 80,
    "own_row": true,
    "tries": 5189,
-   "dqn_value": 1111.8,
+   "dqn_value": 1021.7,
    "working": 100,
    "lands": {
     "Q-table": true,
@@ -3854,7 +3854,7 @@
    "plan": 104,
    "own_row": true,
    "tries": 1194,
-   "dqn_value": 1126.1,
+   "dqn_value": 1012.3,
    "working": 133,
    "lands": {
     "Q-table": true,
@@ -3881,7 +3881,7 @@
    "plan": 80,
    "own_row": true,
    "tries": 5189,
-   "dqn_value": 1112.8,
+   "dqn_value": 1021.4,
    "working": 100,
    "lands": {
     "Q-table": true,
@@ -3908,7 +3908,7 @@
    "plan": 80,
    "own_row": true,
    "tries": 5189,
-   "dqn_value": 1122.5,
+   "dqn_value": 1038.2,
    "working": 112,
    "lands": {
     "Q-table": true,
@@ -3935,7 +3935,7 @@
    "plan": 104,
    "own_row": true,
    "tries": 1194,
-   "dqn_value": 1143.3,
+   "dqn_value": 1026.9,
    "working": 129,
    "lands": {
     "Q-table": true,
@@ -3962,7 +3962,7 @@
    "plan": 88,
    "own_row": true,
    "tries": 1592,
-   "dqn_value": 1119.6,
+   "dqn_value": 1013.8,
    "working": 114,
    "lands": {
     "Q-table": true,
@@ -3989,7 +3989,7 @@
    "plan": 60,
    "own_row": true,
    "tries": 4625,
-   "dqn_value": 1107.6,
+   "dqn_value": 1000.7,
    "working": 87,
    "lands": {
     "Q-table": true,
@@ -4016,7 +4016,7 @@
    "plan": 77,
    "own_row": true,
    "tries": 1423,
-   "dqn_value": 1137.3,
+   "dqn_value": 1036.1,
    "working": 104,
    "lands": {
     "Q-table": true,
@@ -4043,7 +4043,7 @@
    "plan": 60,
    "own_row": true,
    "tries": 4625,
-   "dqn_value": 1101.9,
+   "dqn_value": 999.8,
    "working": 89,
    "lands": {
     "Q-table": true,
@@ -4070,7 +4070,7 @@
    "plan": 60,
    "own_row": true,
    "tries": 4625,
-   "dqn_value": 1104.1,
+   "dqn_value": 1019.5,
    "working": 76,
    "lands": {
     "Q-table": true,
@@ -4097,7 +4097,7 @@
    "plan": 77,
    "own_row": true,
    "tries": 1423,
-   "dqn_value": 1114.8,
+   "dqn_value": 1017.2,
    "working": 95,
    "lands": {
     "Q-table": true,
@@ -4124,7 +4124,7 @@
    "plan": 111,
    "own_row": true,
    "tries": 1481,
-   "dqn_value": 1094.7,
+   "dqn_value": 1005.4,
    "working": 66,
    "lands": {
     "Q-table": true,
@@ -4151,7 +4151,7 @@
    "plan": 125,
    "own_row": true,
    "tries": 7378,
-   "dqn_value": 1090.5,
+   "dqn_value": 1030.8,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -4178,7 +4178,7 @@
    "plan": 63,
    "own_row": true,
    "tries": 1576,
-   "dqn_value": 1096.2,
+   "dqn_value": 1023.2,
    "working": 51,
    "lands": {
     "Q-table": true,
@@ -4205,7 +4205,7 @@
    "plan": 125,
    "own_row": true,
    "tries": 7378,
-   "dqn_value": 1088.2,
+   "dqn_value": 1034.6,
    "working": 30,
    "lands": {
     "Q-table": true,
@@ -4232,7 +4232,7 @@
    "plan": 125,
    "own_row": true,
    "tries": 7378,
-   "dqn_value": 1075.6,
+   "dqn_value": 1066.2,
    "working": 41,
    "lands": {
     "Q-table": true,
@@ -4259,7 +4259,7 @@
    "plan": 63,
    "own_row": true,
    "tries": 1576,
-   "dqn_value": 1157.3,
+   "dqn_value": 1030.8,
    "working": 51,
    "lands": {
     "Q-table": true,
@@ -4286,7 +4286,7 @@
    "plan": 125,
    "own_row": true,
    "tries": 7378,
-   "dqn_value": 1123.6,
+   "dqn_value": 1049.2,
    "working": 44,
    "lands": {
     "Q-table": true,
@@ -4313,7 +4313,7 @@
    "plan": 128,
    "own_row": true,
    "tries": 7347,
-   "dqn_value": 1143.2,
+   "dqn_value": 998.6,
    "working": 39,
    "lands": {
     "Q-table": true,
@@ -4340,7 +4340,7 @@
    "plan": 69,
    "own_row": true,
    "tries": 1447,
-   "dqn_value": 1146.1,
+   "dqn_value": 1008.0,
    "working": 39,
    "lands": {
     "Q-table": true,
@@ -4367,7 +4367,7 @@
    "plan": 128,
    "own_row": true,
    "tries": 7347,
-   "dqn_value": 1144.2,
+   "dqn_value": 999.3,
    "working": 39,
    "lands": {
     "Q-table": true,
@@ -4394,7 +4394,7 @@
    "plan": 128,
    "own_row": true,
    "tries": 7347,
-   "dqn_value": 1171.3,
+   "dqn_value": 1007.7,
    "working": 36,
    "lands": {
     "Q-table": true,
@@ -4421,7 +4421,7 @@
    "plan": 69,
    "own_row": true,
    "tries": 1447,
-   "dqn_value": 1186.6,
+   "dqn_value": 987.7,
    "working": 36,
    "lands": {
     "Q-table": true,
@@ -4448,7 +4448,7 @@
    "plan": 128,
    "own_row": true,
    "tries": 7347,
-   "dqn_value": 1207.8,
+   "dqn_value": 1030.2,
    "working": 36,
    "lands": {
     "Q-table": true,
@@ -4475,7 +4475,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 6810,
-   "dqn_value": 1109.6,
+   "dqn_value": 943.0,
    "working": 9,
    "lands": {
     "Q-table": true,
@@ -4502,7 +4502,7 @@
    "plan": 70,
    "own_row": true,
    "tries": 1740,
-   "dqn_value": 772.7,
+   "dqn_value": 956.2,
    "working": 9,
    "lands": {
     "Q-table": true,
@@ -4529,7 +4529,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 6810,
-   "dqn_value": 1069.2,
+   "dqn_value": 941.5,
    "working": 9,
    "lands": {
     "Q-table": true,
@@ -4556,7 +4556,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 6810,
-   "dqn_value": 32.4,
+   "dqn_value": -38.3,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -4583,7 +4583,7 @@
    "plan": 70,
    "own_row": true,
    "tries": 1740,
-   "dqn_value": -47.2,
+   "dqn_value": -42.5,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -4610,7 +4610,7 @@
    "plan": 130,
    "own_row": true,
    "tries": 6810,
-   "dqn_value": -61.5,
+   "dqn_value": -95.4,
    "working": 0,
    "lands": {
     "Q-table": false,
@@ -4637,7 +4637,7 @@
    "plan": 14,
    "own_row": true,
    "tries": 7337,
-   "dqn_value": 1186.6,
+   "dqn_value": 1027.4,
    "working": 77,
    "lands": {
     "Q-table": true,
@@ -4664,7 +4664,7 @@
    "plan": 131,
    "own_row": true,
    "tries": 1537,
-   "dqn_value": 1134.6,
+   "dqn_value": 1055.3,
    "working": 103,
    "lands": {
     "Q-table": true,
@@ -4691,7 +4691,7 @@
    "plan": 14,
    "own_row": true,
    "tries": 7337,
-   "dqn_value": 1178.8,
+   "dqn_value": 1026.7,
    "working": 78,
    "lands": {
     "Q-table": true,
@@ -4718,7 +4718,7 @@
    "plan": 41,
    "own_row": true,
    "tries": 6052,
-   "dqn_value": 1125.2,
+   "dqn_value": 1011.9,
    "working": 97,
    "lands": {
     "Q-table": true,
@@ -4745,7 +4745,7 @@
    "plan": 25,
    "own_row": true,
    "tries": 1086,
-   "dqn_value": 1124.4,
+   "dqn_value": 1004.1,
    "working": 133,
    "lands": {
     "Q-table": true,
@@ -4772,7 +4772,7 @@
    "plan": 41,
    "own_row": true,
    "tries": 6052,
-   "dqn_value": 1126.4,
+   "dqn_value": 1012.4,
    "working": 97,
    "lands": {
     "Q-table": true,
@@ -4799,7 +4799,7 @@
    "plan": 41,
    "own_row": true,
    "tries": 6052,
-   "dqn_value": 1120.0,
+   "dqn_value": 1038.5,
    "working": 109,
    "lands": {
     "Q-table": true,
@@ -4826,7 +4826,7 @@
    "plan": 25,
    "own_row": true,
    "tries": 1086,
-   "dqn_value": 1137.3,
+   "dqn_value": 1005.9,
    "working": 133,
    "lands": {
     "Q-table": true,
@@ -4853,7 +4853,7 @@
    "plan": 61,
    "own_row": true,
    "tries": 1567,
-   "dqn_value": 1120.0,
+   "dqn_value": 1034.1,
    "working": 110,
    "lands": {
     "Q-table": true,
@@ -4880,7 +4880,7 @@
    "plan": 86,
    "own_row": true,
    "tries": 5316,
-   "dqn_value": 1135.7,
+   "dqn_value": 998.3,
    "working": 91,
    "lands": {
     "Q-table": true,
@@ -4907,7 +4907,7 @@
    "plan": 86,
    "own_row": true,
    "tries": 1293,
-   "dqn_value": 1117.1,
+   "dqn_value": 1011.1,
    "working": 110,
    "lands": {
     "Q-table": true,
@@ -4934,7 +4934,7 @@
    "plan": 86,
    "own_row": true,
    "tries": 5316,
-   "dqn_value": 1132.6,
+   "dqn_value": 999.0,
    "working": 91,
    "lands": {
     "Q-table": true,
@@ -4961,7 +4961,7 @@
    "plan": 86,
    "own_row": true,
    "tries": 5316,
-   "dqn_value": 1087.3,
+   "dqn_value": 993.2,
    "working": 79,
    "lands": {
     "Q-table": true,
@@ -4988,7 +4988,7 @@
    "plan": 86,
    "own_row": true,
    "tries": 1293,
-   "dqn_value": 1125.6,
+   "dqn_value": 1030.1,
    "working": 111,
    "lands": {
     "Q-table": true,
@@ -5015,7 +5015,7 @@
    "plan": 114,
    "own_row": true,
    "tries": 1644,
-   "dqn_value": 1109.7,
+   "dqn_value": 1005.3,
    "working": 75,
    "lands": {
     "Q-table": true,
@@ -5042,7 +5042,7 @@
    "plan": 4,
    "own_row": true,
    "tries": 6727,
-   "dqn_value": 1111.1,
+   "dqn_value": 1013.2,
    "working": 52,
    "lands": {
     "Q-table": true,
@@ -5069,7 +5069,7 @@
    "plan": 67,
    "own_row": true,
    "tries": 1567,
-   "dqn_value": 1149.5,
+   "dqn_value": 1038.4,
    "working": 72,
    "lands": {
     "Q-table": true,
@@ -5096,7 +5096,7 @@
    "plan": 4,
    "own_row": true,
    "tries": 6727,
-   "dqn_value": 1111.9,
+   "dqn_value": 1017.3,
    "working": 46,
    "lands": {
     "Q-table": true,
@@ -5123,7 +5123,7 @@
    "plan": 4,
    "own_row": true,
    "tries": 6727,
-   "dqn_value": 1129.7,
+   "dqn_value": 1046.3,
    "working": 40,
    "lands": {
     "Q-table": true,
@@ -5150,7 +5150,7 @@
    "plan": 67,
    "own_row": true,
    "tries": 1567,
-   "dqn_value": 1109.4,
+   "dqn_value": 1005.5,
    "working": 57,
    "lands": {
     "Q-table": true,
@@ -5177,7 +5177,7 @@
    "plan": 4,
    "own_row": true,
    "tries": 6727,
-   "dqn_value": 1083.1,
+   "dqn_value": 1035.1,
    "working": 47,
    "lands": {
     "Q-table": true,
@@ -5204,7 +5204,7 @@
    "plan": 9,
    "own_row": true,
    "tries": 7550,
-   "dqn_value": 1075.1,
+   "dqn_value": 1002.8,
    "working": 42,
    "lands": {
     "Q-table": true,
@@ -5231,7 +5231,7 @@
    "plan": 131,
    "own_row": true,
    "tries": 1576,
-   "dqn_value": 1157.3,
+   "dqn_value": 998.9,
    "working": 45,
    "lands": {
     "Q-table": true,
@@ -5258,7 +5258,7 @@
    "plan": 9,
    "own_row": true,
    "tries": 7550,
-   "dqn_value": 1076.6,
+   "dqn_value": 1001.5,
    "working": 42,
    "lands": {
     "Q-table": true,
@@ -5285,7 +5285,7 @@
    "plan": 9,
    "own_row": true,
    "tries": 7550,
-   "dqn_value": 1113.6,
+   "dqn_value": 984.4,
    "working": 45,
    "lands": {
     "Q-table": true,
@@ -5312,7 +5312,7 @@
    "plan": 131,
    "own_row": true,
    "tries": 1576,
-   "dqn_value": 1163.4,
+   "dqn_value": 988.8,
    "working": 45,
    "lands": {
     "Q-table": true,
@@ -5339,7 +5339,7 @@
    "plan": 9,
    "own_row": true,
    "tries": 7550,
-   "dqn_value": 1140.4,
+   "dqn_value": 987.7,
    "working": 45,
    "lands": {
     "Q-table": true,
@@ -5366,7 +5366,7 @@
    "plan": 100,
    "own_row": true,
    "tries": 6849,
-   "dqn_value": 1276.7,
+   "dqn_value": 1038.4,
    "working": 24,
    "lands": {
     "Q-table": true,
@@ -5393,7 +5393,7 @@
    "plan": 129,
    "own_row": true,
    "tries": 1629,
-   "dqn_value": 1202.2,
+   "dqn_value": 1015.3,
    "working": 24,
    "lands": {
     "Q-table": true,
@@ -5420,7 +5420,7 @@
    "plan": 100,
    "own_row": true,
    "tries": 6849,
-   "dqn_value": 1279.5,
+   "dqn_value": 1033.5,
    "working": 24,
    "lands": {
     "Q-table": true,
@@ -5447,7 +5447,7 @@
    "plan": 100,
    "own_row": true,
    "tries": 6849,
-   "dqn_value": 1246.5,
+   "dqn_value": 991.5,
    "working": 15,
    "lands": {
     "Q-table": true,
@@ -5474,7 +5474,7 @@
    "plan": 129,
    "own_row": true,
    "tries": 1629,
-   "dqn_value": 1145.9,
+   "dqn_value": 982.7,
    "working": 15,
    "lands": {
     "Q-table": true,
@@ -5501,7 +5501,7 @@
    "plan": 100,
    "own_row": true,
    "tries": 6849,
-   "dqn_value": 1070.5,
+   "dqn_value": 925.4,
    "working": 15,
    "lands": {
     "Q-table": true,
@@ -5763,8 +5763,8 @@
     "jumps": 320
    },
    "DQN": {
-    "chain": 141,
-    "solo": 296,
+    "chain": 165,
+    "solo": 304,
     "jumps": 320
    }
   },
@@ -5775,7 +5775,7 @@
     "jumps": 320
    },
    "DQN": {
-    "chain": 320,
+    "chain": 313,
     "solo": 320,
     "jumps": 320
    }
@@ -5787,7 +5787,7 @@
     "jumps": 320
    },
    "DQN": {
-    "chain": 185,
+    "chain": 176,
     "solo": 297,
     "jumps": 320
    }

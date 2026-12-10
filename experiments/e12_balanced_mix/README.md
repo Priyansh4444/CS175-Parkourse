@@ -13,9 +13,10 @@ Every learner on the slides was retrained and rescored on the new mix
 | | Q-table (1.2M runs) | DQN (600k steps) |
 |---|---|---|
 | Validation plateau, mean of 2 seeds | 647 | 685 (Double + 3-step: 721) |
-| Fresh courses, mean of 2 seeds | 657 | 729 (Double + 3-step: 752) |
-| Maps 1 / 2 / 3, seed 17, restart after a miss | 27 / 21 / 22 | 27 / 21 / 21 |
-| Right plan on landable jumps | 94.4% | 95.9% |
+| Fresh courses, last copy, mean of 2 seeds | 657 | 723 (best copy picked on validation: 729; Double + 3-step: 752) |
+| Maps 1 / 2 / 3, seed 17, last copy, restart after a miss | 27 / 21 / 22 | 28 / 21 / 22 |
+| Right plan on landable jumps | 94.4% | 95.6% |
+| From standing, landable validation jumps | ~98% | ~100% |
 
 The held-out-shape study (e09) was re-run with six groups; see
 `transfer.json` and `docs/slides/facts.md`.

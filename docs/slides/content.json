@@ -118,7 +118,7 @@
       ],
       [
         "DQN",
-        "27 · 21 · 21",
+        "28 · 21 · 22",
         "A78BFA"
       ]
     ],
@@ -126,7 +126,7 @@
     "tag": "Live Minecraft server · one take, no edits · video: the Q-table · live runs used our first models; DQN's was not filmed",
     "notes": [
       "Here's our first Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN also landed all 28 live.",
-      "After we rebalanced practice toward same-height jumps and retrained, the simulator gives both 27 of 28 on Map 1 and 21 of 24 on Map 2; on Map 3 the table lands 22, DQN 21."
+      "After we rebalanced practice toward same-height jumps and retrained, the simulator gives the table 27, 21 and 22 on the three maps, and DQN 28, 21 and 22."
     ]
   },
   "sl_t1": {
@@ -141,10 +141,10 @@
   },
   "sl_14": {
     "kicker": "BACKUP · READING THE TABLE",
-    "headline": "The Q-table names the hard jumps; courses get harder",
+    "headline": "The Q-table names the hard jumps; both learners land fewer",
     "tag": "Simulator · 40 courses per set · hard = the Q-table's 15 lowest shapes, 1.7k–98k tries each · DQN has no visit counts (Bellemare 2016)",
     "notes": [
-      "Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses for every agent: only about 14 of 150 plans land them, versus 63 on a typical jump. The Q-table drops 25%, DQN 24%.",
+      "Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses: only about 14 of 150 plans land them, versus 63 on a typical jump. The Q-table drops 25%, DQN 6%; an earlier DQN copy dropped 24%, so DQN's drop depends on the copy.",
       "Each low score rests on 1,700 to 98,000 tries, so it means hard, not untried. DQN has no visit counts, so a low value could mean hard or never seen (Bellemare et al., 2016; Atrey et al., 2020)."
     ]
   },
@@ -204,7 +204,7 @@
       {
         "q": "Does it work on maps it never saw?",
         "stat": "Maps 2–3",
-        "a": "Never trained on, both land 21 of 24 on Map 2; on Map 3 the table lands 22 of 28, DQN 21. On 150 brand-new courses, scored once, DQN beats the table, 729 to 657."
+        "a": "Never trained on, both land 21 of 24 on Map 2 and 22 of 28 on Map 3. On 150 brand-new courses, scored once, DQN beats the table, 723 to 657."
       },
       {
         "q": "Is the live run cherry-picked?",
@@ -214,14 +214,14 @@
       {
         "q": "Why does it still miss?",
         "stat": "65 / 150",
-        "a": "courses have a jump that none of our 150 plans can land from standing, most of them same-height 4-block gaps. They need new moves, not a better learner."
+        "a": "courses have a jump no plan can land from standing, mostly same-height 4-block gaps. Of the rest, the table lands 98% from standing, DQN 100%."
       }
     ],
-    "tag": "Simulator unless marked live · fresh = 150 new courses (seed 5151) scored once at the end · mean of 2 seeds",
+    "tag": "Simulator unless marked live · fresh = 150 new courses (seed 5151) scored once at the end · last copy of each learner · mean of 2 seeds",
     "notes": [
-      "Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses DQN beats the table, 729 to 657.",
+      "Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses DQN beats the table, 723 to 657.",
       "Is the live run cherry-picked? No: one take per map, every jump shown.",
-      "Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. That needs new moves, not a better learner."
+      "Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. Of every other jump, the table lands 98% from standing and DQN all of them; the table loses ground in chains."
     ]
   },
   "sl_qt": {
@@ -343,7 +343,7 @@
       [
         "Fresh courses, Q-table · DQN",
         "734 · 754",
-        "657 · 729"
+        "657 · 723"
       ],
       [
         "Less practice for DQN to reach 640",
@@ -353,7 +353,7 @@
       [
         "Right plan picked, Q-table · DQN",
         "95.2 · 95.1%",
-        "94.4 · 95.9%"
+        "94.4 · 95.6%"
       ],
       [
         "Maps 1 · 2 · 3, Q-table",
@@ -363,7 +363,7 @@
       [
         "Maps 1 · 2 · 3, DQN",
         "28 · 22 · 22",
-        "27 · 21 · 21"
+        "28 · 21 · 22"
       ],
       [
         "Plans, Maps 2 · 3, % of the most possible",
