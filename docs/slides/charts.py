@@ -700,12 +700,13 @@ def transfer():
     for gi, (g, _name, _sub) in enumerate(groups):
         G = d[g]
         rnd = G["dqn"]["random_plan_expectation"] * 100
-        ax.plot(
-            [gi - 0.4, gi + 0.4],
+        ax.plot(  # a random plan: the no-learning floor, in the "bad" ink
+            [gi - 0.42, gi + 0.42],
             [rnd, rnd],
-            color=TEXT,
-            lw=1.2,
-            ls=(0, (2, 2)),
+            color=BAD,
+            lw=2.6,
+            ls=(0, (3, 1.5)),
+            solid_capstyle="butt",
             zorder=4,
         )
         for li, (lk, _label, col) in enumerate(learners):
@@ -799,14 +800,24 @@ def transfer():
     key(ax, [(lab, c) for _, lab, c in learners], y=1.02)
     ax.text(
         1.0,
-        1.035,
-        "dashed outline: the Q-table when it did practise them\nwhite dots: a random plan",
+        1.1,
+        "dashed outline: the Q-table when it did practise them",
         transform=ax.transAxes,
         ha="right",
         va="bottom",
         fontsize=9.5,
         color=MUTED,
-        linespacing=1.4,
+    )
+    ax.text(
+        1.0,
+        1.035,
+        "red dashes: a random plan, no learning",
+        transform=ax.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=10,
+        color=BAD,
+        fontweight="bold",
     )
     save(f, "transfer")
 

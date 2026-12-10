@@ -373,7 +373,7 @@ footer li{margin-bottom:6px}
       <h3>Landable held-out jumps landed</h3>
       <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Seed 999</span><span class="chip" id="tr-table-note">Q-table: 1.2M practice runs, as on the slides</span></div>
       <div class="fig" id="c-transfer" style="--h:340px"></div>
-      <p class="cap" style="margin:6px 0 0">Dashed outline: the same Q-table when it <b>did</b> practise that group. White dashes: what a random plan lands. DQN lands 100% of every group when it practised it.</p>
+      <p class="cap" style="margin:6px 0 0">Dashed outline: the same Q-table when it <b>did</b> practise that group. <b class="c-red">Red dashes</b>: what a random plan lands, with no learning at all. DQN lands 100% of every group when it practised it.</p>
     </div>
     <div class="cards c3 mt">
       <div class="card rv"><h3>The table memorises situations</h3><p id="tr-c1">A row it never visited holds no scores. Held out, same-height 4-block gaps land <b class="c-cyan">22%</b> (a random plan: 5%); when the table practised them it landed 86%.</p></div>
@@ -660,10 +660,10 @@ charts['c-transfer'] = (W, H) => {
       s += `<rect class="gy" data-grow="y" x="${x}" y="${Y(Math.max(v, .8))}" width="${bw}" height="${Y(0) - Y(Math.max(v, .8))}" rx="3" fill="${col}"/>`;
       s += T(x + bw / 2, Y(v) - 7, `<tspan data-count="${Math.round(v)}">${Math.round(v)}</tspan>`, `class="hi" text-anchor="middle" style="fill:${col};font-size:${fs}px"`);
     });
-    s += `<line data-fade x1="${xt - 3}" x2="${xd + bw + 3}" y1="${Y(rnd)}" y2="${Y(rnd)}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+    s += `<line data-fade x1="${xt - 3}" x2="${xd + bw + 3}" y1="${Y(rnd)}" y2="${Y(rnd)}" stroke="var(--red)" stroke-width="2.6" stroke-dasharray="6 3"/>`;
     s += lines(cx, H - B + 18, narrow ? [short] : [nm, sub], 'text-anchor="middle" style="font-size:' + (narrow ? 11 : 13) + 'px"');
   });
-  s += T(0, 44, 'Q-table', `class="lab" style="fill:${AG.table};font-size:13px"`) + T(62, 44, 'DQN', `class="lab" style="fill:${AG.dqn};font-size:13px"`) + T(106, 44, '- - - random plan', 'class="m" style="font-size:13px"');
+  s += T(0, 44, 'Q-table', `class="lab" style="fill:${AG.table};font-size:13px"`) + T(62, 44, 'DQN', `class="lab" style="fill:${AG.dqn};font-size:13px"`) + T(106, 44, '- - - random plan, no learning', 'class="lab" style="fill:var(--red);font-size:13px"');
   return s;
 };
 
