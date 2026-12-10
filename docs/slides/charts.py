@@ -677,46 +677,86 @@ def speed():
 
 
 def hard_maps():
-    """Slide: random vs hard courses (hard = built from the 15 jump shapes the table rates lowest).
-    Learners from hard-maps.json; the lookahead re-run on the same saved courses (hard-maps-lookahead.json)."""
-    f, ax = fig(9.0, 2.9)
-    d = json.loads((EXP / "e06_hard_maps/hard-maps.json").read_text())["scores"]
-    la = json.loads((DATA / "hard-maps-lookahead.json").read_text())
-    for g in ("random", "hard"):
-        d[g]["2-jump lookahead"] = la[g]
-    names = ["Q-table", "DQN", "2-jump lookahead"]
-    cols = [TABLE, DQN, LA]
+    """Slide: courses built from the 15 jump shapes the Q-table scores lowest are harder in general.
+    Left: how many of the 150 plans land each jump (the jump encyclopedia; agent-independent).
+    Right: the two learners' streaks on random vs hard courses (hard-maps.json)."""
+    d = json.loads((EXP / "e06_hard_maps/hard-maps.json").read_text())
+    shape = lambda e: (e["gap"], e["side"], e["rise"], e["length"], e["width"])  # noqa: E731
+    book = {shape(e): e for e in d["encyclopedia"]}
+    landable = [e["working"] for e in d["encyclopedia"] if e["working"] > 0]
+    hard = [book[shape(p)]["working"] for p in d["pools"]["hard"]]
+    f, (a1, a2) = plt.subplots(
+        1,
+        2,
+        figsize=(9.0, 2.6),
+        layout="constrained",
+        gridspec_kw={"width_ratios": [1, 1.2]},
+    )
+    f.get_layout_engine().set(wspace=0.12)
+
+    # Left: ways to land each jump.
+    rows = [
+        ("typical jump shape", statistics.mean(landable), BASE),
+        ("hard-course shapes", statistics.mean(hard), LOOK),
+    ]
+    for y, (_n, v, col) in enumerate(rows):
+        a1.barh(y, v, height=0.5, color=col)
+        a1.text(
+            v + 3,
+            y,
+            f"{v:.0f}",
+            va="center",
+            ha="left",
+            fontsize=13,
+            fontweight="bold",
+            color=TEXT,
+        )
+    a1.set_yticks(range(len(rows)), [r[0] for r in rows], fontsize=11)
+    a1.tick_params(axis="y", length=0, labelcolor=TEXT)
+    a1.set_ylim(-0.6, len(rows) - 0.4)
+    a1.invert_yaxis()
+    a1.set_xlim(0, 150)
+    a1.set_xticks([0, 50, 100, 150])
+    a1.grid(axis="x")
+    a1.set_axisbelow(True)
+    a1.spines["left"].set_visible(False)
+    a1.set_xlabel("plans (of 150) that land it   ← fewer = harder")
+    caption(a1, "Ways to land each jump", y=1.04)
+
+    # Right: the learners on random vs hard courses.
+    names, cols = ["Q-table", "DQN"], [TABLE, DQN]
     pct = {
-        g: {n: d[g][n]["chain"] / d[g][n]["jumps"] * 100 for n in names}
+        g: {
+            n: d["scores"][g][n]["chain"] / d["scores"][g][n]["jumps"] * 100
+            for n in names
+        }
         for g in ("random", "hard")
     }
-    for y, (n, col) in enumerate(zip(names, cols, strict=False)):
+    for y, (n, col) in enumerate(zip(names, cols, strict=True)):
         e, h = pct["random"][n], pct["hard"][n]
-        _lo, _hi = sorted((e, h))
-        if abs(e - h) > 2.5:
-            ax.annotate(
-                "",
-                xy=(h + (1.0 if h < e else -1.0), y),
-                xytext=(e - (1.0 if h < e else -1.0), y),
-                arrowprops={
-                    "arrowstyle": "-|>",
-                    "color": AXIS,
-                    "lw": 1.8,
-                    "mutation_scale": 12,
-                },
-            )
-        ax.scatter([e], [y], s=80, color=BASE, zorder=3, edgecolor=CARD, lw=1.2)
-        ax.scatter([h], [y], s=90, color=col, zorder=3, edgecolor=CARD, lw=1.2)
-        ax.text(
-            e + (1.8 if h < e else -1.8),
+        a2.annotate(
+            "",
+            xy=(h + 1.0, y),
+            xytext=(e - 1.0, y),
+            arrowprops={
+                "arrowstyle": "-|>",
+                "color": AXIS,
+                "lw": 1.8,
+                "mutation_scale": 12,
+            },
+        )
+        a2.scatter([e], [y], s=80, color=BASE, zorder=3, edgecolor=CARD, lw=1.2)
+        a2.scatter([h], [y], s=90, color=col, zorder=3, edgecolor=CARD, lw=1.2)
+        a2.text(
+            e + 1.8,
             y - 0.3,
             f"{e:.0f}%",
             va="center",
-            ha="left" if h < e else "right",
+            ha="left",
             fontsize=10.5,
             color=MUTED,
         )
-        ax.text(
+        a2.text(
             h,
             y - 0.33,
             f"{h:.0f}%",
@@ -726,28 +766,27 @@ def hard_maps():
             color=TEXT,
             fontweight="bold",
         )
-        ch = h / e - 1
-        ax.text(
-            101,
+        a2.text(
+            77,
             y,
-            f"{ch:+.0%}",
+            f"{h / e - 1:+.0%}",
             va="center",
             ha="left",
             fontsize=11.5,
-            color=BAD if ch < -0.05 else GOOD,
+            color=BAD,
             fontweight="semibold",
         )
-    ax.set_yticks(range(len(names)), names, fontsize=11.5)
-    ax.tick_params(axis="y", length=0, labelcolor=TEXT)
-    ax.set_ylim(-0.7, len(names) - 0.4)
-    ax.invert_yaxis()
-    ax.set_xlim(25, 108)
-    ax.set_xticks([25, 50, 75, 100], ["25%", "50%", "75%", "100%"])
-    ax.grid(axis="x")
-    ax.set_axisbelow(True)
-    ax.spines["left"].set_visible(False)
-    ax.set_xlabel("streak, % of all jumps on the course set   → higher is better")
-    key(ax, [("random courses", BASE), ("hard courses (agent colour)", TEXT)], y=1.03)
+    a2.set_yticks(range(len(names)), names, fontsize=11.5)
+    a2.tick_params(axis="y", length=0, labelcolor=TEXT)
+    a2.set_ylim(-0.7, len(names) - 0.4)
+    a2.invert_yaxis()
+    a2.set_xlim(25, 85)
+    a2.set_xticks([25, 50, 75], ["25%", "50%", "75%"])
+    a2.grid(axis="x")
+    a2.set_axisbelow(True)
+    a2.spines["left"].set_visible(False)
+    a2.set_xlabel("streak, % of all jumps   → higher is better")
+    key(a2, [("random courses", BASE), ("hard courses", TEXT)], y=1.04)
     save(f, "hard-maps")
 
 
@@ -757,7 +796,7 @@ def why_plans():
 
     f, ax = fig(9.1, 3.45)
     ax.set_xlim(0, 10)
-    ax.set_ylim(0, 4.3)
+    ax.set_ylim(0.3, 4.3)
     ax.axis("off")
 
     def block(x, y, w=0.9):
@@ -767,11 +806,12 @@ def why_plans():
             )
         )
 
-    def arc(x0, x1, y, col):
+    def arc(x0, x1, y0, y1, col):
+        """Jump from the take-off edge (x0, y0) to the landing block's top (x1, y1)."""
         t = np.linspace(0, 1, 40)
         ax.plot(
             x0 + (x1 - x0) * t,
-            y + 0.55 * np.sin(np.pi * t),
+            y0 + (y1 - y0) * t + 0.6 * np.sin(np.pi * t),
             color=col,
             lw=1.6,
             ls=(0, (2, 2)),
@@ -787,10 +827,10 @@ def why_plans():
         fontsize=10.5,
         fontweight="bold",
     )
-    block(0.0, y1, 4.3)
+    block(0.0, y1, 5.3)
     block(6.6, y1 - 0.2)
     for i in range(18):
-        x = 0.15 + i * 0.29
+        x = 0.15 + i * 0.28
         ax.add_patch(
             FancyBboxPatch(
                 (x, y1 + 0.08),
@@ -801,7 +841,7 @@ def why_plans():
                 ec="none",
             )
         )
-    arc(5.35, 6.95, y1 + 0.05, MUTED)
+    arc(5.3, 7.05, y1, y1 - 0.2, MUTED)
     ax.text(
         7.7, y1 + 0.12, "±100", color=TEXT, fontsize=15, fontweight="bold", va="center"
     )
@@ -837,12 +877,12 @@ def why_plans():
         fontsize=10.5,
         fontweight="bold",
     )
-    block(0.0, y2, 4.3)
+    block(0.0, y2, 5.3)
     block(6.6, y2 - 0.2)
     ax.add_patch(
         FancyBboxPatch(
             (0.15, y2 + 0.06),
-            5.1,
+            4.95,
             0.3,
             boxstyle="round,pad=0,rounding_size=0.06",
             fc=CYAN,
@@ -850,7 +890,7 @@ def why_plans():
         )
     )
     ax.text(
-        2.7,
+        2.62,
         y2 + 0.21,
         "run-up 1.6  ·  sprint  ·  jump at the edge  ·  brake",
         color="#001014",
@@ -859,7 +899,7 @@ def why_plans():
         va="center",
         fontweight="bold",
     )
-    arc(5.35, 6.95, y2 + 0.05, CYAN)
+    arc(5.3, 7.05, y2, y2 - 0.2, CYAN)
     ax.text(
         7.7, y2 + 0.12, "±100", color=TEXT, fontsize=15, fontweight="bold", va="center"
     )
@@ -883,13 +923,6 @@ def why_plans():
         va="center",
         fontweight="semibold",
         linespacing=1.25,
-    )
-    ax.text(
-        0.0,
-        0.05,
-        "150 plans = 5 run-ups × 2 paces × 5 take-off points × 3 air moves; the plan then presses the buttons every tick",
-        color=MUTED,
-        fontsize=9.5,
     )
     save(f, "why-plans")
 
