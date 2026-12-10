@@ -68,13 +68,12 @@
 - On 1-block climbs, beyond anything practised, the table lands 35%, close to a random plan's 29%. DQN's best copy lands 97%.
 - The table memorises situations; the network learns a function. The lookahead lands any jump some plan can land, because it checks first.
 
-## [5:40] Hard courses cut the learners 30–47%; lookahead gains
+## [5:40] The Q-table names the hard jumps; courses get harder
 
-- We built hard courses from the 15 jump shapes the Q-table scores lowest. We could read those straight out of the table.
-- The Q-table drops 30% and DQN 47%. The lookahead goes up, 79% to 90%: it only uses the table to order its tries and then checks each plan, so a low table score doesn't hurt it. Random courses also contain impossible jumps; these don't.
-- To stress the lookahead, we also built courses from the shapes the fewest plans land, 6 to 15 of 150. The learners fall to 30% and 23%; the lookahead still gets 83%.
-- On interpretability: each table row is a named situation, gap, rise and side, and each cell is one plan's expected reward with a visit count. So you can read which jumps it finds hard and how much evidence it has; its best score ranks difficulty with a Spearman of 0.69.
-- DQN spreads that knowledge over thousands of shared weights. We can query its Q-values, which rank difficulty a bit worse at 0.61, but there is no cell or visit count to point to. Explaining one of its choices needs probing or attribution tools, which we didn't get to.
+- We read the 15 lowest-scoring jump shapes, gap, rise and side offset, straight from the Q-table and built courses only from them.
+- They're harder in general, not just for one agent. Only about 14 of our 150 jump plans land them, versus about 63 on a typical jump. Fewer ways to succeed means less room for error, for a bot or, we think, a person, though we didn't test people. Both learners' streaks drop: the Q-table by 30%, DQN by 47%.
+- The table makes this easy. Each row is a named situation, and each cell holds one plan's average reward and its visit count. Those 15 low scores rest on 6,500 to 30,000 tries each, so we know they're hard, not just untried. We can also list exactly what it never tried: 87% of its cells.
+- DQN keeps that knowledge in shared weights, so one update moves its values for many situations at once. Its values pick an almost equally hard set, but with no visit counts a low value could mean hard or never seen. Deep RL has to estimate counts, and saliency maps for deep agents are exploratory, not explanatory (Atrey et al., 2020).
 
 ## [7:05] Learners decide in under 1 ms; lookahead can take 1 s
 

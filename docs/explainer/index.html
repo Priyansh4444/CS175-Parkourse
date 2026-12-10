@@ -162,7 +162,7 @@ footer li{margin-bottom:6px}
     <li><a href="#choices"><i class="dot"></i>Wrong choices</a></li>
     <li><a href="#live"><i class="dot"></i>Live run</a></li>
     <li><a href="#transfer"><i class="dot"></i>New shapes</a></li>
-    <li><a href="#hard"><i class="dot"></i>Hard courses</a></li>
+    <li><a href="#hard"><i class="dot"></i>Reading the table</a></li>
     <li><a href="#lessons"><i class="dot"></i>Lessons</a></li>
   </ol>
   <div class="bar"><i id="railbar"></i></div>
@@ -462,21 +462,27 @@ footer li{margin-bottom:6px}
 <section class="sec" id="hard">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><div class="step">Hard courses</div><h2>Hard courses cut the learners 30–47%; the lookahead gains</h2></div>
-      <p class="lead">We could read the hardest jump shapes straight out of the Q-table: its 15 lowest-scoring shapes. Courses built only from them hurt both learners. The lookahead goes up, because it uses the table only to order its tries.</p>
+      <div><div class="step">Reading the table</div><h2>The Q-table names the hard jumps; courses built from them get harder</h2></div>
+      <p class="lead">We read the 15 jump shapes the Q-table scores lowest straight out of the table and built courses only from them. They are harder in general, not just for one agent: far fewer of the 150 plans land each jump, so there is much less room for error.</p>
     </div>
-    <div class="two">
+    <div class="two even">
       <div class="figbox rv">
-        <h3>Share of jumps landed in a row: random vs hard courses</h3>
+        <h3>Ways to land each jump</h3>
+        <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">Jump encyclopedia: all 150 plans per shape</span></div>
+        <div class="fig" id="c-ways" style="--h:200px"></div>
+        <p class="cap" style="margin:6px 0 0">Average over the 190 landable shapes vs the 15 hard-course shapes. This does not depend on any agent. We think it tracks difficulty for a person too, but we did not test people.</p>
+      </div>
+      <div class="figbox rv">
+        <h3>Both learners drop on the hard courses</h3>
         <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">40 courses per set, ~320 jumps</span></div>
-        <div class="fig" id="c-hard" style="--h:260px"></div>
-        <p class="cap" style="margin:6px 0 0">Random courses also include jumps no plan can land; hard courses use only landable shapes. That is why the lookahead's score rises.</p>
+        <div class="fig" id="c-hard" style="--h:200px"></div>
+        <p class="cap" style="margin:6px 0 0">Random courses also include jumps no plan can land; the hard courses use only landable shapes, and the learners still fall.</p>
       </div>
-      <div class="cards">
-        <div class="card rv"><h3>Stress test for the lookahead</h3><p>Courses built from the 15 shapes the fewest plans land (6 to 15 of 150): the learners fall to <b class="c-cyan">30%</b> and <b class="c-violet">23%</b>; the lookahead still gets <b class="c-pink">83%</b>.</p></div>
-        <div class="card rv"><h3>Reading the Q-table</h3><p>Each row is a named situation (gap, rise, side), and each cell is one plan's expected reward with a visit count. So you can see which jumps it finds hard and how much evidence it has. Its best score ranks real difficulty with a Spearman of <b class="c-cyan">0.69</b>.</p></div>
-        <div class="card rv"><h3>Reading DQN is harder</h3><p>Its knowledge is spread over thousands of shared weights. Its Q-values rank difficulty a bit worse (<b class="c-violet">0.61</b>), and there is no cell or visit count to point to. Explaining one choice needs probing or attribution tools, which we didn't get to.</p></div>
-      </div>
+    </div>
+    <div class="cards c3 mt">
+      <div class="card rv"><h3>Hard, not untried</h3><p>Each table row is a named situation (gap, rise, side) and each cell is one plan's average reward with a visit count. The 15 low scores rest on <b class="c-cyan">6,500 to 30,000</b> tries each, so they mean hard, not unknown. We can also list what it never tried: 87% of its cells.</p></div>
+      <div class="card rv"><h3>DQN shares its weights</h3><p>One update moves DQN's values for many situations at once, so no weight belongs to one jump. Its lowest values pick an almost equally hard set (about <b class="c-violet">14</b> working plans per jump), but without counts a low value could mean hard or never seen.</p></div>
+      <div class="card rv"><h3>What the papers say</h3><p>Deep RL can't count visits and has to estimate them with density models (pseudo-counts, Bellemare et al., 2016). Saliency maps, the usual way to explain deep agents, are exploratory, not explanatory (Atrey et al., 2020).</p></div>
     </div>
   </div>
 </section>
@@ -494,7 +500,7 @@ footer li{margin-bottom:6px}
       <div class="card rv"><b>Build a quiet yardstick early</b><p>Map 1 was too noisy to rank ideas (368, then 120 two thousand runs later), so we built the 150-course set.</p></div>
       <div class="card rv"><b>Sparse reward is a credit problem</b><p>Twenty presses sharing one ±100 can't learn. One decision per jump puts the reward on the choice that earned it.</p></div>
       <div class="card rv"><b>A table learns every cell alone</b><p>That is why DQN needs about 20× less practice. Filled perfectly the table would pick right 98.9% of the time; the hard part is filling 611k cells.</p></div>
-      <div class="card rv"><b>Readable beats clever, sometimes</b><p>Every table score is an average of real tries with a count behind it. That let us find the hard jumps and build courses that cut both learners by 30–47%.</p></div>
+      <div class="card rv"><b>Readable beats clever, sometimes</b><p>Every table score is an average of real tries with a count behind it. That let us name the hard jumps, tell hard from untried, and build courses that cut both learners by 30–47%.</p></div>
     </div>
   </div>
 </section>
@@ -508,6 +514,7 @@ footer li{margin-bottom:6px}
       <li>Seed 999 courses were used to compare ideas, so they act as a validation set. Seed 5151 was scored once, after all choices.</li>
       <li>Map 1 is validation and shaped the design. Maps 2 and 3 are test maps; nothing was tuned on them. Map 3 landing 21 is lowered one block, since a 5-block gap is past normal reach.</li>
       <li>Live run: one take per map, restarting on the next block after a miss. The video pauses while the lookahead plans (median 15 ms, longest 31 s) and plays at 2×.</li>
+      <li>The lookahead is left out of the hard-course comparison: it tests plans in the simulator before each jump, so it needs only one working plan, and a course of few-plan jumps measures something different for it.</li>
       <li>Learners have 2 seeds each; DQN curves stop at 600k jumps. The best-possible search is a lower bound.</li>
       <li>Sources: experiments e01–e10 and their JSON results in the project repository, docs/slides/data, docs/report/FinalReport.md.</li>
     </ul>
@@ -767,20 +774,34 @@ charts['c-transfer'] = (W, H) => {
   return s;
 };
 
+charts['c-ways'] = (W, H) => {
+  const rows = [['typical jump shape', 63, 'var(--muted)'], ['hard-course shapes', 14, 'var(--amber)']];
+  const narrow = W < 520, L = narrow ? 0 : 150, R = 40, top = 34, B = 30, rh = (H - top - B) / rows.length, X = v => L + (W - L - R) * v / 150;
+  let s = better(0, 16, 'Fewer is harder: plans (of 150) that land it', false);
+  [0, 50, 100, 150].forEach(t => s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 4}" y2="${H - B}" stroke="var(--line)"/>` + T(X(t), H - 8, t, 'class="m" text-anchor="middle" style="font-size:13px"'));
+  rows.forEach(([n, v, col], i) => {
+    const y0 = top + i * rh, bh = narrow ? rh * .34 : rh * .5, by = narrow ? y0 + rh * .48 : y0 + (rh - bh) / 2;
+    s += narrow ? T(0, y0 + rh * .36, n, 'style="font-size:13px"') : T(L - 12, by + bh / 2 + 5, n, 'text-anchor="end"');
+    s += `<rect class="gx" data-grow="x" x="${L}" y="${by}" width="${X(v) - L}" height="${bh}" rx="3" fill="${col}"/>`;
+    s += T(X(v) + 8, by + bh / 2 + 5, `<tspan data-count="${v}">${v}</tspan>`, 'class="hi" style="font-size:15px"');
+  });
+  return s;
+};
+
 charts['c-hard'] = (W, H) => {
-  const rows = [['Q-table', 56, 39, AG.table, -30], ['DQN', 67, 35, AG.dqn, -47], ['2-jump lookahead', 79, 90, AG.la, 14]];
-  const narrow = W < 560, L = narrow ? 0 : 140, R = 56, top = 64, B = 30, rh = (H - top - B) / rows.length, X = v => L + (W - L - R) * v / 100;
+  const rows = [['Q-table', 56, 39, AG.table, -30], ['DQN', 67, 35, AG.dqn, -47]];
+  const narrow = W < 520, L = narrow ? 0 : 80, R = 50, top = 58, B = 30, rh = (H - top - B) / rows.length, X = v => L + (W - L - R) * (v - 20) / 60;
   let s = better(0, 16, 'Higher is better: % of jumps landed in a row');
-  [0, 25, 50, 75, 100].forEach(t => s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - B}" stroke="var(--line)"/>` + T(X(t), H - 8, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'));
-  s += `<circle cx="${L + 6}" cy="${top - 26}" r="5" fill="none" stroke="var(--muted)" stroke-width="2"/>` + T(L + 16, top - 21, 'random courses', 'class="m" style="font-size:13px"');
-  s += `<circle cx="${L + 136}" cy="${top - 26}" r="6" fill="var(--muted)"/>` + T(L + 146, top - 21, 'hard courses', 'class="m" style="font-size:13px"');
+  [25, 50, 75].forEach(t => s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - B}" stroke="var(--line)"/>` + T(X(t), H - 8, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'));
+  s += `<circle cx="${L + 6}" cy="${top - 24}" r="5" fill="none" stroke="var(--muted)" stroke-width="2"/>` + T(L + 16, top - 19, 'random', 'class="m" style="font-size:13px"');
+  s += `<circle cx="${L + 86}" cy="${top - 24}" r="6" fill="var(--muted)"/>` + T(L + 96, top - 19, 'hard courses', 'class="m" style="font-size:13px"');
   rows.forEach(([n, r, h, col, ch], i) => {
     const y = top + i * rh + rh / 2 + (narrow ? 8 : 0);
     s += narrow ? T(0, y - 14, n, `style="font-size:13px;fill:${col}"`) : T(L - 12, y + 5, n, `class="lab" text-anchor="end" style="fill:${col}"`);
-    s += `<line class="gx" data-grow="x" x1="${X(Math.min(r, h))}" x2="${X(Math.max(r, h))}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2" opacity=".55"/>`;
+    s += `<line class="gx" data-grow="x" x1="${X(h)}" x2="${X(r)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2" opacity=".55"/>`;
     s += `<circle cx="${X(r)}" cy="${y}" r="6" fill="none" stroke="${col}" stroke-width="2"/><circle data-fade cx="${X(h)}" cy="${y}" r="7" fill="${col}"/>`;
-    s += T(X(h), y - 13, `${h}%`, `class="hi" text-anchor="middle" style="fill:${col};font-size:14px"`);
-    s += T(W - R + 8, y + 5, `${ch > 0 ? '+' : '−'}${Math.abs(ch)}%`, `style="fill:${ch > 0 ? 'var(--green)' : 'var(--red)'};font-size:14px;font-weight:700"`);
+    s += T(X(h), y - 13, `${h}%`, `class="hi" text-anchor="middle" style="fill:${col};font-size:14px"`) + T(X(r), y - 13, `${r}%`, 'class="m" text-anchor="middle" style="font-size:13px"');
+    s += T(W - R + 8, y + 5, `−${Math.abs(ch)}%`, 'style="fill:var(--red);font-size:14px;font-weight:700"');
   });
   return s;
 };
