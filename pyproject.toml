@@ -3,7 +3,11 @@ name = "cs175-parkourse"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
-    "gymnasium>=1.0",
+    "gymnasium>=1.4.0",
+    "numpy>=2.4.6",
+    "sb3-contrib>=2.9.2",
+    "stable-baselines3>=2.9.2",
+    "tensorboard>=2.22.0",
 ]
 
 [dependency-groups]
