@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from contextlib import ExitStack
 from dataclasses import replace
 from math import cos, radians, sin
-from typing import Any, ClassVar, Protocol
+from typing import Any, ClassVar
 
 import gymnasium as gym
 import numpy as np
@@ -15,18 +15,10 @@ from gymnasium import spaces
 
 from .courses import DATA, center, course_for_jump, facing, load_platforms
 from .q_learning import ACTIONS as BASE_ACTIONS
-from .rewards import MAX_STEPS, Frame, distance_to, is_landing
-from .train import _step_tick, open_bot, reset_course
+from .rewards import MAX_STEPS, Frame, Platform, distance_to, is_landing
+from .train import _step_tick, open_bot, reset_course  # pyright: ignore[reportPrivateUsage]
 
 ACTIONS = (*BASE_ACTIONS, "left", "right", "run_left")
-
-
-class Platform(Protocol):
-    min_x: float
-    max_x: float
-    min_z: float
-    max_z: float
-    top_y: float
 
 
 def encode_observation(
@@ -98,7 +90,7 @@ class ParkourEnv(gym.Env):
     up to two physics ticks, stopping immediately on a landing or fall.
     """
 
-    metadata: ClassVar[dict[str, list[str]]] = {"render_modes": []}
+    metadata: ClassVar[dict[str, list[str]]] = {"render_modes": []}  # pyright: ignore[reportIncompatibleVariableOverride]
 
     def __init__(
         self,
@@ -164,7 +156,9 @@ class ParkourEnv(gym.Env):
         self.timeout_penalty = timeout_penalty
         self.demo_start_prob = demo_start_prob
         self.center_heading = center_heading
-        self.demo_starts = {}
+        self.demo_starts: dict[
+            int, tuple[tuple[float, float, float], tuple[float, float, float]]
+        ] = {}
         if demo_start_prob:
             with (DATA / f"map{self.map_number}-demonstration.csv").open(
                 newline="", encoding="utf8"
@@ -175,8 +169,8 @@ class ParkourEnv(gym.Env):
                     index = int(row["platform"]) + 1
                     if not 1 <= index <= self.total_jumps:
                         continue
-                    pos = tuple(float(row[k]) for k in ("x", "y", "z"))
-                    vel = tuple(float(row[k]) for k in ("vx", "vy", "vz"))
+                    pos = (float(row["x"]), float(row["y"]), float(row["z"]))
+                    vel = (float(row["vx"]), float(row["vy"]), float(row["vz"]))
                     if is_landing(
                         {"position": pos, "velocity": vel, "on_ground": True},
                         self.platforms[index - 1],
@@ -376,7 +370,9 @@ class ParkourEnv(gym.Env):
         fall_y = min(self.platforms[self._target_index - 1].top_y, target.top_y) - 1.0
         for tick in range(2):
             self._frame = _step_tick(
-                *self._pipes, ACTIONS[int(action)], self._yaw if tick == 0 else None
+                *self._pipes,
+                ACTIONS[int(action)],  # pyright: ignore[reportArgumentType]
+                self._yaw if tick == 0 else None,
             )
             landed = is_landing(self._frame, target)
             fell = self._frame["position"][1] < fall_y

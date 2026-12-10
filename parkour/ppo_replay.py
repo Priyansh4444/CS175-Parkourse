@@ -22,7 +22,7 @@ def main() -> None:
     platforms = load_platforms(DATA / f"map{a.map}-platforms.csv")
     policy = fit_policy(DATA / f"map{a.map}-demonstration.csv", len(platforms) - 1)
     ticks = 1 if a.map == "3" else 2
-    rows = []
+    rows: list[dict[str, str | int | float | bool]] = []
     target = 1
     reason = "recording exhausted"
     with open_bot(a.map, False) as (stdin, stdout):

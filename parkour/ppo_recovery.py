@@ -10,7 +10,7 @@ import hashlib
 import json
 from collections import Counter
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import torch
@@ -35,7 +35,7 @@ def run(
     stochastic: bool = False,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     obs, info = env.reset(seed=seed)
-    rows = []
+    rows: list[dict[str, Any]] = []
     while True:
         a = act(model, obs, stochastic)
         nxt, r, term, trunc, end = env.step(a)
@@ -61,8 +61,8 @@ def evaluate(
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     env = env_for(map_number)
     try:
-        with torch.random.fork_rng(devices=[]):
-            torch.manual_seed(seed)
+        with torch.random.fork_rng(devices=[]):  # pyright: ignore[reportUnknownMemberType]
+            torch.manual_seed(seed)  # pyright: ignore[reportUnknownMemberType]
             rows, det = run(model, env, seed)
             samples = [run(model, env, seed + i + 1, True)[1] for i in range(episodes)]
         return {
@@ -93,7 +93,7 @@ def replay(
 
 
 def demos(map_number: str | int) -> dict[int, list[int]]:
-    groups = {}
+    groups: dict[int, list[int]] = {}
     with (DATA / f"map{map_number}-demonstration.csv").open(
         newline="", encoding="utf8"
     ) as f:
@@ -148,13 +148,13 @@ def recover(
         )
     )
     # Only select actual pre-action states; the prefix includes every earlier action.
-    successes = []
+    successes: list[dict[str, Any]] = []
     try:
         for t in range(trials):
             root = roots[t % len(roots)]
             prefix = [r["action"] for r in rows[:root]]
             obs, info = replay(env, prefix, rows[root]["obs"])
-            path = []
+            path: list[dict[str, Any]] = []
             # First round tests immediate run_jump at every root. Later rounds
             # try all actions and short macro sequences, then use policy/expert proposals.
             first_action = (
@@ -286,7 +286,7 @@ def clone_corrections(
     """Train on verified recovery labels plus frozen baseline distribution.
     Anchors protect earlier skills; they are not labeled as expert successes.
     """
-    if not corrections or not updates:
+    if not corrections or updates <= 0:
         return
     rng = np.random.default_rng(seed)
     x = np.asarray([r["obs"] for c in corrections for r in c["path"]], np.float32)
@@ -295,21 +295,33 @@ def clone_corrections(
     policy = model.policy
     policy.set_training_mode(False)
     with torch.no_grad():
-        old = policy.get_distribution(ax).distribution.probs.detach().clone()
+        old = (
+            cast(
+                torch.distributions.Categorical,
+                policy.get_distribution(ax).distribution,
+            )
+            .probs.detach()
+            .clone()
+        )
     policy.set_training_mode(True)
     optimizer = torch.optim.Adam(policy.parameters(), lr=lr)
+    loss_bc = torch.tensor(0.0)
+    loss_anchor = torch.tensor(0.0)
     for _i in range(updates):
         idx = rng.integers(len(x), size=64)
         ai = rng.integers(len(ax), size=128)
         dist = policy.get_distribution(torch.as_tensor(x[idx]))
         loss_bc = -dist.log_prob(torch.as_tensor(y[idx])).mean()
-        logp = policy.get_distribution(ax[ai]).distribution.logits
+        logp = cast(
+            torch.distributions.Categorical,
+            policy.get_distribution(ax[ai]).distribution,
+        ).logits
         loss_anchor = torch.nn.functional.kl_div(logp, old[ai], reduction="batchmean")
         loss = loss_bc + 5.0 * loss_anchor
         optimizer.zero_grad()
-        loss.backward()
+        loss.backward()  # pyright: ignore[reportUnknownMemberType]
         torch.nn.utils.clip_grad_norm_(policy.parameters(), 0.5)
-        optimizer.step()
+        optimizer.step()  # pyright: ignore[reportUnknownMemberType]
     policy.set_training_mode(False)
     print(
         json.dumps(
@@ -375,10 +387,10 @@ def main() -> None:
         and a.out.with_name(a.out.stem + "-course-best.zip").exists()
     ):
         p.error("Output best checkpoint already exists; choose a new --out name")
-    model = PPO.load(a.model, device="cpu")
+    model = PPO.load(a.model, device="cpu")  # pyright: ignore[reportUnknownMemberType]
     if (
-        model.observation_space.shape != (24,)
-        or getattr(model.action_space, "n", 0) != 10
+        model.observation_space.shape != (24,)  # pyright: ignore[reportUnknownMemberType]
+        or getattr(model.action_space, "n", 0) != 10  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType]
     ):
         p.error("Use a V5 24-feature, 10-action PPO checkpoint")
     result, rows = evaluate(model, a.map, a.episodes, a.seed)
@@ -389,7 +401,7 @@ def main() -> None:
     dataset = a.dataset or (
         a.out if a.command == "search" else a.out.with_suffix(".recoveries.json")
     )
-    corrections = []
+    corrections: list[dict[str, Any]] = []
     if dataset.exists():
         data = json.loads(dataset.read_text(encoding="utf8"))
         if data["map"] != a.map or data["platform_sha256"] != signature(a.map):
@@ -471,7 +483,7 @@ def main() -> None:
                 # keep exact V5 observation/action ordering.
                 candidate_path = a.out.with_name(a.out.stem + "-working.zip")
                 save(model, candidate_path)
-                model = PPO.load(
+                model = PPO.load(  # pyright: ignore[reportUnknownMemberType]
                     candidate_path,
                     env=env,
                     device="cpu",
@@ -480,12 +492,12 @@ def main() -> None:
                     ent_coef=0.003,
                     seed=a.seed + rnd,
                 )
-                model.learn(total_timesteps=a.timesteps, reset_num_timesteps=False)
+                model.learn(total_timesteps=a.timesteps, reset_num_timesteps=False)  # pyright: ignore[reportUnknownMemberType]
                 assess("ppo", rnd)
             finally:
                 env.close()
         # Never continue a regressed model. Restart from accepted checkpoint.
-        model = PPO.load(best, device="cpu")
+        model = PPO.load(best, device="cpu")  # pyright: ignore[reportUnknownMemberType]
     save(model, a.out)
     print("Best accepted checkpoint:", best, flush=True)
 
