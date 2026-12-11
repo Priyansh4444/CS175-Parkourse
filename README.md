@@ -11,6 +11,7 @@ A CS 175 project on learning to time Minecraft parkour jumps.
 | Final report | [`docs/report/FinalReport.pdf`](docs/report/FinalReport.pdf) |
 | Demo notebook (runs in about 15 seconds, no Minecraft needed) | [`project.ipynb`](project.ipynb), with its outputs saved in [`project.html`](project.html) |
 | Data used by the notebook | [`data/qtable-seed17.json.gz`](data) (1.4 MB): the final jump-plan Q-table |
+| Individual contributions | [`IndividualContribution_41265012.pdf`](IndividualContribution_41265012.pdf) (Xavier Chung), [`IndividualContribution_44564800.pdf`](IndividualContribution_44564800.pdf) (Priyansh Shah) |
 | Source code | `src/` (TypeScript bot and simulator), `parkour/` (Python learners), `experiments/` (one folder per experiment) |
 | Every file, one line each | [Files](#files) below |
 
@@ -169,6 +170,7 @@ Code written by others is listed in Section 5(b) of the report. Everything else 
 | File | What it is |
 | ---- | ---------- |
 | `project.ipynb`, `project.html` | Demo notebook: replays the final Q-table on Maps 1–3 and on fresh courses, and checks the report's numbers |
+| `IndividualContribution_<ID>.pdf` | Each member's own half-page on what they did and what was joint work |
 | `data/qtable-seed17.json.gz` | Final jump-plan Q-table (seed 17, balanced practice mix) loaded by the notebook |
 | `package.json`, `package-lock.json` | Node dependencies (Mineflayer, prismarine-physics) and the `npm run check` script |
 | `pyproject.toml`, `uv.lock` | Python dependencies, locked; the `deep` group adds PyTorch and scikit-learn |
