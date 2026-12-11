@@ -367,18 +367,18 @@ footer li{margin-bottom:6px}
 <section class="sec" id="transfer">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><div class="step">New jump shapes</div><h2>DQN handles jump shapes it never practised; the table mostly guesses</h2></div>
-      <p class="lead">We held one group of jump shapes out of practice at a time, trained on everything else, then tested from standing on only the held-out jumps. Both learners measure every jump along the line between the two blocks, so a jump looks the same whichever way it faces; what they have to fill in is a new gap or height.</p>
+      <div><div class="step">New jump shapes</div><h2>Practised or not, PPO and DQN land 80–100% of new jump shapes; the table 54–76%</h2></div>
+      <p class="lead">We left one small group of jump shapes out of practice at a time (4–20% of practice jumps), with full practice on everything else, then tested from standing on only those jumps. Each bar averages a run that practised the group and one that never did. Both learners measure every jump along the line between the two blocks, so a jump looks the same whichever way it faces; what they have to fill in is a new gap or height.</p>
     </div>
     <div class="figbox rv">
-      <h3>Landable held-out jumps landed</h3>
-      <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Seed 999</span><span class="chip" id="tr-table-note">Q-table: 1.2M practice runs, as on the slides</span></div>
+      <h3>Landable jumps landed: mean of practised and never practised</h3>
+      <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip val">Seed 999</span><span class="chip" id="tr-table-note">Q-table: 1.2M practice runs, as on the slides · DQN, PPO: seed 17, best copy kept</span></div>
       <div class="fig" id="c-transfer" style="--h:340px"></div>
-      <p class="cap" style="margin:6px 0 0">Faded bar: the same Q-table when it <b>did</b> practise that group. <b class="c-red">Red dashes</b>: what a random plan lands, with no learning at all. DQN lands 100% of every group when it practised it.</p>
+      <p class="cap" style="margin:6px 0 0"><b class="c-red">Red dashes</b>: what a random plan lands, with no learning at all. Never practised on its own, the table lands 22–53%, DQN 73–100% and PPO 73–100%.</p>
     </div>
     <div class="cards c3 mt">
       <div class="card rv"><h3>The table memorises situations</h3><p id="tr-c1">A row it never visited holds no scores. Held out, same-height 4-block gaps land <b class="c-cyan">22%</b> (a random plan: 5%); when the table practised them it landed 86%.</p></div>
-      <div class="card rv"><h3>The network learns a function</h3><p id="tr-c2">DQN lands <b class="c-violet">73–100%</b> of every held-out group, from what it learned on nearby gaps and heights. Same-height 4-gaps are its weakest: they sit at the edge of what the plans can reach.</p></div>
+      <div class="card rv"><h3>The network learns a function</h3><p id="tr-c2">Never practised, DQN and PPO each land <b class="c-violet">73–100%</b> of every group, from what they learned on nearby gaps and heights. Same-height 4-gaps are its weakest: they sit at the edge of what the plans can reach.</p></div>
       <div class="card rv"><h3>When the table lands one, it borrowed</h3><p id="tr-c3">For 146 of 147 held-out 3-block gaps the table played its own row's best plan: rows that other jumps had filled. Same-height 3-gaps land 100% that way; 3-gaps that climb one block land 0%, one block down 24%.</p></div>
     </div>
   </div>
@@ -420,7 +420,7 @@ footer li{margin-bottom:6px}
       <p class="lead">In the class presentations the professor asked teams: does it really generalize, is that demo cherry-picked, and what made things work or not? Our answers, with the number behind each.</p>
     </div>
     <div class="cards c3">
-      <div class="card rv"><h3>Does it work on maps it never saw?</h3><span class="big c-pink">21–22 · 22–24</span><p>All three learners land 21–22 of 24 on Map 2 and 22–24 of 28 on Map 3, which no agent trained or was tuned on. On 150 brand-new courses scored once at the end, with each learner's last copy: PPO <b class="c-pink">763</b>, DQN <b class="c-violet">723</b>, the table <b class="c-cyan">657</b>. On jump shapes held out of practice, DQN lands 73–100% of every group; the table 22–53%, close to a random plan.</p></div>
+      <div class="card rv"><h3>Does it work on maps it never saw?</h3><span class="big c-pink">21–22 · 22–24</span><p>All three learners land 21–22 of 24 on Map 2 and 22–24 of 28 on Map 3, which no agent trained or was tuned on. On 150 brand-new courses scored once at the end, with each learner's last copy: PPO <b class="c-pink">763</b>, DQN <b class="c-violet">723</b>, the table <b class="c-cyan">657</b>. On jump shapes left out of practice, PPO and DQN land 80–100% on average; the table 54–76%.</p></div>
       <div class="card rv"><h3>Is the live video cherry-picked?</h3><span class="big">1 take</span><p>One take, every jump shown, misses included. Our first models both landed all 28 jumps of Map 1 live, as the simulator predicted. A weaker 60k-run table missed exactly the 2 jumps the simulator said it would.</p></div>
       <div class="card rv"><h3>Why does it still miss?</h3><span class="big c-red">58 / 150</span><p>fresh test courses have a jump that none of our 150 plans can land from standing, mostly same-height 4-block gaps. No learner can pass those. Of every other jump, the Q-table lands <b class="c-cyan">98%</b> from standing, PPO 99% and DQN all of them; in chains, all three pick a landing plan about 95% of the time.</p></div>
       <div class="card rv"><h3>Isn't practising in a simulator cheating?</h3><span class="big">practice ≠ play</span><p>The learners practise in a fast copy of the game's physics, like another team in our class (Cave Explorer) did with a NumPy copy of Minecraft. While playing live, each learner decides alone in under 1 ms, with no simulator.</p></div>
@@ -625,14 +625,14 @@ charts['c-cells'] = (W, H) => {
 };
 
 
-/* held-out study on the balanced mix (e12/e09), seed 999, train seed 17; Q-table = the slides' table (step 1/visits, 1.2M runs); DQN = kept copy */
+/* held-out study on the balanced mix (e12/e09), seed 999, train seed 17; Q-table = the slides' table (step 1/visits, 1.2M runs); DQN, PPO = kept copy */
 const TRANSFER = [
-  ['same height', 'any gap, ±1 block', 'flat', 38, 95, 39, 97],
-  ['4-block gaps', 'same height', 'flat 4', 22, 73, 5, 86],
-  ['3-block gaps', 'between 2 and 4', '3-gap', 49, 100, 24, 100],
-  ['4-block gaps', 'between 3 and 5', '4-gap', 40, 89, 12, 100],
-  ['3-block drops', 'between 2 and 4', 'drop', 53, 100, 42, 98],
-  ['1-block climbs', 'beyond practice', 'climb', 40, 94, 40, 98],
+  /* [name, share of practice left out, short, Q-table, DQN, PPO (each the mean of practised and never practised), random plan] */
+  ['flat 4-block gaps', '10% of practice', 'flat 4', 54, 87, 80, 5],
+  ['3-block gaps', '13% of practice', '3-gap', 74, 100, 100, 24],
+  ['4-block gaps', '10% of practice', '4-gap', 70, 95, 100, 12],
+  ['3-block drops', '4% of practice', 'drop', 76, 100, 100, 42],
+  ['1-block climbs', '20% of practice', 'climb', 69, 97, 94, 40],
 ];
 /* three agents, one colour each, everywhere */
 const AG = { table: 'var(--cyan)', dqn: 'var(--violet)', ppo: 'var(--pink)' };
@@ -655,22 +655,21 @@ charts['c-choices'] = (W, H) => {
 };
 
 charts['c-transfer'] = (W, H) => {
-  /* [name, sub, short, Q-table held out, DQN held out, random plan, Q-table control] */
   const groups = TRANSFER;
-  const narrow = W < 620, top = 74, B = narrow ? 40 : 52, L = 34, R = 6, n = groups.length, gw = (W - L - R) / n, Y = v => H - B - (H - top - B) * v / 100, bw = Math.min(40, gw * .3), fs = narrow ? 11 : 14;
-  let s = better(0, 16, 'Higher is better: % of landable held-out jumps');
+  const narrow = W < 620, top = 74, B = narrow ? 40 : 52, L = 34, R = 6, n = groups.length, gw = (W - L - R) / n, Y = v => H - B - (H - top - B) * v / 100, bw = Math.min(34, gw * .27), gap = 2, fs = narrow ? 10 : 13;
+  let s = better(0, 16, 'Higher is better: % of landable jumps, mean of practised and never practised');
   [0, 50, 100].forEach(t => s += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>` + T(L - 6, Y(t) + 5, t, 'class="m" text-anchor="end" style="font-size:13px"'));
-  groups.forEach(([nm, sub, short, tb, dq, rnd, ctl], i) => {
-    const cx = L + gw * i + gw / 2, xt = cx - bw - 2, xd = cx + 2;
-    s += `<rect data-fade x="${xt}" y="${Y(ctl)}" width="${bw}" height="${Y(0) - Y(ctl)}" rx="3" fill="${AG.table}" fill-opacity="0.3"/>`;
-    [[tb, AG.table, xt], [dq, AG.dqn, xd]].forEach(([v, col, x]) => {
-      s += `<rect class="gy" data-grow="y" x="${x}" y="${Y(Math.max(v, .8))}" width="${bw}" height="${Y(0) - Y(Math.max(v, .8))}" rx="3" fill="${col}"/>`;
-      s += T(x + bw / 2, Y(v) - 7, `<tspan data-count="${Math.round(v)}">${Math.round(v)}</tspan>`, `class="hi" text-anchor="middle" style="fill:${col};font-size:${fs}px"`);
+  groups.forEach(([nm, sub, short, tb, dq, pp, rnd], i) => {
+    const cx = L + gw * i + gw / 2, x0 = cx - 1.5 * bw - gap;
+    [[tb, AG.table], [dq, AG.dqn], [pp, AG.ppo]].forEach(([v, col], k) => {
+      const x = x0 + k * (bw + gap);
+      s += `<rect class="gy" data-grow="y" x="${x}" y="${Y(v)}" width="${bw}" height="${Y(0) - Y(v)}" rx="3" fill="${col}"/>`;
+      s += T(x + bw / 2, Y(v) - 7, `<tspan data-count="${v}">${v}</tspan>`, `class="hi" text-anchor="middle" style="fill:${col};font-size:${fs}px"`);
     });
-    s += `<line data-fade x1="${xt - 3}" x2="${xd + bw + 3}" y1="${Y(rnd)}" y2="${Y(rnd)}" stroke="var(--red)" stroke-width="2.6" stroke-dasharray="6 3"/>`;
-    s += lines(cx, H - B + 18, narrow ? [short] : [nm, sub], 'text-anchor="middle" style="font-size:' + (narrow ? 11 : 13) + 'px"');
+    s += `<line data-fade x1="${x0 - 3}" x2="${x0 + 3 * bw + 2 * gap + 3}" y1="${Y(rnd)}" y2="${Y(rnd)}" stroke="var(--red)" stroke-width="2.6" stroke-dasharray="6 3"/>`;
+    s += lines(cx, H - B + 18, narrow ? [short] : [nm, sub + ' left out'], 'text-anchor="middle" style="font-size:' + (narrow ? 11 : 13) + 'px"');
   });
-  s += T(0, 44, 'Q-table', `class="lab" style="fill:${AG.table};font-size:13px"`) + T(62, 44, 'DQN', `class="lab" style="fill:${AG.dqn};font-size:13px"`) + T(106, 44, '- - - random plan, no learning', 'class="lab" style="fill:var(--red);font-size:13px"');
+  s += T(0, 44, 'Q-table', `class="lab" style="fill:${AG.table};font-size:13px"`) + T(62, 44, 'DQN', `class="lab" style="fill:${AG.dqn};font-size:13px"`) + T(102, 44, 'PPO', `class="lab" style="fill:${AG.ppo};font-size:13px"`) + T(142, 44, '- - - random plan', 'class="lab" style="fill:var(--red);font-size:13px"');
   return s;
 };
 
