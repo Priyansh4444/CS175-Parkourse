@@ -4,6 +4,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import TypedDict
 
 R = Path("/home/pronsh/School/parkour-runs/balanced-20261209/transfer")
 REPO = Path("/home/pronsh/School/CS175-Parkourse-merge")
@@ -20,13 +21,21 @@ M = [
 SLOTS = int(sys.argv[1]) if len(sys.argv) > 1 else 6
 GROUPS = ("control", "flat", "flat4", "gap3", "gap4", "drop3", "up1")
 LEARNERS = ("table-base", "dqn", "dqn-final")
-jobs: list[dict] = []
+
+
+class Job(TypedDict):
+    name: str
+    args: list[str]
+    weight: int
+    needs: list[Path]
+    done: Path
+
+
+jobs: list[Job] = []
 
 
 def add(name: str, args: list[str], weight: int, needs: list[Path], done: Path) -> None:
-    jobs.append(
-        {"name": name, "args": args, "weight": weight, "needs": needs, "done": done}
-    )
+    jobs.append(Job(name=name, args=args, weight=weight, needs=needs, done=done))
 
 
 for g in GROUPS:
@@ -103,9 +112,13 @@ for seed in (999, 5151):
 for s in (999, 5151):
     (R / f"score-{s}").mkdir(exist_ok=True)
 adopted = set(sys.argv[2:])  # jobs an earlier runner started that are still going
-running = {j["name"]: (None, j, time.time()) for j in jobs if j["name"] in adopted}
-pending = [j for j in jobs if not j["done"].exists() and j["name"] not in adopted]
-failed = []
+running: dict[str, tuple[subprocess.Popen[bytes] | None, Job, float]] = {
+    j["name"]: (None, j, time.time()) for j in jobs if j["name"] in adopted
+}
+pending: list[Job] = [
+    j for j in jobs if not j["done"].exists() and j["name"] not in adopted
+]
+failed: list[str] = []
 while pending or running:
     for name, (proc, job, began) in list(running.items()):
         if proc is None:
