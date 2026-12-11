@@ -81,73 +81,45 @@
   },
   "sl_11": {
     "kicker": "WRONG CHOICES ONLY",
-    "headline": "On landable jumps, all three learners pick right 94–96%",
-    "box_label": "WHY THE TABLE PICKS WRONG",
+    "headline": "On jumps that can be landed, all three pick right 94–96%",
+    "box_label": "THE TABLE'S 62 WRONG PICKS",
     "box_stat": "62 of 62",
-    "box_body": "mistakes where the right plan had already been tried in that row but scored lower.",
-    "tag": "Simulator · 150 validation courses · jumps no plan can land (impossible, or after a bad set-up) are skipped · Q-table step 1/visits · seed 17 each",
+    "box_body": "times, a plan that lands was already in the table's row and had been tried. It just had a lower average score than the plan the table picked.",
+    "tag": "Simulator · 150 validation courses · landable = at least one of the 150 plans lands from the bot's exact spot · ~90 unlandable jumps skipped · seed 17",
     "notes": [
-      "Where do the mistakes come from? On landable jumps, all three pick a landing plan almost every time: the table 94 percent, DQN 96, PPO 96.",
-      "In all 62 of the table's misses, the right plan was already in that row. It just scored lower."
+      "Where do the misses come from? Before every jump, we rewind the simulator and try all 150 plans. If at least one lands, the jump counts as landable.",
+      "On those jumps, all three learners pick a plan that lands about 95 percent of the time.",
+      "And the table's 62 wrong picks weren't gaps in what it knew. Every time, a working plan was already in its row. It had just scored it lower."
+    ],
+    "context": [
+      "Landable: before each jump the simulator is rewound and all 150 plans are tried from the bot's exact position and speed. If at least one plan lands, the jump is landable. Not every jump is: 85 of the 1,198 jumps on these courses are beyond every plan (49 of them are flat 4-block gaps), and some jumps become impossible because the previous landing left the bot in a bad spot, for example too close to the edge to run up. Those are skipped: 84 decisions for the table, 95 for DQN, 90 for PPO, out of about 1,200.",
+      "Right plan: any plan that lands from that spot. On the jumps the table got wrong, a median of only 15 of the 150 plans land, so these are the hard ones.",
+      "How this differs from the streak slides: a streak mixes three things, jumps nobody can land, bad set-ups left by the previous jump, and bad picks. This slide removes the first two and scores only the pick, one jump at a time. All three learners are close here (62, 49 and 45 wrong picks out of about 1,100); small per-jump differences add up in a streak because one miss ends it.",
+      "62 of 62: for each of the table's 62 wrong picks we looked inside its row, the table's memory for that situation. In all 62, at least one plan that lands had already been tried in that row, but its average score was lower than the plan the table chose (by a median of about 23 points). So the table was not missing information; its averages pointed the wrong way. A likely reason: a row lumps together nearby situations (8 rounded numbers), so a score averages over jumps that are similar but not identical.",
+      "The dashed line at 99.1%: if the table kept the same rows but always picked the plan that really is best for each row, it would land 99.1% of these jumps. The rows are detailed enough; the scores are what fall short."
     ]
   },
   "sl_08": {
     "kicker": "AFTER TRAINING, LIVE",
-    "headline": "Live on Map 1, both learners land all 28 jumps",
+    "headline": "Live on Map 1, our Q-table lands all 28 jumps",
     "gif": "live-final.gif",
-    "live_label": "MAP 1 · LIVE · FIRST MODELS",
+    "live_label": "MAP 1 · LIVE · Q-TABLE",
     "live_rows": [
       [
         "Q-table",
         "28 / 28",
         "22D3EE"
-      ],
-      [
-        "DQN",
-        "28 / 28",
-        "A78BFA"
       ]
     ],
-    "test_label": "RETRAINED · SIMULATOR",
-    "test_rows": [
-      [
-        "Q-table",
-        [
-          "27/28",
-          "21/24",
-          "22/28"
-        ],
-        "22D3EE"
-      ],
-      [
-        "DQN",
-        [
-          "28/28",
-          "21/24",
-          "22/28"
-        ],
-        "A78BFA"
-      ],
-      [
-        "PPO",
-        [
-          "26/28",
-          "22/24",
-          "24/28"
-        ],
-        "F06292"
-      ]
-    ],
-    "test_note": "Maps 2–3 never trained on; restart after a miss",
-    "tag": "Live Minecraft server · one take, no edits · video: the Q-table · live runs used our first models; DQN's was not filmed",
+    "test_rows": [],
+    "tag": "Live Minecraft server · one take, no edits · the Q-table we trained before switching to our final practice mix",
     "notes": [
-      "Remember those missed jumps? Here is our fully trained Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1, no misses. Our first DQN landed all 28 live too.",
-      "After retraining, all three land 21 or 22 of 24 on Map 2, and 22 to 24 of 28 on Map 3, in the simulator."
+      "Remember those missed jumps? Here is our trained Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1, no misses."
     ],
-    "test_cols": [
-      "MAP 1",
-      "MAP 2",
-      "MAP 3"
+    "live_body": "Every jump of Map 1 on a real Minecraft server, in one take, with no restarts.",
+    "context": [
+      "Why only the Q-table: this live run used the Q-table we trained first, on our earlier practice mix (1.2 million practice runs). Our first DQN also landed all 28 jumps live, but that run was not filmed, so the slide shows only what you can see.",
+      "Trained vs retrained: later we changed the practice courses to a more balanced mix of jumps and retrained all three learners on it. Those final models were scored only in the simulator, not live. On the same maps they land 26 to 28 of 28 on Map 1, 21 or 22 of 24 on Map 2 and 22 to 24 of 28 on Map 3, restarting after a miss. Maps 2 and 3 were never trained on."
     ]
   },
   "sl_t1": {
@@ -163,10 +135,15 @@
   "sl_14": {
     "kicker": "READING THE TABLE",
     "headline": "The Q-table names the hard jumps; every streak halves",
-    "tag": "Simulator · 200 courses (1,600 jumps) per set · baseline: random landable jumps · hard = the table's 15 lowest shapes · DQN, PPO: 2 seeds",
+    "tag": "Simulator · 200 courses per set · normal: random jumps some plan can land · hard: the 15 jump types the table rates worst · DQN, PPO: 2 seeds",
     "notes": [
-      "One bonus of a table: you can read it. Every score is an average of real tries. Its 15 lowest-scoring jump types build courses that cut every streak in half: the table 76 to 37 percent, DQN 84 to 41, PPO 87 to 43.",
-      "Only 14 of 150 plans land those jumps, against 63 normally. The table found the jumps that are hard for everyone; a network can't point to them like this."
+      "One bonus of a table: you can read it. Every score is an average of real tries. We took the 15 jump types the table rates worst, where even its best plan scores lowest, and built courses from them. Every learner's streak halved: the table 76 to 37 percent, DQN 84 to 41, PPO 87 to 43.",
+      "These jumps really are hard: only about 14 of the 150 plans land them, against 63 on a typical jump. A network can't point to them like this."
+    ],
+    "context": [
+      "'Rates worst' means the jump types whose best score in the table is lowest, the ones the table expects to go worst. It does not mean least practised: each of these 15 types was tried between 1.7 thousand and 98 thousand times.",
+      "'14 of 150 plans': in our jump encyclopedia every jump type is tried with all 150 plans. A typical jump that some plan can land has about 63 plans that work; the table's 15 worst-rated types have only about 14. So the table's low scores point at jumps that are hard for any learner, not just for the table.",
+      "Streak here is the share of jumps landed in a row, over 200 courses of 8 jumps for each set (normal and hard)."
     ]
   },
   "sl_rf": {

@@ -440,8 +440,8 @@ def hard_maps():
 
     # Left: ways to land each jump.
     rows = [
-        ("average jump", statistics.mean(landable), BASE),
-        ("the table's 15 lowest", statistics.mean(hard), LOOK),
+        ("a typical jump", statistics.mean(landable), BASE),
+        ("table's 15 worst-rated", statistics.mean(hard), LOOK),
     ]
     for y, (_n, v, col) in enumerate(rows):
         a1.barh(y, v, height=0.5, color=col)
@@ -465,7 +465,7 @@ def hard_maps():
     a1.set_axisbelow(True)
     a1.spines["left"].set_visible(False)
     a1.set_xlabel("fewer plans that work = harder jump")
-    caption(a1, "Of 150 plans, how many land the jump", y=1.04)
+    caption(a1, "How many of our 150 plans land it", y=1.04)
 
     # Right: the learners on random vs hard courses (DQN and PPO: mean of seeds 17 and 43).
     names, cols = ["Q-table", "DQN", "PPO"], [TABLE, DQN, PPO_C]

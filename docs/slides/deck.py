@@ -309,6 +309,8 @@ class Slide:
 
 S = []
 NOTES = {}
+CONTEXT = {}  # sid -> reader-context paragraphs, shown under the notes, never narrated
+CONTEXT_HEAD = "Reader context (not read aloud)"
 
 
 def new(sid, bg="bg.png", create=False):
@@ -333,6 +335,7 @@ def head(s, kicker, title):
 
 def notes(sid, default):
     NOTES[sid] = c(sid, "notes", default)
+    CONTEXT[sid] = c(sid, "context", [])
 
 
 def chart_slide(sid, kicker, title, img, tag, y=1.3, h=3.75):
@@ -453,60 +456,41 @@ s.tag(
 notes("sl_06", ["Misses roughly halved on maps it never trained on."])
 
 # 5. Final run, live ----------------------------------------------------------
+# Only what the video shows: the Q-table's live run. The retrained models were scored in the simulator only,
+# and that story lives in the speaker notes' reader context.
 s = new("sl_08")
-head(s, "Final run", "Live on Map 1, both learners land all 28 jumps")
+head(s, "Final run", "Live on Map 1, our Q-table lands all 28 jumps")
 s.image(c("sl_08", "gif", "live-final.gif"), 0.5, 1.35, 5.6, 3.15, outline=LINE)
 s.text(
     6.45,
     1.35,
     3.1,
     0.3,
-    c("sl_08", "live_label", "MAP 1 · LIVE"),
+    c("sl_08", "live_label", "MAP 1 · LIVE · Q-TABLE"),
     9.5,
     CYAN,
     BODY,
     True,
     700,
 )
-y = 1.68
-for name, res, col in c(
-    "sl_08", "live_rows", [["Q-table", "28 / 28", CYAN], ["DQN", "28 / 28", VIOLET]]
-):
-    s.text(6.45, y, 1.4, 0.5, name, 14, TEXT, BODY, valign="MIDDLE")
-    s.text(7.85, y, 1.7, 0.5, res, 24, col, HEAD, True, valign="MIDDLE")
-    y += 0.52
-s.rect(6.45, 2.85, 3.05, 0.015, fill=LINE, outline=None)
+y = 1.72
+for _name, res, _col in c("sl_08", "live_rows", [["Q-table", "28 / 28", CYAN]]):
+    s.text(6.45, y, 3.1, 0.85, res, 44, CYAN, HEAD, True, valign="MIDDLE")
+    s.text(6.45, y + 0.85, 3.1, 0.3, "jumps landed", 12, MUTED, BODY)
+    y += 1.25
+s.rect(6.45, y + 0.05, 3.05, 0.015, fill=LINE, outline=None)
 s.text(
     6.45,
-    2.95,
+    y + 0.2,
     3.1,
-    0.3,
-    c("sl_08", "test_label", "MAPS 2–3 · TEST · SIMULATOR"),
-    9.5,
-    MUTED,
-    BODY,
-    True,
-    700,
-)
-# One column per map, so every score reads as a fraction.
-cols = c("sl_08", "test_cols", ["MAP 1", "MAP 2", "MAP 3"])
-xs = (7.3, 8.05, 8.8)
-for x, h in zip(xs, cols, strict=True):
-    s.text(x, 3.25, 0.75, 0.25, h, 8.5, DIM, BODY, True, 700, align="CENTER")
-y = 3.5
-for name, res, col in c("sl_08", "test_rows", []):
-    s.text(6.45, y, 0.85, 0.4, name, 12.5, TEXT, BODY, valign="MIDDLE")
-    for x, v in zip(xs, res, strict=True):
-        s.text(x, y, 0.75, 0.4, v, 14, col, HEAD, True, align="CENTER", valign="MIDDLE")
-    y += 0.4
-s.text(
-    6.45,
-    max(4.32, y + 0.02),
-    3.1,
-    0.4,
-    c("sl_08", "test_note", "maps they never trained on"),
-    10.5,
-    MUTED,
+    1.0,
+    c(
+        "sl_08",
+        "live_body",
+        "Every jump of Map 1 on a real Minecraft server, in one take, with no restarts.",
+    ),
+    12.5,
+    TEXT,
     BODY,
 )
 s.tag(
@@ -964,8 +948,17 @@ def main():
             if sid in HIDDEN
             else f"[{sec // 60}:{sec % 60:02d}]"
         )
-        notes[sid] = {"cue": cue, "lines": bl, "words": words, "title": sl.headline}
+        ctx = CONTEXT.get(sid, [])
+        notes[sid] = {
+            "cue": cue,
+            "lines": bl,
+            "context": ctx,
+            "words": words,
+            "title": sl.headline,
+        }
         md += [f"## {cue} {sl.headline}", ""] + [f"- {b}" for b in bl] + [""]
+        if ctx:
+            md += [f"*{CONTEXT_HEAD}*", ""] + [f"> {p}\n>" for p in ctx] + [""]
         if sid != "sl_16" and sid not in BACKUP + HIDDEN:
             t += words / wpm * 60
             total += words
@@ -990,6 +983,10 @@ def main():
             body = "\n".join(n["lines"])
             txt = f"{n['cue']} {n['title']}\n{body}"
             head = len(n["cue"]) + 1 + len(n["title"]) + 1
+            # Reader context goes after the narrated bullets, under a bold header, as plain paragraphs.
+            ctx_at = len(txt)
+            if n["context"]:
+                txt += "\n\n" + CONTEXT_HEAD + "\n" + "\n".join(n["context"])
             req.append({"insertText": {"objectId": nid, "text": txt}})
             req.append(
                 {
@@ -1012,12 +1009,28 @@ def main():
                         "textRange": {
                             "type": "FIXED_RANGE",
                             "startIndex": head,
-                            "endIndex": len(txt),
+                            "endIndex": ctx_at,
                         },
                         "bulletPreset": "BULLET_DISC_CIRCLE_SQUARE",
                     }
                 }
             )
+            if n["context"]:
+                h0 = ctx_at + 2
+                req.append(
+                    {
+                        "updateTextStyle": {
+                            "objectId": nid,
+                            "textRange": {
+                                "type": "FIXED_RANGE",
+                                "startIndex": h0,
+                                "endIndex": h0 + len(CONTEXT_HEAD),
+                            },
+                            "style": {"bold": True},
+                            "fields": "bold",
+                        }
+                    }
+                )
         (OUT / "notes-requests.json").write_text(
             json.dumps(req, separators=(",", ":"), ensure_ascii=False)
         )
