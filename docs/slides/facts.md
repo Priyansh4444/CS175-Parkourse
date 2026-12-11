@@ -124,7 +124,7 @@ Source: `docs/slides/data/hard-maps.json` (DQN and PPO seed 17) and `hard-maps-s
 
 ## New jump shapes (e09 on the balanced mix, sim, train seed 17)
 One shape group held out of practice at a time, tested from standing. Landed of landable held-out jumps; random = expected share for a random plan; control = trained with nothing held out.
-On the slide: five groups, each a small slice of practice (share of the 15,990 practice jumps, 2,000 courses, seed 17): flat4 9.9%, gap3 13.2%, gap4 9.7%, drop3 4.2%, up1 20.2%. The same-height group (flat, 40.1%) is left off the slide as too big a hole; its numbers stay in the table below. Every held-out table still got the full 1.2M practice runs (flat4: 3.12M practice jumps vs 3.42M for the control).
+On the slide: five groups, each a small slice of practice (share of the 15,990 practice jumps, 2,000 courses, seed 17): flat4 9.9%, gap3 13.2%, gap4 9.7%, drop3 4.2%, up1 20.2%. The same-height group (flat, 40.1%) is left off the slide as too big a hole; its numbers stay in the table below. The slide's bar is the mean of the practised (control) and never-practised runs: Q-table 54 / 74 / 70 / 76 / 69, DQN 87 / 100 / 95 / 100 / 97 (flat4, gap3, gap4, drop3, up1). Every held-out table still got the full 1.2M practice runs (flat4: 3.12M practice jumps vs 3.42M for the control).
 
 
 | Held-out group | Landable (999) | Q-table | DQN kept / last | Random | Q-table control | 5151: Q-table / DQN |

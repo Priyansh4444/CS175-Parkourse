@@ -719,7 +719,7 @@ def transfer():
     learners = [("table-count", "Q-table", TABLE), ("dqn", "DQN", DQN)]
     if "ppo" in d["flat4"]:
         learners.append(("ppo", "PPO", PPO_C))
-    bars = [("practised", "Q-table, practised", BASE), *learners]
+    bars = learners
     f, ax = fig(9.1, 3.6)
     n = len(bars)
     w = 0.8 / n
@@ -727,11 +727,11 @@ def transfer():
         G = d[g]
         rnd = G["dqn"]["random_plan_expectation"] * 100
         for bi, (lk, _label, col) in enumerate(bars):
-            if lk == "practised":  # the same table when it did practise these jumps
-                v = G["table-count"]["control"]["held_out_shapes"]["landed_of_landable"]
-            else:
-                v = G[lk]["held_out_trained"]["held_out_shapes"]["landed_of_landable"]
-            v *= 100
+            # One bar: the mean of practising these jumps (control) and never practising them.
+            v = statistics.mean(
+                G[lk][run]["held_out_shapes"]["landed_of_landable"] * 100
+                for run in ("control", "held_out_trained")
+            )
             x = gi + (bi - (n - 1) / 2) * w
             ax.bar(x, v, w * 0.88, color=col, zorder=2)
             ax.text(
@@ -742,12 +742,10 @@ def transfer():
                 va="bottom",
                 zorder=5,
                 fontsize=10,
-                color=MUTED if lk == "practised" else TEXT,
+                color=TEXT,
                 fontweight="bold",
             )
-        x0 = (
-            gi + (1 - (n - 1) / 2) * w - w * 0.44
-        )  # the random line spans the never-practised bars
+        x0 = gi - (n - 1) / 2 * w - w * 0.44  # the random line spans the group
         ax.plot(
             [x0, gi + (n - 1) / 2 * w + w * 0.44],
             [rnd, rnd],
@@ -768,16 +766,15 @@ def transfer():
     ax.grid(axis="y")
     ax.set_axisbelow(True)
     ax.set_xlim(-0.55, len(groups) - 0.45)
-    caption(ax, "% of landable jumps landed   ↑ higher is better", y=1.09)
-    key(
+    caption(
         ax,
-        [(bars[0][1], bars[0][2])]
-        + [(f"{lab}, never practised", c) for _, lab, c in learners],
-        y=1.02,
+        "% of landable jumps landed: mean of practised and never practised   ↑ higher is better",
+        y=1.09,
     )
+    key(ax, [(lab, c) for _, lab, c in learners], y=1.02)
     ax.text(
         1.0,
-        1.09,
+        1.02,
         "red dashes: a random plan, no learning",
         transform=ax.transAxes,
         ha="right",
