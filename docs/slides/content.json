@@ -158,7 +158,7 @@
     "notes": [
       "Does it generalize? We left one small kind of jump out of practice at a time, 4 to 20% of practice jumps, with full practice on everything else.",
       "Each bar averages a run that practised those jumps and one that never did: PPO and DQN land 80 to 100%, the table 54 to 76%.",
-      "The table only reuses rows other jumps filled; the network fills in between."
+      "The table only reuses rows other jumps filled; the networks fill in between."
     ]
   },
   "sl_14": {

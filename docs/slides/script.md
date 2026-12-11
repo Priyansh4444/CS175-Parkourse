@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-12 narrated slides, 668 spoken words, about 4.8 minutes at 140 words per minute. The appendix, 1 hidden slide and 1 backup slides after it are not narrated.
+12 narrated slides, 670 spoken words, about 4.8 minutes at 140 words per minute. The appendix, 1 hidden slide and 1 backup slides after it are not narrated.
 
 ## [0:00] Parkourse
 
@@ -44,11 +44,11 @@
 - Here's our first Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN also landed all 28 live.
 - After we rebalanced practice and retrained, the simulator gives all three 21 or 22 of 24 on Map 2 and 22 to 24 of 28 on Map 3.
 
-## [3:05] Practised or not, DQN lands 87–100%; the table 54–76%
+## [3:05] Practised or not, PPO and DQN land 80–100%; table 54–76%
 
 - Does it generalize? We left one small kind of jump out of practice at a time, 4 to 20% of practice jumps, with full practice on everything else.
-- Each bar averages a run that practised those jumps and one that never did: DQN lands 87 to 100%, the table 54 to 76%.
-- The table only reuses rows other jumps filled; the network fills in between.
+- Each bar averages a run that practised those jumps and one that never did: PPO and DQN land 80 to 100%, the table 54 to 76%.
+- The table only reuses rows other jumps filled; the networks fill in between.
 
 ## [3:30] The Q-table names the hard jumps; every streak halves
 
