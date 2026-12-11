@@ -80,23 +80,21 @@
     ]
   },
   "sl_11": {
-    "kicker": "WRONG CHOICES ONLY",
-    "headline": "On jumps that can be landed, all three pick right 94–96%",
+    "kicker": "GRADING EACH PICK",
+    "headline": "Frozen and graded jump by jump, all three pick right 94–96%",
     "box_label": "THE TABLE'S 62 WRONG PICKS",
     "box_stat": "62 of 62",
-    "box_body": "times, a plan that lands was already in the table's row and had been tried. It just had a lower average score than the plan the table picked.",
-    "tag": "Simulator · 150 validation courses · landable = at least one of the 150 plans lands from the bot's exact spot · ~90 unlandable jumps skipped · seed 17",
+    "box_body": "times, the right plan was already in its table and had been tried. It just scored lower than the plan it picked.",
+    "tag": "Simulator · learners frozen after training · answer key: which of the 150 plans land from each spot · 150 validation courses · seed 17",
     "notes": [
-      "Where do misses come from? Before each jump, we rewind the simulator and try all 150 plans. If any lands, the jump is landable.",
-      "On those, all three learners pick a working plan about 95 percent of the time.",
-      "And the table's 62 wrong picks weren't missing knowledge: a working plan was already in its row, just scored lower."
+      "Next, we froze all three learners and graded every pick against an answer key: for each jump, which of the 150 plans would land.",
+      "Graded one jump at a time, all three pick a working plan about 95 percent of the time.",
+      "And the table's 62 wrong picks weren't gaps: the right plan was already in its table, just scored lower."
     ],
     "context": [
-      "Landable: before each jump the simulator is rewound and all 150 plans are tried from the bot's exact position and speed. If at least one plan lands, the jump is landable. Not every jump is: 85 of the 1,198 jumps on these courses are beyond every plan (49 of them are flat 4-block gaps), and some jumps become impossible because the previous landing left the bot in a bad spot, for example too close to the edge to run up. Those are skipped: 84 decisions for the table, 95 for DQN, 90 for PPO, out of about 1,200.",
-      "Right plan: any plan that lands from that spot. On the jumps the table got wrong, a median of only 15 of the 150 plans land, so these are the hard ones.",
-      "How this differs from the streak slides: a streak mixes three things, jumps nobody can land, bad set-ups left by the previous jump, and bad picks. This slide removes the first two and scores only the pick, one jump at a time. All three learners are close here (62, 49 and 45 wrong picks out of about 1,100); small per-jump differences add up in a streak because one miss ends it.",
-      "62 of 62: for each of the table's 62 wrong picks we looked inside its row, the table's memory for that situation. In all 62, at least one plan that lands had already been tried in that row, but its average score was lower than the plan the table chose (by a median of about 23 points). So the table was not missing information; its averages pointed the wrong way. A likely reason: a row lumps together nearby situations (8 rounded numbers), so a score averages over jumps that are similar but not identical.",
-      "The dashed line at 99.1%: if the table kept the same rows but always picked the plan that really is best for each row, it would land 99.1% of these jumps. The rows are detailed enough; the scores are what fall short."
+      "Answer key: we tried all 150 plans from each spot in the simulator and saved which ones land. Only the grader uses it; the learners never see it and pick as they normally do.",
+      "Why the numbers differ from earlier slides: those count jumps in a row, so impossible jumps and bad set-ups end a run. Here each pick is graded on its own, and jumps no plan can land (85 of 1,198) are skipped.",
+      "Dashed line: the same table, if every row always chose the plan that works best for that row, would score 99.1%."
     ]
   },
   "sl_08": {
@@ -182,7 +180,7 @@
       },
       {
         "number": "~95%",
-        "label": "right plan picked on landable jumps (sim)"
+        "label": "right picks, graded jump by jump (sim)"
       },
       {
         "number": "28 / 28",
