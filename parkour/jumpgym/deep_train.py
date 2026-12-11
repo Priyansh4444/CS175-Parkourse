@@ -4,9 +4,9 @@ uv run --group deep python -m parkour.jumpgym.deep_train --algo dqn --level plan
     --steps 200000 --seed 17 --out runs/dqn-plans-17
 uv run --group deep python -m parkour.jumpgym.deep_train --test runs/dqn-plans-17
 
-Settings follow the rl-baselines3-zoo defaults for small discrete tasks
-(see docs/research/papers.md), with gamma 0.9 for plans (as the table)
-and 0.99 for buttons (a jump takes ~20 button steps).
+Settings follow the rl-baselines3-zoo defaults for small discrete tasks,
+with gamma 0.9 for plans (as the table) and 0.99 for buttons
+(a jump takes ~20 button steps).
 """
 
 import argparse

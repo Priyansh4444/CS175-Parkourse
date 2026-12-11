@@ -172,7 +172,7 @@ def decisions():
 
 
 def plans_result():
-    """Slide: one plan per jump vs buttons every 2 ticks, streaks per map (plans-vs-buttons.json)."""
+    """Slide: one plan per jump vs buttons every 2 ticks, jumps landed per map (plans-vs-buttons.json)."""
     f, ax = fig(6.0, 3.55)
     maps = ["Map 1\n(validation)", "Map 2\n(test, unseen)", "Map 3\n(test, unseen)"]
     d = json.loads((DATA / "plans-vs-buttons.json").read_text())
@@ -197,21 +197,21 @@ def plans_result():
     ax.set_xticks(xs, maps, color=TEXT)
     ax.tick_params(axis="x", length=0, pad=6, labelcolor=TEXT)
     bare(ax, y=False)
-    ax.set_ylim(0, 100)
+    ax.set_ylim(0, 112)
     key(ax, [("buttons every 2 ticks", BASE), ("one plan per jump", CYAN)], y=1.0)
-    caption(ax, "streak: % of the most possible   ↑ higher is better", y=1.09)
-    look(ax, "unseen maps: about 2×", (1 + w / 2 + 0.02, 44), (1.25, 72), curve=0.25)
+    caption(ax, "jumps landed, restarting after a miss   ↑ higher is better", y=1.09)
+    look(ax, "misses about halved", (1 + w / 2 + 0.02, 89), (1.42, 103), curve=0.25)
     ax.annotate(
         "",
-        xy=(2 + w / 2 + 0.02, 23),
-        xytext=(1.6, 68),
+        xy=(2 + w / 2 + 0.02, 86),
+        xytext=(2.22, 103),
         arrowprops={
             "arrowstyle": "-|>",
             "color": LOOK,
             "lw": 1.4,
             "shrinkA": 4,
             "shrinkB": 4,
-            "connectionstyle": "arc3,rad=-0.2",
+            "connectionstyle": "arc3,rad=0.2",
             "mutation_scale": 13,
         },
     )
@@ -219,11 +219,19 @@ def plans_result():
 
 
 def learning_curve():
-    """Slide: held-out chain score vs practice, mean of 2 seeds each."""
-    f, ax = fig(9.0, 3.45)
+    """Slide: streak on the 150 validation courses vs practice, mean of 2 seeds.
+    Side dots: each learner's best check, so they match the peaks of the lines."""
+    f, (ax, ax2) = plt.subplots(
+        1,
+        2,
+        figsize=(9.0, 3.45),
+        layout="constrained",
+        sharey=True,
+        gridspec_kw={"width_ratios": [5, 1.0], "wspace": 0.02},
+    )
     c = curves()
 
-    def line(names, color, _label):
+    def line(names, color):
         rows = [c[n] for n in names]
         n = min(len(r) for r in rows)
         xs = [statistics.mean(r[i][0] for r in rows) for i in range(n)]
@@ -240,72 +248,21 @@ def learning_curve():
         )
         return xs, ys
 
-    dx, dy = line(["dqn-17", "dqn-43"], VIOLET, "DQN")
-    px, py = line(["ppo-17", "ppo-43"], PPO_C, "PPO")
-    tx, ty = line(["table-17", "table-43"], CYAN, "Q-table")
-    # plateaus: mean of the last 3 checks of the 2-seed mean
-    dq, tb = statistics.mean(dy[-3:]), statistics.mean(ty[-3:])
+    dx, dy = line(["dqn-17", "dqn-43"], VIOLET)
+    _, py = line(["ppo-17", "ppo-43"], PPO_C)
+    tx, ty = line(["table-17", "table-43"], CYAN)
     target = 640
     first = lambda xs, ys: next(x for x, y in zip(xs, ys, strict=True) if y >= target)  # noqa: E731
     ratio = round(first(tx, ty) / first(dx, dy) / 10) * 10
     ax.set_xscale("log")
-    ax.set_xlim(2e4, 8e6)
-    # DQN and PPO end close together: put the higher label above, the other below.
-    up = 9 if py[-1] >= dy[-1] else -9
-    ax.text(
-        px[-1] * 1.18,
-        py[-1] + up,
-        "PPO",
-        color=TEXT,
-        fontsize=12.5,
-        fontweight="semibold",
-        va="center",
-    )
-    ax.text(
-        dx[-1] * 1.18,
-        dy[-1] - up,
-        "DQN",
-        color=TEXT,
-        fontsize=12.5,
-        fontweight="semibold",
-        va="center",
-    )
-    ax.text(
-        tx[-1] * 1.12,
-        ty[-1] - 14,
-        "Q-table",
-        color=TEXT,
-        fontsize=12.5,
-        fontweight="semibold",
-        va="center",
-    )
-    ax.set_ylim(520, 760)
+    ax.set_xlim(2e4, 4.5e6)
+    ax.set_ylim(540, 750)
     ax.set_xticks([25e3, 1e5, 1e6, 3.4e6], ["25k", "100k", "1M", "3.4M"])
     ax.minorticks_off()
     ax.set_yticks([550, 600, 650, 700, 750])
     ax.grid(axis="y")
     ax.set_xlabel("jumps of practice (log scale)")
-    caption(ax, "streak on 150 held-out courses (max 1,198)   ↑ higher is better")
-    ax.hlines(dq, 2.5e5, 7e5, color=VIOLET, lw=1, ls=(0, (3, 3)))
-    ax.hlines(tb, 2.2e6, 3.6e6, color=CYAN, lw=1, ls=(0, (3, 3)))
-    ax.hlines(
-        dq, 1.1e6, 3.9e6, color=VIOLET, lw=0.8, ls=(0, (1, 3))
-    )  # starts after the labels
-    ax.annotate(
-        "",
-        xy=(3.9e6, tb),
-        xytext=(3.9e6, dq),
-        arrowprops={"arrowstyle": "<->", "color": LOOK, "lw": 1.3},
-    )
-    ax.text(
-        4.3e6,
-        (dq + tb) / 2,
-        f"~{round(dq - tb, -1):.0f}\nlower",
-        color=LOOK,
-        fontsize=11,
-        fontweight="semibold",
-        va="center",
-    )
+    caption(ax, "streak on 150 courses no learner practised on   ↑ higher is better")
     ax.annotate(
         "",
         xy=(first(tx, ty), target),
@@ -313,8 +270,8 @@ def learning_curve():
         arrowprops={"arrowstyle": "<->", "color": LOOK, "lw": 1.3},
     )
     ax.text(
-        1.05e5,
-        target - 9,
+        2.6e5,
+        target - 7,
         f"~{ratio}× less practice to reach {target}",
         color=LOOK,
         fontsize=11,
@@ -322,14 +279,39 @@ def learning_curve():
         ha="center",
         va="top",
     )
+
+    # Side dots: each learner's best check, read off its own line.
+    levels = [
+        ("PPO", max(py), PPO_C, 0),
+        ("DQN", max(dy), VIOLET, 0),
+        ("Q-table", max(ty), CYAN, 0),
+    ]
+    for name, v, col, nudge in levels:
+        ax2.plot([0], [v], "o", ms=10, color=col, markeredgecolor=CARD)
+        ax2.text(
+            0.14,
+            v + nudge,
+            f"{v:.0f}",
+            color=TEXT,
+            fontsize=13,
+            fontweight="bold",
+            va="center",
+        )
+        ax2.text(0.55, v + nudge, name, color=MUTED, fontsize=11, va="center")
+    ax2.set_xlim(-0.15, 1.3)
+    bare(ax2, x=False)
+    ax2.tick_params(axis="y", length=0, labelleft=False)
+    for side in ("left", "top", "right"):
+        ax2.spines[side].set_visible(False)
+    ax2.grid(axis="y")
+    caption(ax2, "best score")
     save(f, "learning-curve")
 
 
 def choices():
-    """Slide sl_11: share of right choices on decisions where some plan lands (landable-choices.json).
-    Impossible jumps and bad set-ups are skipped."""
+    """Slide sl_11: frozen learners, each pick graded against an answer key of which plans land
+    (landable-choices.json). Jumps no plan can land are skipped."""
     d = json.loads((DATA / "landable-choices.json").read_text())
-    ceiling = d["row_ceiling_pct"]
     decisions = d["DQN"]["counts"]["landable decisions"]
 
     def pct(k):
@@ -349,16 +331,6 @@ def choices():
     top = len(rows) - 0.1
     f, ax = fig(6.1, 2.9)
     ys = np.arange(len(rows))[::-1]
-    ax.axvline(ceiling, color=TEXT, ls=(0, (4, 3)), lw=1.2)
-    ax.text(
-        ceiling - 0.15,
-        top - 0.3,
-        f"a table with the best\nplan in every row: {ceiling:.1f}%",
-        ha="right",
-        va="center",
-        fontsize=10,
-        color=TEXT,
-    )
     for y, (_name, v, wrong, col) in zip(ys, rows, strict=False):
         ax.scatter([v], [y], s=110, color=col, zorder=3, edgecolor=CARD, lw=1.2)
         ax.text(
@@ -457,8 +429,8 @@ def hard_maps():
 
     # Left: ways to land each jump.
     rows = [
-        ("average jump", statistics.mean(landable), BASE),
-        ("the table's 15 lowest", statistics.mean(hard), LOOK),
+        ("a typical jump", statistics.mean(landable), BASE),
+        ("table's 15 worst-rated", statistics.mean(hard), LOOK),
     ]
     for y, (_n, v, col) in enumerate(rows):
         a1.barh(y, v, height=0.5, color=col)
@@ -482,7 +454,7 @@ def hard_maps():
     a1.set_axisbelow(True)
     a1.spines["left"].set_visible(False)
     a1.set_xlabel("fewer plans that work = harder jump")
-    caption(a1, "Of 150 plans, how many land the jump", y=1.04)
+    caption(a1, "How many of our 150 plans land it", y=1.04)
 
     # Right: the learners on random vs hard courses (DQN and PPO: mean of seeds 17 and 43).
     names, cols = ["Q-table", "DQN", "PPO"], [TABLE, DQN, PPO_C]

@@ -31,9 +31,9 @@ Rows 1–13 use the first practice mix (each catalogue shape equally likely); ro
 | 10 | [e10_learned_lookahead](e10_learned_lookahead) | Can a learned model replace the simulator lookahead? | A little at most: on fresh seed 5151 the learned lookahead scores 846 vs 824 for the same-data trees (+22, inside seed noise); the simulator planners reach 920 and 1,014. Next-jump features alone made trees worse (696 vs 741). |
 | 11 | [e08_decisions](e08_decisions) `landable_choices.py` | On jumps some plan can land, how often does each learner pick a landing plan, and why is the table wrong? | Q-table 95.2% (step 1/visits; 93.9% at step 0.1), DQN 95.1%, lookahead 100% by checking. A table with the best plan per row would reach 98.9%. In every table mistake the right plan had already been tried in that row and scored lower (half by < 10 points). |
 | 12 | [e06_hard_maps](e06_hard_maps) `hard_maps_lookahead.py`, `few_plans.py` | Do hard courses hurt the 2-jump lookahead too? | No. Table-hard courses: lookahead 79% → 90% (learners −30%, −47%). Courses from the shapes the fewest plans land (6–15 of 150): Q-table 30%, DQN 23%, lookahead 83%. |
-| 13 | live (`docs/slides/video/record_la.py`) | Final live run of the 2-jump lookahead on all three maps | 28/28, 23/24, 25/28 (76/80), one take each; the 4 misses are jumps no plan lands, exactly as the simulator predicted. |
+| 13 | live (`docs/slides/video/record_la.py`) | Live run of the 2-jump lookahead on all three maps | 28/28, 23/24, 25/28 (76/80), one take each; the 4 misses are jumps no plan lands, exactly as the simulator predicted. |
 | 14 | [e12_balanced_mix](e12_balanced_mix) | Was the practice mix fair, and do the results hold on a balanced one? | No: 72% of practice jumps were big drops. Rebalanced (40% same height) and retrained: DQN still ends ~40 above the table (685 vs 647 validation, 723 vs 657 fresh, last copies); on Maps 1–3 they are even (71 vs 70 of 80). |
 
-Write-ups: `docs/research/` (progression, optimality, decisions, papers,
-presentation script) and `parkour/jumpgym/README.md` (the gym design and
-sections 6–10).
+See the [final report](../docs/report/FinalReport.pdf) for the submitted results,
+the [research notes](../docs/research/README.md) for earlier comparisons, and
+the [jumpgym README](../parkour/jumpgym/README.md) for the simulator and training setup.

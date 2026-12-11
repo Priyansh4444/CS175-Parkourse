@@ -58,7 +58,8 @@ Source: `experiments/e12_balanced_mix/results.json`; runs in `parkour-runs/balan
 | Fact | Value | Source |
 |---|---|---|
 | Plans | 150 = 5 run-ups × 2 paces × 5 take-off points × 3 air moves; the plan presses the buttons every tick | `parkour/jumpgym/plans.py` |
-| Streak, % of max, mean of 3 seeds, sim | Map 1: 41 → 63% (validation); Map 2: 12 → 28%; Map 3: 9 → 16% | `docs/slides/data/plans-vs-buttons.json` |
+| Jumps landed, restart after a miss, mean of 3 seeds, sim | Map 1: 87 → 95% (validation); Map 2: 57 → 79%; Map 3: 57 → 76%; misses 10.3 → 5.0 (Map 2), 12.0 → 6.7 (Map 3) | `docs/slides/data/plans-vs-buttons.json` (`experiments/e12_balanced_mix/jumps.py`) |
+| Old streak measure (dropped: one late miss cuts every earlier streak) | Map 1: 41 → 63%; Map 2: 12 → 28%; Map 3: 9 → 16% | `c/button-streaks.json`, `c/plans-test-*.log` |
 | Training | buttons: 600k runs per seed; plans: 60k runs; kept copy = best Map 1 check (so Map 1 is optimistic) | same |
 
 ## Q-table vs DQN (seed 999, sim)

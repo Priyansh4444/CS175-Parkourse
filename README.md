@@ -2,6 +2,22 @@
 
 A CS 175 project on learning to time Minecraft parkour jumps.
 
+[Final report (PDF)](docs/report/FinalReport.pdf) · [Experiments and results](experiments/README.md)
+
+## Submission
+
+| Item | Where |
+| ---- | ----- |
+| Final report | [`docs/report/FinalReport.pdf`](docs/report/FinalReport.pdf) |
+| Demo notebook (runs in about 15 seconds, no Minecraft needed) | [`project.ipynb`](project.ipynb), with its outputs saved in [`project.html`](project.html) |
+| Data used by the notebook | [`data/qtable-seed17.json.gz`](data) (1.4 MB): the final jump-plan Q-table |
+| Source code | `src/` (TypeScript bot and simulator), `parkour/` (Python learners), `experiments/` (one folder per experiment) |
+| Every file, one line each | [Files](#files) below |
+
+To run the notebook, install the tools in [Setup](#setup), then run `uv run --locked --with jupyter jupyter lab project.ipynb` from the repo root.
+
+The three Minecraft worlds (`maps.zip`) are not stored here because of their size. The notebook and all simulator experiments use the platform lists in `parkour/maps/` instead, so they run without them.
+
 ## Setup
 
 Use Bash on Linux or macOS, or Git Bash on Windows. Install these tools.
@@ -143,3 +159,78 @@ The first command runs lint, type checks, and the bot protocol test. The second 
 | `python -m parkour.full_course` | Fits a demonstration policy and runs the course headless       |
 | `scripts/smoke.py`              | Checks the world copy, jump, and reset in a disposable server  |
 | `npm run check`                 | Runs lint, strict type checks, and the protocol test           |
+
+## Files
+
+Code written by others is listed in Section 5(b) of the report. Everything else below was written by the team.
+
+### Top level
+
+| File | What it is |
+| ---- | ---------- |
+| `project.ipynb`, `project.html` | Demo notebook: replays the final Q-table on Maps 1–3 and on fresh courses, and checks the report's numbers |
+| `data/qtable-seed17.json.gz` | Final jump-plan Q-table (seed 17, balanced practice mix) loaded by the notebook |
+| `package.json`, `package-lock.json` | Node dependencies (Mineflayer, prismarine-physics) and the `npm run check` script |
+| `pyproject.toml`, `uv.lock` | Python dependencies, locked; the `deep` group adds PyTorch and scikit-learn |
+| `tsconfig.json`, `biome.json`, `pyrightconfig.json` | TypeScript, lint and Python type-check settings |
+| `.github/workflows/` | CI: lint, type checks, unit tests and the Minecraft smoke test on Linux, macOS and Windows |
+
+### `src/`: the bot (TypeScript)
+
+| File | What it is |
+| ---- | ---------- |
+| `src/controls.ts` | JSON-lines protocol shared by the live bot and the simulator: reset, step, and the ten actions |
+| `src/minecraft.ts` | Live bot: joins a Minecraft server with Mineflayer and answers reset and step requests |
+| `src/offline.ts` | Offline simulator: the same protocol, stepping Mineflayer's own physics without a server |
+| `src/controls.test.ts` | Protocol tests |
+
+### `parkour/`: first learners (Python)
+
+| File | What it is |
+| ---- | ---------- |
+| `parkour/courses.py` | Starting poses and landing platforms in the three course worlds |
+| `parkour/rewards.py` | Reward and episode-ending rules |
+| `parkour/q_learning.py` | Tabular Q-learning over button presses for one jump |
+| `parkour/train.py` | Trains the button-level Q-tables (first jumps, or every jump of a map) |
+| `parkour/evaluate.py` | Runs a saved first-jump Q-table with exploring and learning off |
+| `parkour/momentum.py` | Trains per-jump Q-tables from standing and moving starts |
+| `parkour/chain.py` | Chains the per-jump tables into a full-course run |
+| `parkour/full_course.py` | Fits a course policy from a recorded demonstration and runs it headless |
+| `parkour/routing.py` | Placeholder for choosing the next platform (not used in the final method) |
+| `parkour/ppo_environment.py` | Gymnasium wrapper around the bot for button-level PPO |
+| `parkour/ppo_specialist.py`, `parkour/ppo_modular.py` | Button-level PPO with a frozen base policy and per-jump specialists |
+| `parkour/ppo_recovery.py` | Simulator-checked recovery search and data aggregation for PPO |
+| `parkour/ppo_replay.py` | Checks recorded trajectories against the unmodified simulator physics |
+| `parkour/maps/mapN-platforms.csv` | Landing platforms of Map N in order (used by every simulator run) |
+| `parkour/maps/mapN-demonstration.csv` | Recorded demonstration states, actions and headings for Map N |
+| `parkour/test_*.py` | Unit tests for the modules above |
+
+### `parkour/jumpgym/`: the final method (Python)
+
+| File | What it is |
+| ---- | ---------- |
+| `env.py` | A parkour course as a Gymnasium environment; an observation is the jump along the takeoff-to-landing line |
+| `jumps.py` | Describes any jump with three numbers (gap, side, rise) and generates practice courses |
+| `plans.py` | The 150 jump plans and `PlanEnv`, where one step is one whole jump |
+| `plan_learn.py` | Q-learning over plans: one table row per rounded takeoff situation; save and load |
+| `hill.py` | Training harness for plan-table variants, judged on validation seed 999 |
+| `qtable.py`, `train.py`, `evaluate.py` | The button-level baseline table on the same courses |
+| `deep.py`, `deep_train.py` | DQN and PPO (Stable-Baselines3) on the same courses and maps |
+| `fqi.py` | Fitted Q-iteration with extra-trees over plans |
+| `ceiling.py` | Search for the best any choice of plans can do (the ceiling) |
+| `test_*.py` | Unit tests |
+| `README.md`, `figures/` | Design notes and figures for the gym |
+
+### Other folders
+
+| Folder | What it is |
+| ------ | ---------- |
+| `experiments/eNN_*/` | One folder per experiment (e01–e12): scripts, run commands and JSON results; [index](experiments/README.md) |
+| `scripts/headless`, `scripts/headful` | Start a local Minecraft server on a copy of a map; open a client on it |
+| `scripts/smoke.py` | Starts a disposable server and checks a jump and a reset |
+| `docs/report/` | Final report (`FinalReport.tex`, `FinalReport.pdf`), its figures and `figures.py` that draws them |
+| `docs/slides/` | Presentation: chart and deck builders, data files, and the live-run recording scripts and videos |
+| `docs/research/` | Project history and the search-ceiling comparison |
+| `docs/explainer/` | A one-page visual explainer of the project |
+| `logs/ppo/` | Button-level PPO training logs |
+
