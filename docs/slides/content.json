@@ -84,8 +84,8 @@
     "headline": "Graded one pick at a time, all three are right 94–96%",
     "box_label": "VS THE LAST SLIDE",
     "box_stat": "Per pick",
-    "box_body": "The last slide counted jumps in a row, so one miss ends the run. Here each pick is graded on its own. Pick by pick the three are close; the gap in streaks comes from misses adding up.",
-    "tag": "Simulator · final copy of each learner (seed 17), frozen: no learning during the test · answer key: which of the 150 plans land from each spot · 150 validation courses",
+    "box_body": "The last slide counted jumps in a row, so one miss ends a run. Here each pick is graded alone, and the three are close.",
+    "tag": "Simulator · final copy of each learner (seed 17), frozen · answer key: which of the 150 plans land from each spot · 150 validation courses",
     "notes": [
       "We then froze each learner and graded every pick against an answer key: which of the 150 plans would land.",
       "Unlike the last slide, one miss doesn't end anything; each pick counts on its own.",
