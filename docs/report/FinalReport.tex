@@ -13,6 +13,7 @@
 \usepackage{float}
 \usepackage[section]{placeins}
 \usepackage{enumitem}
+\usepackage{needspace}
 \usepackage[compact]{titlesec}
 \titlespacing*{\section}{0pt}{1.1em}{0.5em}
 \titlespacing*{\subsection}{0pt}{0.8em}{0.35em}
@@ -41,6 +42,7 @@
 \member{Xavier Chung}{}{}
 \member{Priyansh Shah}{}{}
 \member{Casey Zhao}{}{}
+\vspace{4pt}\textbf{Code and data:} \url{https://github.com/Priyansh4444/CS175-Parkourse}
 \par}
 \vspace{4pt}\noindent\rule{\linewidth}{0.4pt}
 
@@ -130,7 +132,7 @@ All three team members contributed equally. Each member led one part of the code
 \item \textbf{Priyansh Shah}: the TypeScript bridge that gives simulator and live runs the same reset and step API, the generated-course environment, and the jump-plan learners.
 \item \textbf{Casey Zhao}: the button-level PPO agent with its training runs and logs, and the type checking and lint cleanup of the training code.
 \end{itemize}
-We designed the experiments, evaluated the learners, presented the talk and wrote this report together.
+We designed the experiments, evaluated the learners, presented the talk and wrote this report together. All code and data are in the repository linked on the first page, and its README lists every file.
 
 \begin{table}[!htbp]
 \centering\small
@@ -149,6 +151,7 @@ Location & Function \\
 \end{tabularx}
 \end{table}
 
+\needspace{11\baselineskip}
 \subsection*{(b) Code written by others}
 
 \begin{table}[!htbp]
@@ -258,6 +261,8 @@ Selecting a whole jump plan ties the reward to the decision that caused it. With
 As expected, DQN and PPO learned faster and transferred better to withheld shapes. PPO leads the main comparison on fresh streaks. The Q-table's similar standing-start performance shows where the difference emerges: a moving arrival varies from jump to jump, and a single miss ends the streak. The Q-table remains practical on a CPU. An earlier equal-shape run took about 21 minutes with 14 workers. The balanced-mix runs in the main comparison took 68 and 70 minutes with four workers each while other experiments ran alongside them.
 
 We expected more exploration to fix the Q-table's misses. It surprised us that every audited miss already had a working plan in the same row. A score pools outcomes from nearby states with different speeds or positions, so the average can favour a plan that fails on a particular arrival. The same table also revealed jumps that all three learners found hard. Its visit counts let us see how much experience supported those scores.
+
+\textbf{Lessons.} Our largest gain came from changing what the agent decides, not which algorithm learns: tuning the button Q-table never closed the gap that jump plans opened, and all three learners improved once the action matched the jump. We also learned to build a quiet yardstick early. A single 28-jump map was too noisy to rank ideas, so we moved to 150 generated validation courses and kept Maps~2--3 and seed~5151 untouched until the final comparison.
 
 From standing, none of our plans lands 85 of the 1,198 validation jumps. Adding strafing and learning new plans could widen the set of reachable jumps. We would use the table's scores to sample difficult shapes more often and check whether that improves streaks on fresh courses. The main comparison uses two training seeds, and live evidence comes from earlier policies on one map. We would retest the final policies across all three live maps before generalising to other worlds.
 
