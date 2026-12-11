@@ -361,7 +361,9 @@ s.text(
     500,
     spacing=100,
 )
-s.text(0.6, 4.6, 6.0, 0.35, "Xavier Chung · Priyansh Shah · Casey Zhao", 13, MUTED, BODY)
+s.text(
+    0.6, 4.6, 6.0, 0.35, "Xavier Chung · Priyansh Shah · Casey Zhao", 13, MUTED, BODY
+)
 notes("sl_01", ["Hi, we're Team Parkourse. We taught a bot to do Minecraft parkour."])
 
 # 2. Task ---------------------------------------------------------------------
@@ -408,7 +410,7 @@ notes(
 
 # 4. Result: plans ------------------------------------------------------------
 s = new("sl_06")
-head(s, "Result", "One choice per jump about doubled our streaks")
+head(s, "Result", "One choice per jump about halved our misses")
 s.chart("plans-result.png", 0.4, 1.3, 6.15, 3.75)
 s.rect(6.85, 1.55, 2.65, 2.9)
 s.text(
@@ -445,10 +447,10 @@ s.tag(
     c(
         "sl_06",
         "tag",
-        "Simulator · streak = jumps landed in a row, % of the most possible · mean of 3 seeds",
+        "Simulator · jumps landed, restarting after a miss · mean of 3 seeds",
     )
 )
-notes("sl_06", ["Streaks roughly doubled on maps it never trained on."])
+notes("sl_06", ["Misses roughly halved on maps it never trained on."])
 
 # 5. Final run, live ----------------------------------------------------------
 s = new("sl_08")
@@ -637,7 +639,7 @@ tiles = c(
     "sl_15",
     "tiles",
     [
-        {"number": "~2×", "label": "streaks on maps it never trained on"},
+        {"number": "~½", "label": "the misses on maps it never trained on"},
         {"number": "21/24", "label": "Map 2 live, misses as the sim predicted"},
         {"number": "≤ 80%", "label": "of the best possible, for our learners"},
         {"number": "13%", "label": "of the table ever filled"},
@@ -667,6 +669,39 @@ s.text(
     ],
 )
 notes("sl_15", ["Thanks for watching!"])
+
+# 12b. Thank you -------------------------------------------------------------
+s = new("sl_ty", bg="title.png", create=True)
+s.headline = c("sl_ty", "headline", "Thank you")
+s.text(0.6, 1.45, 6.0, 0.3, "PARKOURSE · CS 175", 11, CYAN, BODY, True, 600)
+s.text(0.6, 1.75, 6.5, 1.0, s.headline, 60, TEXT, HEAD, True)
+s.text(
+    0.6,
+    2.75,
+    5.4,
+    0.9,
+    c("sl_ty", "subtitle", "Questions?"),
+    22,
+    TEXT,
+    HEAD,
+    False,
+    500,
+    spacing=100,
+)
+s.text(
+    0.6, 4.6, 6.0, 0.35, "Xavier Chung · Priyansh Shah · Casey Zhao", 13, MUTED, BODY
+)
+s.text(
+    0.6,
+    4.95,
+    6.0,
+    0.3,
+    "github.com/Priyansh4444/CS175-Parkourse",
+    11,
+    DIM,
+    BODY,
+)
+notes("sl_ty", ["Thanks for watching!"])
 
 # 2b. The Q-table, a real row from the trained table ---------------------------
 s = new("sl_qt", create=True)
@@ -859,6 +894,7 @@ ORDER = [
     "sl_14",
     "sl_rf",
     "sl_15",
+    "sl_ty",
     "sl_up",
     "sl_16",
 ]

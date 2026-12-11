@@ -172,7 +172,7 @@ def decisions():
 
 
 def plans_result():
-    """Slide: one plan per jump vs buttons every 2 ticks, streaks per map (plans-vs-buttons.json)."""
+    """Slide: one plan per jump vs buttons every 2 ticks, jumps landed per map (plans-vs-buttons.json)."""
     f, ax = fig(6.0, 3.55)
     maps = ["Map 1\n(validation)", "Map 2\n(test, unseen)", "Map 3\n(test, unseen)"]
     d = json.loads((DATA / "plans-vs-buttons.json").read_text())
@@ -197,21 +197,21 @@ def plans_result():
     ax.set_xticks(xs, maps, color=TEXT)
     ax.tick_params(axis="x", length=0, pad=6, labelcolor=TEXT)
     bare(ax, y=False)
-    ax.set_ylim(0, 100)
+    ax.set_ylim(0, 112)
     key(ax, [("buttons every 2 ticks", BASE), ("one plan per jump", CYAN)], y=1.0)
-    caption(ax, "streak: % of the most possible   ↑ higher is better", y=1.09)
-    look(ax, "unseen maps: about 2×", (1 + w / 2 + 0.02, 44), (1.25, 72), curve=0.25)
+    caption(ax, "jumps landed, restarting after a miss   ↑ higher is better", y=1.09)
+    look(ax, "misses about halved", (1 + w / 2 + 0.02, 89), (1.42, 103), curve=0.25)
     ax.annotate(
         "",
-        xy=(2 + w / 2 + 0.02, 23),
-        xytext=(1.6, 68),
+        xy=(2 + w / 2 + 0.02, 86),
+        xytext=(2.22, 103),
         arrowprops={
             "arrowstyle": "-|>",
             "color": LOOK,
             "lw": 1.4,
             "shrinkA": 4,
             "shrinkB": 4,
-            "connectionstyle": "arc3,rad=-0.2",
+            "connectionstyle": "arc3,rad=0.2",
             "mutation_scale": 13,
         },
     )

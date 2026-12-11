@@ -238,10 +238,10 @@ footer li{margin-bottom:6px}
 
     <div class="two mt">
       <div class="figbox rv">
-        <h3>Streaks roughly doubled on unseen maps</h3>
+        <h3>Misses about halved on unseen maps</h3>
         <div class="chips" style="margin:6px 0 4px"><span class="chip sim">Simulator</span><span class="chip">Same Q-table learner, mean of 3 seeds</span></div>
         <div class="fig" id="c-plans" style="--h:280px"></div>
-        <p class="cap" style="margin:6px 0 0">Streaks: from every block on the map, how many jumps in a row the bot lands, added up and shown as a share of the most possible.</p>
+        <p class="cap" style="margin:6px 0 0">Jumps landed: the bot plays the map from the start and, after a miss, restarts on the next block, so every jump is tried once. Plans: 60,000 practice runs; buttons: 600,000.</p>
       </div>
       <div class="cards">
         <div class="card rv"><span class="big"><span class="c-red" style="text-decoration:line-through;text-decoration-thickness:2px">55</span> → <span class="c-green" data-count="7">7</span> min</span><p>to train one seed: 60,000 plan runs against 600,000 button runs for the old table.</p></div>
@@ -424,7 +424,7 @@ footer li{margin-bottom:6px}
       <div class="card rv"><h3>Is the live video cherry-picked?</h3><span class="big">1 take</span><p>One take, every jump shown, misses included. Our first models both landed all 28 jumps of Map 1 live, as the simulator predicted. A weaker 60k-run table missed exactly the 2 jumps the simulator said it would.</p></div>
       <div class="card rv"><h3>Why does it still miss?</h3><span class="big c-red">58 / 150</span><p>fresh test courses have a jump that none of our 150 plans can land from standing, mostly same-height 4-block gaps. No learner can pass those. Of every other jump, the Q-table lands <b class="c-cyan">98%</b> from standing, PPO 99% and DQN all of them; in chains, all three pick a landing plan about 95% of the time.</p></div>
       <div class="card rv"><h3>Isn't practising in a simulator cheating?</h3><span class="big">practice ≠ play</span><p>The learners practise in a fast copy of the game's physics, like another team in our class (Cave Explorer) did with a NumPy copy of Minecraft. While playing live, each learner decides alone in under 1 ms, with no simulator.</p></div>
-      <div class="card rv"><h3>What worked, and what didn't?</h3><span class="big c-green">~2×</span><p>Worked: one decision per jump doubled streaks on unseen maps, and DQN's sharing cut practice about 30×. Didn't: 14 tweaks to the button table gained at most about 50, and the table never tried 79% of its cells.</p></div>
+      <div class="card rv"><h3>What worked, and what didn't?</h3><span class="big c-green">~½</span><p>Worked: one decision per jump about halved misses on unseen maps, and DQN's sharing cut practice about 30×. Didn't: 14 tweaks to the button table gained at most about 50, and the table never tried 79% of its cells.</p></div>
       <div class="card rv" id="dqn-plus-card"><h3>Can DQN do better?</h3><span class="big c-violet">729 → 752</span><p>Yes, on new courses. We added two textbook upgrades, Double DQN and 3-step returns: on validation 721 against 685 (mean of 2 seeds). Scored once on 150 fresh courses, the best copy per seed averages <b>752</b> (736 and 767) against the base DQN’s best copies, 729. From standing it lands the same; the gain is in chains, because a set-up that ruins the next jump now costs the plan that caused it. On the three real maps it is even: 73 and 68 of 80 against 69 and 69 (simulator).</p></div>
     </div>
   </div>
@@ -528,9 +528,9 @@ charts['c-shift'] = (W, H) => {
 };
 
 charts['c-plans'] = (W, H) => {
-  const rows = [['Map 1', 'validation', 41, 63], ['Map 2', 'test', 12, 28], ['Map 3', 'test', 9, 16]];
+  const rows = [['Map 1', 'validation', 87, 95], ['Map 2', 'test', 57, 79], ['Map 3', 'test', 57, 76]];
   const L = 104, R = 52, top = 62, bw = W - L - R, rh = (H - top - 30) / 3, X = v => L + bw * v / 100;
-  let s = better(0, 16, 'Higher is better: streaks, % of max');
+  let s = better(0, 16, 'Higher is better: jumps landed, %');
   [0, 25, 50, 75, 100].forEach(t => { s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 4}" y2="${H - 26}" stroke="var(--line)"/>` + T(X(t), H - 6, t + '%', 'class="m" text-anchor="middle" style="font-size:13px"'); });
   rows.forEach(([m, k, a, b], i) => {
     const y = top + i * rh + rh / 2;
@@ -540,10 +540,7 @@ charts['c-plans'] = (W, H) => {
     s += T(X(a) - 12, y + 5, a + '%', 'class="m" text-anchor="end" style="font-size:13px"');
     s += T(X(b) + 14, y + 6, `<tspan data-count="${b}">${b}</tspan>%`, 'class="hi" style="fill:var(--cyan);font-size:15px"');
   });
-  const y2 = top + rh * 1.5, ax = X(W < 520 ? 44 : 56), ay = top + rh * 2.45;
-  s += ann(ax, ay, W < 520 ? ['Never trained', 'on Map 2'] : ['Never trained on Map 2:', '12% → 28%']);
-  s += arrow(ax + 2, ay - 14, X(28) + 10, y2 + 8, .25);
-  if (W >= 520) s += T(X(41), top - 16, 'buttons', 'class="m" text-anchor="middle" style="font-size:13px"') + T(X(63), top - 16, 'plans', 'text-anchor="middle" style="font-size:13px;fill:var(--cyan)"');
+  if (W >= 520) s += T(X(87), top - 16, 'buttons', 'class="m" text-anchor="end" style="font-size:13px"') + T(X(95), top - 16, 'plans', 'text-anchor="start" style="font-size:13px;fill:var(--cyan)"');
   return s;
 };
 
