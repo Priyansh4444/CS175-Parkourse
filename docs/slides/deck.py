@@ -7,7 +7,7 @@ Images are served from GitHub at <commit-sha>. Writes docs/slides/requests/ (git
                 ({slideId: [elementIds now on that slide]}) each list starts by deleting those
                 elements, so only our own sl_ slides are touched.
   notes.json    speaker notes with time cues;  notes-requests.json  with --notes {slideId: notesShapeId}.
-Also writes docs/slides/script.md.
+Also writes requests/script.md (git-ignored): the speaker notes as one script.
 
 Safety: every object this script creates or deletes has an id starting with "sl_". Slides made by
 teammates (any other id) are never named in a request.
@@ -361,7 +361,7 @@ s.text(
     500,
     spacing=100,
 )
-s.text(0.6, 4.6, 6.0, 0.35, "[Team member names]", 13, MUTED, BODY)
+s.text(0.6, 4.6, 6.0, 0.35, "Xavier Chung · Priyansh Shah · Casey Zhao", 13, MUTED, BODY)
 notes("sl_01", ["Hi, we're Team Parkourse. We taught a bot to do Minecraft parkour."])
 
 # 2. Task ---------------------------------------------------------------------
@@ -939,7 +939,7 @@ def main():
         f"The appendix, {len(HIDDEN)} hidden slide and {len(BACKUP)} backup slides after it are not narrated.",
     ]
     (OUT / "notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1))
-    (HERE / "script.md").write_text("\n".join(md) + "\n")
+    (OUT / "script.md").write_text("\n".join(md) + "\n")
     print("slides", len(S), "words", total, "minutes", round(t / 60, 2))
     for sid in ORDER + BACKUP:
         print(
