@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-12 narrated slides, 662 spoken words, about 4.7 minutes at 140 words per minute. The appendix, 2 hidden slide and 3 backup slides after it are not narrated.
+11 narrated slides, 627 spoken words, about 4.5 minutes at 140 words per minute. The appendix, 2 hidden slide and 2 backup slides after it are not narrated.
 
 ## [0:00] Parkourse
 
@@ -27,44 +27,38 @@
 - Same Q-table, now with plans: streaks roughly double on the unseen maps, Map 2 from 12 to 28 percent, Map 3 from 9 to 16.
 - The button table had memorised one path: move its start by a fifth of a block and it lands 3 of 100.
 
-## [1:40] DQN and PPO learn ~30× faster and end ~40–50 higher
+## [1:40] PPO and DQN learn ~30× faster; PPO ends highest
 
 - To compare learners fairly we score them on 150 generated courses no agent trains on.
-- DQN and PPO, two small neural networks over the same plans, need about 30 times less practice than the table and level off 40 to 50 higher. PPO is Casey's part, trained our way.
+- PPO and DQN, two small neural networks over the same plans, need about 30 times less practice than the table and level off higher: PPO 698, DQN 685, the table 647. On 150 brand-new courses scored once at the end, PPO leads: 763, DQN 723, the table 657. That fits Procgen studies, where PPO often scored higher than DQN on unseen layouts.
 - Why: the table learns each cell alone and tried only 21% of them; the networks share what they learn across similar jumps.
 
-## [2:10] On landable jumps, both learners pick right 94–96%
+## [2:20] On landable jumps, all three learners pick right 94–96%
 
 - Now only the choices: we skip jumps no plan can land.
-- On landable jumps the table picks a landing plan 94% of the time, DQN 96%.
+- On landable jumps the table picks a landing plan 94% of the time, DQN 96%, PPO 96%.
 - In all 62 of the table's mistakes, the right plan had been tried in that row but scored lower.
 
-## [2:25] Live on Map 1, both learners land all 28 jumps
+## [2:40] Live on Map 1, both learners land all 28 jumps
 
 - Here's our first Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN also landed all 28 live.
 - After we rebalanced practice and retrained, the simulator gives all three 21 or 22 of 24 on Map 2 and 22 to 24 of 28 on Map 3.
 
-## [2:50] DQN fills in jumps it never practised; the table guesses
+## [3:05] DQN fills in jumps it never practised; the table guesses
 
 - Does it generalize? We held one kind of jump out of practice at a time, then tested it. The faded bar is the table when it did practise them: 86 to 100%.
 - Same height first: DQN never practised a flat jump, yet lands 95% of them, filling in from jumps one block up or down. The table lands 38%, about a random plan; on same-height 4-block gaps it lands 22%, DQN 73%.
 - On new gaps, drops and climbs, DQN stays at 89 to 100%; the table at 40 to 53%. The table only reuses rows other jumps filled; the network fills in between.
 
-## [3:35] The results hold on unseen maps, live and fresh courses
+## [3:50] What worked: better actions, then a network that shares
 
-- Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses PPO leads with 763, DQN 723, the table 657.
-- Is the live run cherry-picked? No: one take per map, every jump shown.
-- Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. Of every other jump, all three land 98 to 100% from standing; the table loses ground in chains.
-
-## [4:10] What worked: better actions, then a network that shares
-
-- What worked: changing what the agent decides beat all 14 of our table tweaks, and DQN's sharing cut practice 30 times.
+- What worked: changing what the agent decides beat all 14 of our table tweaks, and the networks' sharing cut practice 30 times.
 - What didn't: weeks of tuning the button table. And we'd build the 150-course yardstick on day one, because Map 1 alone was too noisy to rank ideas.
 
-## [4:30] Jump plans made both learners work, live
+## [4:10] Jump plans made every learner work; PPO scored best
 
-- To wrap up: jump plans doubled our streaks, DQN learned 30 times faster, and both landed every jump of Map 1 live.
-- Next: new moves for the jumps no plan can land. Thanks!
+- To wrap up: jump plans doubled our streaks, the networks learned 30 times faster with PPO scoring best on new courses, and our first models landed every jump of Map 1 live.
+- Next: new moves for the jumps no plan can land, mostly long same-height gaps. Thanks!
 
 ## [hidden] Double DQN + 3-step returns: 729 → 752 on fresh courses
 
@@ -74,7 +68,7 @@
 
 - Hidden slide, not narrated: how the numbers moved when we rebalanced practice, for questions.
 
-## [4:45] How we measured
+## [4:30] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
 
@@ -82,13 +76,9 @@
 
 - Backup, not narrated. A table with the best plan in every row would be right 99.1% of the time, so its rows are fine; the problem is coverage: after 1.2 million practice runs only 21% of its 804 thousand cells were ever tried.
 
-## [backup] The Q-table names the hard jumps; both streaks halve
+## [backup] The Q-table names the hard jumps; every streak halves
 
-- Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses for both learners: only about 14 of 150 plans land them, versus 63 on a typical jump.
-- Against random courses of landable jumps (200 courses each), the Q-table's streak falls from 76% to 37% of jumps and DQN's from 86% to 40%; DQN's other seed from 83% to 42%. From standing, DQN misses 4 to 12% of hard jumps against under 1% of random ones.
+- Backup, not narrated. The 15 lowest-scoring shapes in the Q-table make harder courses for all three learners: only about 14 of 150 plans land them, versus 63 on a typical jump.
+- Against random courses of landable jumps (200 courses each), the Q-table's streak falls from 76% to 37% of jumps, DQN's from 84% to 41% and PPO's from 87% to 43% (DQN and PPO: mean of seeds 17 and 43; PPO's seeds give 50% and 36%). From standing, DQN misses 4 to 12% of hard jumps and PPO 8 to 12%, against under 2% of random ones.
 - Each low score rests on 1,700 to 98,000 tries, so it means hard, not untried. DQN has no visit counts, so a low value could mean hard or never seen (Bellemare et al., 2016; Atrey et al., 2020).
-
-## [backup] PPO memorises a map it trains on; plans carry over
-
-- Backup, not narrated. Casey's PPO presses buttons and learned from demonstrations. Trained on Map 1 it lands 18 jumps in a row there, but misses the first jump of Maps 2 and 3. With helper networks trained on each map it clears Maps 1 and 2. Our three learners never see a map and still land 6 to 28 in a row.
 

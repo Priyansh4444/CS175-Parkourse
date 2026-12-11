@@ -214,7 +214,7 @@
         "label": "Map 1 jumps landed live, by each first model"
       }
     ],
-    "next": "Next: new moves for the 65 of 150 fresh courses with a jump no plan can land, mostly long same-height gaps.",
+    "next": "Next: new moves for the long same-height gaps no plan can land (in 65 of 150 held-out courses).",
     "notes": [
       "To wrap up: jump plans doubled our streaks, the networks learned 30 times faster with PPO scoring best on new courses, and our first models landed every jump of Map 1 live.",
       "Next: new moves for the jumps no plan can land, mostly long same-height gaps. Thanks!"
