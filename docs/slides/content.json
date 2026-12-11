@@ -153,12 +153,12 @@
   },
   "sl_t1": {
     "kicker": "NEW JUMP SHAPES",
-    "headline": "DQN fills in jumps it never practised; the table guesses",
-    "tag": "Simulator · one group held out of practice at a time · tested from standing on 150 validation courses · plays the top-scoring plan, no search",
+    "headline": "DQN lands jumps it never practised; the table can't",
+    "tag": "Simulator · one kind of jump left out of practice at a time (4–20% of practice jumps; full practice on the rest) · tested from standing on 150 validation courses",
     "notes": [
-      "Does it generalize? We held one kind of jump out of practice at a time, then tested it. The faded bar is the table when it did practise them: 86 to 100%.",
-      "Same height first: DQN never practised a flat jump, yet lands 95% of them, filling in from jumps one block up or down. The table lands 38%, about a random plan; on same-height 4-block gaps it lands 22%, DQN 73%.",
-      "On new gaps, drops and climbs, DQN stays at 89 to 100%; the table at 40 to 53%. The table only reuses rows other jumps filled; the network fills in between."
+      "Does it generalize? We left one small kind of jump out of practice at a time, 4 to 20% of practice jumps, with full practice on everything else, then tested only those jumps. Grey is the table when it did practise them: 86 to 100%.",
+      "Never practised, the table drops to 22 to 53%, close to a random plan. DQN stays at 73 to 100%; on flat 4-block gaps the table lands 22%, DQN 73%.",
+      "The table only reuses rows other jumps filled; the network fills in between."
     ]
   },
   "sl_14": {

@@ -705,25 +705,51 @@ def why_plans():
 
 
 def transfer():
-    """Slide: share of landable jumps landed on shapes never practised, per learner (transfer.json, seed 999)."""
+    """Slide: share of landable jumps landed on shapes never practised, per learner (transfer.json, seed 999).
+    Each group is a small slice of practice (4-20% of practice jumps; every learner still gets its full
+    practice on the rest). The same-height group (40% of practice) is left off as too big a hole."""
     d = json.loads((DATA / "transfer.json").read_text())["seeds"]["999"]
-    groups = [
-        ("flat", "same height,\nany gap", "between ±1 block"),
-        ("flat4", "4-block gaps,\nsame height", "longest flat gap"),
-        ("gap3", "3-block gaps", "between 2 and 4"),
-        ("gap4", "4-block gaps", "between 3 and 5"),
-        ("drop3", "3-block drops", "between 2 and 4"),
-        ("up1", "1-block climbs", "beyond practice"),
+    groups = [  # key, name, sub, share of practice jumps held out (2,000 practice courses, seed 17)
+        ("flat4", "flat 4-block gaps", 10),
+        ("gap3", "3-block gaps", 13),
+        ("gap4", "4-block gaps", 10),
+        ("drop3", "3-block drops", 4),
+        ("up1", "1-block climbs", 20),
     ]
     learners = [("table-count", "Q-table", TABLE), ("dqn", "DQN", DQN)]
+    if "ppo" in d["flat4"]:
+        learners.append(("ppo", "PPO", PPO_C))
+    bars = [("practised", "Q-table, practised", BASE), *learners]
     f, ax = fig(9.1, 3.6)
-    w = 0.33
-    ticks = 0
-    for gi, (g, _name, _sub) in enumerate(groups):
+    n = len(bars)
+    w = 0.8 / n
+    for gi, (g, _name, _share) in enumerate(groups):
         G = d[g]
         rnd = G["dqn"]["random_plan_expectation"] * 100
-        ax.plot(  # a random plan: the no-learning floor, in the "bad" ink
-            [gi - 0.42, gi + 0.42],
+        for bi, (lk, _label, col) in enumerate(bars):
+            if lk == "practised":  # the same table when it did practise these jumps
+                v = G["table-count"]["control"]["held_out_shapes"]["landed_of_landable"]
+            else:
+                v = G[lk]["held_out_trained"]["held_out_shapes"]["landed_of_landable"]
+            v *= 100
+            x = gi + (bi - (n - 1) / 2) * w
+            ax.bar(x, v, w * 0.88, color=col, zorder=2)
+            ax.text(
+                x,
+                v + 2,
+                f"{v:.0f}",
+                ha="center",
+                va="bottom",
+                zorder=5,
+                fontsize=10,
+                color=MUTED if lk == "practised" else TEXT,
+                fontweight="bold",
+            )
+        x0 = (
+            gi + (1 - (n - 1) / 2) * w - w * 0.44
+        )  # the random line spans the never-practised bars
+        ax.plot(
+            [x0, gi + (n - 1) / 2 * w + w * 0.44],
             [rnd, rnd],
             color=BAD,
             lw=2.6,
@@ -731,98 +757,27 @@ def transfer():
             solid_capstyle="butt",
             zorder=4,
         )
-        for li, (lk, _label, col) in enumerate(learners):
-            v = G[lk]["held_out_trained"]["held_out_shapes"]["landed_of_landable"] * 100
-            x = gi + (li - 0.5) * (w + 0.03)
-            ax.bar(x, v, w, color=col, zorder=2)
-            if lk == "table-count":  # the same table when it did practise these jumps
-                ctrl = G[lk]["control"]["held_out_shapes"]["landed_of_landable"] * 100
-                ax.bar(x, ctrl, w, color=col, alpha=0.3, lw=0, zorder=1.5)  # faded
-            inside = 85 <= v < 99.5  # keep the label off the 100% line
-            ax.text(
-                x,
-                v - 3 if inside else max(v, rnd + 1 if abs(v - rnd) < 6 else v) + 2,
-                f"{v:.0f}",
-                ha="center",
-                va="top" if inside else "bottom",
-                zorder=5,
-                fontsize=11.5,
-                color=TEXT,
-                fontweight="bold",
-            )
-            if lk == "dqn":  # DQN's last copy, where it differs from the kept one
-                last = (
-                    G["dqn-final"]["held_out_trained"]["held_out_shapes"][
-                        "landed_of_landable"
-                    ]
-                    * 100
-                )
-                if abs(last - v) >= 5:
-                    ticks += 1
-                    ax.plot(
-                        [x + w / 2 + 0.03, x + w / 2 + 0.13],
-                        [last, last],
-                        color=LOOK,
-                        lw=2.5,
-                        zorder=3,
-                    )
-                    ax.text(
-                        x + w / 2 + 0.15,
-                        last,
-                        f"{last:.0f}",
-                        color=LOOK,
-                        fontsize=9,
-                        va="center",
-                        ha="left",
-                    )
-    ax.axvline(1.5, color=MUTED, lw=0.8, zorder=1)
-    ax.text(
-        0.5,
-        121,
-        "SAME HEIGHT",
-        ha="center",
-        color=MUTED,
-        fontsize=9.5,
-        fontweight="bold",
-    )
-    ax.text(
-        3.5,
-        121,
-        "OTHER HEIGHTS",
-        ha="center",
-        color=MUTED,
-        fontsize=9.5,
-        fontweight="bold",
-    )
     ax.set_xticks(
-        range(len(groups)), [f"{n}\n{s_}" for _, n, s_ in groups], fontsize=9.5
+        range(len(groups)),
+        [f"{name}\n{share}% of practice left out" for _, name, share in groups],
+        fontsize=9.5,
     )
     ax.tick_params(axis="x", length=0, labelcolor=TEXT)
-    ax.set_ylim(0, 128)
+    ax.set_ylim(0, 118)
     ax.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
     ax.grid(axis="y")
     ax.set_axisbelow(True)
-    ax.set_xlim(-0.55, 5.95)
-    caption(
+    ax.set_xlim(-0.55, len(groups) - 0.45)
+    caption(ax, "% of landable jumps landed   ↑ higher is better", y=1.09)
+    key(
         ax,
-        "% of landable never-practised jumps landed   ↑ higher is better"
-        + ("      amber tick: DQN's last copy" if ticks else ""),
-        y=1.09,
-    )
-    key(ax, [(lab, c) for _, lab, c in learners], y=1.02)
-    ax.text(
-        1.0,
-        1.1,
-        "faded bar: the Q-table when it did practise them",
-        transform=ax.transAxes,
-        ha="right",
-        va="bottom",
-        fontsize=9.5,
-        color=MUTED,
+        [(bars[0][1], bars[0][2])]
+        + [(f"{lab}, never practised", c) for _, lab, c in learners],
+        y=1.02,
     )
     ax.text(
         1.0,
-        1.035,
+        1.09,
         "red dashes: a random plan, no learning",
         transform=ax.transAxes,
         ha="right",
