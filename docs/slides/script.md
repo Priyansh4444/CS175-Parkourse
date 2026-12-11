@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-11 narrated slides, 617 spoken words, about 4.4 minutes at 140 words per minute. The appendix, 1 hidden slide and 2 backup slides after it are not narrated.
+11 narrated slides, 589 spoken words, about 4.2 minutes at 140 words per minute. The appendix, 1 hidden slide and 2 backup slides after it are not narrated.
 
 ## [0:00] Parkourse
 
@@ -46,16 +46,16 @@
 
 ## [3:05] Practised or not, DQN lands 87–100%; the table 54–76%
 
-- Does it generalize? We left one small kind of jump out of practice at a time, 4 to 20% of practice jumps, with full practice on everything else. Each bar averages the run that practised those jumps and the run that never did.
-- Practised, both land 86 to 100%. Never practised, the table falls to 22 to 53%, close to a random plan, while DQN keeps 73 to 100%. So DQN averages 87 to 100%, the table 54 to 76%.
+- Does it generalize? We left one small kind of jump out of practice at a time, 4 to 20% of practice jumps, with full practice on everything else.
+- Each bar averages a run that practised those jumps and one that never did: DQN lands 87 to 100%, the table 54 to 76%.
 - The table only reuses rows other jumps filled; the network fills in between.
 
-## [3:45] What worked: better actions, then a network that shares
+## [3:30] What worked: better actions, then a network that shares
 
 - What worked: changing what the agent decides beat all 14 of our table tweaks, and the networks' sharing cut practice 30 times.
 - What didn't: weeks of tuning the button table. And we'd build the 150-course yardstick on day one, because Map 1 alone was too noisy to rank ideas.
 
-## [4:05] Jump plans made every learner work; PPO scored best
+## [3:50] Jump plans made every learner work; PPO scored best
 
 - To wrap up: jump plans doubled our streaks, the networks learned 30 times faster with PPO scoring best on new courses, and our first models landed every jump of Map 1 live.
 - Next: new moves for the jumps no plan can land, mostly long same-height gaps. Thanks!
@@ -64,7 +64,7 @@
 
 - Hidden slide, not narrated: our DQN upgrade, for questions.
 
-## [4:25] How we measured
+## [4:10] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
 
