@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-11 narrated slides, 627 spoken words, about 4.5 minutes at 140 words per minute. The appendix, 1 hidden slide and 2 backup slides after it are not narrated.
+11 narrated slides, 612 spoken words, about 4.4 minutes at 140 words per minute. The appendix, 1 hidden slide and 2 backup slides after it are not narrated.
 
 ## [0:00] Parkourse
 
@@ -44,18 +44,18 @@
 - Here's our first Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN also landed all 28 live.
 - After we rebalanced practice and retrained, the simulator gives all three 21 or 22 of 24 on Map 2 and 22 to 24 of 28 on Map 3.
 
-## [3:05] DQN fills in jumps it never practised; the table guesses
+## [3:05] DQN lands jumps it never practised; the table can't
 
-- Does it generalize? We held one kind of jump out of practice at a time, then tested it. The faded bar is the table when it did practise them: 86 to 100%.
-- Same height first: DQN never practised a flat jump, yet lands 95% of them, filling in from jumps one block up or down. The table lands 38%, about a random plan; on same-height 4-block gaps it lands 22%, DQN 73%.
-- On new gaps, drops and climbs, DQN stays at 89 to 100%; the table at 40 to 53%. The table only reuses rows other jumps filled; the network fills in between.
+- Does it generalize? We left one small kind of jump out of practice at a time, 4 to 20% of practice jumps, with full practice on everything else, then tested only those jumps. Grey is the table when it did practise them: 86 to 100%.
+- Never practised, the table drops to 22 to 53%, close to a random plan. DQN stays at 73 to 100%; on flat 4-block gaps the table lands 22%, DQN 73%.
+- The table only reuses rows other jumps filled; the network fills in between.
 
-## [3:50] What worked: better actions, then a network that shares
+## [3:40] What worked: better actions, then a network that shares
 
 - What worked: changing what the agent decides beat all 14 of our table tweaks, and the networks' sharing cut practice 30 times.
 - What didn't: weeks of tuning the button table. And we'd build the 150-course yardstick on day one, because Map 1 alone was too noisy to rank ideas.
 
-## [4:10] Jump plans made every learner work; PPO scored best
+## [4:00] Jump plans made every learner work; PPO scored best
 
 - To wrap up: jump plans doubled our streaks, the networks learned 30 times faster with PPO scoring best on new courses, and our first models landed every jump of Map 1 live.
 - Next: new moves for the jumps no plan can land, mostly long same-height gaps. Thanks!
@@ -64,7 +64,7 @@
 
 - Hidden slide, not narrated: our DQN upgrade, for questions.
 
-## [4:30] How we measured
+## [4:20] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
 
