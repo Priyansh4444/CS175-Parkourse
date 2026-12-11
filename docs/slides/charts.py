@@ -280,6 +280,18 @@ def learning_curve():
         va="top",
     )
 
+    # PPO's highest check, labelled on the line itself.
+    k = max(range(len(py)), key=lambda i: py[i])
+    ax.text(
+        _px[k],
+        py[k] + 7,
+        f"peak {py[k]:.0f}",
+        color=TEXT,
+        fontsize=10.5,
+        ha="center",
+        va="bottom",
+    )
+
     # Side dots: each learner's level, on the same axis as its line.
     levels = [
         ("PPO", statistics.mean(py[-3:]), PPO_C, 6),
