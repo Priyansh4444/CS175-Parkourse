@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-11 narrated slides, 627 spoken words, about 4.5 minutes at 140 words per minute. The appendix, 2 hidden slide and 2 backup slides after it are not narrated.
+11 narrated slides, 627 spoken words, about 4.5 minutes at 140 words per minute. The appendix, 1 hidden slide and 2 backup slides after it are not narrated.
 
 ## [0:00] Parkourse
 
@@ -63,10 +63,6 @@
 ## [hidden] Double DQN + 3-step returns: 729 → 752 on fresh courses
 
 - Hidden slide, not narrated: our DQN upgrade, for questions.
-
-## [hidden] Rebalanced practice: lower raw scores, same ranking
-
-- Hidden slide, not narrated: how the numbers moved when we rebalanced practice, for questions.
 
 ## [4:30] How we measured
 

@@ -32,6 +32,8 @@ Learners:
 - dqn: DQN over plans (deep_train.py settings, 300k plan steps, 4 simulators);
   the copy kept is the best on a selection set (seed 31 practice courses,
   practised shapes only); "dqn-final" is the last copy
+- ppo: PPO over plans, the same way (deep_train.py PPO settings, same
+  steps, simulators and kept-copy rule); "ppo-final" is the last copy
 
 Scores, on 150 practice courses no learner trains on: every jump once from
 standing (solo) and each course from its start until the first miss (chain).
@@ -62,7 +64,7 @@ import gymnasium as gym
 import numpy as np
 import torch
 from sklearn.ensemble import ExtraTreesRegressor  # pyright: ignore[reportMissingTypeStubs]
-from stable_baselines3 import DQN
+from stable_baselines3 import DQN, PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecNormalize
@@ -380,9 +382,10 @@ class Select(BaseCallback):
         (self.out / "history.json").write_text(json.dumps(self.history))
 
 
-def train_dqn(
-    group: str, seed: int, steps: int, envs: int, every: int, out: Path
+def train_net(
+    algo: str, group: str, seed: int, steps: int, envs: int, every: int, out: Path
 ) -> None:
+    """DQN or PPO over plans with `group` held out of practice."""
     torch.set_num_threads(1)
     out.mkdir(parents=True, exist_ok=True)
     began = time.time()
@@ -392,7 +395,8 @@ def train_dqn(
         )
         vec.seed(seed)
         norm = VecNormalize(vec, norm_obs=True, norm_reward=False, gamma=0.99)
-        model = DQN("MlpPolicy", norm, seed=seed, **settings("dqn", "plans"))
+        cls = PPO if algo == "ppo" else DQN
+        model = cls("MlpPolicy", norm, seed=seed, **settings(algo, "plans"))
         select = Select(group, out, every, folder)
         try:
             model.learn(steps, callback=select)
@@ -400,7 +404,7 @@ def train_dqn(
             norm.close()
     best = max(select.history, key=lambda h: h["selection"])
     meta = {
-        "learner": "dqn",
+        "learner": algo,
         "group": group,
         "seed": seed,
         "steps": steps,
@@ -450,10 +454,11 @@ def policy(
     if kind.startswith("fqi-"):
         model = pickle.loads((path / "model.pkl").read_bytes())
         return tree_greedy(model, kind.removeprefix("fqi-")), None
-    prefix = "final-" if kind == "dqn-final" else ""
+    prefix = "final-" if kind.endswith("-final") else ""
     norm = VecNormalize.load(str(path / f"{prefix}normalize.pkl"), DummyVecEnv([_Stub]))
     norm.training = False
-    model = DQN.load(path / ("final.zip" if prefix else "model.zip"), device="cpu")
+    cls = PPO if kind.startswith("ppo") else DQN
+    model = cls.load(path / ("final.zip" if prefix else "model.zip"), device="cpu")
     return net_greedy(model, norm), None
 
 
@@ -736,6 +741,8 @@ def summary(runs: Path, out: Path) -> None:
                 "fqi-row",
                 "dqn",
                 "dqn-final",
+                "ppo",
+                "ppo-final",
             ):
                 trained, control = (
                     scores.get(f"{learner}-{group}"),
@@ -753,7 +760,7 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "mode", choices=("table", "fqi", "dqn", "score", "ceiling", "summary")
+        "mode", choices=("table", "fqi", "dqn", "ppo", "score", "ceiling", "summary")
     )
     parser.add_argument("--group", choices=tuple(GROUPS), default="control")
     parser.add_argument(
@@ -762,7 +769,7 @@ def main() -> None:
     parser.add_argument("--state", choices=("raw", "row"), default="raw")
     parser.add_argument(
         "--learner",
-        help="table-base, table-backoff, table-count, fqi-raw, fqi-row, dqn, dqn-final",
+        help="table-base, table-backoff, table-count, fqi-raw, fqi-row, dqn, dqn-final, ppo, ppo-final",
     )
     parser.add_argument("--seed", type=int, default=TRAIN_SEED)
     parser.add_argument("--runs", type=int, default=120_000)
@@ -781,8 +788,8 @@ def main() -> None:
         train_table(o.variant, o.group, o.seed, o.runs, o.log_runs, o.out)
     elif o.mode == "fqi":
         train_fqi(o.state, o.data, o.workers, o.out)
-    elif o.mode == "dqn":
-        train_dqn(o.group, o.seed, o.steps, o.envs, o.every, o.out)
+    elif o.mode in ("dqn", "ppo"):
+        train_net(o.mode, o.group, o.seed, o.steps, o.envs, o.every, o.out)
     elif o.mode == "score":
         score(o.learner, o.path, o.seed, o.out)
     elif o.mode == "ceiling":

@@ -793,54 +793,6 @@ s.text(0.5, 4.3, 9.0, 0.7, c("sl_up", "note", ""), 11.5, MUTED, BODY, spacing=11
 s.tag(c("sl_up", "tag", "Simulator"))
 notes("sl_up", ["Hidden slide, not narrated."])
 
-# 12c. Hidden: first practice mix vs the balanced mix -----------------------------
-s = new("sl_mx", create=True)
-head(
-    s,
-    "Hidden slide · practice mix",
-    "Rebalanced practice: lower raw scores, same ranking",
-)
-s.rect(0.5, 1.3, 9.0, 3.78)
-# One text box per column, same size and spacing, so the rows line up.
-cols = c("sl_mx", "cols", ["", "FIRST MIX", "BALANCED (ON SLIDES)"])
-rows = c("sl_mx", "rows", [])
-for i, (x, w, col, bold, align) in enumerate(
-    (
-        (0.72, 4.7, TEXT, False, "START"),
-        (5.4, 1.8, MUTED, True, "END"),
-        (7.3, 2.0, CYAN, True, "END"),
-    )
-):
-    if cols[i]:
-        s.text(
-            x,
-            1.42,
-            w,
-            0.3,
-            cols[i],
-            9.5,
-            CYAN if i == 2 else MUTED,
-            BODY,
-            True,
-            700,
-            align=align,
-        )
-    s.text(
-        x,
-        1.8,
-        w,
-        3.2,
-        "\n".join(r[i] for r in rows),
-        12,
-        col,
-        BODY,
-        bold,
-        align=align,
-        space_below=11,
-    )
-s.tag(c("sl_mx", "tag", "Simulator"))
-notes("sl_mx", ["Hidden slide, not narrated."])
-
 # 13. Appendix ----------------------------------------------------------------
 s = new("sl_16", create=True)
 s.head("Appendix", "How we measured")
@@ -907,11 +859,10 @@ ORDER = [
     "sl_rf",
     "sl_15",
     "sl_up",
-    "sl_mx",
     "sl_16",
 ]
 # Hidden slides are skipped when presenting and not narrated.
-HIDDEN = ["sl_up", "sl_mx"]
+HIDDEN = ["sl_up"]
 # Backup slides after the appendix: in the deck for questions, not narrated (5-minute talk).
 BACKUP = ["sl_12", "sl_14"]
 DROP = [
@@ -925,6 +876,7 @@ DROP = [
     "sl_10",
     "sl_qa",
     "sl_pp",
+    "sl_mx",
 ]
 
 
