@@ -1,0 +1,154 @@
+diff --git i/parkour/full_course.py w/parkour/full_course.py
+index 494e0c1..0d10dc6 100644
+--- i/parkour/full_course.py
++++ w/parkour/full_course.py
+@@ -9,12 +9,12 @@ import socket
+ import subprocess
+ import sys
+ import time
+-from collections.abc import Generator
++from collections.abc import Generator, Mapping
+ from contextlib import contextmanager, suppress
+ from dataclasses import dataclass
+ from pathlib import Path
+ from tempfile import TemporaryDirectory
+-from typing import IO, Literal
++from typing import IO, Literal, NamedTuple
+ 
+ from scripts.smoke import array_items, decode_frame
+ 
+@@ -34,6 +34,11 @@ class Decision:
+     heading_degrees: float
+ 
+ 
++class DemonstrationState(NamedTuple):
++    platform: int
++    step: int
++
++
+ class Options(argparse.Namespace):
+     map: int
+     jar: Path
+@@ -56,10 +61,11 @@ def load_platforms(path: Path) -> list[Platform]:
+                 raise ValueError("Platforms must be numbered in landing order")
+             platforms.append(
+                 Platform(
+-                    *(
+-                        float(row[key])
+-                        for key in ("min_x", "max_x", "min_z", "max_z", "top_y")
+-                    )
++                    min_x=float(row["min_x"]),
++                    max_x=float(row["max_x"]),
++                    min_z=float(row["min_z"]),
++                    max_z=float(row["max_z"]),
++                    top_y=float(row["top_y"]),
+                 )
+             )
+     if len(platforms) < 2:
+@@ -67,10 +73,29 @@ def load_platforms(path: Path) -> list[Platform]:
+     return platforms
+ 
+ 
+-def fit_policy(path: Path, jumps: int) -> dict[tuple[int, int], Decision]:
++def frame_from_row(row: Mapping[str, str]) -> Frame:
++    """Parse the sampled player state from one demonstration CSV row."""
++    ground = row["on_ground"]
++    if ground not in ("0", "1"):
++        raise ValueError("Expected 0 or 1 for demonstration ground contact")
++
++    x, y, z = (float(row[key]) for key in ("x", "y", "z"))
++    vx, vy, vz = (float(row[key]) for key in ("vx", "vy", "vz"))
++    if not all(map(math.isfinite, (x, y, z, vx, vy, vz))):
++        raise ValueError("Demonstration coordinates and velocity must be finite")
++    return {
++        "position": (x, y, z),
++        "velocity": (vx, vy, vz),
++        "on_ground": ground == "1",
++    }
++
++
++def fit_policy(path: Path, jumps: int) -> dict[DemonstrationState, Decision]:
+     """Fit the demonstrated action and heading for each observed state in a jump."""
+-    policy: dict[tuple[int, int], Decision] = {}
+-    names: dict[str, CourseAction] = {action: action for action in COURSE_ACTIONS}
++    policy: dict[DemonstrationState, Decision] = {}
++    actions_by_name: dict[str, CourseAction] = {
++        action: action for action in COURSE_ACTIONS
++    }
+     expected_platform, expected_step = 0, 0
+     with path.open(newline="", encoding="utf8") as source:
+         for row in csv.DictReader(source):
+@@ -84,19 +109,13 @@ def fit_policy(path: Path, jumps: int) -> dict[tuple[int, int], Decision]:
+                 raise ValueError(
+                     f"Invalid demonstration order at platform {platform}, step {step}"
+                 )
+-            if row["on_ground"] not in ("0", "1"):
+-                raise ValueError("Expected 0 or 1 for demonstration ground contact")
+-            x, y, z, vx, vy, vz, yaw = (
+-                float(row[key]) for key in ("x", "y", "z", "vx", "vy", "vz", "yaw")
+-            )
+-            if not all(map(math.isfinite, (x, y, z, vx, vy, vz, yaw))):
++            yaw = float(row["yaw"])
++            if not math.isfinite(yaw):
+                 raise ValueError("Demonstration coordinates and heading must be finite")
+-            frame: Frame = {
+-                "position": (x, y, z),
+-                "velocity": (vx, vy, vz),
+-                "on_ground": row["on_ground"] == "1",
+-            }
+-            policy[(platform, step)] = Decision(frame, names[row["action"]], yaw)
++            frame = frame_from_row(row)
++            policy[DemonstrationState(platform, step)] = Decision(
++                frame, actions_by_name[row["action"]], yaw
++            )
+             expected_step += 1
+     if not policy or expected_platform != jumps - 1:
+         raise ValueError("The demonstration must cover every jump")
+@@ -107,7 +126,7 @@ def run_policy(
+     stdin: IO[str],
+     stdout: IO[str],
+     platforms: list[Platform],
+-    policy: dict[tuple[int, int], Decision],
++    policy: dict[DemonstrationState, Decision],
+     demonstrated_jumps: int,
+     ticks_per_step: int,
+ ) -> None:
+@@ -122,7 +141,7 @@ def run_policy(
+     )
+     number, step = 0, 0
+     for _ in range(len(policy)):
+-        decision = policy.get((number, step))
++        decision = policy.get(DemonstrationState(number, step))
+         if decision is None or not matching_frame(frame, decision.frame):
+             raise RuntimeError(
+                 f"Bot left the demonstrated trajectory before jump {number + 1}, step {step + 1}: "
+diff --git i/parkour/test_full_course.py w/parkour/test_full_course.py
+index 08ef6c0..f478519 100644
+--- i/parkour/test_full_course.py
++++ w/parkour/test_full_course.py
+@@ -1,6 +1,12 @@
+ from unittest import TestCase
+ 
+-from .full_course import DATA, fit_policy, load_platforms, matching_frame
++from .full_course import (
++    DATA,
++    DemonstrationState,
++    fit_policy,
++    load_platforms,
++    matching_frame,
++)
+ from .rewards import Frame
+ 
+ 
+@@ -17,7 +23,10 @@ class FullCourseTest(TestCase):
+                 self.assertEqual(len(platforms) - 1, total)
+                 policy = fit_policy(DATA / f"{name}-demonstration.csv", total)
+                 self.assertEqual(
+-                    {platform for platform, _ in policy}, set(range(total))
++                    {state.platform for state in policy}, set(range(total))
++                )
++                self.assertTrue(
++                    all(isinstance(state, DemonstrationState) for state in policy)
+                 )
+ 
+     def test_different_velocity_is_a_route_deviation(self) -> None:

@@ -1,0 +1,295 @@
+Offline ParkourseBot ready
+{"map": "1", "jump": 1, "training": true}
+{"map": "1", "episode": 15, "outcome": "landed", "landings": 1, "epsilon": 0.649, "q_entries": 79}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 1, "episodes": 15}
+{"map": "1", "jump": 2, "training": true}
+{"map": "1", "episode": 2, "outcome": "landed", "landings": 1, "epsilon": 0.65, "q_entries": 27}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 3, "outcome": "landed", "landings": 2, "epsilon": 0.65, "q_entries": 31}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 2, "episodes": 3}
+{"map": "1", "jump": 3, "training": true}
+{"map": "1", "episode": 17, "outcome": "landed", "landings": 1, "epsilon": 0.649, "q_entries": 126}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 41, "outcome": "landed", "landings": 2, "epsilon": 0.648, "q_entries": 230}
+{"map": "1", "greedy_check": "1/3"}
+{"map": "1", "episode": 68, "outcome": "landed", "landings": 3, "epsilon": 0.646, "q_entries": 308}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 3, "episodes": 68}
+{"map": "1", "jump": 4, "training": true}
+{"map": "1", "episode": 15, "outcome": "landed", "landings": 1, "epsilon": 0.649, "q_entries": 78}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 4, "episodes": 15}
+{"map": "1", "jump": 5, "training": true}
+{"map": "1", "episode": 2, "outcome": "landed", "landings": 1, "epsilon": 0.65, "q_entries": 27}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 3, "outcome": "landed", "landings": 2, "epsilon": 0.65, "q_entries": 31}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 5, "episodes": 3}
+{"map": "1", "jump": 6, "training": true}
+{"map": "1", "episode": 12, "outcome": "landed", "landings": 1, "epsilon": 0.649, "q_entries": 87}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 40, "outcome": "landed", "landings": 2, "epsilon": 0.648, "q_entries": 290}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 6, "episodes": 40}
+{"map": "1", "jump": 7, "training": true}
+{"map": "1", "episode": 108, "outcome": "landed", "landings": 1, "epsilon": 0.644, "q_entries": 816}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 250, "outcome": "fell", "landings": 1, "epsilon": 0.636, "q_entries": 1623}
+{"map": "1", "episode": 267, "outcome": "landed", "landings": 2, "epsilon": 0.635, "q_entries": 1713}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 315, "outcome": "landed", "landings": 3, "epsilon": 0.633, "q_entries": 1924}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 7, "episodes": 315}
+{"map": "1", "jump": 8, "training": true}
+{"map": "1", "episode": 41, "outcome": "landed", "landings": 1, "epsilon": 0.648, "q_entries": 327}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 62, "outcome": "landed", "landings": 2, "epsilon": 0.647, "q_entries": 482}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 113, "outcome": "landed", "landings": 3, "epsilon": 0.644, "q_entries": 789}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 8, "episodes": 113}
+{"map": "1", "jump": 9, "training": true}
+{"map": "1", "episode": 2, "outcome": "landed", "landings": 1, "epsilon": 0.65, "q_entries": 27}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 3, "outcome": "landed", "landings": 2, "epsilon": 0.65, "q_entries": 31}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 9, "episodes": 3}
+{"map": "1", "jump": 10, "training": true}
+{"map": "1", "episode": 250, "outcome": "fell", "landings": 0, "epsilon": 0.636, "q_entries": 1279}
+{"map": "1", "episode": 288, "outcome": "landed", "landings": 1, "epsilon": 0.634, "q_entries": 1427}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 480, "outcome": "landed", "landings": 2, "epsilon": 0.624, "q_entries": 1990}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 499, "outcome": "landed", "landings": 3, "epsilon": 0.623, "q_entries": 2031}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 10, "episodes": 499}
+{"map": "1", "jump": 11, "training": true}
+{"map": "1", "episode": 2, "outcome": "landed", "landings": 1, "epsilon": 0.65, "q_entries": 27}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 3, "outcome": "landed", "landings": 2, "epsilon": 0.65, "q_entries": 31}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 11, "episodes": 3}
+{"map": "1", "jump": 12, "training": true}
+{"map": "1", "episode": 115, "outcome": "landed", "landings": 1, "epsilon": 0.644, "q_entries": 789}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 188, "outcome": "landed", "landings": 2, "epsilon": 0.64, "q_entries": 1260}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 250, "outcome": "fell", "landings": 2, "epsilon": 0.636, "q_entries": 1592}
+{"map": "1", "episode": 252, "outcome": "landed", "landings": 3, "epsilon": 0.636, "q_entries": 1602}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 425, "outcome": "landed", "landings": 4, "epsilon": 0.627, "q_entries": 2301}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 445, "outcome": "landed", "landings": 5, "epsilon": 0.626, "q_entries": 2361}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 462, "outcome": "landed", "landings": 6, "epsilon": 0.625, "q_entries": 2420}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 467, "outcome": "landed", "landings": 7, "epsilon": 0.624, "q_entries": 2439}
+{"map": "1", "greedy_check": "2/3"}
+{"map": "1", "episode": 497, "outcome": "landed", "landings": 8, "epsilon": 0.623, "q_entries": 2538}
+{"map": "1", "greedy_check": "2/3"}
+{"map": "1", "episode": 500, "outcome": "fell", "landings": 8, "epsilon": 0.623, "q_entries": 2550}
+{"map": "1", "episode": 524, "outcome": "landed", "landings": 9, "epsilon": 0.621, "q_entries": 2625}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 12, "episodes": 524}
+{"map": "1", "jump": 13, "training": true}
+{"map": "1", "episode": 2, "outcome": "landed", "landings": 1, "epsilon": 0.65, "q_entries": 18}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 13, "episodes": 2}
+{"map": "1", "jump": 14, "training": true}
+{"map": "1", "episode": 87, "outcome": "landed", "landings": 1, "epsilon": 0.645, "q_entries": 478}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 14, "episodes": 87}
+{"map": "1", "jump": 15, "training": true}
+{"map": "1", "episode": 47, "outcome": "landed", "landings": 1, "epsilon": 0.647, "q_entries": 265}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 15, "episodes": 47}
+{"map": "1", "jump": 16, "training": true}
+{"map": "1", "episode": 137, "outcome": "landed", "landings": 1, "epsilon": 0.643, "q_entries": 981}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 187, "outcome": "landed", "landings": 2, "epsilon": 0.64, "q_entries": 1246}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 190, "outcome": "landed", "landings": 3, "epsilon": 0.64, "q_entries": 1262}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 250, "outcome": "fell", "landings": 3, "epsilon": 0.636, "q_entries": 1571}
+{"map": "1", "episode": 251, "outcome": "landed", "landings": 4, "epsilon": 0.636, "q_entries": 1579}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 332, "outcome": "landed", "landings": 5, "epsilon": 0.632, "q_entries": 1917}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 16, "episodes": 332}
+{"map": "1", "jump": 17, "training": true}
+{"map": "1", "episode": 47, "outcome": "landed", "landings": 1, "epsilon": 0.647, "q_entries": 265}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 17, "episodes": 47}
+{"map": "1", "jump": 18, "training": true}
+{"map": "1", "episode": 8, "outcome": "landed", "landings": 1, "epsilon": 0.65, "q_entries": 91}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 13, "outcome": "landed", "landings": 2, "epsilon": 0.649, "q_entries": 145}
+{"map": "1", "greedy_check": "1/3"}
+{"map": "1", "episode": 19, "outcome": "landed", "landings": 3, "epsilon": 0.649, "q_entries": 181}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 27, "outcome": "landed", "landings": 4, "epsilon": 0.649, "q_entries": 229}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 18, "episodes": 27}
+{"map": "1", "jump": 19, "training": true}
+{"map": "1", "episode": 250, "outcome": "fell", "landings": 0, "epsilon": 0.636, "q_entries": 932}
+{"map": "1", "episode": 500, "outcome": "fell", "landings": 0, "epsilon": 0.623, "q_entries": 1382}
+{"map": "1", "episode": 750, "outcome": "fell", "landings": 0, "epsilon": 0.609, "q_entries": 1719}
+{"map": "1", "episode": 1000, "outcome": "fell", "landings": 0, "epsilon": 0.595, "q_entries": 1969}
+{"map": "1", "episode": 1250, "outcome": "fell", "landings": 0, "epsilon": 0.581, "q_entries": 2210}
+{"map": "1", "episode": 1500, "outcome": "fell", "landings": 0, "epsilon": 0.568, "q_entries": 2503}
+{"map": "1", "episode": 1750, "outcome": "fell", "landings": 0, "epsilon": 0.554, "q_entries": 2692}
+{"map": "1", "episode": 2000, "outcome": "fell", "landings": 0, "epsilon": 0.54, "q_entries": 2880}
+{"map": "1", "episode": 2250, "outcome": "fell", "landings": 0, "epsilon": 0.526, "q_entries": 3032}
+{"map": "1", "episode": 2500, "outcome": "fell", "landings": 0, "epsilon": 0.513, "q_entries": 3196}
+{"map": "1", "episode": 2750, "outcome": "fell", "landings": 0, "epsilon": 0.499, "q_entries": 3322}
+{"map": "1", "episode": 3000, "outcome": "fell", "landings": 0, "epsilon": 0.485, "q_entries": 3484}
+{"map": "1", "episode": 3250, "outcome": "fell", "landings": 0, "epsilon": 0.471, "q_entries": 3611}
+{"map": "1", "episode": 3500, "outcome": "fell", "landings": 0, "epsilon": 0.458, "q_entries": 3734}
+{"map": "1", "episode": 3750, "outcome": "fell", "landings": 0, "epsilon": 0.444, "q_entries": 3874}
+{"map": "1", "episode": 4000, "outcome": "fell", "landings": 0, "epsilon": 0.43, "q_entries": 3978}
+{"map": "1", "episode": 4250, "outcome": "fell", "landings": 0, "epsilon": 0.416, "q_entries": 4097}
+{"map": "1", "episode": 4270, "outcome": "landed", "landings": 1, "epsilon": 0.415, "q_entries": 4110}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 4275, "outcome": "landed", "landings": 2, "epsilon": 0.415, "q_entries": 4113}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 19, "episodes": 4275}
+{"map": "1", "jump": 20, "training": true}
+{"map": "1", "episode": 25, "outcome": "landed", "landings": 1, "epsilon": 0.649, "q_entries": 234}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 170, "outcome": "landed", "landings": 2, "epsilon": 0.641, "q_entries": 1270}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 250, "outcome": "fell", "landings": 2, "epsilon": 0.636, "q_entries": 1752}
+{"map": "1", "episode": 255, "outcome": "landed", "landings": 3, "epsilon": 0.636, "q_entries": 1777}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 291, "outcome": "landed", "landings": 4, "epsilon": 0.634, "q_entries": 1950}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 20, "episodes": 291}
+{"map": "1", "jump": 21, "training": true}
+{"map": "1", "episode": 250, "outcome": "fell", "landings": 0, "epsilon": 0.636, "q_entries": 932}
+{"map": "1", "episode": 500, "outcome": "fell", "landings": 0, "epsilon": 0.623, "q_entries": 1382}
+{"map": "1", "episode": 750, "outcome": "fell", "landings": 0, "epsilon": 0.609, "q_entries": 1719}
+{"map": "1", "episode": 1000, "outcome": "fell", "landings": 0, "epsilon": 0.595, "q_entries": 1969}
+{"map": "1", "episode": 1250, "outcome": "fell", "landings": 0, "epsilon": 0.581, "q_entries": 2210}
+{"map": "1", "episode": 1500, "outcome": "fell", "landings": 0, "epsilon": 0.568, "q_entries": 2503}
+{"map": "1", "episode": 1750, "outcome": "fell", "landings": 0, "epsilon": 0.554, "q_entries": 2692}
+{"map": "1", "episode": 2000, "outcome": "fell", "landings": 0, "epsilon": 0.54, "q_entries": 2880}
+{"map": "1", "episode": 2250, "outcome": "fell", "landings": 0, "epsilon": 0.526, "q_entries": 3032}
+{"map": "1", "episode": 2500, "outcome": "fell", "landings": 0, "epsilon": 0.513, "q_entries": 3196}
+{"map": "1", "episode": 2750, "outcome": "fell", "landings": 0, "epsilon": 0.499, "q_entries": 3322}
+{"map": "1", "episode": 3000, "outcome": "fell", "landings": 0, "epsilon": 0.485, "q_entries": 3484}
+{"map": "1", "episode": 3250, "outcome": "fell", "landings": 0, "epsilon": 0.471, "q_entries": 3611}
+{"map": "1", "episode": 3500, "outcome": "fell", "landings": 0, "epsilon": 0.458, "q_entries": 3734}
+{"map": "1", "episode": 3750, "outcome": "fell", "landings": 0, "epsilon": 0.444, "q_entries": 3874}
+{"map": "1", "episode": 4000, "outcome": "fell", "landings": 0, "epsilon": 0.43, "q_entries": 3978}
+{"map": "1", "episode": 4250, "outcome": "fell", "landings": 0, "epsilon": 0.416, "q_entries": 4097}
+{"map": "1", "episode": 4270, "outcome": "landed", "landings": 1, "epsilon": 0.415, "q_entries": 4110}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 4275, "outcome": "landed", "landings": 2, "epsilon": 0.415, "q_entries": 4113}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 21, "episodes": 4275}
+{"map": "1", "jump": 22, "training": true}
+{"map": "1", "episode": 231, "outcome": "landed", "landings": 1, "epsilon": 0.637, "q_entries": 660}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 244, "outcome": "landed", "landings": 2, "epsilon": 0.637, "q_entries": 680}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 250, "outcome": "fell", "landings": 2, "epsilon": 0.636, "q_entries": 693}
+{"map": "1", "episode": 297, "outcome": "landed", "landings": 3, "epsilon": 0.634, "q_entries": 750}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 22, "episodes": 297}
+{"map": "1", "jump": 23, "training": true}
+{"map": "1", "episode": 53, "outcome": "landed", "landings": 1, "epsilon": 0.647, "q_entries": 458}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 61, "outcome": "landed", "landings": 2, "epsilon": 0.647, "q_entries": 488}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 76, "outcome": "landed", "landings": 3, "epsilon": 0.646, "q_entries": 574}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 79, "outcome": "landed", "landings": 4, "epsilon": 0.646, "q_entries": 591}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 127, "outcome": "landed", "landings": 5, "epsilon": 0.643, "q_entries": 877}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 23, "episodes": 127}
+{"map": "1", "jump": 24, "training": true}
+{"map": "1", "episode": 2, "outcome": "landed", "landings": 1, "epsilon": 0.65, "q_entries": 18}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 24, "episodes": 2}
+{"map": "1", "jump": 25, "training": true}
+{"map": "1", "episode": 59, "outcome": "landed", "landings": 1, "epsilon": 0.647, "q_entries": 430}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 119, "outcome": "landed", "landings": 2, "epsilon": 0.644, "q_entries": 733}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 187, "outcome": "landed", "landings": 3, "epsilon": 0.64, "q_entries": 1002}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 213, "outcome": "landed", "landings": 4, "epsilon": 0.638, "q_entries": 1077}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 25, "episodes": 213}
+{"map": "1", "jump": 26, "training": true}
+{"map": "1", "episode": 17, "outcome": "landed", "landings": 1, "epsilon": 0.649, "q_entries": 126}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 41, "outcome": "landed", "landings": 2, "epsilon": 0.648, "q_entries": 230}
+{"map": "1", "greedy_check": "1/3"}
+{"map": "1", "episode": 68, "outcome": "landed", "landings": 3, "epsilon": 0.646, "q_entries": 308}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 26, "episodes": 68}
+{"map": "1", "jump": 27, "training": true}
+{"map": "1", "episode": 28, "outcome": "landed", "landings": 1, "epsilon": 0.649, "q_entries": 222}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 57, "outcome": "landed", "landings": 2, "epsilon": 0.647, "q_entries": 427}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 113, "outcome": "landed", "landings": 3, "epsilon": 0.644, "q_entries": 781}
+{"map": "1", "greedy_check": "1/3"}
+{"map": "1", "episode": 150, "outcome": "landed", "landings": 4, "epsilon": 0.642, "q_entries": 997}
+{"map": "1", "greedy_check": "1/3"}
+{"map": "1", "episode": 171, "outcome": "landed", "landings": 5, "epsilon": 0.641, "q_entries": 1089}
+{"map": "1", "greedy_check": "3/3"}
+Offline ParkourseBot ready
+{"map": "1", "jump": 27, "episodes": 171}
+{"map": "1", "jump": 28, "training": true}
+{"map": "1", "episode": 250, "outcome": "fell", "landings": 0, "epsilon": 0.636, "q_entries": 907}
+{"map": "1", "episode": 500, "outcome": "fell", "landings": 0, "epsilon": 0.623, "q_entries": 1303}
+{"map": "1", "episode": 750, "outcome": "fell", "landings": 0, "epsilon": 0.609, "q_entries": 1592}
+{"map": "1", "episode": 1000, "outcome": "fell", "landings": 0, "epsilon": 0.595, "q_entries": 1807}
+{"map": "1", "episode": 1250, "outcome": "fell", "landings": 0, "epsilon": 0.581, "q_entries": 2051}
+{"map": "1", "episode": 1500, "outcome": "fell", "landings": 0, "epsilon": 0.568, "q_entries": 2283}
+{"map": "1", "episode": 1511, "outcome": "landed", "landings": 1, "epsilon": 0.567, "q_entries": 2288}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 1750, "outcome": "fell", "landings": 1, "epsilon": 0.554, "q_entries": 2427}
+{"map": "1", "episode": 2000, "outcome": "fell", "landings": 1, "epsilon": 0.54, "q_entries": 2547}
+{"map": "1", "episode": 2250, "outcome": "fell", "landings": 1, "epsilon": 0.526, "q_entries": 2655}
+{"map": "1", "episode": 2500, "outcome": "fell", "landings": 1, "epsilon": 0.513, "q_entries": 2740}
+{"map": "1", "episode": 2750, "outcome": "fell", "landings": 1, "epsilon": 0.499, "q_entries": 2811}
+{"map": "1", "episode": 2886, "outcome": "landed", "landings": 2, "epsilon": 0.491, "q_entries": 2869}
+{"map": "1", "greedy_check": "0/3"}
+{"map": "1", "episode": 3000, "outcome": "fell", "landings": 2, "epsilon": 0.485, "q_entries": 2899}
+{"map": "1", "episode": 3250, "outcome": "fell", "landings": 2, "epsilon": 0.471, "q_entries": 2976}
+{"map": "1", "episode": 3358, "outcome": "landed", "landings": 3, "epsilon": 0.465, "q_entries": 3019}
+{"map": "1", "greedy_check": "3/3"}
+{"map": "1", "jump": 28, "episodes": 3358}
+{"map": "1", "learned": "28/28", "failed": [], "episodes": {"1": 15, "2": 3, "3": 68, "4": 15, "5": 3, "6": 40, "7": 315, "8": 113, "9": 3, "10": 499, "11": 3, "12": 524, "13": 2, "14": 87, "15": 47, "16": 332, "17": 47, "18": 27, "19": 4275, "20": 291, "21": 4275, "22": 297, "23": 127, "24": 2, "25": 213, "26": 68, "27": 171, "28": 3358}}
