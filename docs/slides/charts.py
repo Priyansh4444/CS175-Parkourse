@@ -309,10 +309,9 @@ def learning_curve():
 
 
 def choices():
-    """Slide sl_11: share of right choices on decisions where some plan lands (landable-choices.json).
-    Impossible jumps and bad set-ups are skipped."""
+    """Slide sl_11: frozen learners, each pick graded against an answer key of which plans land
+    (landable-choices.json). Jumps no plan can land are skipped."""
     d = json.loads((DATA / "landable-choices.json").read_text())
-    ceiling = d["row_ceiling_pct"]
     decisions = d["DQN"]["counts"]["landable decisions"]
 
     def pct(k):
@@ -332,16 +331,6 @@ def choices():
     top = len(rows) - 0.1
     f, ax = fig(6.1, 2.9)
     ys = np.arange(len(rows))[::-1]
-    ax.axvline(ceiling, color=TEXT, ls=(0, (4, 3)), lw=1.2)
-    ax.text(
-        ceiling - 0.15,
-        top - 0.3,
-        f"a table with the best\nplan in every row: {ceiling:.1f}%",
-        ha="right",
-        va="center",
-        fontsize=10,
-        color=TEXT,
-    )
     for y, (_name, v, wrong, col) in zip(ys, rows, strict=False):
         ax.scatter([v], [y], s=110, color=col, zorder=3, edgecolor=CARD, lw=1.2)
         ax.text(

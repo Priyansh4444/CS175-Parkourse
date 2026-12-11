@@ -81,20 +81,19 @@
   },
   "sl_11": {
     "kicker": "GRADING EACH PICK",
-    "headline": "Frozen and graded per jump, all three pick right 94–96%",
-    "box_label": "THE TABLE'S 62 WRONG PICKS",
-    "box_stat": "62 of 62",
-    "box_body": "times, the right plan was already in its table and had been tried. It just scored lower than the plan it picked.",
-    "tag": "Simulator · learners frozen after training · answer key: which of the 150 plans land from each spot · 150 validation courses · seed 17",
+    "headline": "Graded one pick at a time, all three are right 94–96%",
+    "box_label": "VS THE LAST SLIDE",
+    "box_stat": "Per pick",
+    "box_body": "The last slide counted jumps in a row, so one miss ends the run. Here each pick is graded on its own. Pick by pick the three are close; the gap in streaks comes from misses adding up.",
+    "tag": "Simulator · final copy of each learner (seed 17), frozen: no learning during the test · answer key: which of the 150 plans land from each spot · 150 validation courses",
     "notes": [
-      "Next, we froze all three learners and graded every pick against an answer key: for each jump, which of the 150 plans would land.",
-      "Graded one jump at a time, all three pick a working plan about 95 percent of the time.",
-      "And the table's 62 wrong picks weren't gaps: the right plan was already in its table, just scored lower."
+      "We then froze each learner and graded every pick against an answer key: which of the 150 plans would land.",
+      "Unlike the last slide, one miss doesn't end anything; each pick counts on its own.",
+      "Pick by pick, all three are right about 95 percent of the time. The gap in streaks comes from misses adding up."
     ],
     "context": [
-      "Answer key: we tried all 150 plans from each spot in the simulator and saved which ones land. Only the grader uses it; the learners never see it and pick as they normally do.",
-      "Why the numbers differ from earlier slides: those count jumps in a row, so impossible jumps and bad set-ups end a run. Here each pick is graded on its own, and jumps no plan can land (85 of 1,198) are skipped.",
-      "Dashed line: the same table, if every row always chose the plan that works best for that row, would score 99.1%."
+      "Answer key: made beforehand by trying all 150 plans from each spot in the simulator. The learners never see it; they pick as they normally do and don't learn during the test.",
+      "Jumps no plan can land (85 of 1,198) are skipped, since there is no right answer to grade."
     ]
   },
   "sl_08": {
