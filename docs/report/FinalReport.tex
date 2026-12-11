@@ -2,7 +2,7 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{newtxtext,newtxmath}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -11,6 +11,14 @@
 \usepackage{xcolor}
 \usepackage{caption}
 \usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{1.1em}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.35em}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
@@ -18,21 +26,23 @@
 \captionsetup{font=small,labelfont=bf,skip=4pt}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
-\newcommand{\fillin}[1]{\colorbox{yellow!40}{\small #1}}
+% Public copy shows names only; the submission build fills IDs and emails.
+\newcommand{\member}[3]{#1\\}
 \newcommand{\simtag}{\textsc{sim}}
 \renewcommand{\arraystretch}{1.12}
 
 \begin{document}
 
 {\centering
-{\Large\bfseries Final Project Report for CS 175}\\[6pt]
-\textbf{Project Title:} Parkourse: Teaching a Minecraft Bot Parkour with Jump Plans\\[3pt]
-\textbf{Project Number:} \fillin{project number}\\[8pt]
-\textbf{Student Name(s)}\\
-Xavier Chung, \fillin{Student ID}, \fillin{UCI email}\\
-Priyansh Shah, \fillin{Student ID}, \fillin{UCI email}\\
-Casey Zhao, \fillin{Student ID}, \fillin{UCI email}
+{\Large\bfseries Final Project Report for CS 175}\\[8pt]
+{\large Parkourse: Teaching a Minecraft Bot Parkour with Jump Plans}\\[6pt]
+\textbf{Project Number:} 25\\[8pt]
+\textbf{Team Members}\\[2pt]
+\member{Xavier Chung}{}{}
+\member{Priyansh Shah}{}{}
+\member{Casey Zhao}{}{}
 \par}
+\vspace{4pt}\noindent\rule{\linewidth}{0.4pt}
 
 \section{Introduction and Problem Statement}
 
@@ -54,7 +64,7 @@ MineRL supplies human demonstrations \cite{minerl}, and VPT learns Minecraft con
 
 \textbf{Evaluation sets.} Table~\ref{tab:splits} lists the splits. Map~1 and seed~999 informed design choices. Seed~5151 was reserved for final evaluation. For Map~3 we lowered the landing platform at jump~21 by one block because its original five-block gap exceeded normal jump range.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Training, validation and test splits.}
 \label{tab:splits}
@@ -73,7 +83,7 @@ Seed 5151 & 150 & 1,200 & Fresh courses scored once \\
 
 \section{Description of Technical Approach}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   box/.style={draw=black!60,rounded corners=2pt,align=center,font=\footnotesize,inner sep=4pt,minimum height=0.95cm},
@@ -114,9 +124,15 @@ Here $R$ is the plan reward, $r'$ is the next row, and $n$ counts updates to the
 
 \subsection*{(a) Code we wrote}
 
-The TypeScript bridge gives simulator and live runs the same reset and step API. In Python, Xavier wrote reward and episode logic and the per-jump training and chaining code, Casey implemented the earlier button-level PPO, and Priyansh wrote the generated-course environment, jump-plan learners and evaluation scripts.
+All three team members contributed equally. Each member led one part of the code:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item \textbf{Xavier Chung}: reward and episode-ending logic, and the per-jump tabular Q-learning that trains each map jump and chains the trained jumps into full runs.
+\item \textbf{Priyansh Shah}: the TypeScript bridge that gives simulator and live runs the same reset and step API, the generated-course environment, and the jump-plan learners.
+\item \textbf{Casey Zhao}: the button-level PPO agent with its training runs and logs, and the type checking and lint cleanup of the training code.
+\end{itemize}
+We designed the experiments, evaluated the learners, presented the talk and wrote this report together.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Project code and its inputs and outputs.}
 \begin{tabularx}{\linewidth}{@{}l X@{}}
@@ -135,7 +151,7 @@ Location & Function \\
 
 \subsection*{(b) Code written by others}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Third-party software and its role.}
 \begin{tabularx}{\linewidth}{@{}X X@{}}
@@ -158,7 +174,7 @@ NumPy and Matplotlib & Store numerical arrays and plot results. \\
 
 \subsection{Replacing buttons with jump plans}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[t]{0.47\linewidth}\centering
 \includegraphics[width=\linewidth]{figures/plans-vs-buttons.pdf}
@@ -178,7 +194,7 @@ With a tenth as many practice runs, the plan Q-table cuts mean misses from 10.3 
 
 PPO passes a mean validation streak of 640 by 25,000 practice jumps and DQN by 50,000. The Q-table takes about 1.67 million, over 30 times as many as either network (Fig.~\ref{fig:curves}). PPO leads on fresh streaks, while the Q-table lands as many jumps from standing as PPO does. The hand-built map totals cluster at 70, 71 and 72 of 80 for the Q-table, DQN and PPO (Table~\ref{tab:main}).
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Main comparison (\simtag). Validation uses seed 999 and reports the mean of the last three checks to the nearest jump. Fresh courses use final checkpoints on seed 5151. Parentheses give streaks by training seed (17 / 43). Maps use seed 17 and count landings of 28 / 24 / 28.}
 \label{tab:main}
@@ -199,7 +215,7 @@ PPO & 600,000 steps & \textbf{698} & \textbf{763} (757 / 769) & 1,100--1,109 & 2
 
 \subsection{Transfer to jump shapes omitted from practice}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/transfer.pdf}
 \caption{From-standing transfer (\simtag, seed 999). Bars average training with and without each group (seed 17). DQN and PPO checkpoints were selected on seed 31 from 300,000-step runs. Dashes show random-plan performance.}
@@ -208,17 +224,16 @@ PPO & 600,000 steps & \textbf{698} & \textbf{763} (757 / 769) & 1,100--1,109 & 2
 
 We removed one shape group at a time and tested it from standing (Fig.~\ref{fig:transfer}, Appendix Table~\ref{tab:transfer}). Without practice, the networks land at least 73\% of reachable jumps in each group. The Q-table lands about 22--53\%. The table reused rows learned from other shapes. On unseen three-block gaps it landed all 52 flat examples but missed all 45 climbs.
 
-\newpage
 \subsection{Identifying hard jumps from the Q-table}
 
 The Q-table exposes a score and visit count for each plan in a row. Courses built from its 15 lowest-scored landable shapes roughly halve every learner's streak (Fig.~\ref{fig:hard}). Across 190 landable shapes, the best Q-table score correlates with how many plans work (Spearman $\rho=0.75$, versus 0.38 for DQN's maximum Q-value).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\begin{minipage}[c]{0.46\linewidth}\centering
+\begin{minipage}[c]{0.56\linewidth}\centering
 \includegraphics[width=\linewidth]{figures/hard.pdf}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.5\linewidth}
+\begin{minipage}[c]{0.4\linewidth}
 \caption{Streaks on random landable and Q-table-selected hard courses (\simtag). Each set has 200 courses and 1,600 jumps. DQN and PPO results average two training seeds.}
 \label{fig:hard}
 \end{minipage}
@@ -227,7 +242,14 @@ The Q-table exposes a score and visit count for each plan in a row. Courses buil
 \subsection{Live Minecraft evaluation}
 \label{sec:live}
 
-In a filmed run on a Minecraft Java server, the plan Q-table landed all 28 Map~1 jumps from the start without a reset (Appendix Fig.~\ref{fig:live}). An early DQN also cleared the map live. Both used the earlier equal-shape training mix. Table~\ref{tab:main} reports simulator results for the retrained policies.
+In a filmed run on a Minecraft Java server, the plan Q-table landed all 28 Map~1 jumps from the start without a reset (Fig.~\ref{fig:live}). An early DQN also cleared the map live. Both used the earlier equal-shape training mix. Table~\ref{tab:main} reports simulator results for the retrained policies.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/live-final.png}
+\caption{The plan Q-table clearing Map~1 in one take on a live Minecraft server.}
+\label{fig:live}
+\end{figure}
 
 \section{Discussion and Conclusion}
 
@@ -239,9 +261,8 @@ We expected more exploration to fix the Q-table's misses. It surprised us that e
 
 From standing, none of our plans lands 85 of the 1,198 validation jumps. Adding strafing and learning new plans could widen the set of reachable jumps. We would use the table's scores to sample difficult shapes more often and check whether that improves streaks on fresh courses. The main comparison uses two training seeds, and live evidence comes from earlier policies on one map. We would retest the final policies across all three live maps before generalising to other worlds.
 
-\clearpage
-\begin{thebibliography}{99}\small
-\setlength{\itemsep}{1pt}
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{0pt}
 \bibitem{vpt} B.~Baker et al. Video PreTraining (VPT): Learning to act by watching unlabeled online videos. \emph{NeurIPS}, 2022.
 \bibitem{braylan} A.~Braylan, M.~Hollenbeck, E.~Meyerson and R.~Miikkulainen. Frame skip is a powerful parameter for learning to play Atari. \emph{AAAI Workshop on Learning for General Competency in Video Games}, 2015.
 \bibitem{temporl} A.~Biedenkapp, R.~Rajan, F.~Hutter and M.~Lindauer. TempoRL: Learning when to act. \emph{ICML}, 2021.
@@ -259,14 +280,14 @@ From standing, none of our plans lands 85 of the 1,198 validation jumps. Adding 
 \appendix
 \section*{Appendix}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/plans.pdf}
 \caption{A jump plan selects the run-up, pace, take-off point and air control.}
 \label{fig:plans}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Development history. Results are simulated except where marked live.}
 \label{tab:history}
@@ -284,7 +305,7 @@ Jump plans & 150 plans; Q-table, DQN, PPO & Section~\ref{sec:experiments} & Fina
 \end{tabularx}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{DQN variants (\simtag, 600,000 steps per seed, 17 / 43). Validation plateaus are rounded to the nearest jump. Fresh and map scores use checkpoints selected on seed 999. Map totals count landings of 80.}
 \label{tab:dqnplus}
@@ -298,7 +319,7 @@ Double DQN + 3-step returns & \textbf{721} (717 / 726) & \textbf{751.5} (736 / 7
 \end{tabular}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Landings with / without practice on each shape group (\simtag, seed 999). Training uses seed 17. Random is the expected landing rate for a uniformly chosen plan.}
 \label{tab:transfer}
@@ -314,12 +335,5 @@ Same-height 4-gaps & 10\% & 79 & 5.1 & 68 / 17 & 79 / 58 & 68 / 58 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.72\linewidth]{figures/live-final.png}
-\caption{The plan Q-table clearing Map~1 in one take on a live Minecraft server.}
-\label{fig:live}
-\end{figure}
 
 \end{document}
