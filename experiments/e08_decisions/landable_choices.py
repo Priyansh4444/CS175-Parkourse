@@ -6,8 +6,8 @@ Decisions where no plan lands (impossible jump or bad set-up) are skipped: the b
 standing on the next block, as after any miss. We count only wrong choices: some plan lands,
 the agent's plan does not. For the tables, each wrong choice is sorted by what the row knew."""
 
+import argparse
 import json
-import sys
 import tempfile
 from collections import Counter
 from collections.abc import Callable
@@ -26,15 +26,25 @@ from parkour.jumpgym.plans import PLANS
 
 torch.set_num_threads(1)
 RUNS = Path("/home/pronsh/School/parkour-runs/jumpgym-parallel-20261208")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("out", type=Path)
+parser.add_argument("--table", type=Path, help="a step-1/visits table to score alone")
+parser.add_argument("--dqn", type=Path, help="the DQN copy to score with it")
+parser.add_argument("--ppo", type=Path, help="a PPO copy to score as well")
+o = parser.parse_args()
 tables: dict[str, Learner] = {}
-for name, folder, var in (
-    ("Q-table (step 0.1)", "base-own-1.2m", "base"),
-    ("Q-table (step 1/visits)", "count-own-1.2m", "count"),
+for name, path, var in (
+    (("Q-table (step 1/visits)", o.table, "count"),)
+    if o.table
+    else (
+        ("Q-table (step 0.1)", RUNS / "base-own-1.2m/plans.json", "base"),
+        ("Q-table (step 1/visits)", RUNS / "count-own-1.2m/plans.json", "count"),
+    )
 ):
     t = Learner(Variant.parse(var), Random(0))
-    t.table = load(RUNS / folder / "plans.json")
+    t.table = load(path)
     tables[name] = t
-acts, _ = learners(tables["Q-table (step 0.1)"])
+acts, _ = learners(next(iter(tables.values())), o.dqn, o.ppo)
 rng = Random(0)
 
 
@@ -47,6 +57,8 @@ def greedy(t: Learner) -> Callable[[Observation], int]:
 
 agents = {n: greedy(t) for n, t in tables.items()}
 agents["DQN"] = acts["DQN"]
+if "PPO" in acts:
+    agents["PPO"] = acts["PPO"]
 out = {}
 with tempfile.TemporaryDirectory() as d:
     env = held_out(d)
@@ -121,4 +133,4 @@ with tempfile.TemporaryDirectory() as d:
         out[name] = {"counts": dict(c), "wrong": rows}
         print(name, dict(c), flush=True)
     env.close()
-Path(sys.argv[1]).write_text(json.dumps(out, indent=1))
+o.out.write_text(json.dumps(out, indent=1))

@@ -1,319 +1,349 @@
 {
- "Q-table (step 0.1)": {
+ "Q-table (step 1/visits)": {
   "counts": {
-   "landable decisions": 1112,
-   "right": 1044,
-   "wrong": 68,
-   "right plan tried but scored lower": 68,
-   "no plan lands (skipped)": 87
+   "landable decisions": 1114,
+   "right": 1052,
+   "wrong": 62,
+   "right plan tried but scored lower": 62,
+   "no plan lands (skipped)": 84
   },
   "wrong": [
    {
     "course": 0,
     "jump": 2,
-    "chosen": 129,
-    "chosen_score": 696.4223478967064,
-    "best_landing_score": 695.8838976081552,
-    "landing_plans": 53,
+    "chosen": 71,
+    "chosen_score": 253.86618670108686,
+    "best_landing_score": 237.01150754712188,
+    "landing_plans": 18,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 3,
-    "jump": 4,
-    "chosen": 139,
-    "chosen_score": 739.0207749098752,
-    "best_landing_score": 735.432377354632,
-    "landing_plans": 84,
+    "course": 6,
+    "jump": 2,
+    "chosen": 10,
+    "chosen_score": 556.6681908852241,
+    "best_landing_score": 546.7816826084481,
+    "landing_plans": 24,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 4,
-    "jump": 3,
-    "chosen": 73,
-    "chosen_score": 190.38354516969494,
-    "best_landing_score": -69.70727803033716,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 5,
-    "jump": 8,
+    "course": 8,
+    "jump": 5,
     "chosen": 130,
-    "chosen_score": 517.4803329994319,
-    "best_landing_score": 369.96300220061175,
+    "chosen_score": 157.6587816057989,
+    "best_landing_score": 8.35673453012096,
     "landing_plans": 6,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 9,
-    "jump": 2,
-    "chosen": 69,
-    "chosen_score": 694.2032499826563,
-    "best_landing_score": 693.5271258282875,
+    "course": 11,
+    "jump": 4,
+    "chosen": 68,
+    "chosen_score": 575.6860103878845,
+    "best_landing_score": 568.70193768185,
+    "landing_plans": 40,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 11,
+    "jump": 7,
+    "chosen": 130,
+    "chosen_score": 194.54177723163494,
+    "best_landing_score": 136.55512856824603,
     "landing_plans": 71,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 12,
-    "jump": 3,
-    "chosen": 130,
-    "chosen_score": 446.511078277604,
-    "best_landing_score": 184.15294774226552,
-    "landing_plans": 6,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 14,
-    "jump": 5,
-    "chosen": 11,
-    "chosen_score": 417.7118634344245,
-    "best_landing_score": -21.581431367118185,
-    "landing_plans": 9,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 16,
-    "jump": 3,
+    "jump": 2,
     "chosen": 9,
-    "chosen_score": 584.3055362060223,
-    "best_landing_score": -24.649969366428778,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 16,
-    "jump": 6,
-    "chosen": 131,
-    "chosen_score": 416.12648868405245,
-    "best_landing_score": 295.5132334911154,
-    "landing_plans": 18,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 18,
-    "jump": 7,
-    "chosen": 40,
-    "chosen_score": 539.3504020318841,
-    "best_landing_score": -115.5,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 21,
-    "jump": 4,
-    "chosen": 33,
-    "chosen_score": 729.600448295973,
-    "best_landing_score": 709.3247089262685,
-    "landing_plans": 39,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 21,
-    "jump": 6,
-    "chosen": 101,
-    "chosen_score": 233.74818402865313,
-    "best_landing_score": -27.789136465547173,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 23,
-    "jump": 4,
-    "chosen": 4,
-    "chosen_score": 704.3755656658311,
-    "best_landing_score": 691.5687693937651,
-    "landing_plans": 27,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 23,
-    "jump": 6,
-    "chosen": 35,
-    "chosen_score": 670.8389581562188,
-    "best_landing_score": 661.8086239666886,
-    "landing_plans": 70,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 27,
-    "jump": 5,
-    "chosen": 94,
-    "chosen_score": 686.0586884089574,
-    "best_landing_score": 685.1842672195335,
-    "landing_plans": 24,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 32,
-    "jump": 8,
-    "chosen": 11,
-    "chosen_score": 655.2723897739683,
-    "best_landing_score": 511.07518491354153,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 40,
-    "jump": 5,
-    "chosen": 69,
-    "chosen_score": 694.2032499826563,
-    "best_landing_score": 693.5271258282875,
-    "landing_plans": 75,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 41,
-    "jump": 2,
-    "chosen": 70,
-    "chosen_score": 611.8780838439216,
-    "best_landing_score": 544.3609644643443,
-    "landing_plans": 15,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 43,
-    "jump": 2,
-    "chosen": 131,
-    "chosen_score": 194.6481054945111,
-    "best_landing_score": 28.784709056835762,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 47,
-    "jump": 2,
-    "chosen": 101,
-    "chosen_score": 233.74818402865313,
-    "best_landing_score": -33.445314791560335,
-    "landing_plans": 6,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 47,
-    "jump": 5,
-    "chosen": 56,
-    "chosen_score": 697.8795140380745,
-    "best_landing_score": 694.534871090657,
-    "landing_plans": 60,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 49,
-    "jump": 3,
-    "chosen": 34,
-    "chosen_score": 696.8709423119129,
-    "best_landing_score": 679.563046594114,
+    "chosen_score": 543.4719779884571,
+    "best_landing_score": 539.8374647119359,
     "landing_plans": 21,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 50,
-    "jump": 3,
-    "chosen": 40,
-    "chosen_score": 745.4637873238313,
-    "best_landing_score": 590.731232257691,
+    "course": 16,
+    "jump": 4,
+    "chosen": 7,
+    "chosen_score": 747.8659976057423,
+    "best_landing_score": 736.5010735797964,
     "landing_plans": 18,
+    "tried_in_row": 142,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 17,
+    "jump": 2,
+    "chosen": 43,
+    "chosen_score": 589.6038722534028,
+    "best_landing_score": 589.0282272586107,
+    "landing_plans": 98,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 53,
-    "jump": 8,
-    "chosen": 44,
-    "chosen_score": 385.313947732752,
-    "best_landing_score": -111.25,
+    "course": 18,
+    "jump": 3,
+    "chosen": 130,
+    "chosen_score": 192.70021365674182,
+    "best_landing_score": 179.00091673462381,
+    "landing_plans": 24,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 20,
+    "jump": 7,
+    "chosen": 10,
+    "chosen_score": 515.984863068542,
+    "best_landing_score": 494.28028417209816,
+    "landing_plans": 15,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 21,
+    "jump": 3,
+    "chosen": 62,
+    "chosen_score": 608.2108510837354,
+    "best_landing_score": 604.3629225757164,
+    "landing_plans": 45,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 26,
+    "jump": 5,
+    "chosen": 122,
+    "chosen_score": 182.8308685339276,
+    "best_landing_score": 113.83279311773299,
     "landing_plans": 3,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 56,
-    "jump": 8,
-    "chosen": 38,
-    "chosen_score": 661.6586746156552,
-    "best_landing_score": 649.1390222991121,
-    "landing_plans": 22,
+    "course": 26,
+    "jump": 7,
+    "chosen": 33,
+    "chosen_score": 593.2560652096341,
+    "best_landing_score": 593.2490229236572,
+    "landing_plans": 39,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 57,
-    "jump": 3,
-    "chosen": 44,
-    "chosen_score": 733.7658066397819,
-    "best_landing_score": 654.6673542404284,
-    "landing_plans": 43,
+    "course": 27,
+    "jump": 4,
+    "chosen": 73,
+    "chosen_score": 572.3613841855521,
+    "best_landing_score": 571.8428117206336,
+    "landing_plans": 100,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 27,
+    "jump": 7,
+    "chosen": 132,
+    "chosen_score": 420.3142344651368,
+    "best_landing_score": 223.8324444320706,
+    "landing_plans": 15,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 28,
+    "jump": 7,
+    "chosen": 74,
+    "chosen_score": 525.7896428144262,
+    "best_landing_score": 47.00481569822019,
+    "landing_plans": 6,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 29,
+    "jump": 2,
+    "chosen": 78,
+    "chosen_score": 666.7974531522641,
+    "best_landing_score": 662.2714860803983,
+    "landing_plans": 93,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 35,
+    "jump": 2,
+    "chosen": 115,
+    "chosen_score": 643.0906432461173,
+    "best_landing_score": 639.7549810590602,
+    "landing_plans": 47,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 35,
+    "jump": 6,
+    "chosen": 93,
+    "chosen_score": 489.1276128851937,
+    "best_landing_score": 454.59050495530863,
+    "landing_plans": 3,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 36,
+    "jump": 5,
+    "chosen": 102,
+    "chosen_score": 598.8323872259556,
+    "best_landing_score": 585.3014628828392,
+    "landing_plans": 116,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 43,
+    "jump": 4,
+    "chosen": 130,
+    "chosen_score": 189.23961512905566,
+    "best_landing_score": 119.04565406491233,
+    "landing_plans": 3,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 44,
+    "jump": 4,
+    "chosen": 11,
+    "chosen_score": 94.05599310540222,
+    "best_landing_score": -113.75,
+    "landing_plans": 3,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 47,
+    "jump": 6,
+    "chosen": 37,
+    "chosen_score": -19.130643353674625,
+    "best_landing_score": -57.61483703779906,
+    "landing_plans": 9,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 49,
+    "jump": 6,
+    "chosen": 130,
+    "chosen_score": 157.6587816057989,
+    "best_landing_score": 8.35673453012096,
+    "landing_plans": 9,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 50,
+    "jump": 1,
+    "chosen": 100,
+    "chosen_score": 290.20333102967555,
+    "best_landing_score": 200.0753551443885,
+    "landing_plans": 6,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 51,
+    "jump": 8,
+    "chosen": 103,
+    "chosen_score": 57.94363852649155,
+    "best_landing_score": 18.37350136800055,
+    "landing_plans": 6,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 54,
+    "jump": 6,
+    "chosen": 145,
+    "chosen_score": 572.0025941063444,
+    "best_landing_score": 565.1078900543874,
+    "landing_plans": 66,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 55,
+    "jump": 8,
+    "chosen": 10,
+    "chosen_score": 221.0521127311671,
+    "best_landing_score": 214.38499204788076,
+    "landing_plans": 15,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 58,
+    "jump": 2,
+    "chosen": 9,
+    "chosen_score": 187.64812291221727,
+    "best_landing_score": 155.69324926925003,
+    "landing_plans": 12,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 60,
-    "jump": 4,
-    "chosen": 41,
-    "chosen_score": 608.3395109751482,
-    "best_landing_score": 588.8960781840643,
+    "jump": 3,
+    "chosen": 130,
+    "chosen_score": 77.81485748004656,
+    "best_landing_score": 72.0653710519781,
     "landing_plans": 9,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 61,
+    "jump": 6,
+    "chosen": 130,
+    "chosen_score": 157.6587816057989,
+    "best_landing_score": 63.06559329377748,
+    "landing_plans": 15,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 62,
     "jump": 5,
-    "chosen": 29,
-    "chosen_score": 732.8113333168671,
-    "best_landing_score": 732.7839855394667,
-    "landing_plans": 104,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 64,
-    "jump": 2,
-    "chosen": 74,
-    "chosen_score": 750.5388490164895,
-    "best_landing_score": 633.3202318329107,
-    "landing_plans": 21,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 64,
-    "jump": 5,
-    "chosen": 75,
-    "chosen_score": 679.9917620866024,
-    "best_landing_score": 679.013266080433,
-    "landing_plans": 86,
+    "chosen": 11,
+    "chosen_score": 477.6458030814849,
+    "best_landing_score": 377.41940038470113,
+    "landing_plans": 15,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 65,
-    "jump": 6,
-    "chosen": 131,
-    "chosen_score": 416.12648868405245,
-    "best_landing_score": 245.93084451439987,
+    "jump": 4,
+    "chosen": 63,
+    "chosen_score": 652.3181070632819,
+    "best_landing_score": 590.7799046234618,
+    "landing_plans": 42,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 66,
+    "jump": 3,
+    "chosen": 13,
+    "chosen_score": 71.92788229947753,
+    "best_landing_score": -10.22870761027443,
     "landing_plans": 3,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
@@ -321,1251 +351,868 @@
    {
     "course": 66,
     "jump": 6,
-    "chosen": 53,
-    "chosen_score": 672.8332965390063,
-    "best_landing_score": 660.4753461727395,
-    "landing_plans": 57,
+    "chosen": 130,
+    "chosen_score": 157.6587816057989,
+    "best_landing_score": 8.35673453012096,
+    "landing_plans": 9,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 67,
-    "jump": 6,
-    "chosen": 65,
-    "chosen_score": 702.0552763069063,
-    "best_landing_score": 699.9014355774104,
-    "landing_plans": 48,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 74,
-    "jump": 8,
-    "chosen": 40,
-    "chosen_score": 539.3504020318841,
-    "best_landing_score": 521.6741103011257,
-    "landing_plans": 12,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 81,
-    "jump": 8,
-    "chosen": 8,
-    "chosen_score": 672.0388242843733,
-    "best_landing_score": 556.1670437258997,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 82,
-    "jump": 2,
-    "chosen": 8,
-    "chosen_score": 663.9970179139399,
-    "best_landing_score": 657.1229871950795,
-    "landing_plans": 19,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 82,
-    "jump": 7,
-    "chosen": 13,
-    "chosen_score": 800.8325058937909,
-    "best_landing_score": 799.200808674769,
-    "landing_plans": 21,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 85,
-    "jump": 5,
+    "course": 69,
+    "jump": 4,
     "chosen": 42,
-    "chosen_score": 714.9937752249813,
-    "best_landing_score": 229.02520114691728,
-    "landing_plans": 6,
+    "chosen_score": 317.0720328464611,
+    "best_landing_score": 245.4061259266823,
+    "landing_plans": 4,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 69,
+    "jump": 6,
+    "chosen": 73,
+    "chosen_score": 572.3613841855521,
+    "best_landing_score": 571.8428117206336,
+    "landing_plans": 106,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 70,
+    "jump": 2,
+    "chosen": 14,
+    "chosen_score": 699.3085834174901,
+    "best_landing_score": 698.7665493290199,
+    "landing_plans": 30,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 70,
+    "jump": 6,
+    "chosen": 30,
+    "chosen_score": 579.4519542722452,
+    "best_landing_score": 579.4114640157833,
+    "landing_plans": 56,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 71,
+    "jump": 6,
+    "chosen": 66,
+    "chosen_score": 542.9551763722648,
+    "best_landing_score": 528.9064048376035,
+    "landing_plans": 9,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 85,
-    "jump": 8,
-    "chosen": 69,
-    "chosen_score": 611.9506143364451,
-    "best_landing_score": 545.8930135586006,
-    "landing_plans": 15,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 87,
-    "jump": 2,
-    "chosen": 57,
-    "chosen_score": 685.468401574371,
-    "best_landing_score": 672.9565628833376,
-    "landing_plans": 97,
+    "jump": 7,
+    "chosen": 99,
+    "chosen_score": 176.77125713962053,
+    "best_landing_score": 90.8163791850192,
+    "landing_plans": 9,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 88,
-    "jump": 6,
-    "chosen": 9,
-    "chosen_score": 399.08231379424245,
-    "best_landing_score": -109.0,
-    "landing_plans": 6,
+    "jump": 7,
+    "chosen": 39,
+    "chosen_score": 536.2204094406472,
+    "best_landing_score": 531.5680988045348,
+    "landing_plans": 18,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 91,
-    "jump": 7,
-    "chosen": 84,
-    "chosen_score": 594.2552137175732,
-    "best_landing_score": 587.4185140573522,
-    "landing_plans": 45,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 94,
-    "jump": 7,
-    "chosen": 73,
-    "chosen_score": 190.38354516969494,
-    "best_landing_score": 188.12158064763176,
-    "landing_plans": 12,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 95,
-    "jump": 7,
+    "jump": 4,
     "chosen": 53,
-    "chosen_score": 672.8332965390063,
-    "best_landing_score": 660.4753461727395,
-    "landing_plans": 53,
+    "chosen_score": -81.54422746233504,
+    "best_landing_score": -92.507691495919,
+    "landing_plans": 6,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 97,
-    "jump": 3,
-    "chosen": 42,
-    "chosen_score": 717.7906260366321,
-    "best_landing_score": 456.1777753084417,
-    "landing_plans": 15,
+    "course": 92,
+    "jump": 6,
+    "chosen": 128,
+    "chosen_score": 562.2373761880398,
+    "best_landing_score": 549.6836768865289,
+    "landing_plans": 21,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 98,
-    "jump": 7,
-    "chosen": 119,
-    "chosen_score": 701.6854992850738,
-    "best_landing_score": 700.2223271769167,
-    "landing_plans": 28,
+    "course": 96,
+    "jump": 6,
+    "chosen": 10,
+    "chosen_score": 500.7573827218848,
+    "best_landing_score": 500.66261234965606,
+    "landing_plans": 18,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 99,
+    "jump": 5,
+    "chosen": 66,
+    "chosen_score": 554.8941241664597,
+    "best_landing_score": 527.1190080504562,
+    "landing_plans": 3,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 99,
     "jump": 8,
-    "chosen": 36,
-    "chosen_score": 654.0214822760119,
-    "best_landing_score": 636.6981509299255,
-    "landing_plans": 21,
+    "chosen": 33,
+    "chosen_score": 593.2560652096341,
+    "best_landing_score": 593.2490229236572,
+    "landing_plans": 48,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 100,
-    "jump": 2,
-    "chosen": 39,
-    "chosen_score": 640.4691503098688,
-    "best_landing_score": 627.5756365297128,
-    "landing_plans": 15,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 100,
-    "jump": 6,
-    "chosen": 37,
-    "chosen_score": 679.6122887682515,
-    "best_landing_score": 582.0177965658964,
-    "landing_plans": 36,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 102,
-    "jump": 8,
-    "chosen": 38,
-    "chosen_score": 566.4621633520173,
-    "best_landing_score": 545.4011489228222,
-    "landing_plans": 27,
+    "jump": 4,
+    "chosen": 130,
+    "chosen_score": 194.54177723163494,
+    "best_landing_score": 134.7124251859607,
+    "landing_plans": 9,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 104,
     "jump": 3,
-    "chosen": 112,
-    "chosen_score": 712.0424288360288,
-    "best_landing_score": 711.6236049166954,
-    "landing_plans": 58,
+    "chosen": 10,
+    "chosen_score": 391.75679985190226,
+    "best_landing_score": 288.0278970975987,
+    "landing_plans": 3,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 106,
-    "jump": 7,
-    "chosen": 16,
-    "chosen_score": 721.1645430360828,
-    "best_landing_score": 720.6277554710707,
-    "landing_plans": 88,
+    "course": 107,
+    "jump": 3,
+    "chosen": 41,
+    "chosen_score": 331.35070210158716,
+    "best_landing_score": 278.8689109186001,
+    "landing_plans": 18,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 114,
-    "jump": 5,
-    "chosen": 101,
-    "chosen_score": 505.1333833837247,
-    "best_landing_score": 473.3316674707636,
+    "course": 111,
+    "jump": 4,
+    "chosen": 130,
+    "chosen_score": 337.3021576866052,
+    "best_landing_score": -13.640521304886835,
     "landing_plans": 12,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
-    "course": 115,
+    "course": 114,
     "jump": 4,
-    "chosen": 69,
-    "chosen_score": 463.82110176981917,
-    "best_landing_score": 391.60965405944864,
+    "chosen": 142,
+    "chosen_score": 574.512489907632,
+    "best_landing_score": 574.3215238328198,
+    "landing_plans": 51,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 114,
+    "jump": 7,
+    "chosen": 100,
+    "chosen_score": 290.20333102967555,
+    "best_landing_score": 200.0753551443885,
     "landing_plans": 9,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 115,
-    "jump": 6,
-    "chosen": 49,
-    "chosen_score": 736.7043329392519,
-    "best_landing_score": 736.4158144993842,
-    "landing_plans": 20,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 116,
-    "jump": 2,
-    "chosen": 115,
-    "chosen_score": 717.6813604769218,
-    "best_landing_score": 689.6343603037906,
-    "landing_plans": 60,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 116,
-    "jump": 6,
-    "chosen": 11,
-    "chosen_score": 420.1641010196199,
-    "best_landing_score": 376.8865195553098,
-    "landing_plans": 15,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 120,
     "jump": 8,
-    "chosen": 35,
-    "chosen_score": 754.2887702367326,
-    "best_landing_score": 711.6549384016232,
-    "landing_plans": 45,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 125,
-    "jump": 6,
-    "chosen": 13,
-    "chosen_score": 73.56899362153666,
-    "best_landing_score": -113.825,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 127,
-    "jump": 8,
-    "chosen": 43,
-    "chosen_score": -94.24798731126504,
-    "best_landing_score": -108.58898375512823,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 128,
-    "jump": 2,
-    "chosen": 144,
-    "chosen_score": 721.7431057623672,
-    "best_landing_score": 679.1035302567474,
-    "landing_plans": 40,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 134,
-    "jump": 8,
-    "chosen": 72,
-    "chosen_score": -21.326677162507274,
-    "best_landing_score": -106.5,
-    "landing_plans": 6,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 135,
-    "jump": 6,
-    "chosen": 112,
-    "chosen_score": 679.2857596043549,
-    "best_landing_score": 679.2450588844126,
-    "landing_plans": 12,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 138,
-    "jump": 3,
-    "chosen": 10,
-    "chosen_score": 96.64518470476264,
-    "best_landing_score": 42.807369526494135,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 138,
-    "jump": 6,
-    "chosen": 130,
-    "chosen_score": 517.4803329994319,
-    "best_landing_score": 369.96300220061175,
+    "chosen": 70,
+    "chosen_score": 537.3871171109015,
+    "best_landing_score": 494.17835842931976,
     "landing_plans": 15,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 142,
-    "jump": 3,
-    "chosen": 35,
-    "chosen_score": 619.8312005726624,
-    "best_landing_score": 618.3435979019753,
-    "landing_plans": 39,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 146,
-    "jump": 5,
-    "chosen": 104,
-    "chosen_score": 24.643528663475063,
-    "best_landing_score": -37.68285400384266,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 148,
-    "jump": 7,
-    "chosen": 125,
-    "chosen_score": 703.3353927071227,
-    "best_landing_score": 664.5001647972509,
-    "landing_plans": 47,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   }
-  ],
-  "within_10_points": 20
- },
- "Q-table (step 1/visits)": {
-  "counts": {
-   "landable decisions": 1110,
-   "right": 1057,
-   "wrong": 53,
-   "right plan tried but scored lower": 53,
-   "no plan lands (skipped)": 89
-  },
-  "wrong": [
-   {
-    "course": 0,
-    "jump": 6,
-    "chosen": 107,
-    "chosen_score": 698.3181312922957,
-    "best_landing_score": 668.5035411792032,
-    "landing_plans": 76,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 1,
-    "jump": 2,
-    "chosen": 5,
-    "chosen_score": 706.8798098987105,
-    "best_landing_score": 673.1266429517034,
-    "landing_plans": 93,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 3,
-    "jump": 3,
-    "chosen": 38,
-    "chosen_score": 654.6422676758647,
-    "best_landing_score": 650.0275752219225,
-    "landing_plans": 14,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 7,
-    "jump": 4,
-    "chosen": 61,
-    "chosen_score": 677.5813367458397,
-    "best_landing_score": 651.2001303919391,
-    "landing_plans": 67,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 10,
-    "jump": 4,
-    "chosen": 0,
-    "chosen_score": -107.0,
-    "best_landing_score": -111.0,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 13,
-    "jump": 4,
-    "chosen": 101,
-    "chosen_score": 209.6872905434875,
-    "best_landing_score": 93.19890016510736,
-    "landing_plans": 6,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 14,
-    "jump": 5,
-    "chosen": 69,
-    "chosen_score": 339.24812770943646,
-    "best_landing_score": 320.1642144878168,
-    "landing_plans": 6,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 16,
-    "jump": 3,
-    "chosen": 9,
-    "chosen_score": 580.3006708455096,
-    "best_landing_score": 568.0471602971365,
-    "landing_plans": 27,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 18,
-    "jump": 6,
-    "chosen": 3,
-    "chosen_score": 690.8522954471853,
-    "best_landing_score": 688.2740566508382,
-    "landing_plans": 30,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 20,
-    "jump": 6,
-    "chosen": 134,
-    "chosen_score": 289.5652710717038,
-    "best_landing_score": 259.4109409987169,
-    "landing_plans": 46,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 24,
-    "jump": 5,
-    "chosen": 131,
-    "chosen_score": 678.5429118795732,
-    "best_landing_score": 674.1349107021265,
-    "landing_plans": 43,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 24,
-    "jump": 8,
-    "chosen": 30,
-    "chosen_score": 673.2855582229577,
-    "best_landing_score": 673.1378521744916,
-    "landing_plans": 52,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 27,
-    "jump": 3,
-    "chosen": 38,
-    "chosen_score": 632.5307284035714,
-    "best_landing_score": 624.6771968246372,
-    "landing_plans": 8,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 28,
-    "jump": 5,
-    "chosen": 136,
-    "chosen_score": 698.6676695429726,
-    "best_landing_score": 697.0638633803352,
-    "landing_plans": 30,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 30,
-    "jump": 5,
-    "chosen": 65,
-    "chosen_score": 663.7308268314771,
-    "best_landing_score": 663.0751203928155,
-    "landing_plans": 51,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 33,
-    "jump": 6,
-    "chosen": 31,
-    "chosen_score": 647.0791655889392,
-    "best_landing_score": 644.1341860473851,
-    "landing_plans": 42,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 39,
-    "jump": 6,
-    "chosen": 129,
-    "chosen_score": 36.8743751712296,
-    "best_landing_score": 31.69382302771013,
-    "landing_plans": 75,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 47,
-    "jump": 2,
-    "chosen": 91,
-    "chosen_score": -87.18828410503481,
-    "best_landing_score": -109.5,
-    "landing_plans": 6,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 53,
-    "jump": 8,
-    "chosen": 122,
-    "chosen_score": 234.23539755662352,
-    "best_landing_score": 49.3930716392877,
-    "landing_plans": 9,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 56,
-    "jump": 2,
-    "chosen": 131,
-    "chosen_score": 273.0035366018011,
-    "best_landing_score": -92.99007350281835,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 61,
-    "jump": 2,
-    "chosen": 95,
-    "chosen_score": 685.9623056134519,
-    "best_landing_score": 685.7358898366075,
-    "landing_plans": 27,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 62,
-    "jump": 7,
-    "chosen": 14,
-    "chosen_score": 522.459684306648,
-    "best_landing_score": 514.9094532523452,
-    "landing_plans": 33,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 64,
-    "jump": 2,
-    "chosen": 130,
-    "chosen_score": 465.12852136697353,
-    "best_landing_score": 436.37345200632853,
-    "landing_plans": 33,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 69,
-    "jump": 5,
-    "chosen": 43,
-    "chosen_score": 464.109143846528,
-    "best_landing_score": 463.840617311757,
-    "landing_plans": 21,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 74,
-    "jump": 5,
-    "chosen": 132,
-    "chosen_score": 695.8634790759721,
-    "best_landing_score": 693.5464591185106,
-    "landing_plans": 61,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 74,
-    "jump": 7,
-    "chosen": 4,
-    "chosen_score": 682.3816177297032,
-    "best_landing_score": 678.5643123661639,
-    "landing_plans": 108,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 78,
-    "jump": 8,
-    "chosen": 13,
-    "chosen_score": 703.6123142459181,
-    "best_landing_score": 696.6038414994349,
-    "landing_plans": 39,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 81,
-    "jump": 8,
-    "chosen": 11,
-    "chosen_score": 655.1046077476772,
-    "best_landing_score": 234.61313046183838,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 82,
-    "jump": 8,
-    "chosen": 25,
-    "chosen_score": 670.752792135623,
-    "best_landing_score": 668.2947567268938,
-    "landing_plans": 60,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 85,
-    "jump": 5,
-    "chosen": 74,
-    "chosen_score": 258.6716467544964,
-    "best_landing_score": -111.5,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 91,
-    "jump": 6,
-    "chosen": 2,
-    "chosen_score": -106.0,
-    "best_landing_score": -109.5,
-    "landing_plans": 6,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 93,
-    "jump": 4,
-    "chosen": 73,
-    "chosen_score": -86.89854920491189,
-    "best_landing_score": -100.15763182029173,
-    "landing_plans": 36,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 94,
-    "jump": 5,
-    "chosen": 122,
-    "chosen_score": 15.835440392097306,
-    "best_landing_score": -1.4853640784559068,
-    "landing_plans": 9,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 99,
-    "jump": 5,
-    "chosen": 14,
-    "chosen_score": 522.459684306648,
-    "best_landing_score": 466.6195898650498,
-    "landing_plans": 9,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 100,
-    "jump": 2,
-    "chosen": 101,
-    "chosen_score": 594.2018518494017,
-    "best_landing_score": 573.7772118534112,
-    "landing_plans": 15,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 105,
-    "jump": 7,
-    "chosen": 120,
-    "chosen_score": 691.3260749703225,
-    "best_landing_score": 691.2041326933381,
-    "landing_plans": 42,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 106,
-    "jump": 3,
-    "chosen": 5,
-    "chosen_score": 706.8798098987105,
-    "best_landing_score": 673.1266429517034,
-    "landing_plans": 78,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 108,
-    "jump": 3,
-    "chosen": 41,
-    "chosen_score": 79.0759538493206,
-    "best_landing_score": -110.5,
-    "landing_plans": 6,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 113,
-    "jump": 5,
-    "chosen": 98,
-    "chosen_score": 644.4852466635267,
-    "best_landing_score": 642.4473508986434,
-    "landing_plans": 24,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 115,
-    "jump": 4,
-    "chosen": 101,
-    "chosen_score": 490.8566548527185,
-    "best_landing_score": 457.8162907456797,
-    "landing_plans": 9,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 121,
-    "jump": 4,
-    "chosen": 108,
-    "chosen_score": 735.9636860661208,
-    "best_landing_score": 694.2993892365987,
-    "landing_plans": 40,
+    "jump": 3,
+    "chosen": 103,
+    "chosen_score": 485.7396591148141,
+    "best_landing_score": 438.92132196729926,
+    "landing_plans": 33,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 122,
-    "jump": 4,
-    "chosen": 102,
-    "chosen_score": -79.61077115728422,
-    "best_landing_score": -81.10332727174664,
-    "landing_plans": 45,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 123,
-    "jump": 8,
-    "chosen": 99,
-    "chosen_score": 204.43796082443922,
-    "best_landing_score": 195.17739244650997,
-    "landing_plans": 12,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 125,
-    "jump": 6,
-    "chosen": 103,
-    "chosen_score": 13.118752408309192,
-    "best_landing_score": -114.2,
-    "landing_plans": 3,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 126,
-    "jump": 8,
-    "chosen": 41,
-    "chosen_score": 429.04172044900434,
-    "best_landing_score": 411.07479410262846,
-    "landing_plans": 15,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 130,
-    "jump": 8,
-    "chosen": 41,
-    "chosen_score": 429.04172044900434,
-    "best_landing_score": 411.07479410262846,
-    "landing_plans": 12,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 132,
     "jump": 3,
-    "chosen": 69,
-    "chosen_score": 188.317928302521,
-    "best_landing_score": 115.90316567070997,
-    "landing_plans": 3,
+    "chosen": 100,
+    "chosen_score": 464.77984087804003,
+    "best_landing_score": 432.4594306468055,
+    "landing_plans": 12,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 122,
+    "jump": 7,
+    "chosen": 101,
+    "chosen_score": 307.6123995983364,
+    "best_landing_score": 124.111457778174,
+    "landing_plans": 9,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 128,
+    "jump": 6,
+    "chosen": 8,
+    "chosen_score": 560.9102042836615,
+    "best_landing_score": 553.1413839254786,
+    "landing_plans": 6,
+    "tried_in_row": 150,
+    "kind": "right plan tried but scored lower"
+   },
+   {
+    "course": 131,
+    "jump": 3,
+    "chosen": 73,
+    "chosen_score": 572.3613841855521,
+    "best_landing_score": 571.8428117206336,
+    "landing_plans": 115,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 134,
-    "jump": 8,
-    "chosen": 122,
-    "chosen_score": -26.182607183976316,
-    "best_landing_score": -84.33065963160303,
-    "landing_plans": 12,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 135,
-    "jump": 6,
-    "chosen": 38,
-    "chosen_score": 671.9589552558385,
-    "best_landing_score": 668.4040154312864,
-    "landing_plans": 12,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 136,
     "jump": 4,
-    "chosen": 41,
-    "chosen_score": 604.1362554649688,
-    "best_landing_score": 443.8527259981626,
-    "landing_plans": 15,
+    "chosen": 40,
+    "chosen_score": 514.9193877987304,
+    "best_landing_score": 510.05756438978506,
+    "landing_plans": 89,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 138,
-    "jump": 3,
-    "chosen": 9,
-    "chosen_score": 31.13744705772012,
-    "best_landing_score": 30.22060686917792,
-    "landing_plans": 3,
+    "jump": 8,
+    "chosen": 25,
+    "chosen_score": 538.6531553887231,
+    "best_landing_score": 513.7110406706433,
+    "landing_plans": 89,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    },
    {
     "course": 141,
     "jump": 3,
-    "chosen": 90,
-    "chosen_score": 685.4244339263522,
-    "best_landing_score": 684.6312495570614,
-    "landing_plans": 102,
-    "tried_in_row": 150,
-    "kind": "right plan tried but scored lower"
-   },
-   {
-    "course": 145,
-    "jump": 6,
-    "chosen": 131,
-    "chosen_score": 609.4812755409863,
-    "best_landing_score": 607.1327662408112,
-    "landing_plans": 12,
+    "chosen": 74,
+    "chosen_score": 629.1437992954777,
+    "best_landing_score": 613.6749116819108,
+    "landing_plans": 72,
     "tried_in_row": 150,
     "kind": "right plan tried but scored lower"
    }
-  ],
-  "within_10_points": 26
+  ]
  },
  "DQN": {
   "counts": {
-   "landable decisions": 1107,
-   "right": 1053,
-   "wrong": 54,
-   "no plan lands (skipped)": 92
+   "landable decisions": 1103,
+   "right": 1054,
+   "no plan lands (skipped)": 95,
+   "wrong": 49
   },
   "wrong": [
    {
-    "course": 2,
+    "course": 0,
     "jump": 6,
-    "chosen": 94,
-    "landing_plans": 33
-   },
-   {
-    "course": 4,
-    "jump": 8,
-    "chosen": 100,
-    "landing_plans": 9
-   },
-   {
-    "course": 5,
-    "jump": 3,
-    "chosen": 13,
+    "chosen": 129,
     "landing_plans": 15
    },
    {
-    "course": 5,
+    "course": 1,
     "jump": 8,
     "chosen": 129,
-    "landing_plans": 9
+    "landing_plans": 73
+   },
+   {
+    "course": 2,
+    "jump": 8,
+    "chosen": 121,
+    "landing_plans": 30
+   },
+   {
+    "course": 7,
+    "jump": 4,
+    "chosen": 66,
+    "landing_plans": 38
    },
    {
     "course": 8,
-    "jump": 5,
-    "chosen": 76,
-    "landing_plans": 58
-   },
-   {
-    "course": 18,
-    "jump": 7,
-    "chosen": 129,
+    "jump": 6,
+    "chosen": 43,
     "landing_plans": 3
    },
    {
-    "course": 19,
-    "jump": 3,
-    "chosen": 14,
-    "landing_plans": 48
-   },
-   {
-    "course": 22,
-    "jump": 5,
-    "chosen": 56,
-    "landing_plans": 72
-   },
-   {
-    "course": 22,
+    "course": 12,
     "jump": 7,
+    "chosen": 70,
+    "landing_plans": 3
+   },
+   {
+    "course": 18,
+    "jump": 3,
     "chosen": 129,
+    "landing_plans": 6
+   },
+   {
+    "course": 20,
+    "jump": 7,
+    "chosen": 10,
+    "landing_plans": 15
+   },
+   {
+    "course": 22,
+    "jump": 8,
+    "chosen": 18,
     "landing_plans": 3
    },
    {
     "course": 27,
+    "jump": 7,
+    "chosen": 121,
+    "landing_plans": 9
+   },
+   {
+    "course": 37,
+    "jump": 6,
+    "chosen": 129,
+    "landing_plans": 12
+   },
+   {
+    "course": 39,
+    "jump": 3,
+    "chosen": 129,
+    "landing_plans": 3
+   },
+   {
+    "course": 40,
+    "jump": 5,
+    "chosen": 68,
+    "landing_plans": 10
+   },
+   {
+    "course": 48,
+    "jump": 5,
+    "chosen": 129,
+    "landing_plans": 18
+   },
+   {
+    "course": 52,
+    "jump": 3,
+    "chosen": 129,
+    "landing_plans": 18
+   },
+   {
+    "course": 54,
     "jump": 8,
     "chosen": 129,
     "landing_plans": 9
    },
    {
-    "course": 34,
-    "jump": 5,
-    "chosen": 76,
-    "landing_plans": 89
-   },
-   {
-    "course": 36,
-    "jump": 5,
-    "chosen": 129,
-    "landing_plans": 15
-   },
-   {
-    "course": 39,
-    "jump": 6,
-    "chosen": 10,
-    "landing_plans": 71
-   },
-   {
-    "course": 40,
-    "jump": 5,
-    "chosen": 38,
-    "landing_plans": 77
-   },
-   {
-    "course": 41,
-    "jump": 2,
-    "chosen": 129,
-    "landing_plans": 15
-   },
-   {
-    "course": 47,
-    "jump": 5,
-    "chosen": 125,
-    "landing_plans": 41
-   },
-   {
-    "course": 51,
+    "course": 55,
     "jump": 8,
-    "chosen": 100,
+    "chosen": 44,
+    "landing_plans": 12
+   },
+   {
+    "course": 57,
+    "jump": 5,
+    "chosen": 129,
     "landing_plans": 12
    },
    {
     "course": 60,
     "jump": 3,
-    "chosen": 128,
+    "chosen": 129,
+    "landing_plans": 15
+   },
+   {
+    "course": 61,
+    "jump": 4,
+    "chosen": 129,
     "landing_plans": 9
    },
    {
-    "course": 69,
+    "course": 62,
+    "jump": 5,
+    "chosen": 101,
+    "landing_plans": 18
+   },
+   {
+    "course": 66,
     "jump": 3,
-    "chosen": 14,
-    "landing_plans": 48
+    "chosen": 129,
+    "landing_plans": 12
    },
    {
-    "course": 72,
+    "course": 73,
     "jump": 4,
-    "chosen": 76,
-    "landing_plans": 108
+    "chosen": 18,
+    "landing_plans": 3
    },
    {
-    "course": 81,
-    "jump": 8,
-    "chosen": 100,
-    "landing_plans": 21
+    "course": 73,
+    "jump": 6,
+    "chosen": 129,
+    "landing_plans": 9
+   },
+   {
+    "course": 74,
+    "jump": 5,
+    "chosen": 129,
+    "landing_plans": 9
+   },
+   {
+    "course": 78,
+    "jump": 6,
+    "chosen": 69,
+    "landing_plans": 12
+   },
+   {
+    "course": 79,
+    "jump": 3,
+    "chosen": 44,
+    "landing_plans": 3
+   },
+   {
+    "course": 83,
+    "jump": 7,
+    "chosen": 129,
+    "landing_plans": 12
+   },
+   {
+    "course": 84,
+    "jump": 7,
+    "chosen": 50,
+    "landing_plans": 12
    },
    {
     "course": 85,
-    "jump": 8,
-    "chosen": 26,
-    "landing_plans": 15
-   },
-   {
-    "course": 86,
-    "jump": 2,
-    "chosen": 128,
-    "landing_plans": 30
-   },
-   {
-    "course": 91,
-    "jump": 6,
-    "chosen": 26,
-    "landing_plans": 3
-   },
-   {
-    "course": 91,
-    "jump": 8,
-    "chosen": 26,
-    "landing_plans": 42
-   },
-   {
-    "course": 94,
-    "jump": 5,
-    "chosen": 42,
-    "landing_plans": 18
-   },
-   {
-    "course": 97,
-    "jump": 3,
-    "chosen": 14,
-    "landing_plans": 18
-   },
-   {
-    "course": 98,
-    "jump": 3,
-    "chosen": 76,
-    "landing_plans": 76
-   },
-   {
-    "course": 99,
-    "jump": 8,
-    "chosen": 100,
-    "landing_plans": 6
-   },
-   {
-    "course": 100,
-    "jump": 2,
-    "chosen": 100,
-    "landing_plans": 15
-   },
-   {
-    "course": 101,
     "jump": 4,
-    "chosen": 129,
-    "landing_plans": 12
+    "chosen": 18,
+    "landing_plans": 107
    },
    {
-    "course": 106,
-    "jump": 3,
-    "chosen": 76,
-    "landing_plans": 28
-   },
-   {
-    "course": 106,
+    "course": 85,
     "jump": 7,
-    "chosen": 76,
-    "landing_plans": 110
-   },
-   {
-    "course": 110,
-    "jump": 2,
-    "chosen": 129,
-    "landing_plans": 15
-   },
-   {
-    "course": 115,
-    "jump": 3,
-    "chosen": 129,
-    "landing_plans": 3
-   },
-   {
-    "course": 116,
-    "jump": 8,
-    "chosen": 128,
-    "landing_plans": 12
-   },
-   {
-    "course": 119,
-    "jump": 8,
-    "chosen": 76,
-    "landing_plans": 91
-   },
-   {
-    "course": 120,
-    "jump": 5,
-    "chosen": 129,
-    "landing_plans": 18
-   },
-   {
-    "course": 121,
-    "jump": 6,
-    "chosen": 142,
-    "landing_plans": 75
-   },
-   {
-    "course": 122,
-    "jump": 5,
-    "chosen": 129,
-    "landing_plans": 6
-   },
-   {
-    "course": 123,
-    "jump": 8,
-    "chosen": 129,
-    "landing_plans": 6
-   },
-   {
-    "course": 125,
-    "jump": 6,
-    "chosen": 3,
-    "landing_plans": 3
-   },
-   {
-    "course": 127,
-    "jump": 8,
-    "chosen": 129,
-    "landing_plans": 3
-   },
-   {
-    "course": 128,
-    "jump": 4,
     "chosen": 129,
     "landing_plans": 9
    },
    {
-    "course": 130,
-    "jump": 8,
-    "chosen": 131,
+    "course": 87,
+    "jump": 3,
+    "chosen": 129,
+    "landing_plans": 24
+   },
+   {
+    "course": 89,
+    "jump": 2,
+    "chosen": 33,
+    "landing_plans": 74
+   },
+   {
+    "course": 91,
+    "jump": 4,
+    "chosen": 18,
+    "landing_plans": 9
+   },
+   {
+    "course": 93,
+    "jump": 4,
+    "chosen": 78,
+    "landing_plans": 30
+   },
+   {
+    "course": 104,
+    "jump": 3,
+    "chosen": 70,
+    "landing_plans": 3
+   },
+   {
+    "course": 107,
+    "jump": 3,
+    "chosen": 70,
+    "landing_plans": 12
+   },
+   {
+    "course": 109,
+    "jump": 5,
+    "chosen": 10,
+    "landing_plans": 3
+   },
+   {
+    "course": 117,
+    "jump": 7,
+    "chosen": 129,
     "landing_plans": 6
    },
    {
-    "course": 131,
-    "jump": 5,
-    "chosen": 76,
-    "landing_plans": 97
+    "course": 118,
+    "jump": 7,
+    "chosen": 44,
+    "landing_plans": 6
    },
    {
-    "course": 133,
-    "jump": 5,
-    "chosen": 71,
-    "landing_plans": 22
+    "course": 122,
+    "jump": 6,
+    "chosen": 126,
+    "landing_plans": 12
    },
    {
-    "course": 134,
-    "jump": 8,
-    "chosen": 3,
-    "landing_plans": 3
+    "course": 128,
+    "jump": 6,
+    "chosen": 63,
+    "landing_plans": 12
+   },
+   {
+    "course": 129,
+    "jump": 2,
+    "chosen": 78,
+    "landing_plans": 121
    },
    {
     "course": 135,
     "jump": 6,
-    "chosen": 56,
-    "landing_plans": 14
+    "chosen": 46,
+    "landing_plans": 9
    },
    {
-    "course": 136,
-    "jump": 4,
-    "chosen": 129,
-    "landing_plans": 15
-   },
-   {
-    "course": 138,
+    "course": 137,
     "jump": 3,
-    "chosen": 35,
-    "landing_plans": 3
-   },
-   {
-    "course": 139,
-    "jump": 5,
     "chosen": 125,
-    "landing_plans": 61
+    "landing_plans": 72
    },
    {
-    "course": 143,
-    "jump": 7,
-    "chosen": 129,
-    "landing_plans": 3
+    "course": 141,
+    "jump": 2,
+    "chosen": 126,
+    "landing_plans": 27
+   },
+   {
+    "course": 142,
+    "jump": 5,
+    "chosen": 10,
+    "landing_plans": 6
    },
    {
     "course": 146,
     "jump": 5,
     "chosen": 129,
     "landing_plans": 9
+   },
+   {
+    "course": 147,
+    "jump": 8,
+    "chosen": 3,
+    "landing_plans": 9
    }
   ]
  },
- "notes": "Sim, seed 999, 150 validation courses. Each agent plays its own chain; decisions where no plan lands (impossible jump or bad set-up) are skipped and the bot restarts standing on the next block, as after any miss. right/wrong = whether the agent's plan lands when some plan does. Tables: every wrong choice had a landing plan already tried in that row, scored lower. A table holding the best single plan per row lands 1,572 of 1,590 landable states (98.9%, e08 aliasing)."
+ "PPO": {
+  "counts": {
+   "landable decisions": 1108,
+   "right": 1063,
+   "wrong": 45,
+   "no plan lands (skipped)": 90
+  },
+  "wrong": [
+   {
+    "course": 0,
+    "jump": 2,
+    "chosen": 130,
+    "landing_plans": 9
+   },
+   {
+    "course": 8,
+    "jump": 5,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 8,
+    "jump": 6,
+    "chosen": 130,
+    "landing_plans": 12
+   },
+   {
+    "course": 14,
+    "jump": 3,
+    "chosen": 130,
+    "landing_plans": 6
+   },
+   {
+    "course": 22,
+    "jump": 4,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 26,
+    "jump": 4,
+    "chosen": 100,
+    "landing_plans": 3
+   },
+   {
+    "course": 27,
+    "jump": 7,
+    "chosen": 100,
+    "landing_plans": 18
+   },
+   {
+    "course": 31,
+    "jump": 5,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 32,
+    "jump": 8,
+    "chosen": 131,
+    "landing_plans": 15
+   },
+   {
+    "course": 37,
+    "jump": 3,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 37,
+    "jump": 6,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 41,
+    "jump": 5,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 44,
+    "jump": 4,
+    "chosen": 11,
+    "landing_plans": 3
+   },
+   {
+    "course": 50,
+    "jump": 1,
+    "chosen": 131,
+    "landing_plans": 6
+   },
+   {
+    "course": 52,
+    "jump": 3,
+    "chosen": 131,
+    "landing_plans": 15
+   },
+   {
+    "course": 55,
+    "jump": 8,
+    "chosen": 71,
+    "landing_plans": 6
+   },
+   {
+    "course": 57,
+    "jump": 5,
+    "chosen": 131,
+    "landing_plans": 12
+   },
+   {
+    "course": 58,
+    "jump": 8,
+    "chosen": 131,
+    "landing_plans": 12
+   },
+   {
+    "course": 60,
+    "jump": 3,
+    "chosen": 130,
+    "landing_plans": 18
+   },
+   {
+    "course": 62,
+    "jump": 5,
+    "chosen": 11,
+    "landing_plans": 3
+   },
+   {
+    "course": 62,
+    "jump": 8,
+    "chosen": 130,
+    "landing_plans": 3
+   },
+   {
+    "course": 63,
+    "jump": 4,
+    "chosen": 11,
+    "landing_plans": 24
+   },
+   {
+    "course": 65,
+    "jump": 5,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 66,
+    "jump": 3,
+    "chosen": 130,
+    "landing_plans": 24
+   },
+   {
+    "course": 67,
+    "jump": 6,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 68,
+    "jump": 8,
+    "chosen": 11,
+    "landing_plans": 24
+   },
+   {
+    "course": 73,
+    "jump": 4,
+    "chosen": 131,
+    "landing_plans": 3
+   },
+   {
+    "course": 78,
+    "jump": 6,
+    "chosen": 131,
+    "landing_plans": 12
+   },
+   {
+    "course": 85,
+    "jump": 7,
+    "chosen": 131,
+    "landing_plans": 6
+   },
+   {
+    "course": 87,
+    "jump": 3,
+    "chosen": 131,
+    "landing_plans": 3
+   },
+   {
+    "course": 89,
+    "jump": 5,
+    "chosen": 71,
+    "landing_plans": 18
+   },
+   {
+    "course": 92,
+    "jump": 7,
+    "chosen": 11,
+    "landing_plans": 3
+   },
+   {
+    "course": 100,
+    "jump": 4,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 104,
+    "jump": 3,
+    "chosen": 11,
+    "landing_plans": 3
+   },
+   {
+    "course": 104,
+    "jump": 7,
+    "chosen": 131,
+    "landing_plans": 3
+   },
+   {
+    "course": 106,
+    "jump": 2,
+    "chosen": 131,
+    "landing_plans": 6
+   },
+   {
+    "course": 107,
+    "jump": 3,
+    "chosen": 131,
+    "landing_plans": 15
+   },
+   {
+    "course": 111,
+    "jump": 4,
+    "chosen": 131,
+    "landing_plans": 6
+   },
+   {
+    "course": 114,
+    "jump": 7,
+    "chosen": 130,
+    "landing_plans": 9
+   },
+   {
+    "course": 118,
+    "jump": 7,
+    "chosen": 130,
+    "landing_plans": 3
+   },
+   {
+    "course": 122,
+    "jump": 7,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 134,
+    "jump": 3,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 136,
+    "jump": 6,
+    "chosen": 130,
+    "landing_plans": 15
+   },
+   {
+    "course": 137,
+    "jump": 8,
+    "chosen": 11,
+    "landing_plans": 3
+   },
+   {
+    "course": 144,
+    "jump": 6,
+    "chosen": 71,
+    "landing_plans": 18
+   }
+  ]
+ },
+ "row_ceiling_pct": 99.1
 }

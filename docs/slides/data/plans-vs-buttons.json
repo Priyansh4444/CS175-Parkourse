@@ -1,0 +1,47 @@
+{
+ "notes": "Balanced mix. Simulator. Streak from every start on each map, summed, as % of the most possible; mean of seeds 17/43/71. Buttons: per-tick table, 600k runs, kept copy best on Map 1. Plans: plan table, 60k runs, kept copy best on Map 1.",
+ "buttons": {
+  "1": [
+   184,
+   172,
+   139
+  ],
+  "2": [
+   36,
+   39,
+   30
+  ],
+  "3": [
+   33,
+   48,
+   30
+  ]
+ },
+ "plans": {
+  "1": [
+   215,
+   336,
+   215
+  ],
+  "2": [
+   59,
+   109,
+   86
+  ],
+  "3": [
+   57,
+   79,
+   54
+  ]
+ },
+ "buttons_pct": [
+  41,
+  12,
+  9
+ ],
+ "plans_pct": [
+  63,
+  28,
+  16
+ ]
+}

@@ -215,10 +215,15 @@ class ParkourEnv(gym.Env[Observation, np.int64]):
             self.bot.stdout.close()
 
 
-def practice_env(courses: int, seed: int, folder: Path, jumps: int = 8) -> ParkourEnv:
-    """Generate `courses` random practice courses, spaced 500 blocks apart."""
+def practice_env(
+    courses: int, seed: int, folder: Path, jumps: int = 8, mix: str = "balanced"
+) -> ParkourEnv:
+    """Generate `courses` random practice courses, spaced 500 blocks apart.
+
+    mix "uniform" rebuilds the courses of results made before the balanced mix.
+    """
     rng = Random(seed)
-    pool = [practice_course(rng, jumps, x=500 * n) for n in range(courses)]
+    pool = [practice_course(rng, jumps, x=500 * n, mix=mix) for n in range(courses)]
     # The simulator runs from the repo root, so give it the full path.
     path = (folder / "practice-platforms.csv").resolve()
     write_platforms(path, [block for course in pool for block in course])

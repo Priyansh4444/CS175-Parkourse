@@ -2,8 +2,8 @@
 # pyright: reportUnknownMemberType=false, reportUnknownVariableType=false, reportUnknownArgumentType=false, reportAttributeAccessIssue=false
 """Sim: Q-table, DQN, lookahead-1/2 on Maps 1-3, restart after a miss (live protocol)."""
 
+import argparse
 import json
-import sys
 import time
 from pathlib import Path
 from random import Random
@@ -19,20 +19,28 @@ from parkour.jumpgym.plans import PlanEnv
 
 torch.set_num_threads(1)
 TABLE = "/home/pronsh/School/parkour-runs/jumpgym-parallel-20261208/base-own-1.2m/plans.json"
-table = Learner(Variant.parse("base"), Random(0))
-table.table = load(Path(TABLE))
-acts, _ = learners(table)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("out", type=Path)
+parser.add_argument("--table", type=Path, default=Path(TABLE))
+parser.add_argument("--variant", default="base")
+parser.add_argument(
+    "--dqn", type=Path, help="score this DQN copy and the table only, no lookahead"
+)
+o = parser.parse_args()
+table = Learner(Variant.parse(o.variant), Random(0))
+table.table = load(o.table)
+acts, _ = learners(table, o.dqn)
 out = {}
 for m in ("1", "2", "3"):
     env = PlanEnv(map_env(m))
     n = len(env.parkour.courses[0]) - 1
-    agents = {
-        "Q-table": acts["Q-table"],
-        "DQN": acts["DQN"],
-        "Trees": acts["Trees"],
-        "Lookahead-1": planner(env, table, 1),
-        "Lookahead-2": planner(env, table, 2),
-    }
+    agents = {"Q-table": acts["Q-table"], "DQN": acts["DQN"]}
+    if o.dqn is None:
+        agents |= {
+            "Trees": acts["Trees"],
+            "Lookahead-1": planner(env, table, 1),
+            "Lookahead-2": planner(env, table, 2),
+        }
     for name, act in agents.items():
         obs, _ = env.reset(options={"jump": 1})
         misses, times = [], []
@@ -57,4 +65,4 @@ for m in ("1", "2", "3"):
         }
         print(m, name, out[f"map{m}"][name], flush=True)
     env.close()
-Path(sys.argv[1]).write_text(json.dumps(out, indent=1))
+o.out.write_text(json.dumps(out, indent=1))

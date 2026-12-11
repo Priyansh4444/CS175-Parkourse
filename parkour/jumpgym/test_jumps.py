@@ -14,6 +14,7 @@ from .jumps import (
     JumpShape,
     place,
     practice_course,
+    practice_shape,
     shape_of,
     too_close,
     write_platforms,
@@ -83,6 +84,15 @@ class CatalogTest(TestCase):
         self.assertIn(JumpShape(gap=4, side=0, rise=0), CATALOG)
         self.assertIn(JumpShape(gap=2, side=1, rise=-3), CATALOG)
         self.assertNotIn(JumpShape(gap=5, side=0, rise=0), CATALOG)
+
+    def test_balanced_mix_favours_one_level_and_long_flat_gaps(self) -> None:
+        rng = Random(5)
+        shapes = [practice_shape(rng) for _ in range(20000)]
+        self.assertTrue(all(s in CATALOG for s in shapes))
+        flat = sum(s.rise == 0 for s in shapes) / len(shapes)
+        flat4 = sum(s.rise == 0 and s.gap == 4 for s in shapes) / len(shapes)
+        self.assertAlmostEqual(flat, 0.4, delta=0.02)
+        self.assertAlmostEqual(flat4, 0.1, delta=0.01)
 
     def test_practice_courses_use_catalog_jumps_and_never_crowd(self) -> None:
         rng = Random(7)

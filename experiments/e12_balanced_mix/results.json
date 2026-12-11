@@ -1,0 +1,1139 @@
+{
+ "notes": "e12: everything retrained on the balanced jump mix (jumps.RISE_SHARE). Simulator only. Seed 999 = validation, 5151 = fresh, scored once. Maps: live protocol (restart on the next block after a miss).",
+ "dqn_validation": {
+  "dqn-base": {
+   "17": {
+    "checks": [
+     602,
+     644,
+     669,
+     660,
+     699,
+     667,
+     674,
+     687
+    ],
+    "last3": 676,
+    "best": 699,
+    "best_step": "step-300k"
+   },
+   "43": {
+    "checks": [
+     577,
+     668,
+     636,
+     673,
+     696,
+     689,
+     691,
+     702
+    ],
+    "last3": 694,
+    "best": 702,
+    "best_step": "step-600k"
+   },
+   "mean_last3": 685
+  },
+  "dqn-double-nstep": {
+   "17": {
+    "checks": [
+     583,
+     603,
+     678,
+     699,
+     691,
+     716,
+     719,
+     715
+    ],
+    "last3": 716.7,
+    "best": 719,
+    "best_step": "step-500k"
+   },
+   "43": {
+    "checks": [
+     574,
+     631,
+     666,
+     697,
+     705,
+     706,
+     749,
+     722
+    ],
+    "last3": 725.7,
+    "best": 749,
+    "best_step": "step-500k"
+   },
+   "mean_last3": 721.2
+  }
+ },
+ "dqn_picked": {
+  "dqn-base-17/step-300k": {
+   "fresh_5151": {
+    "chain": 736,
+    "solo": 1123,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 27,
+    "misses": [
+     21
+    ]
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 21,
+    "misses": [
+     13,
+     15,
+     24
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 21,
+    "misses": [
+     7,
+     11,
+     12,
+     15,
+     19,
+     21,
+     26
+    ]
+   }
+  },
+  "dqn-base-43/step-600k": {
+   "fresh_5151": {
+    "chain": 722,
+    "solo": 1122,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 26,
+    "misses": [
+     19,
+     21
+    ]
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 19,
+    "misses": [
+     14,
+     15,
+     20,
+     22,
+     24
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 24,
+    "misses": [
+     11,
+     12,
+     15,
+     21
+    ]
+   }
+  },
+  "dqn-double-nstep-17/step-500k": {
+   "fresh_5151": {
+    "chain": 736,
+    "solo": 1119,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 28,
+    "misses": []
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 21,
+    "misses": [
+     13,
+     15,
+     22
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 24,
+    "misses": [
+     12,
+     15,
+     21,
+     27
+    ]
+   }
+  },
+  "dqn-double-nstep-43/step-500k": {
+   "fresh_5151": {
+    "chain": 767,
+    "solo": 1123,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 26,
+    "misses": [
+     19,
+     21
+    ]
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 19,
+    "misses": [
+     13,
+     15,
+     20,
+     22,
+     24
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 23,
+    "misses": [
+     11,
+     12,
+     15,
+     21,
+     26
+    ]
+   }
+  }
+ },
+ "main_dqn": "/home/pronsh/School/parkour-runs/balanced-20261209/dqn-base-17/step-600k",
+ "table": {
+  "17": {
+   "fresh_5151": {
+    "chain": 623,
+    "solo": 1112,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 27,
+    "misses": [
+     19
+    ]
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 21,
+    "misses": [
+     15,
+     20,
+     24
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 22,
+    "misses": [
+     7,
+     11,
+     12,
+     13,
+     15,
+     21
+    ]
+   }
+  },
+  "43": {
+   "fresh_5151": {
+    "chain": 691,
+    "solo": 1106,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 27,
+    "misses": [
+     4
+    ]
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 21,
+    "misses": [
+     14,
+     15,
+     20
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 24,
+    "misses": [
+     11,
+     12,
+     15,
+     21
+    ]
+   }
+  }
+ },
+ "table_curves": {
+  "17": [
+   {
+    "runs": 100000,
+    "steps": 252384,
+    "minutes": 5.3,
+    "heldout_chain": 612,
+    "heldout_solo": 1087,
+    "solo_n": 1198,
+    "map1_streaks": 246,
+    "rows": 4160
+   },
+   {
+    "runs": 200000,
+    "steps": 533507,
+    "minutes": 11.0,
+    "heldout_chain": 609,
+    "heldout_solo": 1090,
+    "solo_n": 1198,
+    "map1_streaks": 237,
+    "rows": 4737
+   },
+   {
+    "runs": 300000,
+    "steps": 816201,
+    "minutes": 16.6,
+    "heldout_chain": 629,
+    "heldout_solo": 1095,
+    "solo_n": 1198,
+    "map1_streaks": 126,
+    "rows": 5021
+   },
+   {
+    "runs": 400000,
+    "steps": 1101979,
+    "minutes": 22.4,
+    "heldout_chain": 608,
+    "heldout_solo": 1094,
+    "solo_n": 1198,
+    "map1_streaks": 344,
+    "rows": 5204
+   },
+   {
+    "runs": 500000,
+    "steps": 1387581,
+    "minutes": 28.2,
+    "heldout_chain": 647,
+    "heldout_solo": 1094,
+    "solo_n": 1198,
+    "map1_streaks": 252,
+    "rows": 5349
+   },
+   {
+    "runs": 600000,
+    "steps": 1673186,
+    "minutes": 34.3,
+    "heldout_chain": 643,
+    "heldout_solo": 1097,
+    "solo_n": 1198,
+    "map1_streaks": 314,
+    "rows": 5455
+   },
+   {
+    "runs": 700000,
+    "steps": 1961418,
+    "minutes": 39.9,
+    "heldout_chain": 656,
+    "heldout_solo": 1096,
+    "solo_n": 1198,
+    "map1_streaks": 293,
+    "rows": 5539
+   },
+   {
+    "runs": 800000,
+    "steps": 2249117,
+    "minutes": 45.9,
+    "heldout_chain": 676,
+    "heldout_solo": 1096,
+    "solo_n": 1198,
+    "map1_streaks": 308,
+    "rows": 5611
+   },
+   {
+    "runs": 900000,
+    "steps": 2537015,
+    "minutes": 52.8,
+    "heldout_chain": 639,
+    "heldout_solo": 1095,
+    "solo_n": 1198,
+    "map1_streaks": 290,
+    "rows": 5670
+   },
+   {
+    "runs": 1000000,
+    "steps": 2825456,
+    "minutes": 58.6,
+    "heldout_chain": 650,
+    "heldout_solo": 1097,
+    "solo_n": 1198,
+    "map1_streaks": 360,
+    "rows": 5709
+   },
+   {
+    "runs": 1100000,
+    "steps": 3114136,
+    "minutes": 63.5,
+    "heldout_chain": 637,
+    "heldout_solo": 1096,
+    "solo_n": 1198,
+    "map1_streaks": 316,
+    "rows": 5739
+   },
+   {
+    "runs": 1200000,
+    "steps": 3404467,
+    "minutes": 68.0,
+    "heldout_chain": 652,
+    "heldout_solo": 1091,
+    "solo_n": 1198,
+    "map1_streaks": 246,
+    "rows": 5773
+   }
+  ],
+  "43": [
+   {
+    "runs": 100000,
+    "steps": 251512,
+    "minutes": 5.5,
+    "heldout_chain": 534,
+    "heldout_solo": 1083,
+    "solo_n": 1198,
+    "map1_streaks": 217,
+    "rows": 4190
+   },
+   {
+    "runs": 200000,
+    "steps": 532495,
+    "minutes": 11.0,
+    "heldout_chain": 621,
+    "heldout_solo": 1095,
+    "solo_n": 1198,
+    "map1_streaks": 225,
+    "rows": 4800
+   },
+   {
+    "runs": 300000,
+    "steps": 815595,
+    "minutes": 16.7,
+    "heldout_chain": 592,
+    "heldout_solo": 1091,
+    "solo_n": 1198,
+    "map1_streaks": 218,
+    "rows": 5083
+   },
+   {
+    "runs": 400000,
+    "steps": 1100477,
+    "minutes": 22.4,
+    "heldout_chain": 599,
+    "heldout_solo": 1099,
+    "solo_n": 1198,
+    "map1_streaks": 226,
+    "rows": 5247
+   },
+   {
+    "runs": 500000,
+    "steps": 1385022,
+    "minutes": 27.8,
+    "heldout_chain": 624,
+    "heldout_solo": 1098,
+    "solo_n": 1198,
+    "map1_streaks": 264,
+    "rows": 5375
+   },
+   {
+    "runs": 600000,
+    "steps": 1672372,
+    "minutes": 33.8,
+    "heldout_chain": 647,
+    "heldout_solo": 1095,
+    "solo_n": 1198,
+    "map1_streaks": 179,
+    "rows": 5477
+   },
+   {
+    "runs": 700000,
+    "steps": 1959415,
+    "minutes": 39.6,
+    "heldout_chain": 629,
+    "heldout_solo": 1093,
+    "solo_n": 1198,
+    "map1_streaks": 213,
+    "rows": 5548
+   },
+   {
+    "runs": 800000,
+    "steps": 2246777,
+    "minutes": 46.8,
+    "heldout_chain": 631,
+    "heldout_solo": 1096,
+    "solo_n": 1198,
+    "map1_streaks": 229,
+    "rows": 5606
+   },
+   {
+    "runs": 900000,
+    "steps": 2534048,
+    "minutes": 53.8,
+    "heldout_chain": 663,
+    "heldout_solo": 1093,
+    "solo_n": 1198,
+    "map1_streaks": 230,
+    "rows": 5662
+   },
+   {
+    "runs": 1000000,
+    "steps": 2821577,
+    "minutes": 60.4,
+    "heldout_chain": 650,
+    "heldout_solo": 1096,
+    "solo_n": 1198,
+    "map1_streaks": 215,
+    "rows": 5715
+   },
+   {
+    "runs": 1100000,
+    "steps": 3111195,
+    "minutes": 65.3,
+    "heldout_chain": 658,
+    "heldout_solo": 1097,
+    "solo_n": 1198,
+    "map1_streaks": 269,
+    "rows": 5750
+   },
+   {
+    "runs": 1200000,
+    "steps": 3398486,
+    "minutes": 70.0,
+    "heldout_chain": 634,
+    "heldout_solo": 1093,
+    "solo_n": 1198,
+    "map1_streaks": 261,
+    "rows": 5796
+   }
+  ]
+ },
+ "qrow": {
+  "row": "1,6,0,1,1,1,0,0",
+  "plans_tried": 150,
+  "top": [
+   {
+    "plan": 98,
+    "words": "stop, back up to 1.6 from edge, sprint, jump +0 from edge, brake",
+    "score": 554.7473085179478,
+    "tries": 2563
+   },
+   {
+    "plan": 71,
+    "words": "stop, back up to 0.8 from edge, sprint, jump -0.25 from edge, brake",
+    "score": 533.2018211394305,
+    "tries": 2741
+   },
+   {
+    "plan": 7,
+    "words": "no stop, sprint, jump +0 from edge, let go",
+    "score": 527.5265452492736,
+    "tries": 3329
+   }
+  ],
+  "worst": {
+   "plan": 105,
+   "words": "stop, back up to 1.6 from edge, walk, jump at once, keep pressing",
+   "score": -115.8003274932293,
+   "tries": 66
+  },
+  "rows": 5361,
+  "cells": 804150,
+  "cells_tried": 166947
+ },
+ "landable_choices": {
+  "Q-table (step 1/visits)": {
+   "landable decisions": 1114,
+   "right": 1052,
+   "wrong": 62,
+   "right plan tried but scored lower": 62,
+   "no plan lands (skipped)": 84
+  },
+  "DQN": {
+   "landable decisions": 1110,
+   "right": 1065,
+   "no plan lands (skipped)": 88,
+   "wrong": 45
+  }
+ },
+ "aliasing": {
+  "decisions": 754,
+  "state_ceiling": 692,
+  "base": {
+   "rows": 378,
+   "row_ceiling": 686,
+   "mixed_rows": 5
+  },
+  "gap4": {
+   "rows": 423,
+   "row_ceiling": 689,
+   "mixed_rows": 3
+  },
+  "gap10": {
+   "rows": 457,
+   "row_ceiling": 690,
+   "mixed_rows": 2
+  },
+  "gap10-ahead": {
+   "rows": 509,
+   "row_ceiling": 691,
+   "mixed_rows": 1
+  }
+ },
+ "plans_vs_buttons": {
+  "notes": "Balanced mix. Simulator. Streak from every start on each map, summed, as % of the most possible; mean of seeds 17/43/71. Buttons: per-tick table, 600k runs, kept copy best on Map 1. Plans: plan table, 60k runs, kept copy best on Map 1.",
+  "buttons": {
+   "1": [
+    184,
+    172,
+    139
+   ],
+   "2": [
+    36,
+    39,
+    30
+   ],
+   "3": [
+    33,
+    48,
+    30
+   ]
+  },
+  "plans": {
+   "1": [
+    215,
+    336,
+    215
+   ],
+   "2": [
+    59,
+    109,
+    86
+   ],
+   "3": [
+    57,
+    79,
+    54
+   ]
+  },
+  "buttons_pct": [
+   41,
+   12,
+   9
+  ],
+  "plans_pct": [
+   63,
+   28,
+   16
+  ]
+ },
+ "hard_maps": {
+  "scores": {
+   "hard": {
+    "Q-table": {
+     "chain": 129,
+     "solo": 250,
+     "jumps": 320
+    },
+    "DQN": {
+     "chain": 141,
+     "solo": 296,
+     "jumps": 320
+    }
+   },
+   "easy": {
+    "Q-table": {
+     "chain": 249,
+     "solo": 320,
+     "jumps": 320
+    },
+    "DQN": {
+     "chain": 320,
+     "solo": 320,
+     "jumps": 320
+    }
+   },
+   "random": {
+    "Q-table": {
+     "chain": 173,
+     "solo": 293,
+     "jumps": 320
+    },
+    "DQN": {
+     "chain": 185,
+     "solo": 297,
+     "jumps": 320
+    }
+   }
+  },
+  "pools": {
+   "hard": [
+    {
+     "gap": 6,
+     "side": 0,
+     "rise": -5,
+     "length": 2,
+     "width": 1,
+     "value": 116.05423117672049
+    },
+    {
+     "gap": 6,
+     "side": 0,
+     "rise": -5,
+     "length": 1,
+     "width": 1,
+     "value": 167.74956829806413
+    },
+    {
+     "gap": 6,
+     "side": 0,
+     "rise": -5,
+     "length": 1,
+     "width": 2,
+     "value": 167.74956829806413
+    },
+    {
+     "gap": 4,
+     "side": 0,
+     "rise": 0,
+     "length": 1,
+     "width": 1,
+     "value": 192.70021365674182
+    },
+    {
+     "gap": 4,
+     "side": 0,
+     "rise": 0,
+     "length": 1,
+     "width": 2,
+     "value": 192.70021365674182
+    },
+    {
+     "gap": 4,
+     "side": 0,
+     "rise": 0,
+     "length": 2,
+     "width": 1,
+     "value": 254.55998955021556
+    },
+    {
+     "gap": 3,
+     "side": 0,
+     "rise": 1,
+     "length": 2,
+     "width": 1,
+     "value": 290.20333102967555
+    },
+    {
+     "gap": 3,
+     "side": 1,
+     "rise": 1,
+     "length": 2,
+     "width": 1,
+     "value": 290.20333102967555
+    },
+    {
+     "gap": 3,
+     "side": 0,
+     "rise": 1,
+     "length": 1,
+     "width": 1,
+     "value": 337.3021576866052
+    },
+    {
+     "gap": 3,
+     "side": 0,
+     "rise": 1,
+     "length": 1,
+     "width": 2,
+     "value": 337.3021576866052
+    },
+    {
+     "gap": 6,
+     "side": 0,
+     "rise": -6,
+     "length": 1,
+     "width": 1,
+     "value": 502.77481595281137
+    },
+    {
+     "gap": 6,
+     "side": 0,
+     "rise": -6,
+     "length": 1,
+     "width": 2,
+     "value": 502.77481595281137
+    },
+    {
+     "gap": 6,
+     "side": 1,
+     "rise": -6,
+     "length": 1,
+     "width": 1,
+     "value": 502.77481595281137
+    },
+    {
+     "gap": 6,
+     "side": 1,
+     "rise": -6,
+     "length": 1,
+     "width": 2,
+     "value": 502.77481595281137
+    },
+    {
+     "gap": 4,
+     "side": 0,
+     "rise": -1,
+     "length": 2,
+     "width": 1,
+     "value": 521.9288390914442
+    }
+   ],
+   "easy": [
+    {
+     "gap": 3,
+     "side": 0,
+     "rise": -5,
+     "length": 2,
+     "width": 1,
+     "value": 649.0044119640547
+    },
+    {
+     "gap": 3,
+     "side": 1,
+     "rise": -5,
+     "length": 2,
+     "width": 1,
+     "value": 649.0044119640547
+    },
+    {
+     "gap": 3,
+     "side": 1,
+     "rise": -6,
+     "length": 1,
+     "width": 2,
+     "value": 651.0767534674073
+    },
+    {
+     "gap": 2,
+     "side": 1,
+     "rise": -4,
+     "length": 1,
+     "width": 2,
+     "value": 653.3887241142844
+    },
+    {
+     "gap": 2,
+     "side": 1,
+     "rise": -3,
+     "length": 1,
+     "width": 2,
+     "value": 657.7931252562569
+    },
+    {
+     "gap": 2,
+     "side": 0,
+     "rise": -6,
+     "length": 2,
+     "width": 1,
+     "value": 658.6425277281791
+    },
+    {
+     "gap": 2,
+     "side": 1,
+     "rise": -6,
+     "length": 2,
+     "width": 1,
+     "value": 658.6425277281791
+    },
+    {
+     "gap": 2,
+     "side": 1,
+     "rise": -6,
+     "length": 1,
+     "width": 2,
+     "value": 659.7912220604135
+    },
+    {
+     "gap": 2,
+     "side": 0,
+     "rise": -5,
+     "length": 2,
+     "width": 1,
+     "value": 659.8778481592173
+    },
+    {
+     "gap": 2,
+     "side": 1,
+     "rise": -5,
+     "length": 2,
+     "width": 1,
+     "value": 659.8778481592173
+    },
+    {
+     "gap": 2,
+     "side": 0,
+     "rise": -4,
+     "length": 2,
+     "width": 1,
+     "value": 664.435823690895
+    },
+    {
+     "gap": 2,
+     "side": 1,
+     "rise": -4,
+     "length": 2,
+     "width": 1,
+     "value": 664.435823690895
+    },
+    {
+     "gap": 2,
+     "side": 1,
+     "rise": -5,
+     "length": 1,
+     "width": 2,
+     "value": 665.2503010938991
+    },
+    {
+     "gap": 2,
+     "side": 0,
+     "rise": -3,
+     "length": 2,
+     "width": 1,
+     "value": 669.5871653729612
+    },
+    {
+     "gap": 2,
+     "side": 1,
+     "rise": -3,
+     "length": 2,
+     "width": 1,
+     "value": 669.5871653729612
+    }
+   ]
+  }
+ },
+ "dqn_last": {
+  "dqn-base-17/step-600k": {
+   "fresh_5151": {
+    "chain": 724,
+    "solo": 1123,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 28,
+    "misses": []
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 21,
+    "misses": [
+     14,
+     15,
+     20
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 22,
+    "misses": [
+     9,
+     11,
+     12,
+     15,
+     21,
+     26
+    ]
+   }
+  },
+  "dqn-double-nstep-17/step-600k": {
+   "fresh_5151": {
+    "chain": 733,
+    "solo": 1119,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 28,
+    "misses": []
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 23,
+    "misses": [
+     15
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 25,
+    "misses": [
+     12,
+     15,
+     21
+    ]
+   }
+  },
+  "dqn-double-nstep-43/step-600k": {
+   "fresh_5151": {
+    "chain": 737,
+    "solo": 1122,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 24,
+    "misses": [
+     4,
+     19,
+     21,
+     28
+    ]
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 20,
+    "misses": [
+     13,
+     15,
+     20,
+     24
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 23,
+    "misses": [
+     9,
+     11,
+     12,
+     15,
+     21
+    ]
+   }
+  }
+ },
+ "main_dqn_note": "Main slides use each learner's last copy: DQN base seed 17 step-600k, Q-table final after 1.2M runs. dqn_picked holds the copies picked on validation (used only on the hidden DQN-upgrade slide).",
+ "hard_courses_200": {
+  "17": {
+   "hard": {
+    "Q-table": {
+     "chain": 585,
+     "solo": 1249,
+     "jumps": 1600
+    },
+    "DQN": {
+     "chain": 647,
+     "solo": 1531,
+     "jumps": 1600
+    }
+   },
+   "easy": {
+    "Q-table": {
+     "chain": 1226,
+     "solo": 1598,
+     "jumps": 1598
+    },
+    "DQN": {
+     "chain": 1568,
+     "solo": 1598,
+     "jumps": 1598
+    }
+   },
+   "random": {
+    "Q-table": {
+     "chain": 905,
+     "solo": 1456,
+     "jumps": 1600
+    },
+    "DQN": {
+     "chain": 954,
+     "solo": 1481,
+     "jumps": 1600
+    }
+   },
+   "landable": {
+    "Q-table": {
+     "chain": 1222,
+     "solo": 1569,
+     "jumps": 1599
+    },
+    "DQN": {
+     "chain": 1372,
+     "solo": 1597,
+     "jumps": 1599
+    }
+   }
+  },
+  "43": {
+   "hard": {
+    "Q-table": {
+     "chain": 585,
+     "solo": 1249,
+     "jumps": 1600
+    },
+    "DQN": {
+     "chain": 672,
+     "solo": 1404,
+     "jumps": 1600
+    }
+   },
+   "easy": {
+    "Q-table": {
+     "chain": 1226,
+     "solo": 1598,
+     "jumps": 1598
+    },
+    "DQN": {
+     "chain": 1578,
+     "solo": 1598,
+     "jumps": 1598
+    }
+   },
+   "random": {
+    "Q-table": {
+     "chain": 905,
+     "solo": 1456,
+     "jumps": 1600
+    },
+    "DQN": {
+     "chain": 992,
+     "solo": 1479,
+     "jumps": 1600
+    }
+   },
+   "landable": {
+    "Q-table": {
+     "chain": 1222,
+     "solo": 1569,
+     "jumps": 1599
+    },
+    "DQN": {
+     "chain": 1322,
+     "solo": 1594,
+     "jumps": 1599
+    }
+   }
+  }
+ }
+}

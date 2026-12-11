@@ -1,99 +1,79 @@
 # Parkourse: talk script
 
-16 slides, 1174 spoken words, about 8.4 minutes at 140 words per minute. The appendix is not narrated.
+12 narrated slides, 668 spoken words, about 4.8 minutes at 140 words per minute. The appendix, 1 hidden slide and 1 backup slides after it are not narrated.
 
 ## [0:00] Parkourse
 
-- Hi everyone, we're presenting Parkourse, our Minecraft parkour bot for CS 175.
-- We'll compare three agents, a Q-table, a DQN and a lookahead planner, and end with a live run of the best one.
+- Hi, we're presenting Parkourse, a Minecraft parkour bot. We compare three learners, a Q-table, DQN and PPO, and show them playing live.
 
-## [0:15] Three parkour maps, gaps up to 5 blocks
+## [0:10] Three parkour maps, gaps up to 5 blocks
 
-- Our bot jumps block to block across three Minecraft parkour maps, with gaps up to five blocks wide.
-- Map 1 has 28 jumps and is our validation map. Maps 2 and 3 are test maps the agents never train on.
-- It gets plus 100 for a landing and minus 100 for a fall. Our score is the streak: jumps landed in a row.
+- The bot jumps block to block across three parkour maps, with gaps up to five blocks. Here's a lightly trained table live: it misses jumps 4 and 19.
+- Map 1 is for validation; Maps 2 and 3 are test maps it never trains on. Plus 100 for a landing, minus 100 for a fall, and our score is the streak: jumps landed in a row.
 
-## [0:40] 150 jump plans replace ~20 button presses
+## [0:35] 150 jump plans replace ~20 button presses
 
-- Our biggest change wasn't a fancier model; it was what the agent decides.
-- At first a Q-table pressed a button every two ticks, so about twenty presses shared one reward, and after a fall it couldn't tell which press was wrong.
-- Now it makes one decision per jump: one of 150 plans, a run-up, pace, take-off point and air move. The reward lands on the choice that caused it.
+- Our biggest change was what the agent decides.
+- At first a Q-table pressed a button every two ticks, so twenty presses shared one reward and it couldn't tell which one failed.
+- Now it picks one of 150 jump plans per jump: run-up, pace, take-off point and air move. The reward lands on the choice that caused it.
 
-## [1:10] Jump plans about double streaks on unseen maps
+## [1:00] One row per jump situation, one score per plan
 
-- With the same Q-table, jump plans about double streaks on the unseen maps: Map 2 goes from 17% to 40%, Map 3 from 10% to 19%.
-- The button table looked perfect from its usual start, 40 of 40. Move the start by 0.2 blocks and it lands 3 of 100 on Map 3. It had memorised one path.
+- Here's what the Q-table really holds. Each row is one jump situation, eight numbers measured at take-off, with a score for each of the 150 plans.
+- After each jump, the score moves toward the reward plus 0.9 times the next row's best score. Playing, it takes the top plan.
 
-## [1:35] DQN learns ~20× faster and ends ~30 higher
+## [1:25] Jump plans about double streaks on unseen maps
 
-- To compare agents fairly we score them on 150 generated courses, 1,199 jumps, that no agent trains on.
-- DQN, a small neural network over the same 150 plans, passes a streak of 640 after about 50 thousand practice jumps. The Q-table needs about a million, 20 times more.
-- And the table levels off around 680, about 30 below DQN's 711.
+- Same Q-table, now with plans: streaks roughly double on the unseen maps, Map 2 from 12 to 28 percent, Map 3 from 9 to 16.
+- The button table had memorised one path: move its start by a fifth of a block and it lands 3 of 100.
 
-## [2:00] The table tried only 13% of its cells
+## [1:45] PPO and DQN learn ~30× faster; PPO ends highest
 
-- Why does the table learn slowly? Not because its rows are too coarse: a table with the best plan in every row would be right 98.9% of the time.
-- It's coverage. Even after 1.2 million practice runs, only 13% of its 611 thousand cells were ever tried.
-- A table learns every cell separately; a network shares what it learns across similar jumps, which fits DQN needing 20 times less practice.
+- To compare learners fairly we score them on 150 generated courses no agent trains on.
+- PPO and DQN, two small neural networks over the same plans, need about 30 times less practice than the table and level off higher. On 150 brand-new courses PPO leads with 763, DQN 723, the table 657, which fits Procgen studies where PPO often beat DQN on unseen layouts.
+- Why: the table learns each cell alone and tried only 21% of them; the networks share what they learn across similar jumps.
 
-## [2:30] A lookahead nearly reaches the best possible streak
+## [2:20] On landable jumps, all three learners pick right 94–96%
 
-- How good could any agent be with these 150 plans? A search over every plan reaches a streak of at least 911.
-- The Q-table gets 75% of that and DQN 78%. Our third agent, a 2-jump lookahead, gets 907, within 4 of the search.
-- On a fresh set of 150 courses, scored once, the order is the same: 734, 754 and 1,014.
+- Now only the choices: we skip jumps no plan can land.
+- On landable jumps the table picks a landing plan 94% of the time, DQN 96%, PPO 96%.
+- In all 62 of the table's mistakes, the right plan had been tried in that row but scored lower.
 
-## [3:00] The Q-table ranks plans; the simulator checks them
+## [2:40] Live on Map 1, both learners land all 28 jumps
 
-- Our best agent only plans. Before each jump it tries the Q-table's top plans in our simulator and keeps the first that lands without a dead end.
-- It still needs a representation, two in fact: the Q-table's row for this jump sets which plans to try first, and the player's exact position and speed start each test.
-- In course terms it's model-based planning: a 2-step search in a known model, ordered by Q-values, called rollout (Bertsekas, 1997). The Dyna-Q lecture warns that a wrong model misleads planning; ours matched the live game on every jump.
+- Here's our first Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN also landed all 28 live.
+- After we rebalanced practice and retrained, the simulator gives all three 21 or 22 of 24 on Map 2 and 22 to 24 of 28 on Map 3.
 
-## [3:40] On landable jumps, both learners pick right ~95%
+## [3:05] Practised or not, DQN lands 87–100%; the table 54–76%
 
-- Here we drop every jump no plan can land, impossible jumps and bad set-ups, and count only wrong choices.
-- On jumps some plan can land, the Q-table picks a landing plan 95.2% of the time and DQN 95.1%. The lookahead is always right, because it checks.
-- Could the table learn the right choice? Yes: a table with the best plan in each row would be right 98.9% of the time. In all 53 of its mistakes, the right plan had already been tried in that row; it just scored lower, often by under 10 points.
-- Why: one row lumps slightly different positions together, and each score also counts the jumps after this one, so it's a noisy average.
+- Does it generalize? We left one small kind of jump out of practice at a time, 4 to 20% of practice jumps, with full practice on everything else.
+- Each bar averages a run that practised those jumps and one that never did: DQN lands 87 to 100%, the table 54 to 76%.
+- The table only reuses rows other jumps filled; the network fills in between.
 
-## [4:30] Live: 76 of 80 jumps; no plan can land the other 4
+## [3:30] The Q-table names the hard jumps; every streak halves
 
-- Here's our final run: the 2-jump lookahead on a real Minecraft server, one take per map, restarting on the next block after a miss.
-- It lands all 28 jumps on Map 1, 23 of 24 on test Map 2 and 25 of 28 on test Map 3: 76 of 80. In the simulator, the same protocol gives the Q-table 71 and DQN 72.
-- Every miss was predicted by the simulator, and none of our 150 plans can land those four jumps. So the next gain needs new moves, not a better learner.
+- Because every table score is an average of real tries with a count, we can read the table. Its 15 lowest-scoring jump types make courses that halve every learner's streak: the table from 76 to 37%, DQN 84 to 41%, PPO 87 to 43%.
+- Only 14 of 150 plans land those jumps, against 63 normally, so the table found jumps that are hard for everyone. A network has no counts, so a low value could mean hard or never seen.
 
-## [5:10] DQN handles new jump shapes; the table slips
+## [4:05] What worked: better actions, then a network that shares
 
-- Next we held whole jump shapes out of practice and tested them.
-- On 3-block gaps and drops, which sit between practised shapes, DQN lands 100%. The table lands 75% and 48%.
-- On 1-block climbs, beyond anything practised, the table lands 35%, close to a random plan's 29%. DQN's best copy lands 97%.
-- The table memorises situations; the network learns a function. The lookahead lands any jump some plan can land, because it checks first.
+- What worked: changing what the agent decides beat all 14 of our table tweaks, and the networks' sharing cut practice 30 times.
+- What didn't: weeks of tuning the button table. And we'd build the 150-course yardstick on day one, because Map 1 alone was too noisy to rank ideas.
 
-## [5:40] Hard courses cut the learners 30–47%; lookahead gains
+## [4:25] Jump plans made every learner work; PPO scored best
 
-- We built hard courses from the 15 jump shapes the Q-table scores lowest. We could read those straight out of the table.
-- The Q-table drops 30% and DQN 47%. The lookahead goes up, 79% to 90%: it only uses the table to order its tries and then checks each plan, so a low table score doesn't hurt it. Random courses also contain impossible jumps; these don't.
-- To stress the lookahead, we also built courses from the shapes the fewest plans land, 6 to 15 of 150. The learners fall to 30% and 23%; the lookahead still gets 83%.
-- On interpretability: each table row is a named situation, gap, rise and side, and each cell is one plan's expected reward with a visit count. So you can read which jumps it finds hard and how much evidence it has; its best score ranks difficulty with a Spearman of 0.69.
-- DQN spreads that knowledge over thousands of shared weights. We can query its Q-values, which rank difficulty a bit worse at 0.61, but there is no cell or visit count to point to. Explaining one of its choices needs probing or attribution tools, which we didn't get to.
+- To wrap up: jump plans doubled our streaks, the networks learned 30 times faster with PPO scoring best on new courses, and our first models landed every jump of Map 1 live.
+- Next: new moves for the jumps no plan can land, mostly long same-height gaps. Thanks!
 
-## [7:05] Learners decide in under 1 ms; lookahead can take 1 s
+## [hidden] Double DQN + 3-step returns: 729 → 752 on fresh courses
 
-- A game tick is 50 milliseconds. The Q-table decides in 80 microseconds and DQN in half a millisecond.
-- The lookahead's median is 11 milliseconds, but its slowest 5% take over a second. That's fine when the bot can stand still between jumps, as in our live run, but not mid-run.
-- And plans must act every tick: pressing buttons every second tick would lose 26 jumps.
+- Hidden slide, not narrated: our DQN upgrade, for questions.
 
-## [7:35] Our biggest gains came from actions and the simulator
-
-- Looking back: we spent weeks tuning a button-pressing table before changing what it decides. Jump plans beat all 14 of our table tweaks.
-- We had a simulator from the start. Using it at decision time took the same table from 638 to 907; switching to DQN added 31.
-- And Map 1 was too noisy to rank ideas, so we'd build the 150-course yardstick on day one.
-
-## [8:00] Jump plans plus a lookahead: 76 of 80 jumps live
-
-- To wrap up: jump plans doubled our streaks, DQN learns 20 times faster than the table, and checking plans in the simulator gets within 4 of the best possible.
-- Live, that lookahead landed 76 of 80 jumps. The 4 it missed need new moves, which is our next step. Thanks for watching.
-
-## [8:25] How we measured
+## [4:45] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
+
+## [backup] The table tried only 21% of its cells
+
+- Backup, not narrated. A table with the best plan in every row would be right 99.1% of the time, so its rows are fine; the problem is coverage: after 1.2 million practice runs only 21% of its 804 thousand cells were ever tried.
 

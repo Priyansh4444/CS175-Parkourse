@@ -1,0 +1,39 @@
+{
+ "notes": "Lookahead-2 on the 150 validation courses (seed 999), simulator only, with three plan orders. Times: one CPU thread, wall clock per decision.",
+ "q-table": {
+  "chain": 907,
+  "courses": 150,
+  "ends": {
+   "finished": 100,
+   "unknown": 19,
+   "unavoidable": 29,
+   "set-up": 2
+  },
+  "decision_ms_median": 9.6,
+  "decision_ms_p95": 954.7
+ },
+ "index": {
+  "chain": 904,
+  "courses": 150,
+  "ends": {
+   "finished": 98,
+   "unknown": 19,
+   "unavoidable": 29,
+   "set-up": 4
+  },
+  "decision_ms_median": 37.3,
+  "decision_ms_p95": 1575.0
+ },
+ "random": {
+  "chain": 904,
+  "courses": 150,
+  "ends": {
+   "finished": 99,
+   "unknown": 20,
+   "unavoidable": 29,
+   "set-up": 2
+  },
+  "decision_ms_median": 34.6,
+  "decision_ms_p95": 2419.6
+ }
+}

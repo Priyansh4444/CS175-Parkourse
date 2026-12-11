@@ -24,7 +24,7 @@ SHA = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else
 IMG = f"https://raw.githubusercontent.com/Priyansh4444/CS175-Parkourse/{SHA}/docs/slides/img/"
 LOCAL = HERE / "img"
 OUT = HERE / "requests"
-VER = "r7"  # element-id generation; bump when rebuilding so new ids never clash with old ones
+VER = "r13"  # element-id generation; bump when rebuilding so new ids never clash with old ones
 
 
 def arg(flag):
@@ -452,35 +452,65 @@ notes("sl_06", ["Streaks roughly doubled on maps it never trained on."])
 
 # 5. Final run, live ----------------------------------------------------------
 s = new("sl_08")
-head(s, "Final run", "Live, the simulator called every test-map miss")
-subs = c(
-    "sl_08",
-    "sublabels",
-    [
-        "validation · sim said 28",
-        "test · same 3 misses as sim",
-        "test · same 5 misses as sim",
-    ],
+head(s, "Final run", "Live on Map 1, both learners land all 28 jumps")
+s.image(c("sl_08", "gif", "live-final.gif"), 0.5, 1.35, 5.6, 3.15, outline=LINE)
+s.text(
+    6.45,
+    1.35,
+    3.1,
+    0.3,
+    c("sl_08", "live_label", "MAP 1 · LIVE"),
+    9.5,
+    CYAN,
+    BODY,
+    True,
+    700,
 )
-for i, (m, res) in enumerate((("1", "28 / 28"), ("2", "23 / 24"), ("3", "25 / 28"))):
-    x = 0.5 + i * 3.05
-    s.image(f"la2-live-map{m}.gif", x, 1.35, 2.9, 1.63, outline=LINE)
-    s.text(x, 3.08, 2.9, 0.3, f"MAP {m}", 9.5, CYAN, BODY, True, 700)
-    s.text(x, 3.36, 2.9, 0.6, res, 30, TEXT, HEAD, True)
-    s.text(x, 3.98, 2.9, 0.5, subs[i], 11.5, MUTED, BODY)
+y = 1.68
+for name, res, col in c(
+    "sl_08", "live_rows", [["Q-table", "28 / 28", CYAN], ["DQN", "28 / 28", VIOLET]]
+):
+    s.text(6.45, y, 1.4, 0.5, name, 14, TEXT, BODY, valign="MIDDLE")
+    s.text(7.85, y, 1.7, 0.5, res, 24, col, HEAD, True, valign="MIDDLE")
+    y += 0.52
+s.rect(6.45, 2.85, 3.05, 0.015, fill=LINE, outline=None)
+s.text(
+    6.45,
+    2.95,
+    3.1,
+    0.3,
+    c("sl_08", "test_label", "MAPS 2–3 · TEST · SIMULATOR"),
+    9.5,
+    MUTED,
+    BODY,
+    True,
+    700,
+)
+# One column per map, so every score reads as a fraction.
+cols = c("sl_08", "test_cols", ["MAP 1", "MAP 2", "MAP 3"])
+xs = (7.3, 8.05, 8.8)
+for x, h in zip(xs, cols, strict=True):
+    s.text(x, 3.25, 0.75, 0.25, h, 8.5, DIM, BODY, True, 700, align="CENTER")
+y = 3.5
+for name, res, col in c("sl_08", "test_rows", []):
+    s.text(6.45, y, 0.85, 0.4, name, 12.5, TEXT, BODY, valign="MIDDLE")
+    for x, v in zip(xs, res, strict=True):
+        s.text(x, y, 0.75, 0.4, v, 14, col, HEAD, True, align="CENTER", valign="MIDDLE")
+    y += 0.4
+s.text(
+    6.45,
+    max(4.32, y + 0.02),
+    3.1,
+    0.4,
+    c("sl_08", "test_note", "maps they never trained on"),
+    10.5,
+    MUTED,
+    BODY,
+)
 s.tag(
-    c(
-        "sl_08",
-        "tag",
-        "Live Minecraft server, 2× speed · trees (fitted Q), our strongest learner · after a miss it restarts on the next block",
-    )
+    c("sl_08", "tag", "Live Minecraft server · one take, no edits · video: the Q-table")
 )
-notes(
-    "sl_08",
-    [
-        "Live on all three maps; on the test maps it missed exactly the jumps the simulator predicted."
-    ],
-)
+notes("sl_08", ["Live on Map 1."])
 
 # 6-9. Chart slides -----------------------------------------------------------
 chart_slide(
@@ -491,48 +521,7 @@ chart_slide(
     "Simulator · 150 validation courses (1,199 jumps) · mean of 2 seeds",
 )
 notes("sl_09", ["DQN passes 640 after about 50k jumps; the table needs about 1M."])
-chart_slide(
-    "sl_10",
-    "How close",
-    "Our learners reach at most ~80% of the best possible",
-    "ceiling.png",
-    "Simulator · best possible = search over every plan (a lower bound) · same 150 courses",
-    y=1.5,
-    h=3.4,
-)
 
-s = new("sl_la", create=True)
-head(s, "How the lookahead works", "Try each plan in the simulator before jumping")
-s.chart("lookahead-how.png", 0.45, 1.2, 9.1, 2.5)
-for i, col in enumerate(c("sl_la", "cols", [])):
-    x = 0.5 + i * 3.05
-    s.rect(x, 3.84, 2.9, 0.015, fill=LINE, outline=None)
-    s.text(
-        x,
-        3.92,
-        2.9,
-        0.26,
-        col["label"],
-        8.5,
-        PINK if i == 0 else MUTED,
-        BODY,
-        True,
-        600,
-    )
-    s.text(
-        x,
-        4.18,
-        2.9,
-        0.95,
-        col["body"],
-        10.5,
-        TEXT if i == 1 else MUTED,
-        BODY,
-        spacing=112,
-    )
-s.tag(c("sl_la", "tag", "Simulator = our copy of Minecraft's jump physics"))
-notes("sl_la", ["Before each jump it tries plans in the simulator."])
-notes("sl_10", ["Search finds at least 911; the trees reach 733."])
 s = new("sl_11")
 head(s, "Wrong choices only", "On landable jumps, both learners pick right ~95%")
 s.chart("choices.png", 0.4, 1.3, 6.25, 3.75)
@@ -601,32 +590,6 @@ chart_slide(
 notes(
     "sl_t1", ["Trees and DQN carry over between practised shapes; the table does not."]
 )
-# 10. Speed -------------------------------------------------------------------
-s = new("sl_13")
-head(s, "Speed", "Every learner decides inside one 50 ms tick")
-s.chart("speed.png", 0.4, 1.3, 6.25, 3.75)
-s.rect(6.95, 1.55, 2.55, 2.6)
-s.text(
-    7.15, 1.7, 2.2, 0.55, c("sl_13", "box_stat", "27 of 1,114"), 22, TEXT, HEAD, True
-)
-s.text(
-    7.15,
-    2.3,
-    2.2,
-    1.7,
-    c(
-        "sl_13",
-        "box_body",
-        "landable jumps lost if buttons were pressed every 2 ticks, so plans act every tick",
-    ),
-    11.5,
-    MUTED,
-    BODY,
-    spacing=112,
-)
-s.tag(c("sl_13", "tag", "Simulator · wall clock per decision, one CPU thread"))
-notes("sl_13", ["All learners decide far inside one tick."])
-
 chart_slide(
     "sl_14",
     "Hard courses",
@@ -688,7 +651,7 @@ for i, (t, col) in enumerate(zip(tiles, (CYAN, VIOLET, PINK, GREEN), strict=Fals
 nxt = c(
     "sl_15",
     "next",
-    "Next: share between rows · add moves for jumps no plan lands · better learned lookahead",
+    "Next: share between rows · add moves for jumps no plan lands · better sharing in the table",
 )
 s.text(
     0.5,
@@ -699,9 +662,136 @@ s.text(
     12,
     MUTED,
     BODY,
-    runs=[("Next:", {"color": TEXT, "bold": True})] if nxt.startswith("Next:") else (),
+    runs=[
+        (k, {"color": TEXT, "bold": True}) for k in ("Upgrade:", "Next:") if k in nxt
+    ],
 )
 notes("sl_15", ["Thanks for watching!"])
+
+# 2b. The Q-table, a real row from the trained table ---------------------------
+s = new("sl_qt", create=True)
+head(s, "The Q-table", "One row per jump situation, one score per plan")
+s.rect(0.5, 1.35, 5.55, 3.7)
+s.text(
+    0.72,
+    1.5,
+    5.1,
+    0.3,
+    c("sl_qt", "row_label", "A REAL ROW"),
+    9.5,
+    CYAN,
+    BODY,
+    True,
+    700,
+)
+s.text(0.72, 1.8, 5.1, 0.55, c("sl_qt", "situation", ""), 11.5, TEXT, BODY, spacing=110)
+s.text(0.72, 2.42, 3.6, 0.25, "PLAN", 8.5, DIM, BODY, True, 700)
+s.text(4.3, 2.42, 0.75, 0.25, "SCORE", 8.5, DIM, BODY, True, 700, align="END")
+s.text(5.05, 2.42, 0.8, 0.25, "TRIES", 8.5, DIM, BODY, True, 700, align="END")
+y = 2.7
+for plan, score, tries, col in c("sl_qt", "plans", []):
+    s.text(
+        0.72,
+        y,
+        3.6,
+        0.36,
+        plan,
+        10.5,
+        MUTED if col == "dim" else TEXT,
+        BODY,
+        valign="MIDDLE",
+    )
+    if score:
+        s.text(
+            4.3,
+            y,
+            0.75,
+            0.36,
+            score,
+            12,
+            PINK if col == "pink" else CYAN,
+            HEAD,
+            True,
+            align="END",
+            valign="MIDDLE",
+        )
+        s.text(
+            5.05, y, 0.8, 0.36, tries, 10.5, MUTED, BODY, align="END", valign="MIDDLE"
+        )
+    y += 0.4
+s.rect(6.25, 1.35, 3.25, 3.7)
+s.text(
+    6.45,
+    1.5,
+    2.9,
+    0.3,
+    c("sl_qt", "rule_label", "HOW IT LEARNS"),
+    9.5,
+    CYAN,
+    BODY,
+    True,
+    700,
+)
+s.text(6.45, 1.85, 2.95, 0.4, c("sl_qt", "rule", ""), 12, TEXT, HEAD, True)
+s.text(
+    6.45,
+    2.38,
+    2.9,
+    2.6,
+    "\n".join(c("sl_qt", "rule_lines", [])),
+    10.5,
+    MUTED,
+    BODY,
+    spacing=112,
+    space_below=5,
+)
+s.tag(c("sl_qt", "tag", "Our trained Q-table"))
+notes("sl_qt", ["Each row is one jump situation, with one score per plan."])
+
+# 12b. Hidden: the DQN upgrade -------------------------------------------------
+s = new("sl_up", create=True)
+head(
+    s,
+    "Hidden slide · DQN upgrade",
+    "Double DQN + 3-step returns: 754 → 809 on fresh courses",
+)
+for col_x, label_key, rows_key in (
+    (0.5, "val_label", "val_rows"),
+    (5.1, "fresh_label", "fresh_rows"),
+):
+    s.rect(col_x, 1.35, 4.4, 2.75)
+    s.text(
+        col_x + 0.22,
+        1.5,
+        4.0,
+        0.3,
+        c("sl_up", label_key, ""),
+        9.5,
+        CYAN,
+        BODY,
+        True,
+        700,
+    )
+    y = 1.88
+    for name, val, col in c("sl_up", rows_key, []):
+        s.text(col_x + 0.22, y, 2.5, 0.5, name, 12, TEXT, BODY, valign="MIDDLE")
+        s.text(
+            col_x + 2.55,
+            y,
+            1.7,
+            0.5,
+            val,
+            18,
+            col,
+            HEAD,
+            True,
+            align="END",
+            valign="MIDDLE",
+        )
+        y += 0.52
+s.text(0.5, 4.3, 9.0, 0.7, c("sl_up", "note", ""), 11.5, MUTED, BODY, spacing=112)
+s.tag(c("sl_up", "tag", "Simulator"))
+notes("sl_up", ["Hidden slide, not narrated."])
 
 # 13. Appendix ----------------------------------------------------------------
 s = new("sl_16", create=True)
@@ -728,11 +818,7 @@ right = [
     ),
     (
         "Agents.",
-        " Q-table: step size 1 / visits, mean of last 3 checks, 2 seeds. DQN: same plans, 2 seeds. Lookahead: ranks plans with a 1.2M-run table (step 0.1), checks 2 jumps ahead in the simulator.",
-    ),
-    (
-        "Best possible.",
-        " Search over every plan from every state. Some courses timed out, so it is a lower bound.",
+        " Q-table: step size 1 / visits; DQN and PPO: same plans; 2 seeds each. Curves: mean of last 3 checks; fresh courses and maps: each learner's last copy. All three decide on their own while playing; the simulator is only for practice and scoring.",
     ),
     (
         "Where.",
@@ -740,7 +826,7 @@ right = [
     ),
     (
         "Live run.",
-        " One take per map, restart after a miss; video paused while the lookahead plans (median 15 ms, longest 31 s).",
+        " One take per map per agent, restart on the next block after a miss, every jump shown. Map 3 landing 21 lowered one block, as in the simulator.",
     ),
 ]
 for col, items in ((0, left), (1, right)):
@@ -764,21 +850,35 @@ ORDER = [
     "sl_01",
     "sl_02",
     "sl_w1",
+    "sl_qt",
     "sl_06",
     "sl_09",
-    "sl_12",
-    "sl_10",
-    "sl_la",
     "sl_11",
     "sl_08",
     "sl_t1",
     "sl_14",
-    "sl_13",
     "sl_rf",
     "sl_15",
+    "sl_up",
     "sl_16",
 ]
-DROP = ["sl_03", "sl_04", "sl_05", "sl_07", "sl_t2"]
+# Hidden slides are skipped when presenting and not narrated.
+HIDDEN = ["sl_up"]
+# Backup slides after the appendix: in the deck for questions, not narrated (5-minute talk).
+BACKUP = ["sl_12"]
+DROP = [
+    "sl_03",
+    "sl_04",
+    "sl_05",
+    "sl_07",
+    "sl_t2",
+    "sl_la",
+    "sl_13",
+    "sl_10",
+    "sl_qa",
+    "sl_pp",
+    "sl_mx",
+]
 
 
 # ---------------------------------------------------------------------------
@@ -817,25 +917,31 @@ def main():
     md = ["# Parkourse: talk script", ""]
     notes = {}
     by_id = {sl.id: sl for sl in S}
-    for sid in ORDER:
+    for sid in ORDER + BACKUP:
         sl, bl = by_id[sid], NOTES[sid]
         words = sum(len(b.split()) for b in bl)
         sec = int(round(t / 5) * 5)
-        cue = f"[{sec // 60}:{sec % 60:02d}]"
+        cue = (
+            "[backup]"
+            if sid in BACKUP
+            else "[hidden]"
+            if sid in HIDDEN
+            else f"[{sec // 60}:{sec % 60:02d}]"
+        )
         notes[sid] = {"cue": cue, "lines": bl, "words": words, "title": sl.headline}
         md += [f"## {cue} {sl.headline}", ""] + [f"- {b}" for b in bl] + [""]
-        if sid != "sl_16":
+        if sid != "sl_16" and sid not in BACKUP + HIDDEN:
             t += words / wpm * 60
             total += words
     md[1:1] = [
         "",
-        f"{len(ORDER)} slides, {total} spoken words, about {t / 60:.1f} minutes at {wpm} words per minute. "
-        "The appendix is not narrated.",
+        f"{len(ORDER) - 1 - len(HIDDEN)} narrated slides, {total} spoken words, about {t / 60:.1f} minutes at {wpm} words per minute. "
+        f"The appendix, {len(HIDDEN)} hidden slide and {len(BACKUP)} backup slides after it are not narrated.",
     ]
     (OUT / "notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1))
     (HERE / "script.md").write_text("\n".join(md) + "\n")
     print("slides", len(S), "words", total, "minutes", round(t / 60, 2))
-    for sid in ORDER:
+    for sid in ORDER + BACKUP:
         print(
             f"  {sid}: {notes[sid]['words']:3d}  {by_id[sid].headline} ({len(by_id[sid].headline)})"
         )

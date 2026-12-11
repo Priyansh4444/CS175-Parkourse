@@ -48,10 +48,9 @@ def collect(o: argparse.Namespace) -> None:
                     table.variant.row(Seen(*map(float, obs))), False, rng
                 )
 
-            drivers: dict[str, Act] = {
-                "table": table_act,
-                "lookahead-2": planner(env, table, 2),
-            }
+            drivers: dict[str, Act] = {"table": table_act}
+            if not o.table_only:
+                drivers["lookahead-2"] = planner(env, table, 2)
             for who, act in drivers.items():
                 for c in range(o.part, len(env.parkour.courses), o.parts):
                     obs, _ = env.reset(options={"course": c, "jump": 1})
@@ -107,6 +106,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("collect", "summary"))
     parser.add_argument("--table", type=Path)
+    parser.add_argument(
+        "--table-only", action="store_true", help="collect along table chains only"
+    )
     parser.add_argument("--part", type=int, default=0)
     parser.add_argument("--parts", type=int, default=1)
     parser.add_argument("--files", type=Path, nargs="*", default=[])
