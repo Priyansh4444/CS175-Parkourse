@@ -23,9 +23,9 @@
         "label": "Jumps in a row; a fall ends it"
       }
     ],
-    "caption": "Before training: a 60k-run table, live · misses jumps 4 and 19 · sped up",
+    "caption": "Before training: a 60k-run table, live · misses 2 of 28 jumps · sped up",
     "notes": [
-      "The bot jumps block to block across three maps, with gaps up to five blocks. This is a lightly trained Q-table, live. As you can see, it misses jumps 4 and 19.",
+      "The bot jumps block to block across three maps, with gaps up to five blocks. This is a lightly trained Q-table, live. As you can see, it still misses a couple of jumps.",
       "Map 1 is for validation; Maps 2 and 3 are test maps it never trains on. The rewards: plus 100 for a landing, minus 100 for a fall. Our score is the streak: jumps landed in a row."
     ]
   },
@@ -36,7 +36,7 @@
     "notes": [
       "Our biggest win came from changing what the agent decides.",
       "Our first Q-table pressed a button every two ticks. Twenty presses shared one reward, so it couldn't tell which one failed.",
-      "Now it picks one of 150 jump plans per jump: run-up, pace, take-off point and air move. The reward lands on the plan that earned it."
+      "Now it picks one of 150 jump plans per jump based on the encyclopedia of jumps: run-up, pace, take-off point and air move. The reward lands on the plan that earned it. We will see why in the next few slides."
     ]
   },
   "sl_06": {
@@ -44,21 +44,21 @@
     "headline": "Jump plans about halve misses on unseen maps",
     "box_label": "WHY BUTTON PRESSING FAILED",
     "box_stat": "40/40 → 3/100",
-    "box_body": "Shifted up to 0.2 blocks from its 40/40 start, the button table hit 40/5/3 of 100 on Maps 1–3. It memorised one path.",
+    "box_body": "From its usual start it landed 40 of 40. Nudged up to 0.2 blocks away, it landed 3 of 100 on Map 3. It memorised one path.",
     "tag": "Simulator · Q-table · jumps landed, restarting after a miss · mean of 3 seeds · Map 1 validation, Maps 2–3 test",
     "notes": [
       "Same Q-table, new plans, a tenth of the practice: misses on the test maps drop by about half. Map 2 goes from 57 to 79 percent of jumps landed, Map 3 from 57 to 76.",
-      "The button table had memorised one path. Move its start a fifth of a block, and on Map 3 it lands the first jump 3 times in 100."
+      "The button table had memorised one path. Nudge its start a fifth of a block, and it lands just 3 tries in 100."
     ]
   },
   "sl_09": {
     "kicker": "Q-TABLE VS DQN VS PPO",
     "headline": "PPO and DQN learn ~30× faster; PPO ends highest",
-    "tag": "Sim, mean of 2 seeds on 150 held-out validation courses (1,198 jumps). Plateaus: PPO ~698, DQN ~685, Q-table ~647. Fresh courses: 763 / 723 / 657.",
+    "tag": "Sim · mean of 2 seeds · lines: 150 courses no learner practised on · dots: 150 new courses, scored once at the end",
     "notes": [
-      "We rank learners on 150 generated courses none of them trains on.",
-      "PPO and DQN, small neural networks over the same 150 plans, match the table with 30 times less practice, then climb higher. On brand-new courses: PPO 763, DQN 723, the table 657. That fits the Procgen benchmark, where PPO beats DQN on most games.",
-      "Why? The table learns each cell alone and tried only 21 percent of them. The networks share what they learn across similar jumps."
+      "Now the three learners. We tested them on 150 courses they never practised on.",
+      "PPO and DQN are small neural networks that pick from the same 150 plans. They reach the table's level with about 30 times less practice, then climb higher. On a final set of new courses, PPO scores about 760, DQN about 720, and the table about 660.",
+      "Why? The table learns each cell on its own, and it only ever tried about a fifth of them. The networks share what they learn between similar jumps."
     ]
   },
   "sl_12": {
@@ -141,7 +141,7 @@
     "test_note": "Maps 2–3 never trained on; restart after a miss",
     "tag": "Live Minecraft server · one take, no edits · video: the Q-table · live runs used our first models; DQN's was not filmed",
     "notes": [
-      "Remember jumps 4 and 19? This is our first trained Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN landed all 28 live too.",
+      "Remember those missed jumps? Here is our fully trained Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1, no misses. Our first DQN landed all 28 live too.",
       "After retraining, all three land 21 or 22 of 24 on Map 2, and 22 to 24 of 28 on Map 3, in the simulator."
     ],
     "test_cols": [
@@ -266,8 +266,9 @@
     ],
     "tag": "Simulator · our Q-table after 1.2M practice runs · a row = 8 numbers measured at take-off · score ≈ reward from this jump on",
     "notes": [
-      "Each row of the Q-table is one jump situation, eight numbers measured at take-off, with a score for each of the 150 plans.",
-      "After every jump, the score moves toward the reward plus 0.9 times the next row's best. To play, it takes the top plan."
+      "Each row of the Q-table is one jump situation, eight numbers similar to before (velocity on both axes, jump, heigh differences, distance, onground) measured at take-off, with a score for each of the 150 plans.",
+      "After every jump, the score moves toward the reward plus 0.9 times the next row's best. To play, it takes the top plan.",
+      "These rows are based on the Q-Table, "
     ]
   },
   "sl_up": {

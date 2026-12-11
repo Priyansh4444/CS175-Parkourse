@@ -219,8 +219,16 @@ def plans_result():
 
 
 def learning_curve():
-    """Slide: held-out chain score vs practice, mean of 2 seeds each."""
-    f, ax = fig(9.0, 3.45)
+    """Slide: held-out chain score vs practice, mean of 2 seeds each, plus each
+    learner's score on fresh courses (seed 5151, scored once) as labelled dots."""
+    f, (ax, ax2) = plt.subplots(
+        1,
+        2,
+        figsize=(9.0, 3.45),
+        layout="constrained",
+        sharey=True,
+        gridspec_kw={"width_ratios": [5, 1.15]},
+    )
     c = curves()
 
     def line(names, color, _label):
@@ -279,13 +287,16 @@ def learning_curve():
         fontweight="semibold",
         va="center",
     )
-    ax.set_ylim(520, 760)
+    ax.set_ylim(520, 790)
     ax.set_xticks([25e3, 1e5, 1e6, 3.4e6], ["25k", "100k", "1M", "3.4M"])
     ax.minorticks_off()
     ax.set_yticks([550, 600, 650, 700, 750])
     ax.grid(axis="y")
     ax.set_xlabel("jumps of practice (log scale)")
-    caption(ax, "streak on 150 held-out courses (max 1,198)   ↑ higher is better")
+    caption(
+        ax,
+        "streak on 150 courses no learner practised on (max 1,198)   ↑ higher is better",
+    )
     ax.hlines(dq, 2.5e5, 7e5, color=VIOLET, lw=1, ls=(0, (3, 3)))
     ax.hlines(tb, 2.2e6, 3.6e6, color=CYAN, lw=1, ls=(0, (3, 3)))
     ax.hlines(
@@ -322,6 +333,21 @@ def learning_curve():
         ha="center",
         va="top",
     )
+    # Fresh courses (seed 5151), last copy, mean of seeds 17 and 43 (facts.md).
+    fresh = [("PPO", 763, PPO_C), ("DQN", 723, VIOLET), ("Q-table", 657, CYAN)]
+    for name, v, col in fresh:
+        ax2.plot([0], [v], "o", ms=11, color=col, markeredgecolor=CARD)
+        ax2.text(
+            0.09, v, f"{v}", color=TEXT, fontsize=14, fontweight="bold", va="center"
+        )
+        ax2.text(0.44, v, name, color=MUTED, fontsize=11, va="center")
+    ax2.set_xlim(-0.12, 0.95)
+    bare(ax2, x=False)
+    ax2.tick_params(axis="y", length=0, labelleft=False)
+    for side in ("left", "top", "right"):
+        ax2.spines[side].set_visible(False)
+    ax2.grid(axis="y")
+    caption(ax2, "new courses,\nscored once", y=1.03)
     save(f, "learning-curve")
 
 
