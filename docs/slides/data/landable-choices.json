@@ -934,5 +934,285 @@
    }
   ]
  },
+ "PPO": {
+  "counts": {
+   "landable decisions": 1108,
+   "right": 1063,
+   "wrong": 45,
+   "no plan lands (skipped)": 90
+  },
+  "wrong": [
+   {
+    "course": 0,
+    "jump": 2,
+    "chosen": 130,
+    "landing_plans": 9
+   },
+   {
+    "course": 8,
+    "jump": 5,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 8,
+    "jump": 6,
+    "chosen": 130,
+    "landing_plans": 12
+   },
+   {
+    "course": 14,
+    "jump": 3,
+    "chosen": 130,
+    "landing_plans": 6
+   },
+   {
+    "course": 22,
+    "jump": 4,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 26,
+    "jump": 4,
+    "chosen": 100,
+    "landing_plans": 3
+   },
+   {
+    "course": 27,
+    "jump": 7,
+    "chosen": 100,
+    "landing_plans": 18
+   },
+   {
+    "course": 31,
+    "jump": 5,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 32,
+    "jump": 8,
+    "chosen": 131,
+    "landing_plans": 15
+   },
+   {
+    "course": 37,
+    "jump": 3,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 37,
+    "jump": 6,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 41,
+    "jump": 5,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 44,
+    "jump": 4,
+    "chosen": 11,
+    "landing_plans": 3
+   },
+   {
+    "course": 50,
+    "jump": 1,
+    "chosen": 131,
+    "landing_plans": 6
+   },
+   {
+    "course": 52,
+    "jump": 3,
+    "chosen": 131,
+    "landing_plans": 15
+   },
+   {
+    "course": 55,
+    "jump": 8,
+    "chosen": 71,
+    "landing_plans": 6
+   },
+   {
+    "course": 57,
+    "jump": 5,
+    "chosen": 131,
+    "landing_plans": 12
+   },
+   {
+    "course": 58,
+    "jump": 8,
+    "chosen": 131,
+    "landing_plans": 12
+   },
+   {
+    "course": 60,
+    "jump": 3,
+    "chosen": 130,
+    "landing_plans": 18
+   },
+   {
+    "course": 62,
+    "jump": 5,
+    "chosen": 11,
+    "landing_plans": 3
+   },
+   {
+    "course": 62,
+    "jump": 8,
+    "chosen": 130,
+    "landing_plans": 3
+   },
+   {
+    "course": 63,
+    "jump": 4,
+    "chosen": 11,
+    "landing_plans": 24
+   },
+   {
+    "course": 65,
+    "jump": 5,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 66,
+    "jump": 3,
+    "chosen": 130,
+    "landing_plans": 24
+   },
+   {
+    "course": 67,
+    "jump": 6,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 68,
+    "jump": 8,
+    "chosen": 11,
+    "landing_plans": 24
+   },
+   {
+    "course": 73,
+    "jump": 4,
+    "chosen": 131,
+    "landing_plans": 3
+   },
+   {
+    "course": 78,
+    "jump": 6,
+    "chosen": 131,
+    "landing_plans": 12
+   },
+   {
+    "course": 85,
+    "jump": 7,
+    "chosen": 131,
+    "landing_plans": 6
+   },
+   {
+    "course": 87,
+    "jump": 3,
+    "chosen": 131,
+    "landing_plans": 3
+   },
+   {
+    "course": 89,
+    "jump": 5,
+    "chosen": 71,
+    "landing_plans": 18
+   },
+   {
+    "course": 92,
+    "jump": 7,
+    "chosen": 11,
+    "landing_plans": 3
+   },
+   {
+    "course": 100,
+    "jump": 4,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 104,
+    "jump": 3,
+    "chosen": 11,
+    "landing_plans": 3
+   },
+   {
+    "course": 104,
+    "jump": 7,
+    "chosen": 131,
+    "landing_plans": 3
+   },
+   {
+    "course": 106,
+    "jump": 2,
+    "chosen": 131,
+    "landing_plans": 6
+   },
+   {
+    "course": 107,
+    "jump": 3,
+    "chosen": 131,
+    "landing_plans": 15
+   },
+   {
+    "course": 111,
+    "jump": 4,
+    "chosen": 131,
+    "landing_plans": 6
+   },
+   {
+    "course": 114,
+    "jump": 7,
+    "chosen": 130,
+    "landing_plans": 9
+   },
+   {
+    "course": 118,
+    "jump": 7,
+    "chosen": 130,
+    "landing_plans": 3
+   },
+   {
+    "course": 122,
+    "jump": 7,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 134,
+    "jump": 3,
+    "chosen": 131,
+    "landing_plans": 9
+   },
+   {
+    "course": 136,
+    "jump": 6,
+    "chosen": 130,
+    "landing_plans": 15
+   },
+   {
+    "course": 137,
+    "jump": 8,
+    "chosen": 11,
+    "landing_plans": 3
+   },
+   {
+    "course": 144,
+    "jump": 6,
+    "chosen": 71,
+    "landing_plans": 18
+   }
+  ]
+ },
  "row_ceiling_pct": 99.1
 }

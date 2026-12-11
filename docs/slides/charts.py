@@ -288,7 +288,9 @@ def learning_curve():
     caption(ax, "streak on 150 held-out courses (max 1,198)   ↑ higher is better")
     ax.hlines(dq, 2.5e5, 7e5, color=VIOLET, lw=1, ls=(0, (3, 3)))
     ax.hlines(tb, 2.2e6, 3.6e6, color=CYAN, lw=1, ls=(0, (3, 3)))
-    ax.hlines(dq, 1.1e6, 3.9e6, color=VIOLET, lw=0.8, ls=(0, (1, 3)))  # starts after the labels
+    ax.hlines(
+        dq, 1.1e6, 3.9e6, color=VIOLET, lw=0.8, ls=(0, (1, 3))
+    )  # starts after the labels
     ax.annotate(
         "",
         xy=(3.9e6, tb),
@@ -342,12 +344,15 @@ def choices():
         ),
         ("DQN", pct("DQN"), d["DQN"]["counts"]["wrong"], DQN),
     ]
+    if "PPO" in d:
+        rows.append(("PPO", pct("PPO"), d["PPO"]["counts"]["wrong"], PPO_C))
+    top = len(rows) - 0.1
     f, ax = fig(6.1, 2.9)
     ys = np.arange(len(rows))[::-1]
     ax.axvline(ceiling, color=TEXT, ls=(0, (4, 3)), lw=1.2)
     ax.text(
         ceiling - 0.15,
-        1.6,
+        top - 0.3,
         f"a table with the best\nplan in every row: {ceiling:.1f}%",
         ha="right",
         va="center",
@@ -378,7 +383,7 @@ def choices():
     ax.tick_params(axis="y", length=0, labelcolor=TEXT)
     ax.spines["left"].set_visible(False)
     ax.set_xlim(90, 100.6)
-    ax.set_ylim(-0.5, 1.9)
+    ax.set_ylim(-0.5, top)
     ax.set_xticks(
         [90, 92, 94, 96, 98, 100], ["90%", "92%", "94%", "96%", "98%", "100%"]
     )
@@ -435,7 +440,7 @@ def table_cells():
 def hard_maps():
     """Slide: courses built from the 15 jump shapes the Q-table scores lowest are harder in general.
     Left: how many of the 150 plans land each jump (the jump encyclopedia; agent-independent).
-    Right: the two learners' streaks on random vs hard courses (hard-maps.json)."""
+    Right: the three learners' streaks on random vs hard courses (hard-maps*.json)."""
     d = json.loads((DATA / "hard-maps.json").read_text())
     shape = lambda e: (e["gap"], e["side"], e["rise"], e["length"], e["width"])  # noqa: E731
     book = {shape(e): e for e in d["encyclopedia"]}
@@ -452,8 +457,8 @@ def hard_maps():
 
     # Left: ways to land each jump.
     rows = [
-        ("typical jump shape", statistics.mean(landable), BASE),
-        ("hard-course shapes", statistics.mean(hard), LOOK),
+        ("average jump", statistics.mean(landable), BASE),
+        ("the table's 15 lowest", statistics.mean(hard), LOOK),
     ]
     for y, (_n, v, col) in enumerate(rows):
         a1.barh(y, v, height=0.5, color=col)
@@ -476,16 +481,20 @@ def hard_maps():
     a1.grid(axis="x")
     a1.set_axisbelow(True)
     a1.spines["left"].set_visible(False)
-    a1.set_xlabel("plans (of 150) that land it   ← fewer = harder")
-    caption(a1, "Ways to land each jump", y=1.04)
+    a1.set_xlabel("fewer plans that work = harder jump")
+    caption(a1, "Of 150 plans, how many land the jump", y=1.04)
 
-    # Right: the learners on random vs hard courses.
-    names, cols = ["Q-table", "DQN"], [TABLE, DQN]
+    # Right: the learners on random vs hard courses (DQN and PPO: mean of seeds 17 and 43).
+    names, cols = ["Q-table", "DQN", "PPO"], [TABLE, DQN, PPO_C]
+    runs = [d, json.loads((DATA / "hard-maps-seed43.json").read_text())]
     # Fair baseline: random practice-mix courses of landable shapes only, like the hard pool.
-    base = "landable" if "landable" in d["scores"] else "random"
+    base = "landable"
     pct = {
         g: {
-            n: d["scores"][g][n]["chain"] / d["scores"][g][n]["jumps"] * 100
+            n: statistics.mean(
+                r["scores"][g][n]["chain"] / r["scores"][g][n]["jumps"] * 100
+                for r in runs
+            )
             for n in names
         }
         for g in (base, "hard")
@@ -507,7 +516,7 @@ def hard_maps():
         a2.scatter([h], [y], s=90, color=col, zorder=3, edgecolor=CARD, lw=1.2)
         a2.text(
             e,
-            y - 0.33,
+            y - 0.36,
             f"{e:.0f}%",
             va="center",
             ha="center",
@@ -516,7 +525,7 @@ def hard_maps():
         )
         a2.text(
             h,
-            y - 0.33,
+            y - 0.36,
             f"{h:.0f}%",
             va="center",
             ha="center",
@@ -548,7 +557,7 @@ def hard_maps():
         a2,
         [
             (
-                "random landable courses" if base == "landable" else "random courses",
+                "random landable courses",
                 BASE,
             ),
             ("hard courses", TEXT),

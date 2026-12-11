@@ -601,23 +601,6 @@ chart_slide(
 )
 notes("sl_14", ["The table's scores point at jumps that are hard for everyone."])
 
-# 10b. What the results mean (the questions we expect) ----------------------
-s = new("sl_qa", create=True)
-head(
-    s,
-    "What the results mean",
-    "The results hold on unseen maps, live and fresh courses",
-)
-cards = c("sl_qa", "cards", [])
-for i, card in enumerate(cards):
-    x = 0.5 + i * 3.05
-    s.rect(x, 1.45, 2.9, 3.45)
-    s.text(x + 0.22, 1.6, 2.5, 0.5, card["q"], 12, CYAN, HEAD, True, 600, spacing=105)
-    s.text(x + 0.22, 2.12, 2.5, 0.6, card["stat"], 28, TEXT, HEAD, True)
-    s.text(x + 0.22, 2.78, 2.5, 2.05, card["a"], 11, MUTED, BODY, spacing=115)
-s.tag(c("sl_qa", "tag", "Simulator unless marked live"))
-notes("sl_qa", ["Three questions we expect."])
-
 # 11. Reflection --------------------------------------------------------------
 s = new("sl_rf", create=True)
 head(s, "Reflection", "What we would tell ourselves at the start")
@@ -858,26 +841,6 @@ for i, (x, w, col, bold, align) in enumerate(
 s.tag(c("sl_mx", "tag", "Simulator"))
 notes("sl_mx", ["Hidden slide, not narrated."])
 
-# 12d. PPO: Casey's map agents next to ours ----------------------------------------
-s = new("sl_pp", create=True)
-head(s, c("sl_pp", "kicker", "PPO"), c("sl_pp", "headline", "PPO"))
-s.rect(0.5, 1.3, 9.0, 3.78)
-cols = c("sl_pp", "cols", ["", "MAP 1", "MAP 2", "MAP 3"])
-rows = c("sl_pp", "rows", [])  # [label, sub, color, [m1, m2, m3]]
-xs = (6.0, 7.15, 8.3)
-for i, name in enumerate(cols[1:]):
-    s.text(xs[i], 1.42, 1.05, 0.3, name, 9.5, MUTED, BODY, True, 700, align="CENTER")
-y = 1.82
-for label, sub, color, vals in rows:
-    s.rect(0.72, y + 0.06, 0.07, 0.44, color, outline=None)
-    s.text(0.92, y, 4.9, 0.3, label, 12.5, TEXT, BODY, True)
-    s.text(0.92, y + 0.29, 4.9, 0.26, sub, 9.5, MUTED, BODY)
-    for i, v in enumerate(vals):
-        s.text(xs[i], y + 0.05, 1.05, 0.4, v, 15, color, BODY, True, align="CENTER")
-    y += 0.6
-s.tag(c("sl_pp", "tag", "Simulator"))
-notes("sl_pp", ["PPO."])
-
 # 13. Appendix ----------------------------------------------------------------
 s = new("sl_16", create=True)
 s.head("Appendix", "How we measured")
@@ -903,7 +866,7 @@ right = [
     ),
     (
         "Agents.",
-        " Q-table: step size 1 / visits; DQN and PPO (Casey): same plans; 2 seeds each. Curves: mean of last 3 checks; fresh courses and maps: each learner's last copy. All three decide on their own while playing; the simulator is only for practice and scoring.",
+        " Q-table: step size 1 / visits; DQN and PPO: same plans; 2 seeds each. Curves: mean of last 3 checks; fresh courses and maps: each learner's last copy. All three decide on their own while playing; the simulator is only for practice and scoring.",
     ),
     (
         "Where.",
@@ -941,7 +904,6 @@ ORDER = [
     "sl_11",
     "sl_08",
     "sl_t1",
-    "sl_qa",
     "sl_rf",
     "sl_15",
     "sl_up",
@@ -951,8 +913,19 @@ ORDER = [
 # Hidden slides are skipped when presenting and not narrated.
 HIDDEN = ["sl_up", "sl_mx"]
 # Backup slides after the appendix: in the deck for questions, not narrated (5-minute talk).
-BACKUP = ["sl_12", "sl_14", "sl_pp"]
-DROP = ["sl_03", "sl_04", "sl_05", "sl_07", "sl_t2", "sl_la", "sl_13", "sl_10"]
+BACKUP = ["sl_12", "sl_14"]
+DROP = [
+    "sl_03",
+    "sl_04",
+    "sl_05",
+    "sl_07",
+    "sl_t2",
+    "sl_la",
+    "sl_13",
+    "sl_10",
+    "sl_qa",
+    "sl_pp",
+]
 
 
 # ---------------------------------------------------------------------------

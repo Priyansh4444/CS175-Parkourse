@@ -6,7 +6,7 @@ Every number the slides or speaker notes may use, with where it comes from.
 **Seed 5151** = 150 new courses (1,200 jumps), scored once after all choices.
 "Streak" = jumps landed in a row from each course start, summed over courses (higher is better).
 
-The slides compare three learners over the same 150 plans: the Q-table, DQN and PPO (Casey's part, retrained here on our plans and practice courses so it is scored like the other two). All three decide on their own while playing; the simulator is only for practice and scoring. Casey's own button-level PPO, trained on each map, is on one backup slide. Agents that use the simulator while playing (lookahead, search) and the fitted-Q trees are not on the slides; their numbers are kept at the end for the record.
+The slides compare three learners over the same 150 plans: the Q-table, DQN and PPO (Casey's part, retrained here on our plans and practice courses so it is scored like the other two). All three decide on their own while playing; the simulator is only for practice and scoring. Casey's earlier button-level PPO, trained on each map, is not on the slides (kept below for the record). Agents that use the simulator while playing (lookahead, search) and the fitted-Q trees are not on the slides; their numbers are kept at the end for the record.
 
 ## PPO (sim, balanced mix, train seeds 17 and 43, 600k plan steps, e04 settings, 4 envs)
 Trained and checked exactly like DQN (`experiments/e11_dqn_plus/dqn_plus.py --variant ppo`). Runs: `parkour-runs/balanced-20261209/ppo-*`, scores in `c/ppo-final.json`.
@@ -22,6 +22,9 @@ Trained and checked exactly like DQN (`experiments/e11_dqn_plus/dqn_plus.py --va
 | Maps 1–3, seed 17, restart after a miss | 26/28 (missed 19, 21) · 22/24 (15, 20) · 24/28 (7, 12, 15, 21) = 72/80 | 28/28 · 21/24 · 22/28 = 71/80 | 27/28 · 21/24 · 22/28 = 70/80 |
 | Maps 1–3, seed 43 | 27/28 · 21/24 · 23/28 = 71/80 | | |
 | Jumps in a row from the start, seed 17 | 18 · 14 · 6 | 28 · 13 · 8 | 18 · 14 · 6 |
+
+## PPO vs DQN in the literature (checked 2026-12-10)
+Task-dependent; no blanket "PPO beats DQN". Closest evidence: on unseen Procgen levels, PPO scored higher than DQN on 9 of 16 games, DQN on 4 (Ehrenberg et al., 2022, https://openreview.net/pdf/6b42d520c198c1e50f85379879306f2fd98a9e7d.pdf); PPO was more consistent across Procgen games, while Rainbow beat it on several (Cobbe et al., 2020, ICML). DQN is often more sample-efficient (Jiang et al., 2023, NeurIPS). Our PPO lead (698 vs 685 validation, 763 vs 723 fresh) is consistent with that, measured on 2 seeds.
 
 ## Casey's PPO (button-level, trained on each map; `logs/ppo/` on main, commit d54f324)
 Presses buttons (7 + left/right), copies the map demonstrations, then simulator-checked recovery search and per-section helper networks. Every map is trained on, so these are training scores, not tests. Numbers are jumps in a row from the start, greedy (deterministic) actions; sampled actions over 100 runs in brackets.
@@ -84,6 +87,7 @@ Jumps no plan can land (impossible, or after a bad set-up) are skipped.
 |---|---|---|
 | Q-table | 94.4% (1,052 / 1,114) | 62 |
 | DQN | 95.6% (1,054 / 1,103) | 49 |
+| PPO | 95.9% (1,063 / 1,108) | 45 |
 
 - In all 62 table mistakes the right plan had already been tried in that row but scored lower.
 - 85 of 1,198 validation jumps (65 of 150 courses) have no plan that lands from standing; 49 of them are same-height 4-gaps.
@@ -101,20 +105,22 @@ Jumps no plan can land (impossible, or after a bad set-up) are skipped.
 - First-mix sim for comparison: Q-table 28 / 21 / 22, DQN 28 / 22 / 22.
 
 ## Hard courses (sim, 200 courses = 1,600 jumps per set)
-Built from the 15 jump shapes the Q-table (seed 17) rates lowest (1.7k–98k tries each). Baseline: random practice-mix courses of landable shapes only, since the hard pool holds only landable shapes. Last copies; DQN seed 17 on the slide.
+Built from the 15 jump shapes the Q-table (seed 17) rates lowest (1.7k–98k tries each). Baseline: random practice-mix courses of landable shapes only, since the hard pool holds only landable shapes. Last copies; the slide shows DQN and PPO as the mean of seeds 17 and 43 (DQN 84.3% → 41.2%, −51%; PPO 87.1% → 43.1%, −50%).
 
 | Agent | Random landable courses | Hard courses | Change | From standing: random landable → hard |
 |---|---|---|---|---|
 | Q-table | 76.4% | 36.6% | −52% | 98.1% → 78.1% |
 | DQN seed 17 | 85.8% | 40.4% | −53% | 99.9% → 95.7% |
 | DQN seed 43 | 82.7% | 42.0% | −49% | 99.7% → 87.8% |
+| PPO seed 17 | 87.1% | 49.8% | −43% | 99.2% → 92.4% |
+| PPO seed 43 | 87.0% | 36.4% | −58% | 98.5% → 88.4% |
 
-- Against all random courses (which include jumps no plan can land): Q-table 56.6%, DQN 59.6% / 62.0%.
+- Against all random courses (which include jumps no plan can land): Q-table 56.6%, DQN 59.6% / 62.0%, PPO 60.3% / 60.6%.
 - An earlier 40-course run gave DQN 55% → 52% against all random courses; it was too small and used the unfair baseline.
 - About 14 of 150 plans land a hard-course shape, against 63 for a typical shape.
 - The table's best score per shape ranks shapes by how many plans land them with Spearman ρ = 0.75; DQN's best Q-value with 0.38 (190 landable shapes in the encyclopedia in `docs/slides/data/hard-maps.json`).
 
-Source: `docs/slides/data/hard-maps.json` (DQN seed 17) and `hard-maps-dqn43.json`.
+Source: `docs/slides/data/hard-maps.json` (DQN and PPO seed 17) and `hard-maps-seed43.json` (seed 43); the Q-table rows are identical in both.
 
 ## New jump shapes (e09 on the balanced mix, sim, train seed 17)
 One shape group held out of practice at a time, tested from standing. Landed of landable held-out jumps; random = expected share for a random plan; control = trained with nothing held out.
