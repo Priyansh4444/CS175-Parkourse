@@ -87,9 +87,9 @@
     "box_body": "times, a plan that lands was already in the table's row and had been tried. It just had a lower average score than the plan the table picked.",
     "tag": "Simulator · 150 validation courses · landable = at least one of the 150 plans lands from the bot's exact spot · ~90 unlandable jumps skipped · seed 17",
     "notes": [
-      "Where do the misses come from? Before every jump, we rewind the simulator and try all 150 plans. If at least one lands, the jump counts as landable.",
-      "On those jumps, all three learners pick a plan that lands about 95 percent of the time.",
-      "And the table's 62 wrong picks weren't gaps in what it knew. Every time, a working plan was already in its row. It had just scored it lower."
+      "Where do misses come from? Before each jump, we rewind the simulator and try all 150 plans. If any lands, the jump is landable.",
+      "On those, all three learners pick a working plan about 95 percent of the time.",
+      "And the table's 62 wrong picks weren't missing knowledge: a working plan was already in its row, just scored lower."
     ],
     "context": [
       "Landable: before each jump the simulator is rewound and all 150 plans are tried from the bot's exact position and speed. If at least one plan lands, the jump is landable. Not every jump is: 85 of the 1,198 jumps on these courses are beyond every plan (49 of them are flat 4-block gaps), and some jumps become impossible because the previous landing left the bot in a bad spot, for example too close to the edge to run up. Those are skipped: 84 decisions for the table, 95 for DQN, 90 for PPO, out of about 1,200.",
@@ -118,7 +118,7 @@
     ],
     "live_body": "Every jump of Map 1 on a real Minecraft server, in one take, with no restarts.",
     "context": [
-      "Why only the Q-table: this live run used the Q-table we trained first, on our earlier practice mix (1.2 million practice runs). Our first DQN also landed all 28 jumps live, but that run was not filmed, so the slide shows only what you can see.",
+      "Why only the Q-table: this live run used the Q-table we trained first, on our earlier practice mix. Our first DQN also landed all 28 jumps live, but that run was not filmed, so the slide shows only what you can see.",
       "Trained vs retrained: later we changed the practice courses to a more balanced mix of jumps and retrained all three learners on it. Those final models were scored only in the simulator, not live. On the same maps they land 26 to 28 of 28 on Map 1, 21 or 22 of 24 on Map 2 and 22 to 24 of 28 on Map 3, restarting after a miss. Maps 2 and 3 were never trained on."
     ]
   },
@@ -137,8 +137,8 @@
     "headline": "The Q-table names the hard jumps; every streak halves",
     "tag": "Simulator · 200 courses per set · normal: random jumps some plan can land · hard: the 15 jump types the table rates worst · DQN, PPO: 2 seeds",
     "notes": [
-      "One bonus of a table: you can read it. Every score is an average of real tries. We took the 15 jump types the table rates worst, where even its best plan scores lowest, and built courses from them. Every learner's streak halved: the table 76 to 37 percent, DQN 84 to 41, PPO 87 to 43.",
-      "These jumps really are hard: only about 14 of the 150 plans land them, against 63 on a typical jump. A network can't point to them like this."
+      "One bonus of a table: you can read it. We built courses from the 15 jump types it rates worst, and every streak halved: the table 76 to 37 percent, DQN 84 to 41, PPO 87 to 43.",
+      "These jumps really are hard: only about 14 of 150 plans land them, against 63 on a typical jump. A network can't point to them like this."
     ],
     "context": [
       "'Rates worst' means the jump types whose best score in the table is lowest, the ones the table expects to go worst. It does not mean least practised: each of these 15 types was tried between 1.7 thousand and 98 thousand times.",
@@ -186,7 +186,7 @@
       },
       {
         "number": "28 / 28",
-        "label": "Map 1 jumps landed live, by each first model"
+        "label": "Map 1 jumps landed live by our Q-table"
       }
     ],
     "next": "Next: new moves for the long same-height gaps no plan can land (in 65 of 150 held-out courses).",
