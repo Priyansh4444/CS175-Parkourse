@@ -856,6 +856,7 @@ ORDER = [
     "sl_11",
     "sl_08",
     "sl_t1",
+    "sl_14",
     "sl_rf",
     "sl_15",
     "sl_up",
@@ -864,7 +865,7 @@ ORDER = [
 # Hidden slides are skipped when presenting and not narrated.
 HIDDEN = ["sl_up"]
 # Backup slides after the appendix: in the deck for questions, not narrated (5-minute talk).
-BACKUP = ["sl_12", "sl_14"]
+BACKUP = ["sl_12"]
 DROP = [
     "sl_03",
     "sl_04",
