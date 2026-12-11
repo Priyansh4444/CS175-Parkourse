@@ -6,7 +6,30 @@ Every number the slides or speaker notes may use, with where it comes from.
 **Seed 5151** = 150 new courses (1,200 jumps), scored once after all choices.
 "Streak" = jumps landed in a row from each course start, summed over courses (higher is better).
 
-The slides compare two learners from the course: the Q-table and DQN. Both decide on their own while playing; the simulator is only for practice and scoring. PPO is Flor's part and is left out. Agents that use the simulator while playing (lookahead, search) and the fitted-Q trees are not on the slides; their numbers are kept at the end for the record.
+The slides compare three learners over the same 150 plans: the Q-table, DQN and PPO (Casey's part, retrained here on our plans and practice courses so it is scored like the other two). All three decide on their own while playing; the simulator is only for practice and scoring. Casey's own button-level PPO, trained on each map, is on one backup slide. Agents that use the simulator while playing (lookahead, search) and the fitted-Q trees are not on the slides; their numbers are kept at the end for the record.
+
+## PPO (sim, balanced mix, train seeds 17 and 43, 600k plan steps, e04 settings, 4 envs)
+Trained and checked exactly like DQN (`experiments/e11_dqn_plus/dqn_plus.py --variant ppo`). Runs: `parkour-runs/balanced-20261209/ppo-*`, scores in `c/ppo-final.json`.
+
+| Fact | PPO | DQN | Q-table |
+|---|---|---|---|
+| Validation curve, seed 17 / 43 | 668→700→690→740→735→707→682→690 / 689→675→696→715→679→677→722→712 (25k, 50k, 100k…600k) | | |
+| Validation plateau, mean of last 3 checks (17 / 43) | ~698 (693 / 704) | ~685 | ~647 |
+| Reaches 640 | by the first check, 25k | ~50k | ~1M |
+| Fresh 5151 streak, last copy (17 / 43) | 763 (757 / 769) | 723 (724 / 722) | 657 |
+| From standing, validation (of 1,113 landable) | 1,098 / 1,090 (~99%) | 1,111–1,113 (~100%) | 1,091–1,099 (~98%) |
+| From standing, fresh (of 1,200) | 1,109 / 1,100 | 1,122–1,123 | 1,106–1,112 |
+| Maps 1–3, seed 17, restart after a miss | 26/28 (missed 19, 21) · 22/24 (15, 20) · 24/28 (7, 12, 15, 21) = 72/80 | 28/28 · 21/24 · 22/28 = 71/80 | 27/28 · 21/24 · 22/28 = 70/80 |
+| Maps 1–3, seed 43 | 27/28 · 21/24 · 23/28 = 71/80 | | |
+| Jumps in a row from the start, seed 17 | 18 · 14 · 6 | 28 · 13 · 8 | 18 · 14 · 6 |
+
+## Casey's PPO (button-level, trained on each map; `logs/ppo/` on main, commit d54f324)
+Presses buttons (7 + left/right), copies the map demonstrations, then simulator-checked recovery search and per-section helper networks. Every map is trained on, so these are training scores, not tests. Numbers are jumps in a row from the start, greedy (deterministic) actions; sampled actions over 100 runs in brackets.
+
+| | Map 1 | Map 2 | Map 3 |
+|---|---|---|---|
+| Base network, trained on Map 1 only | 18 (sampled mean 16.4) | 0 (misses jump 1) | 0 (misses jump 1) |
+| Base + helpers trained on that map | 28 (17.4) · 5 helpers | 24 (6.5) · 12 helpers | 11, misses 12 (7.6) · 5 helpers |
 
 ## Task
 | Fact | Value | Source |

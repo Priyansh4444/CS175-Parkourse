@@ -57,7 +57,7 @@
     "tag": "Sim, mean of 2 seeds on 150 held-out validation courses (1,198 jumps). Plateaus: PPO ~698, DQN ~685, Q-table ~647.",
     "notes": [
       "To compare learners fairly we score them on 150 generated courses no agent trains on.",
-      "DQN and PPO, two small neural networks over the same plans, need about 30 times less practice than the table and level off 40 to 50 higher. PPO is Casey's part, retrained on our plans and practice courses so it is scored exactly like the other two.",
+      "DQN and PPO, two small neural networks over the same plans, need about 30 times less practice than the table and level off 40 to 50 higher. PPO is Casey's part, trained our way.",
       "Why: the table learns each cell alone and tried only 21% of them; the networks share what they learn across similar jumps."
     ]
   },
@@ -139,11 +139,11 @@
         "F06292"
       ]
     ],
-    "test_note": "after we balanced the practice jumps; Maps 2–3 never trained on; after a miss, restart on the next block",
+    "test_note": "Maps 2–3 never trained on; restart after a miss",
     "tag": "Live Minecraft server · one take, no edits · video: the Q-table · live runs used our first models; DQN's was not filmed",
     "notes": [
       "Here's our first Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN also landed all 28 live.",
-      "After we rebalanced practice toward same-height jumps and retrained, the simulator gives the table 27 of 28, 21 of 24 and 22 of 28 on the three maps, DQN 28 of 28, 21 of 24 and 22 of 28, and PPO 26 of 28, 22 of 24 and 24 of 28."
+      "After we rebalanced practice and retrained, the simulator gives all three 21 or 22 of 24 on Map 2 and 22 to 24 of 28 on Map 3."
     ],
     "test_cols": [
       "MAP 1",
@@ -244,7 +244,7 @@
     "notes": [
       "Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses PPO leads with 763, DQN 723, the table 657.",
       "Is the live run cherry-picked? No: one take per map, every jump shown.",
-      "Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. Of every other jump, the table lands 98% from standing, PPO 99% and DQN all of them; the table loses ground in chains."
+      "Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. Of every other jump, all three land 98 to 100% from standing; the table loses ground in chains."
     ]
   },
   "sl_qt": {

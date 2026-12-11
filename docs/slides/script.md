@@ -1,6 +1,6 @@
 # Parkourse: talk script
 
-12 narrated slides, 703 spoken words, about 5.0 minutes at 140 words per minute. The appendix, 2 hidden slide and 3 backup slides after it are not narrated.
+12 narrated slides, 662 spoken words, about 4.7 minutes at 140 words per minute. The appendix, 2 hidden slide and 3 backup slides after it are not narrated.
 
 ## [0:00] Parkourse
 
@@ -30,38 +30,38 @@
 ## [1:40] DQN and PPO learn ~30× faster and end ~40–50 higher
 
 - To compare learners fairly we score them on 150 generated courses no agent trains on.
-- DQN and PPO, two small neural networks over the same plans, need about 30 times less practice than the table and level off 40 to 50 higher. PPO is Casey's part, retrained on our plans and practice courses so it is scored exactly like the other two.
+- DQN and PPO, two small neural networks over the same plans, need about 30 times less practice than the table and level off 40 to 50 higher. PPO is Casey's part, trained our way.
 - Why: the table learns each cell alone and tried only 21% of them; the networks share what they learn across similar jumps.
 
-## [2:15] On landable jumps, both learners pick right 94–96%
+## [2:10] On landable jumps, both learners pick right 94–96%
 
 - Now only the choices: we skip jumps no plan can land.
 - On landable jumps the table picks a landing plan 94% of the time, DQN 96%.
 - In all 62 of the table's mistakes, the right plan had been tried in that row but scored lower.
 
-## [2:35] Live on Map 1, both learners land all 28 jumps
+## [2:25] Live on Map 1, both learners land all 28 jumps
 
 - Here's our first Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN also landed all 28 live.
-- After we rebalanced practice toward same-height jumps and retrained, the simulator gives the table 27 of 28, 21 of 24 and 22 of 28 on the three maps, DQN 28 of 28, 21 of 24 and 22 of 28, and PPO 26 of 28, 22 of 24 and 24 of 28.
+- After we rebalanced practice and retrained, the simulator gives all three 21 or 22 of 24 on Map 2 and 22 to 24 of 28 on Map 3.
 
-## [3:05] DQN fills in jumps it never practised; the table guesses
+## [2:50] DQN fills in jumps it never practised; the table guesses
 
 - Does it generalize? We held one kind of jump out of practice at a time, then tested it. The faded bar is the table when it did practise them: 86 to 100%.
 - Same height first: DQN never practised a flat jump, yet lands 95% of them, filling in from jumps one block up or down. The table lands 38%, about a random plan; on same-height 4-block gaps it lands 22%, DQN 73%.
 - On new gaps, drops and climbs, DQN stays at 89 to 100%; the table at 40 to 53%. The table only reuses rows other jumps filled; the network fills in between.
 
-## [3:50] The results hold on unseen maps, live and fresh courses
+## [3:35] The results hold on unseen maps, live and fresh courses
 
 - Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses PPO leads with 763, DQN 723, the table 657.
 - Is the live run cherry-picked? No: one take per map, every jump shown.
-- Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. Of every other jump, the table lands 98% from standing, PPO 99% and DQN all of them; the table loses ground in chains.
+- Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. Of every other jump, all three land 98 to 100% from standing; the table loses ground in chains.
 
-## [4:25] What worked: better actions, then a network that shares
+## [4:10] What worked: better actions, then a network that shares
 
 - What worked: changing what the agent decides beat all 14 of our table tweaks, and DQN's sharing cut practice 30 times.
 - What didn't: weeks of tuning the button table. And we'd build the 150-course yardstick on day one, because Map 1 alone was too noisy to rank ideas.
 
-## [4:45] Jump plans made both learners work, live
+## [4:30] Jump plans made both learners work, live
 
 - To wrap up: jump plans doubled our streaks, DQN learned 30 times faster, and both landed every jump of Map 1 live.
 - Next: new moves for the jumps no plan can land. Thanks!
@@ -74,7 +74,7 @@
 
 - Hidden slide, not narrated: how the numbers moved when we rebalanced practice, for questions.
 
-## [5:00] How we measured
+## [4:45] How we measured
 
 - Appendix, not narrated: how we measured, for questions.
 

@@ -1,0 +1,174 @@
+{
+ "notes": "Simulator. PPO over the 150 plans on the balanced mix, e04 PPO settings, 4 envs, 600k plan steps, checked like DQN (seed 999 validation, max 1,198). final: last copies scored once on fresh courses (seed 5151) and Maps 1-3 (restart after a miss).",
+ "curves": {
+  "ppo-17": [
+   {
+    "steps": 25000,
+    "chain": 668,
+    "solo": 1076,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 50000,
+    "chain": 700,
+    "solo": 1085,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 100000,
+    "chain": 690,
+    "solo": 1098,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 200000,
+    "chain": 740,
+    "solo": 1095,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 300000,
+    "chain": 735,
+    "solo": 1096,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 400000,
+    "chain": 707,
+    "solo": 1095,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 500000,
+    "chain": 682,
+    "solo": 1098,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 600000,
+    "chain": 690,
+    "solo": 1098,
+    "solo_tries": 1198
+   }
+  ],
+  "ppo-43": [
+   {
+    "steps": 25000,
+    "chain": 689,
+    "solo": 1083,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 50000,
+    "chain": 675,
+    "solo": 1085,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 100000,
+    "chain": 696,
+    "solo": 1092,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 200000,
+    "chain": 715,
+    "solo": 1095,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 300000,
+    "chain": 679,
+    "solo": 1095,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 400000,
+    "chain": 677,
+    "solo": 1095,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 500000,
+    "chain": 722,
+    "solo": 1095,
+    "solo_tries": 1198
+   },
+   {
+    "steps": 600000,
+    "chain": 712,
+    "solo": 1090,
+    "solo_tries": 1198
+   }
+  ]
+ },
+ "final": {
+  "ppo-17/step-600k": {
+   "fresh_5151": {
+    "chain": 757,
+    "solo": 1109,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 26,
+    "misses": [
+     19,
+     21
+    ]
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 22,
+    "misses": [
+     15,
+     20
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 24,
+    "misses": [
+     7,
+     12,
+     15,
+     21
+    ]
+   }
+  },
+  "ppo-43/step-600k": {
+   "fresh_5151": {
+    "chain": 769,
+    "solo": 1100,
+    "solo_tries": 1200
+   },
+   "map1": {
+    "jumps": 28,
+    "landed": 27,
+    "misses": [
+     21
+    ]
+   },
+   "map2": {
+    "jumps": 24,
+    "landed": 21,
+    "misses": [
+     15,
+     20,
+     24
+    ]
+   },
+   "map3": {
+    "jumps": 28,
+    "landed": 23,
+    "misses": [
+     9,
+     12,
+     13,
+     15,
+     21
+    ]
+   }
+  }
+ }
+}
