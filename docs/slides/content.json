@@ -153,11 +153,11 @@
   },
   "sl_t1": {
     "kicker": "NEW JUMP SHAPES",
-    "headline": "Practised or not, DQN lands 87–100%; the table 54–76%",
+    "headline": "Practised or not, PPO and DQN land 80–100%; the table 54–76%",
     "tag": "Sim · one kind of jump left out at a time (4–20% of practice) · bar = mean of the practised and never-practised runs · 150 validation courses",
     "notes": [
       "Does it generalize? We left one small kind of jump out of practice at a time, 4 to 20% of practice jumps, with full practice on everything else.",
-      "Each bar averages a run that practised those jumps and one that never did: DQN lands 87 to 100%, the table 54 to 76%.",
+      "Each bar averages a run that practised those jumps and one that never did: PPO and DQN land 80 to 100%, the table 54 to 76%.",
       "The table only reuses rows other jumps filled; the network fills in between."
     ]
   },
