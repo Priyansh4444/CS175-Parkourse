@@ -219,19 +219,19 @@ def plans_result():
 
 
 def learning_curve():
-    """Slide: held-out chain score vs practice, mean of 2 seeds each, plus each
-    learner's score on fresh courses (seed 5151, scored once) as labelled dots."""
+    """Slide: left, streak on the 150 validation courses vs practice (mean of 2
+    seeds); right, each learner's final score on 150 fresh courses (seed 5151,
+    scored once, last copy, mean of 2 seeds). Two course sets, so two panels."""
     f, (ax, ax2) = plt.subplots(
         1,
         2,
         figsize=(9.0, 3.45),
         layout="constrained",
-        sharey=True,
-        gridspec_kw={"width_ratios": [5, 1.15]},
+        gridspec_kw={"width_ratios": [3.3, 1.2], "wspace": 0.08},
     )
     c = curves()
 
-    def line(names, color, _label):
+    def line(names, color):
         rows = [c[n] for n in names]
         n = min(len(r) for r in rows)
         xs = [statistics.mean(r[i][0] for r in rows) for i in range(n)]
@@ -248,75 +248,41 @@ def learning_curve():
         )
         return xs, ys
 
-    dx, dy = line(["dqn-17", "dqn-43"], VIOLET, "DQN")
-    px, py = line(["ppo-17", "ppo-43"], PPO_C, "PPO")
-    tx, ty = line(["table-17", "table-43"], CYAN, "Q-table")
-    # plateaus: mean of the last 3 checks of the 2-seed mean
-    dq, tb = statistics.mean(dy[-3:]), statistics.mean(ty[-3:])
+    dx, dy = line(["dqn-17", "dqn-43"], VIOLET)
+    px, py = line(["ppo-17", "ppo-43"], PPO_C)
+    tx, ty = line(["table-17", "table-43"], CYAN)
     target = 640
     first = lambda xs, ys: next(x for x, y in zip(xs, ys, strict=True) if y >= target)  # noqa: E731
     ratio = round(first(tx, ty) / first(dx, dy) / 10) * 10
     ax.set_xscale("log")
-    ax.set_xlim(2e4, 8e6)
-    # DQN and PPO end close together: put the higher label above, the other below.
+    ax.set_xlim(2e4, 6e6)
     up = 9 if py[-1] >= dy[-1] else -9
+    for x, y, name in ((px[-1], py[-1] + up, "PPO"), (dx[-1], dy[-1] - up, "DQN")):
+        ax.text(
+            x * 1.18,
+            y,
+            name,
+            color=TEXT,
+            fontsize=12,
+            fontweight="semibold",
+            va="center",
+        )
     ax.text(
-        px[-1] * 1.18,
-        py[-1] + up,
-        "PPO",
-        color=TEXT,
-        fontsize=12.5,
-        fontweight="semibold",
-        va="center",
-    )
-    ax.text(
-        dx[-1] * 1.18,
-        dy[-1] - up,
-        "DQN",
-        color=TEXT,
-        fontsize=12.5,
-        fontweight="semibold",
-        va="center",
-    )
-    ax.text(
-        tx[-1] * 1.12,
-        ty[-1] - 14,
+        tx[-1] * 0.92,
+        ty[-1] - 22,
         "Q-table",
         color=TEXT,
-        fontsize=12.5,
+        fontsize=12,
         fontweight="semibold",
-        va="center",
+        ha="center",
     )
-    ax.set_ylim(520, 790)
+    ax.set_ylim(540, 750)
     ax.set_xticks([25e3, 1e5, 1e6, 3.4e6], ["25k", "100k", "1M", "3.4M"])
     ax.minorticks_off()
     ax.set_yticks([550, 600, 650, 700, 750])
     ax.grid(axis="y")
     ax.set_xlabel("jumps of practice (log scale)")
-    caption(
-        ax,
-        "streak on 150 courses no learner practised on (max 1,198)   ↑ higher is better",
-    )
-    ax.hlines(dq, 2.5e5, 7e5, color=VIOLET, lw=1, ls=(0, (3, 3)))
-    ax.hlines(tb, 2.2e6, 3.6e6, color=CYAN, lw=1, ls=(0, (3, 3)))
-    ax.hlines(
-        dq, 1.1e6, 3.9e6, color=VIOLET, lw=0.8, ls=(0, (1, 3))
-    )  # starts after the labels
-    ax.annotate(
-        "",
-        xy=(3.9e6, tb),
-        xytext=(3.9e6, dq),
-        arrowprops={"arrowstyle": "<->", "color": LOOK, "lw": 1.3},
-    )
-    ax.text(
-        4.3e6,
-        (dq + tb) / 2,
-        f"~{round(dq - tb, -1):.0f}\nlower",
-        color=LOOK,
-        fontsize=11,
-        fontweight="semibold",
-        va="center",
-    )
+    caption(ax, "Learning: streak on 150 test courses   ↑ higher is better")
     ax.annotate(
         "",
         xy=(first(tx, ty), target),
@@ -324,8 +290,8 @@ def learning_curve():
         arrowprops={"arrowstyle": "<->", "color": LOOK, "lw": 1.3},
     )
     ax.text(
-        1.05e5,
-        target - 9,
+        2.6e5,
+        target - 7,
         f"~{ratio}× less practice to reach {target}",
         color=LOOK,
         fontsize=11,
@@ -333,21 +299,24 @@ def learning_curve():
         ha="center",
         va="top",
     )
-    # Fresh courses (seed 5151), last copy, mean of seeds 17 and 43 (facts.md).
+
+    # Final test on new courses (facts.md: last copy, mean of seeds 17 and 43).
     fresh = [("PPO", 763, PPO_C), ("DQN", 723, VIOLET), ("Q-table", 657, CYAN)]
-    for name, v, col in fresh:
-        ax2.plot([0], [v], "o", ms=11, color=col, markeredgecolor=CARD)
+    xs = range(len(fresh))
+    ax2.bar(
+        xs, [v for _, v, _ in fresh], width=0.62, color=[col for _, _, col in fresh]
+    )
+    for x, (_, v, _) in zip(xs, fresh, strict=True):
         ax2.text(
-            0.09, v, f"{v}", color=TEXT, fontsize=14, fontweight="bold", va="center"
+            x, v + 25, f"{v}", ha="center", color=TEXT, fontsize=14, fontweight="bold"
         )
-        ax2.text(0.44, v, name, color=MUTED, fontsize=11, va="center")
-    ax2.set_xlim(-0.12, 0.95)
-    bare(ax2, x=False)
-    ax2.tick_params(axis="y", length=0, labelleft=False)
+    ax2.set_xticks(list(xs), [n for n, _, _ in fresh], color=TEXT)
+    ax2.tick_params(axis="x", length=0, pad=6, labelcolor=TEXT, labelsize=11)
+    ax2.set_ylim(0, 1200)
+    bare(ax2, y=False)
     for side in ("left", "top", "right"):
         ax2.spines[side].set_visible(False)
-    ax2.grid(axis="y")
-    caption(ax2, "new courses,\nscored once", y=1.03)
+    caption(ax2, "Final test: 150 new courses, out of 1,200")
     save(f, "learning-curve")
 
 
