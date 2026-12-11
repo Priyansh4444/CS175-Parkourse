@@ -23,9 +23,9 @@
         "label": "Jumps in a row; a fall ends it"
       }
     ],
-    "caption": "Early live run, sped up · one fall ends the streak",
+    "caption": "Before training: a 60k-run table, live · misses jumps 4 and 19 · sped up",
     "notes": [
-      "The bot jumps block to block across three parkour maps, with gaps up to five blocks.",
+      "The bot jumps block to block across three parkour maps, with gaps up to five blocks. Here's a lightly trained table live: it misses jumps 4 and 19.",
       "Map 1 is for validation; Maps 2 and 3 are test maps it never trains on. Plus 100 for a landing, minus 100 for a fall, and our score is the streak: jumps landed in a row."
     ]
   },
@@ -93,7 +93,7 @@
     ]
   },
   "sl_08": {
-    "kicker": "FINAL RUN, LIVE",
+    "kicker": "AFTER TRAINING, LIVE",
     "headline": "Live on Map 1, both learners land all 28 jumps",
     "gif": "live-final.gif",
     "live_label": "MAP 1 · LIVE · FIRST MODELS",
