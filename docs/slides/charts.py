@@ -220,7 +220,7 @@ def plans_result():
 
 def learning_curve():
     """Slide: streak on the 150 validation courses vs practice, mean of 2 seeds.
-    Side dots: where each line levels off (mean of its last 3 checks)."""
+    Side dots: each learner's best check, so they match the peaks of the lines."""
     f, (ax, ax2) = plt.subplots(
         1,
         2,
@@ -249,7 +249,7 @@ def learning_curve():
         return xs, ys
 
     dx, dy = line(["dqn-17", "dqn-43"], VIOLET)
-    _px, py = line(["ppo-17", "ppo-43"], PPO_C)
+    _, py = line(["ppo-17", "ppo-43"], PPO_C)
     tx, ty = line(["table-17", "table-43"], CYAN)
     target = 640
     first = lambda xs, ys: next(x for x, y in zip(xs, ys, strict=True) if y >= target)  # noqa: E731
@@ -280,23 +280,11 @@ def learning_curve():
         va="top",
     )
 
-    # PPO's highest check, labelled on the line itself.
-    k = max(range(len(py)), key=lambda i: py[i])
-    ax.text(
-        _px[k],
-        py[k] + 7,
-        f"peak {py[k]:.0f}",
-        color=TEXT,
-        fontsize=10.5,
-        ha="center",
-        va="bottom",
-    )
-
-    # Side dots: each learner's level, on the same axis as its line.
+    # Side dots: each learner's best check, read off its own line.
     levels = [
-        ("PPO", statistics.mean(py[-3:]), PPO_C, 6),
-        ("DQN", statistics.mean(dy[-3:]), VIOLET, -6),
-        ("Q-table", statistics.mean(ty[-3:]), CYAN, 0),
+        ("PPO", max(py), PPO_C, 0),
+        ("DQN", max(dy), VIOLET, 0),
+        ("Q-table", max(ty), CYAN, 0),
     ]
     for name, v, col, nudge in levels:
         ax2.plot([0], [v], "o", ms=10, color=col, markeredgecolor=CARD)
@@ -316,7 +304,7 @@ def learning_curve():
     for side in ("left", "top", "right"):
         ax2.spines[side].set_visible(False)
     ax2.grid(axis="y")
-    caption(ax2, "levels off at")
+    caption(ax2, "best score")
     save(f, "learning-curve")
 
 

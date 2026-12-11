@@ -54,10 +54,10 @@
   "sl_09": {
     "kicker": "Q-TABLE VS DQN VS PPO",
     "headline": "PPO and DQN learn ~30× faster; PPO ends highest",
-    "tag": "Sim · 2 seeds · 150 validation courses · dots: last 3 checks · final test, 150 new courses: PPO 763 · DQN 723 · table 657",
+    "tag": "Sim · 2 seeds · 150 validation courses · dots: each learner's best check · final test, 150 new courses: PPO 763 · DQN 723 · table 657",
     "notes": [
       "Now the three learners. We tested them on 150 courses they never practised on.",
-      "PPO and DQN are small neural networks that pick from the same 150 plans. They reach the table's level with about 30 times less practice, then climb higher. Where the lines level off, PPO is at about 700, DQN just behind it, and the table about 650.",
+      "PPO and DQN are small neural networks that pick from the same 150 plans. They reach the table's level with about 30 times less practice, then climb higher. At their best, PPO reaches about 730, DQN about 700, and the table about 650.",
       "Why? The table learns each cell on its own, and it only ever tried about a fifth of them. The networks share what they learn between similar jumps."
     ]
   },
