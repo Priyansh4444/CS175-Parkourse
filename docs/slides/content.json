@@ -156,8 +156,8 @@
     "headline": "Practised or not, DQN lands 87–100%; the table 54–76%",
     "tag": "Sim · one kind of jump left out at a time (4–20% of practice) · bar = mean of the practised and never-practised runs · 150 validation courses",
     "notes": [
-      "Does it generalize? We left one small kind of jump out of practice at a time, 4 to 20% of practice jumps, with full practice on everything else. Each bar averages the run that practised those jumps and the run that never did.",
-      "Practised, both land 86 to 100%. Never practised, the table falls to 22 to 53%, close to a random plan, while DQN keeps 73 to 100%. So DQN averages 87 to 100%, the table 54 to 76%.",
+      "Does it generalize? We left one small kind of jump out of practice at a time, 4 to 20% of practice jumps, with full practice on everything else.",
+      "Each bar averages a run that practised those jumps and one that never did: DQN lands 87 to 100%, the table 54 to 76%.",
       "The table only reuses rows other jumps filled; the network fills in between."
     ]
   },
