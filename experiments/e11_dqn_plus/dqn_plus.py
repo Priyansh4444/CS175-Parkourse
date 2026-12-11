@@ -8,6 +8,8 @@ Variants (each from the same settings as e04's DQN, simulator only):
   plan, the target net scores it, which curbs over-optimistic values.
 - nstep: 3-step returns, so a set-up that ruins the next jump is felt sooner.
 - double-nstep: both.
+- ppo: PPO (Schulman et al., 2017) over the same plans with e04's PPO settings,
+  trained and checked exactly like the DQN variants (run it with --envs 4, as e04 did).
 
 At 25k and 50k steps, then every 100k, the greedy policy is scored on the 150 validation courses
 (seed 999) and the model is saved, so a copy can be picked on validation and
@@ -25,7 +27,7 @@ from typing import Any
 import numpy as np
 import torch
 import torch.nn.functional as F
-from stable_baselines3 import DQN
+from stable_baselines3 import DQN, PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.vec_env import SubprocVecEnv, VecNormalize
 
@@ -86,7 +88,7 @@ class Checkpoints(BaseCallback):
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--variant", choices=("base", "double", "nstep", "double-nstep")
+        "--variant", choices=("base", "double", "nstep", "double-nstep", "ppo")
     )
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--envs", type=int, default=2)
@@ -94,10 +96,10 @@ def main() -> None:
     o = parser.parse_args()
     o.out.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(1)
-    kwargs = settings("dqn", "plans")
+    kwargs = settings("ppo" if o.variant == "ppo" else "dqn", "plans")
     if "nstep" in o.variant:
         kwargs["n_steps"] = 3
-    algo = DoubleDQN if "double" in o.variant else DQN
+    algo = PPO if o.variant == "ppo" else DoubleDQN if "double" in o.variant else DQN
     with tempfile.TemporaryDirectory() as folder:
         vec = SubprocVecEnv(
             [lambda: make_env("plans", o.seed, folder) for _ in range(o.envs)]

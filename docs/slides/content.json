@@ -3,7 +3,7 @@
     "kicker": "CS 175 · UC IRVINE",
     "subtitle": "Teaching a Minecraft parkour bot to choose jump plans",
     "notes": [
-      "Hi, we're presenting Parkourse, a Minecraft parkour bot. We compare two learners from the course, a Q-table and a DQN, and show them playing live."
+      "Hi, we're presenting Parkourse, a Minecraft parkour bot. We compare three learners, a Q-table, DQN and PPO, and show them playing live."
     ]
   },
   "sl_02": {
@@ -52,13 +52,13 @@
     ]
   },
   "sl_09": {
-    "kicker": "Q-TABLE VS DQN",
-    "headline": "DQN learns ~30× faster and ends ~40 higher",
-    "tag": "Sim, mean of 2 seeds on 150 held-out validation courses (1,198 jumps). DQN plateaus ~685 vs Q-table ~647.",
+    "kicker": "Q-TABLE VS DQN VS PPO",
+    "headline": "DQN and PPO learn ~30× faster and end ~40–50 higher",
+    "tag": "Sim, mean of 2 seeds on 150 held-out validation courses (1,198 jumps). Plateaus: PPO ~698, DQN ~685, Q-table ~647.",
     "notes": [
       "To compare learners fairly we score them on 150 generated courses no agent trains on.",
-      "DQN, a small neural network over the same plans, needs about 30 times less practice than the table and levels off about 40 higher.",
-      "Why: the table learns each cell alone and tried only 21% of them; the network shares what it learns across similar jumps."
+      "DQN and PPO, two small neural networks over the same plans, need about 30 times less practice than the table and level off 40 to 50 higher. PPO is Casey's part, retrained on our plans and practice courses so it is scored exactly like the other two.",
+      "Why: the table learns each cell alone and tried only 21% of them; the networks share what they learn across similar jumps."
     ]
   },
   "sl_12": {
@@ -128,13 +128,22 @@
           "22/28"
         ],
         "A78BFA"
+      ],
+      [
+        "PPO",
+        [
+          "26/28",
+          "22/24",
+          "24/28"
+        ],
+        "F06292"
       ]
     ],
     "test_note": "after we balanced the practice jumps; Maps 2–3 never trained on; after a miss, restart on the next block",
     "tag": "Live Minecraft server · one take, no edits · video: the Q-table · live runs used our first models; DQN's was not filmed",
     "notes": [
       "Here's our first Q-table on a real Minecraft server, in one take: all 28 jumps of Map 1. Our first DQN also landed all 28 live.",
-      "After we rebalanced practice toward same-height jumps and retrained, the simulator gives the table 27 of 28, 21 of 24 and 22 of 28 on the three maps, and DQN 28 of 28, 21 of 24 and 22 of 28."
+      "After we rebalanced practice toward same-height jumps and retrained, the simulator gives the table 27 of 28, 21 of 24 and 22 of 28 on the three maps, DQN 28 of 28, 21 of 24 and 22 of 28, and PPO 26 of 28, 22 of 24 and 24 of 28."
     ],
     "test_cols": [
       "MAP 1",
@@ -218,7 +227,7 @@
       {
         "q": "Does it work on maps it never saw?",
         "stat": "Maps 2–3",
-        "a": "Never trained on, both land 21 of 24 on Map 2 and 22 of 28 on Map 3. On 150 brand-new courses, scored once, DQN beats the table, 723 to 657 of 1,200."
+        "a": "Never trained on, all three land 21–22 of 24 on Map 2 and 22–24 of 28 on Map 3. On 150 brand-new courses, scored once: PPO 763, DQN 723, the table 657 of 1,200."
       },
       {
         "q": "Is the live run cherry-picked?",
@@ -228,14 +237,14 @@
       {
         "q": "Why does it still miss?",
         "stat": "65 / 150",
-        "a": "courses have a jump no plan can land from standing, mostly same-height 4-block gaps. Of the rest, the table lands 98% from standing, DQN 100%."
+        "a": "courses have a jump no plan can land from standing, mostly same-height 4-block gaps. Of the rest, the table lands 98% from standing, PPO 99%, DQN 100%."
       }
     ],
     "tag": "Simulator unless marked live · fresh = 150 new courses (seed 5151) scored once at the end · last copy of each learner · mean of 2 seeds",
     "notes": [
-      "Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses DQN beats the table, 723 to 657.",
+      "Three questions we expect. Does it work on maps it never saw? Yes, and on 150 brand-new courses PPO leads with 763, DQN 723, the table 657.",
       "Is the live run cherry-picked? No: one take per map, every jump shown.",
-      "Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. Of every other jump, the table lands 98% from standing and DQN all of them; the table loses ground in chains."
+      "Why does it still miss? 65 of 150 courses have a jump none of our plans can land, mostly long same-height gaps. Of every other jump, the table lands 98% from standing, PPO 99% and DQN all of them; the table loses ground in chains."
     ]
   },
   "sl_qt": {
@@ -393,6 +402,72 @@
     "tag": "Simulator · the first mix was mostly 2–6-block drops; test courses were re-drawn, so raw scores don't compare",
     "notes": [
       "Hidden slide, not narrated: how the numbers moved when we rebalanced practice, for questions."
+    ]
+  },
+  "sl_pp": {
+    "kicker": "BACKUP · PPO ON EACH MAP",
+    "headline": "PPO memorises a map it trains on; plans carry over",
+    "cols": [
+      "",
+      "MAP 1",
+      "MAP 2",
+      "MAP 3"
+    ],
+    "rows": [
+      [
+        "Casey's PPO, trained on Map 1",
+        "presses buttons, learned from demonstrations",
+        "F06292",
+        [
+          "18/28",
+          "0/24",
+          "0/28"
+        ]
+      ],
+      [
+        "+ helper networks trained on each map",
+        "1 base + 5 / 12 / 5 helpers",
+        "F06292",
+        [
+          "28/28",
+          "24/24",
+          "11/28"
+        ]
+      ],
+      [
+        "PPO over plans, trained on no map",
+        "ours, seed 17",
+        "F06292",
+        [
+          "18/28",
+          "14/24",
+          "6/28"
+        ]
+      ],
+      [
+        "DQN, trained on no map",
+        "ours, seed 17",
+        "A78BFA",
+        [
+          "28/28",
+          "13/24",
+          "8/28"
+        ]
+      ],
+      [
+        "Q-table, trained on no map",
+        "ours, seed 17",
+        "22D3EE",
+        [
+          "18/28",
+          "14/24",
+          "6/28"
+        ]
+      ]
+    ],
+    "tag": "Simulator · jumps landed in a row from the start · Casey's helpers trained on each map (not a test) · ours saw no map",
+    "notes": [
+      "Backup, not narrated. Casey's PPO presses buttons and learned from demonstrations. Trained on Map 1 it lands 18 jumps in a row there, but misses the first jump of Maps 2 and 3. With helper networks trained on each map it clears Maps 1 and 2. Our three learners never see a map and still land 6 to 28 in a row."
     ]
   }
 }

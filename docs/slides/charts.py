@@ -38,6 +38,7 @@ CYAN, VIOLET, PINK = "#08AFCB", "#8B5CF6", "#F06292"
 # One colour per agent across every chart: Q-table cyan, DQN violet.
 # Every mark also carries a text label.
 TABLE, DQN, LA = CYAN, VIOLET, PINK
+PPO_C = PINK  # PPO; amber stays for call-outs
 BASE = "#4A5568"  # neutral baseline ("before", out of reach)
 GOOD, BAD, LOOK = (
     "#34D399",
@@ -240,6 +241,7 @@ def learning_curve():
         return xs, ys
 
     dx, dy = line(["dqn-17", "dqn-43"], VIOLET, "DQN")
+    px, py = line(["ppo-17", "ppo-43"], PPO_C, "PPO")
     tx, ty = line(["table-17", "table-43"], CYAN, "Q-table")
     # plateaus: mean of the last 3 checks of the 2-seed mean
     dq, tb = statistics.mean(dy[-3:]), statistics.mean(ty[-3:])
@@ -248,9 +250,20 @@ def learning_curve():
     ratio = round(first(tx, ty) / first(dx, dy) / 10) * 10
     ax.set_xscale("log")
     ax.set_xlim(2e4, 8e6)
+    # DQN and PPO end close together: put the higher label above, the other below.
+    up = 9 if py[-1] >= dy[-1] else -9
+    ax.text(
+        px[-1] * 1.18,
+        py[-1] + up,
+        "PPO",
+        color=TEXT,
+        fontsize=12.5,
+        fontweight="semibold",
+        va="center",
+    )
     ax.text(
         dx[-1] * 1.18,
-        dy[-1],
+        dy[-1] - up,
         "DQN",
         color=TEXT,
         fontsize=12.5,
@@ -275,7 +288,7 @@ def learning_curve():
     caption(ax, "streak on 150 held-out courses (max 1,198)   ↑ higher is better")
     ax.hlines(dq, 2.5e5, 7e5, color=VIOLET, lw=1, ls=(0, (3, 3)))
     ax.hlines(tb, 2.2e6, 3.6e6, color=CYAN, lw=1, ls=(0, (3, 3)))
-    ax.hlines(dq, 7e5, 3.9e6, color=VIOLET, lw=0.8, ls=(0, (1, 3)))
+    ax.hlines(dq, 1.1e6, 3.9e6, color=VIOLET, lw=0.8, ls=(0, (1, 3)))  # starts after the labels
     ax.annotate(
         "",
         xy=(3.9e6, tb),

@@ -30,6 +30,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("out", type=Path)
 parser.add_argument("--table", type=Path, help="a step-1/visits table to score alone")
 parser.add_argument("--dqn", type=Path, help="the DQN copy to score with it")
+parser.add_argument("--ppo", type=Path, help="a PPO copy to score as well")
 o = parser.parse_args()
 tables: dict[str, Learner] = {}
 for name, path, var in (
@@ -43,7 +44,7 @@ for name, path, var in (
     t = Learner(Variant.parse(var), Random(0))
     t.table = load(path)
     tables[name] = t
-acts, _ = learners(next(iter(tables.values())), o.dqn)
+acts, _ = learners(next(iter(tables.values())), o.dqn, o.ppo)
 rng = Random(0)
 
 
@@ -56,6 +57,8 @@ def greedy(t: Learner) -> Callable[[Observation], int]:
 
 agents = {n: greedy(t) for n, t in tables.items()}
 agents["DQN"] = acts["DQN"]
+if "PPO" in acts:
+    agents["PPO"] = acts["PPO"]
 out = {}
 with tempfile.TemporaryDirectory() as d:
     env = held_out(d)

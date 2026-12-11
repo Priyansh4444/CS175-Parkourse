@@ -24,7 +24,7 @@ SHA = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else
 IMG = f"https://raw.githubusercontent.com/Priyansh4444/CS175-Parkourse/{SHA}/docs/slides/img/"
 LOCAL = HERE / "img"
 OUT = HERE / "requests"
-VER = "r12"  # element-id generation; bump when rebuilding so new ids never clash with old ones
+VER = "r13"  # element-id generation; bump when rebuilding so new ids never clash with old ones
 
 
 def arg(flag):
@@ -499,7 +499,7 @@ for name, res, col in c("sl_08", "test_rows", []):
     y += 0.4
 s.text(
     6.45,
-    4.32,
+    max(4.32, y + 0.02),
     3.1,
     0.4,
     c("sl_08", "test_note", "maps they never trained on"),
@@ -858,6 +858,26 @@ for i, (x, w, col, bold, align) in enumerate(
 s.tag(c("sl_mx", "tag", "Simulator"))
 notes("sl_mx", ["Hidden slide, not narrated."])
 
+# 12d. PPO: Casey's map agents next to ours ----------------------------------------
+s = new("sl_pp", create=True)
+head(s, c("sl_pp", "kicker", "PPO"), c("sl_pp", "headline", "PPO"))
+s.rect(0.5, 1.3, 9.0, 3.78)
+cols = c("sl_pp", "cols", ["", "MAP 1", "MAP 2", "MAP 3"])
+rows = c("sl_pp", "rows", [])  # [label, sub, color, [m1, m2, m3]]
+xs = (6.0, 7.15, 8.3)
+for i, name in enumerate(cols[1:]):
+    s.text(xs[i], 1.42, 1.05, 0.3, name, 9.5, MUTED, BODY, True, 700, align="CENTER")
+y = 1.82
+for label, sub, color, vals in rows:
+    s.rect(0.72, y + 0.06, 0.07, 0.44, color, outline=None)
+    s.text(0.92, y, 4.9, 0.3, label, 12.5, TEXT, BODY, True)
+    s.text(0.92, y + 0.29, 4.9, 0.26, sub, 9.5, MUTED, BODY)
+    for i, v in enumerate(vals):
+        s.text(xs[i], y + 0.05, 1.05, 0.4, v, 15, color, BODY, True, align="CENTER")
+    y += 0.6
+s.tag(c("sl_pp", "tag", "Simulator"))
+notes("sl_pp", ["PPO."])
+
 # 13. Appendix ----------------------------------------------------------------
 s = new("sl_16", create=True)
 s.head("Appendix", "How we measured")
@@ -931,7 +951,7 @@ ORDER = [
 # Hidden slides are skipped when presenting and not narrated.
 HIDDEN = ["sl_up", "sl_mx"]
 # Backup slides after the appendix: in the deck for questions, not narrated (5-minute talk).
-BACKUP = ["sl_12", "sl_14"]
+BACKUP = ["sl_12", "sl_14", "sl_pp"]
 DROP = ["sl_03", "sl_04", "sl_05", "sl_07", "sl_t2", "sl_la", "sl_13", "sl_10"]
 
 

@@ -78,12 +78,13 @@ def course_of(specs: list[Spec], rng: Random, x: float) -> list[Platform]:
 
 
 def learners(
-    table: Learner, dqn_copy: Path | None = None
+    table: Learner, dqn_copy: Path | None = None, ppo_copy: Path | None = None
 ) -> tuple[dict[str, Act], Callable[[Observation], float]]:
     """Greedy policies of the saved learners, and DQN's best Q-value.
 
     With `dqn_copy` (a folder holding model.zip and normalize.pkl), only the
-    Q-table and that DQN copy; otherwise the e04 DQN, PPO and trees.
+    Q-table and that DQN copy (plus `ppo_copy`, if given); otherwise the e04
+    DQN, PPO and trees.
     """
     folder = tempfile.mkdtemp()
     deep = RUNS / "jumpgym-deep-20261208"
@@ -95,6 +96,7 @@ def learners(
     norms = {}
     nets = (
         (("DQN", DQN, dqn_copy),)
+        + ((("PPO", PPO, ppo_copy),) if ppo_copy is not None else ())
         if dqn_copy is not None
         else (
             ("DQN", DQN, deep / "dqn-plans-17"),
@@ -196,13 +198,14 @@ def main() -> None:
     parser.add_argument(
         "--dqn", type=Path, help="score this DQN copy, without PPO and the trees"
     )
+    parser.add_argument("--ppo", type=Path, help="with --dqn: also score this PPO copy")
     parser.add_argument("--out", type=Path, required=True)
     o = parser.parse_args()
     torch.set_num_threads(2)
     table = Learner(Variant.parse(o.variant), Random(0))
     table.table = load(o.table)
     visits = json.loads(o.visits.read_text())
-    acts, dqn_value = learners(table, o.dqn)
+    acts, dqn_value = learners(table, o.dqn, o.ppo)
     with tempfile.TemporaryDirectory() as d:
         folder = Path(d)
         book = encyclopedia(table, visits, acts, dqn_value, folder)

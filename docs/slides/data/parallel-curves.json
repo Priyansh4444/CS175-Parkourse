@@ -1,5 +1,5 @@
 {
- "notes": "Balanced jump mix (e12). Simulator, seed 999 validation chain (max 1,198) against jumps of practice. Q-table: step 1/visits, own courses per worker, 4 workers. DQN: e11 base settings.",
+ "notes": "Balanced jump mix (e12). Simulator, seed 999 validation chain (max 1,198) against jumps of practice. Q-table: step 1/visits, own courses per worker, 4 workers. DQN: e11 base settings. ppo-17/ppo-43: PPO over the same plans (experiments/e11_dqn_plus --variant ppo, e04 settings, 4 envs), x = plan steps.",
  "table-17": [
   [
    252384,
@@ -234,6 +234,74 @@
   [
    600000,
    722
+  ]
+ ],
+ "ppo-17": [
+  [
+   25000,
+   668
+  ],
+  [
+   50000,
+   700
+  ],
+  [
+   100000,
+   690
+  ],
+  [
+   200000,
+   740
+  ],
+  [
+   300000,
+   735
+  ],
+  [
+   400000,
+   707
+  ],
+  [
+   500000,
+   682
+  ],
+  [
+   600000,
+   690
+  ]
+ ],
+ "ppo-43": [
+  [
+   25000,
+   689
+  ],
+  [
+   50000,
+   675
+  ],
+  [
+   100000,
+   696
+  ],
+  [
+   200000,
+   715
+  ],
+  [
+   300000,
+   679
+  ],
+  [
+   400000,
+   677
+  ],
+  [
+   500000,
+   722
+  ],
+  [
+   600000,
+   712
   ]
  ]
 }

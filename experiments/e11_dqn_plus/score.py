@@ -20,7 +20,7 @@ from statistics import mean
 from typing import Any
 
 import torch
-from stable_baselines3 import DQN
+from stable_baselines3 import DQN, PPO
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
 from parkour.jumpgym.deep import Act, score_practice
@@ -78,7 +78,8 @@ def final(dest: Path, checkpoints: list[Path]) -> None:
             DummyVecEnv([lambda: make_env("plans", 0, folder)]),
         )
         norm.training = False
-        act = greedy(DQN.load(ck / "model.zip"), norm)
+        algo = PPO if ck.parent.name.startswith("ppo") else DQN
+        act = greedy(algo.load(ck / "model.zip"), norm)
         name = f"{ck.parent.name}/{ck.name}"
         out[name] = {"fresh_5151": score_practice(act, "plans", seed=5151)} | maps(act)
         print(name, json.dumps(out[name]), flush=True)
