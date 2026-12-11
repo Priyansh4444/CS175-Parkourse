@@ -111,11 +111,9 @@ def transfer() -> None:
     fig, ax = plt.subplots(figsize=(6.6, 2.2))
     w = 0.26
     for li, (key, label, color) in enumerate(learners):
+        # Only the runs that never practised the group: the transfer question.
         vals = [
-            statistics.mean(
-                d[g][key][run]["held_out_shapes"]["landed_of_landable"] * 100
-                for run in ("control", "held_out_trained")
-            )
+            d[g][key]["held_out_trained"]["held_out_shapes"]["landed_of_landable"] * 100
             for g, _, _ in groups
         ]
         xs = [gi + (li - 1) * w for gi in range(len(groups))]

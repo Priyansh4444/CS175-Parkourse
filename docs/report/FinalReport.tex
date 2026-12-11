@@ -20,6 +20,9 @@
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
@@ -48,9 +51,9 @@
 
 \section{Introduction and Problem Statement}
 
-In Minecraft parkour, a player jumps across floating platforms without falling. We train a bot on randomly generated practice courses and measure its streak, meaning how many jumps it lands in a row on unseen courses. We compare a button Q-table against a Q-table, DQN, and PPO that pick full jump plans.
+In Minecraft parkour, a player jumps across floating platforms without falling. We train a bot on randomly generated practice courses and measure its streak: how many jumps it lands in a row from the start of each unseen course, summed over many courses. We compare a Q-table that presses buttons every two ticks against a Q-table, DQN, and PPO that each pick one full jump plan per jump.
 
-In the simulator, using jump plans roughly halves misses on the two test maps, Maps 2 and 3, with one tenth as many practice runs. PPO gets the longest streaks on fresh courses, and both networks generalize better to unfamiliar jump shapes. The Q-table comes close on the hand-built maps, ties PPO from standing on fresh courses, and shows which jumps are tough for all three learners. We also filmed an earlier Q-table clearing Map~1 on a live Minecraft server.
+In the simulator, a Q-table that picks jump plans misses about half as many jumps on the two test maps (Maps 2 and 3) as one that presses buttons, with a tenth of the practice runs. PPO gets the longest streaks on fresh courses, and both networks generalize better than the Q-table to unfamiliar jump shapes. The Q-table comes close to the networks on the hand-built maps, about matches PPO on single jumps from a standing start, and shows which jumps are tough for all three plan learners. We also filmed an earlier Q-table clearing Map~1 on a live Minecraft server.
 
 \section{Related Work}
 
@@ -62,9 +65,9 @@ MineRL provides human demonstrations \cite{minerl}, while VPT learns Minecraft c
 
 \textbf{Source.} We collect training data from the bot's own attempts. The offline simulator reads platform CSVs and runs Mineflayer's \emph{prismarine-physics} engine. Since it shares the live bot's JSON Lines interface, we can run the same policy in both.
 
-\textbf{Generated courses.} Each jump shape sets a forward gap, a sideways gap, and a height change. Practice courses have up to eight straight or right-angle jumps, with $1\times1$ (60\%), $2\times1$, or $1\times2$ landing blocks. The generator picks same-height jumps 40\% of the time, one-block climbs and drops at 20\% each, and drops of 2--6 blocks at 4\% each. Gaps span one block to a height-dependent max of three to six, and we reject platforms too close to earlier ones.
+\textbf{Generated courses.} Each jump shape sets a forward gap, a sideways gap, and a height change. Practice courses have up to eight straight or right-angle jumps, with $1\times1$ (60\%), $2\times1$, or $1\times2$ landing blocks. The generator picks same-height jumps 40\% of the time, one-block climbs and drops at 20\% each, and drops of 2--6 blocks at 4\% each. Gaps span one block to a height-dependent max of three to six, and we reject platforms too close to earlier ones. Our first mix gave every shape the same chance (the equal-shape mix), but 72\% of its jumps were big drops, so we replaced it with this balanced mix and retrained.
 
-\textbf{Evaluation sets.} Table~\ref{tab:splits} lists the splits. We used Map~1 and validation courses (seed~999) for design choices, saving fresh courses (seed~5151) for final testing. On Map~3, we lowered the landing platform at jump~21 by one block because its five-block gap exceeded normal jump range.
+\textbf{Evaluation sets.} Table~\ref{tab:splits} lists the splits. We used Map~1 and validation courses (seed~999) for design choices, saving fresh courses (seed~5151) for final testing. On Map~3, we lowered the landing platform at jump~21 by one block because its five-block gap was out of reach at that height (longer generated gaps all land lower).
 
 \begin{table}[!htbp]
 \centering\small
@@ -74,11 +77,12 @@ MineRL provides human demonstrations \cite{minerl}, while VPT learns Minecraft c
 \toprule
 Data & Courses & Jumps & Role \\
 \midrule
-Practice, seeds 17 and 43 & 2,000 per pool & $\leq 8$ per course & Training \\
+Practice, seeds 17, 43, 71 & 2,000 per CPU worker & $\leq 8$ per course & Training \\
 Map 1 & 1 & 28 & Validation for plan design \\
 Maps 2 and 3 & 2 & 24 + 28 & Test maps \\
 Seed 999 & 150 & 1,198 & Validation for comparing learners \\
 Seed 5151 & 150 & 1,200 & Fresh courses scored once \\
+Seed 31 & 150 & -- & Picks DQN and PPO checkpoints for Fig.~\ref{fig:transfer} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -107,20 +111,20 @@ Seed 5151 & 150 & 1,200 & Fresh courses scored once \\
 \label{fig:system}
 \end{figure}
 
-\textbf{Observation and reward.} The bot tracks nine features aligned with the next landing: ground contact, gap, rise, distance to the take-off edge, distance to the landing center, forward, vertical, and sideways speeds, and room behind it. Landing pays $+100$, falling gives $-100$, and every 0.1\,s of play costs $1$ point. A fall ends the run, and an attempt times out after 100 game ticks.
+\textbf{Observation and reward.} The bot tracks nine features aligned with the next landing: ground contact, gap, rise, distance to the take-off edge, distance to the landing center, forward, vertical, and sideways speeds, and room left behind it on the block. Landing pays $+100$, falling gives $-100$, and every 0.1\,s of play costs $1$ point. A fall ends the run, and an attempt times out after 100 game ticks.
 
-\textbf{Button baseline.} Our first button Q-table picked one of seven controls every two ticks. Landing rewards had to pass back through many button presses, and two-tick timing could miss the take-off window. We held sampled controls over several steps and replayed successful jumps backwards so rewards reached the run-up. An early Q-table landed each map's first jump 40/40 times live from a fixed start. Shifting the start by at most 0.2 blocks cut simulator results to 40, 5, and 3 of 100. The later baseline trained on generated practice courses.
+\textbf{Button baseline.} Our first button Q-table picked one of seven controls every two ticks. Landing rewards had to pass back through many button presses, and two-tick timing could miss the take-off window. We held sampled controls over several decisions and replayed successful jumps backwards so rewards reached the run-up. An early Q-table landed each map's first jump 40/40 times live from a fixed start. From 100 starts moved by up to 0.2 blocks, its simulator landings on the first jump fell to 40, 5 and 3 of 100 on Maps 1, 2 and 3. The button baseline in Fig.~\ref{fig:plans-buttons} instead trained on generated practice courses.
 
-\textbf{Jump plans.} Each jump plan sets a run-up, pace, take-off point, and air move (Appendix Fig.~\ref{fig:plans}). The five run-ups either keep momentum or stop and back up to 0, 0.8, or 1.6 blocks from the edge, or as far as the block allows. Pace is walking or sprinting. The bot jumps right away or at 0.5, 0, $-0.25$, or $-0.5$ blocks from the edge, where negative distances put its center past the edge. Over the target, it keeps moving, releases forward, or brakes. The $5\times2\times5\times3=150$ jump plans press buttons every tick, and one step runs a plan to landing, fall, or timeout for its total reward.
+\textbf{Jump plans.} Each jump plan sets a run-up, pace, take-off point, and air move (Appendix Fig.~\ref{fig:plans}). The five run-ups either keep momentum or stop and back up to 0 (stay at the edge), 0.8, or 1.6 blocks from the edge, or as far as the block allows. Pace is walking or sprinting. The bot jumps right away or at 0.5, 0, $-0.25$, or $-0.5$ blocks from the edge, where negative distances put its center past the edge. Over the target, it keeps moving, releases forward, or brakes. The $5\times2\times5\times3=150$ jump plans press buttons every tick, and one step runs a plan to landing, fall, or timeout for its total reward.
 
-\textbf{Plan Q-table.} Each row stores 150 jump plan scores for a binned start state: ground contact, gap, rise, platform lengths, distance to the edge, forward speed, and whether the bot is moving sideways. Gap and edge distance use half-block bins. For row $r$ and plan $p$, the update is
+\textbf{Plan Q-table.} Each row stores 150 jump plan scores for a binned start state: ground contact, gap, rise, how long the takeoff and landing blocks are along the jump (computed from the edge and centre distances), distance to the edge, forward speed, and whether the bot is moving sideways. Gap and edge distance use half-block bins. For row $r$ and plan $p$, the update is
 \[
 Q(r,p) \leftarrow Q(r,p) + \alpha_n\bigl[R + 0.9\max_{p'}Q(r',p') - Q(r,p)\bigr],
 \qquad \alpha_n = \max(1/n, 0.05).
 \]
-Here $R$ is the plan reward, $r'$ is the next row, and $n$ counts updates to the cell. The continuation term is zero after a fall or when the next row has no known jump plans. We also update coarser rows based on jump geometry and use them when a full row is missing. During training, the bot tries unvisited jump plans first and then explores with probability 0.1. Each CPU worker collects 1,000 practice runs per round, and we merge worker scores weighted by their new visit counts. Workers train on 2,000 independently generated practice courses each.
+Here $R$ is the plan reward, $r'$ is the next row, and $n$ counts updates to the cell. The continuation term is zero after a fall or when no plan in the next row has a score yet. We also update coarser rows that keep only part of the row, down to just gap and rise, and use them when a full row is missing. During training, the bot tries unvisited jump plans first and then explores with probability 0.1. A practice run plays one course until a fall or its end; one learning step is one jump, and the final Q-table's runs averaged 2.8 jumps (3.4M jumps in 1.2M runs per seed). For each training seed, four CPU workers each collect 1,000 runs per round on their own 2,000 generated courses, and we merge their scores weighted by new visit counts.
 
-\textbf{DQN and PPO.} Both networks take the nine normalized features and use two 256-unit hidden layers, discount 0.9, and rewards scaled by 0.01. DQN uses a replay buffer of 100,000, batches of 64, learning rate $10^{-3}$, and target updates every 1,000 steps; exploration decays to 0.04 over the first 30\% of training. PPO runs four environments, 128 steps per environment per update, batches of 256, and 10 epochs, with learning rate $3\times10^{-4}$, GAE $\lambda$ 0.9, clip range 0.2, and entropy coefficient 0.01. Our main runs train each network for 600,000 jump plan decisions per seed, and the appendix summarizes earlier versions trained directly on the maps (Table~\ref{tab:history}).
+\textbf{DQN and PPO.} Both networks take the nine normalized features and use two 256-unit hidden layers, discount 0.9, and rewards scaled by 0.01. DQN uses a replay buffer of 100,000, batches of 64, learning rate $10^{-3}$, and target updates every 1,000 steps; exploration decays to 0.04 over the first 30\% of training. PPO runs four environments, 128 steps per environment per update, batches of 256, and 10 epochs, with learning rate $3\times10^{-4}$, GAE $\lambda$ 0.9, clip range 0.2, and entropy coefficient 0.01. Our main runs train each network for 600,000 practice jumps per seed, and the appendix summarizes earlier versions trained directly on the maps (Table~\ref{tab:history}).
 
 \section{Software}
 
@@ -128,9 +132,9 @@ Here $R$ is the plan reward, $r'$ is the next row, and $n$ counts updates to the
 
 All three team members contributed equally. Each member led one part of the code:
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
-\item \textbf{Xavier Chung}: reward and episode-ending logic, and the per-jump tabular Q-learning that trains each map jump and chains the trained jumps into full runs.
+\item \textbf{Xavier Chung}: reward and episode-ending logic, and the early per-jump tabular Q-learning (Appendix Table~\ref{tab:history}) that trains each map jump and chains the trained jumps into full runs.
 \item \textbf{Priyansh Shah}: the TypeScript bridge that gives simulator and live runs the same reset and step API, the generated-course environment, and the jump-plan learners.
-\item \textbf{Casey Zhao}: the button-level PPO agent with its training runs and logs, and the type checking and lint cleanup of the training code.
+\item \textbf{Casey Zhao}: the early button-level PPO agent (not in the final comparison) with its training runs and logs, and the type checking and lint cleanup of the training code.
 \end{itemize}
 We designed the experiments, evaluated the learners, presented the talk and wrote this report together. All code and data are in the repository linked on the first page, and its README lists every file.
 
@@ -174,7 +178,7 @@ NumPy and Matplotlib & Store numerical arrays and plot results. \\
 \section{Experiments and Evaluation}
 \label{sec:experiments}
 
-\textbf{Setup and metrics.} We freeze policies for testing. \emph{Streak} adds up the jumps landed in a row from the start of each generated course. \emph{From standing} tests each jump on its own. On hand-built maps, we restart on the next block after a miss so the bot tries every jump. The main comparison uses each training seed's last checkpoint. Maps~2 and~3 played no role in training or selection, though we scored them in early pilots. Results below are simulated unless marked live.
+\textbf{Setup and metrics.} We freeze policies for testing. \emph{Streak} counts the jumps landed in a row from each generated course's start, summed over the set's 150 courses (at most 1,198 or 1,200). \emph{From standing} tries every jump once from a standing start, summed the same way. On hand-built maps, we restart on the next block after a miss so the bot tries every jump. The main comparison uses each training seed's last checkpoint. Maps~2 and~3 played no role in training or selection, but we scored them in early pilots, so they are not fully unseen. Results below are simulated unless marked live.
 
 \subsection{Replacing buttons with jump plans}
 
@@ -182,38 +186,38 @@ NumPy and Matplotlib & Store numerical arrays and plot results. \\
 \centering
 \begin{minipage}[t]{0.47\linewidth}\centering
 \includegraphics[width=\linewidth]{figures/plans-vs-buttons.pdf}
-\caption{Button and plan Q-tables on the maps (\simtag, three-seed mean). Training used 600,000 runs for buttons and 60,000 for plans.}
+\caption{Button and plan Q-tables on the maps (\simtag, mean of seeds 17, 43 and 71). Training used 600,000 practice runs for buttons and 60,000 for plans, much shorter training than the main runs in Fig.~\ref{fig:curves} and Table~\ref{tab:main}.}
 \label{fig:plans-buttons}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
 \includegraphics[width=\linewidth]{figures/curves.pdf}
-\caption{Validation streak vs. practice (\simtag, seed 999). Curves average training seeds 17 and 43.}
+\caption{Validation streak vs. practice (\simtag, seed 999). Curves average training seeds 17 and 43 (seed 71 was trained only for Fig.~\ref{fig:plans-buttons}). The dashed line marks the 640 level used to compare learning speed.}
 \label{fig:curves}
 \end{minipage}
 \end{figure}
 
-With a tenth as many practice runs, jump plans cut the Q-table's average misses from 10.3 to 5.0 on Map~2 and from 12.0 to 6.7 on Map~3 (Fig.~\ref{fig:plans-buttons}). We picked both Q-tables on Map~1.
+With a tenth as many practice runs, jump plans cut the Q-table's average misses from 10.3 to 5.0 on Map~2 and from 12.0 to 6.7 on Map~3 (Fig.~\ref{fig:plans-buttons}). For both Q-tables, each seed kept the copy that scored best on Map~1.
 
 \subsection{Comparing learners over the same plans}
 
-PPO passes a mean validation streak of 640 by 25,000 practice jumps, and DQN hits it by 50,000. The Q-table needs about 1.67 million, over 30 times more than either network (Fig.~\ref{fig:curves}). PPO leads on fresh course streaks, while the Q-table lands as many jumps from standing as PPO. Hand-built map totals cluster at 70, 71, and 72 of 80 for the Q-table, DQN, and PPO (Table~\ref{tab:main}).
+PPO passes a mean validation streak of 640 by 25,000 practice jumps, and DQN hits it by 50,000. The Q-table needs about 1.67 million of its 3.4 million, over 30 times more than either network (Fig.~\ref{fig:curves}). PPO leads on fresh course streaks, while the Q-table lands about as many jumps from standing as PPO. Hand-built map totals cluster at 70, 71, and 72 of 80 for the Q-table, DQN, and PPO (Table~\ref{tab:main}).
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Main comparison (\simtag). Validation uses seed 999 and reports the mean of the last three checks to the nearest jump. Fresh courses use final checkpoints on seed 5151. Parentheses give streaks by training seed (17 / 43). Maps use seed 17 and count landings of 28 / 24 / 28.}
+\caption{Main comparison (\simtag). Validation uses seed 999 and reports the mean of the last three checks to the nearest jump. Fresh courses use final checkpoints on seed 5151. Parentheses give streaks by training seed (17 / 43); from standing gives the range over the two seeds. Maps use seed 17 and count landings of 28 / 24 / 28.}
 \label{tab:main}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccc@{}}
 \toprule
 Learner & Practice & \shortstack{Validation\\plateau} & \shortstack{Fresh\\streak} & \shortstack{Fresh from\\standing} & \shortstack{Maps\\1 / 2 / 3} \\
 \midrule
-Q-table & 1.2 million runs & 647 & 657 (623 / 691) & 1,106--1,112 & 27 / 21 / 22 \\
-DQN & 600,000 steps & 685 & 723 (724 / 722) & 1,122--1,123 & 28 / 21 / 22 \\
-PPO & 600,000 steps & \textbf{698} & \textbf{763} (757 / 769) & 1,100--1,109 & 26 / \textbf{22} / \textbf{24} \\
+Q-table & 1.2M runs (3.4M jumps) & 647 & 657 (623 / 691) & 1,106--1,112 & 27 / 21 / 22 \\
+DQN & 600,000 jumps & 685 & 723 (724 / 722) & 1,122--1,123 & 28 / 21 / 22 \\
+PPO & 600,000 jumps & \textbf{698} & \textbf{763} (757 / 769) & 1,100--1,109 & 26 / \textbf{22} / \textbf{24} \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\textbf{Individual decisions.} For each seed-17 learner, we simulated all jump plans from each exact state it hit on validation courses (seed~999). We checked its frozen policy's pick against the jump plans that landed, skipping states where none worked. The Q-table picked a working jump plan in 1,052 of 1,114 states, DQN in 1,054 of 1,103, and PPO in 1,063 of 1,108. In all 62 Q-table misses, a working jump plan already had a score in that row. Overall, training visited only about 21\% of the table's cells. In a separate audit, picking the best jump plan for each row after the fact would have landed 686 of 692 landable states the table reached. So the rows often held enough detail for a good pick.
+\textbf{Individual decisions.} For each seed-17 learner, we simulated all jump plans from each state it reached while playing the validation courses (seed~999), restarting on the next block after a miss as on the maps. We checked its frozen policy's pick against the jump plans that landed, skipping states where none worked. The Q-table picked a working jump plan in 1,052 of 1,114 states, DQN in 1,054 of 1,103, and PPO in 1,063 of 1,108. In all 62 Q-table misses, a working jump plan already had a score in that row. Overall, training visited only about 21\% of the table's cells.
 
 \textbf{DQN variant.} Double DQN \cite{vanhasselt} with three-step returns improves the validation plateau and fresh course streak when we pick checkpoints on validation (Appendix Table~\ref{tab:dqnplus}).
 
@@ -221,24 +225,24 @@ PPO & 600,000 steps & \textbf{698} & \textbf{763} (757 / 769) & 1,100--1,109 & 2
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/transfer.pdf}
-\caption{From-standing transfer (\simtag, seed 999). Bars average training with and without each group (seed 17). DQN and PPO checkpoints were selected on seed 31 from 300,000-step runs. Dashes show random-plan performance.}
+\includegraphics[width=0.72\linewidth]{figures/transfer.pdf}
+\caption{From-standing landings on each shape group when it was left out of practice (\simtag, seed 999, training seed 17). Groups overlap; Appendix Table~\ref{tab:transfer} defines them and also gives results with practice. The Q-table trained 1.2M runs; DQN and PPO ran 300,000 jumps and kept the copy that scored best on seed 31. Dashes show random-plan performance.}
 \label{fig:transfer}
 \end{figure}
 
-We held out one shape group at a time and tested it from standing (Fig.~\ref{fig:transfer}, Appendix Table~\ref{tab:transfer}). Without practice, both networks land at least 73\% of reachable jumps per group, while the Q-table lands about 22--53\%. The Q-table reused rows from other shapes. On unseen three-block gaps, it landed all 52 flat ones but missed all 45 climbs.
+We held out one shape group at a time and tested it from standing (Fig.~\ref{fig:transfer}, Appendix Table~\ref{tab:transfer}). Without practice, both networks land at least 73\% of reachable jumps per group, while the Q-table lands about 22--53\%. The Q-table reused rows from other shapes. Of the 147 unseen three-block gaps, it landed all 52 flat ones, none of the 45 climbs and 20 of the remaining 50.
 
 \subsection{Identifying hard jumps from the Q-table}
 
-The Q-table stores a score and visit count for each jump plan in a row. Courses built from its 15 lowest-scored landable shapes roughly halve each learner's streak (Fig.~\ref{fig:hard}). Across 190 landable shapes, the top Q-table score tracks how many plans work (Spearman $\rho=0.75$, versus 0.38 for DQN's max Q-value).
+The Q-table stores a score and visit count for each jump plan in a row. We score each shape by the best plan score in its row when the bot stands on a $1\times1$ block before the jump. Courses built from the 15 lowest-scored landable shapes roughly halve each learner's streak (Fig.~\ref{fig:hard}). Across 190 landable shapes, the top Q-table score tracks how many plans work (Spearman $\rho=0.75$, versus 0.38 for DQN's max Q-value).
 
 \begin{figure}[!htbp]
 \centering
-\begin{minipage}[c]{0.56\linewidth}\centering
+\begin{minipage}[c]{0.48\linewidth}\centering
 \includegraphics[width=\linewidth]{figures/hard.pdf}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.4\linewidth}
-\caption{Streaks on random landable and Q-table-selected hard courses (\simtag). Each set has 200 courses and 1,600 jumps. DQN and PPO results average two training seeds.}
+\begin{minipage}[c]{0.48\linewidth}
+\caption{Streaks on random landable and Q-table-selected hard courses (\simtag). Each set has 200 courses and 1,600 jumps. The Q-table is seed 17; DQN and PPO average two training seeds.}
 \label{fig:hard}
 \end{minipage}
 \end{figure}
@@ -250,20 +254,20 @@ In a filmed run on a Minecraft Java server, the plan Q-table landed all 28 Map~1
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.6\linewidth]{figures/live-final.png}
-\caption{The plan Q-table clearing Map~1 in one take on a live Minecraft server.}
+\includegraphics[width=0.55\linewidth]{figures/live-final.png}
+\caption{The plan Q-table (1.2 million practice runs, equal-shape mix) clearing Map~1 in one take on a live Minecraft server.}
 \label{fig:live}
 \end{figure}
 
 \section{Discussion and Conclusion}
 
-Picking a whole jump plan ties the reward to the choice that caused it. With button presses, that same landing reward must travel back through many steps. A jump plan handles take-off timing every tick and can stop the bot before starting its run-up. This makes the policy less sensitive to leftover speed and position from the last landing.
+Picking a whole jump plan ties the reward to the choice that caused it. With button presses, that same landing reward must travel back through many presses. A jump plan handles take-off timing every tick and can stop the bot before starting its run-up. This makes the policy less sensitive to leftover speed and position from the last landing.
 
-As expected, DQN and PPO learned faster and generalized better to held-out shapes. PPO leads the main comparison on fresh course streaks. The Q-table's similar results from standing show where the gap comes from: arriving on the move varies from jump to jump, and one miss ends the streak. The Q-table still runs well on a CPU. An earlier equal-shape run took about 21 minutes with 14 workers, and the main balanced-mix runs took 68 and 70 minutes on four workers each alongside other experiments.
+As expected, DQN and PPO learned faster and generalized better to held-out shapes. PPO leads the main comparison on fresh course streaks. The Q-table's similar results from standing show where the gap comes from: arriving on the move varies from jump to jump, and one miss ends the streak.
 
-We thought more exploration would fix the Q-table's misses. Instead, every checked miss already had a working jump plan in the same row. A cell score averages results across nearby states with different speeds or positions, so it can favor a jump plan that fails on one specific arrival. That same table also showed which jumps all three learners found hard, and its visit counts let us see how much experience backed up those scores.
+We thought more exploration would fix the Q-table's misses. Instead, every checked miss already had a working jump plan in the same row. A cell score averages results across nearby states with different speeds or positions, so it can favor a jump plan that fails on one specific arrival.
 
-\textbf{Lessons.} Our biggest gain came from changing what the bot decides, not which algorithm learns: tuning the button Q-table never closed the gap that jump plans opened, and all three learners improved once actions matched the jump. We also learned to build a steady yardstick early. One 28-jump map was too noisy to rank ideas, so we moved to 150 validation courses and kept Maps~2 and~3 and fresh courses (seed~5151) out of every design choice.
+\textbf{Lessons.} Our biggest gain came from changing what the bot decides, not which algorithm learns: tuning the button Q-table never closed the gap that jump plans opened. We also learned to build a steady yardstick early. One 28-jump map was too noisy to rank ideas, so we moved to 150 validation courses and saved fresh courses (seed~5151) for the final comparison.
 
 From standing, none of our jump plans land 85 of the 1,198 validation jumps. Adding strafing and learning new jump plans could expand reachable jumps. We would use the Q-table's scores to sample hard shapes more often and test whether that boosts streaks on fresh courses. The main comparison uses two training seeds, and live evidence comes from earlier policies on one map, so we would retest the final policies on all three live maps before generalizing to other worlds.
 
@@ -302,9 +306,9 @@ From standing, none of our jump plans land 85 of the 1,198 validation jumps. Add
 Stage & What & Key result & Why replaced \\
 \midrule
 Demonstration replay & Replay a run by platform and step & Recorded routes cover 28 / 24 / 28 jumps & Fails off the recorded path \\
-Per-tick Q-table, first jump & Held random buttons, backward replay & Live 40/40 on each map's first jump & 40 / 5 / 3 of 100 from starts moved $\le$ 0.2 blocks \\
+Button Q-table, first jump & Held random buttons, backward replay & Live 40/40 on each map's first jump & 40 / 5 / 3 of 100 from starts moved $\le$ 0.2 blocks \\
 Per-jump tables, chained & One table per map jump, hand-off on landing & 76 of 80 jumps one at a time & Never saw moving arrivals; no sharing \\
-One tile-coded table & Tiles, chained practice, neighbour fill-in & 239 $\to$ 419 route landings; 347 live & Trained on the maps it was scored on \\
+One shared table & Coarse overlapping grids, chained practice, unseen rows copy the nearest learned row & Route landings (80 jumps $\times$ 12 starts = 960): 239 $\to$ 419 with the copying & Trained on the maps it was scored on \\
 Practice-only button table & Generated practice, 600,000 runs per seed & Fig.~\ref{fig:plans-buttons} ``buttons'' & Misses on test maps \\
 Jump plans & 150 plans; Q-table, DQN, PPO & Section~\ref{sec:experiments} & Final approach \\
 \bottomrule
@@ -313,11 +317,11 @@ Jump plans & 150 plans; Q-table, DQN, PPO & Section~\ref{sec:experiments} & Fina
 
 \begin{table}[!htbp]
 \centering\small
-\caption{DQN variants (\simtag, 600,000 steps per seed, 17 / 43). Validation plateaus are rounded to the nearest jump. Fresh and map scores use checkpoints selected on seed 999. Map totals count landings of 80.}
+\caption{DQN variants (\simtag, 600,000 jumps per seed, 17 / 43). Validation plateaus are rounded to the nearest jump. Fresh and map scores use the checkpoint best on seed 999, not the last one as in Table~\ref{tab:main}. Map totals count landings of 80.}
 \label{tab:dqnplus}
 \begin{tabular}{@{}lccc@{}}
 \toprule
-Variant & Validation plateau (17 / 43) & Fresh streak (17 / 43) & Maps 1--3 total \\
+Variant (seeds 17 / 43) & Validation plateau & Fresh streak & Maps 1--3 total \\
 \midrule
 DQN & 685 (676 / 694) & 729 (736 / 722) & 69 / 69 \\
 Double DQN + 3-step returns & \textbf{721} (717 / 726) & \textbf{751.5} (736 / 767) & 73 / 68 \\
@@ -327,13 +331,13 @@ Double DQN + 3-step returns & \textbf{721} (717 / 726) & \textbf{751.5} (736 / 7
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Landings with / without practice on each shape group (\simtag, seed 999). Training uses seed 17. Random is the expected landing rate for a uniformly chosen plan.}
+\caption{Landings with / without practice on each shape group (\simtag, seed 999). The 3- and 4-block gap groups are straight jumps at any height; flat 4-gaps are same-height jumps that include sideways ones, so groups overlap. Training uses seed 17. Random is the expected landing rate for a uniformly chosen plan.}
 \label{tab:transfer}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Group & Share of practice & Landable & Random (\%) & Q-table & DQN & PPO \\
 \midrule
-Same-height 4-gaps & 10\% & 79 & 5.1 & 68 / 17 & 79 / 58 & 68 / 58 \\
+Flat 4-gaps & 10\% & 79 & 5.1 & 68 / 17 & 79 / 58 & 68 / 58 \\
 3-block gaps & 13\% & 147 & 23.8 & 147 / 72 & 147 / 147 & 147 / 147 \\
 4-block gaps & 10\% & 121 & 12.4 & 121 / 48 & 121 / 108 & 121 / 121 \\
 3-block drops & 4\% & 45 & 42.2 & 44 / 24 & 45 / 45 & 45 / 45 \\
