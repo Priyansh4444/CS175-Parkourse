@@ -130,13 +130,13 @@ Here $R$ is the plan reward, $r'$ is the next row, and $n$ counts updates to the
 
 \subsection*{(a) Code we wrote}
 
-All three team members contributed equally. Each member led one part of the code:
+All three team members contributed equally. Each member led one part of the project:
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
-\item \textbf{Xavier Chung}: reward and episode-ending logic, and the early per-jump tabular Q-learning (Appendix Table~\ref{tab:history}) that trains each map jump and chains the trained jumps into full runs.
-\item \textbf{Priyansh Shah}: the TypeScript bridge that gives simulator and live runs the same reset and step API, the generated-course environment, and the jump-plan learners.
-\item \textbf{Casey Zhao}: the early button-level PPO agent (not in the final comparison) with its training runs and logs, and the type checking and lint cleanup of the training code.
+\item \textbf{Xavier Chung}, evaluation and ideation: the reward and episode rules, the validation and test splits and how each learner is scored, and the ideas we tested along the way (Appendix Table~\ref{tab:history}).
+\item \textbf{Priyansh Shah}, training and integration: the bridge that gives simulator and live runs the same reset and step API, the generated practice courses, the jump-plan Q-table training, and stitching the code into one pipeline.
+\item \textbf{Casey Zhao}, comparison with other methods: the DQN and PPO learners over the same jump plans, their training runs and logs, and the earlier button-level PPO baseline.
 \end{itemize}
-We designed the experiments, evaluated the learners, presented the talk and wrote this report together. All code and data are in the repository linked on the first page, and its README lists every file.
+We discussed every design choice, presented the talk and wrote this report together. All code and data are in the repository linked on the first page, and its README lists every file.
 
 \begin{table}[!htbp]
 \centering\small
